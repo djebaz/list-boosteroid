@@ -1,0 +1,63 @@
+# list-boosteroid
+
+A local pipeline to export Boosteroid games and build searchable, curated CSVs
+with English Steam descriptions, classification, community tags and French prices.
+
+## Features
+
+- Full Catalogue + Install export from a logged-in Brave tab.
+- Resumable Steam metadata and batched user-tag collection.
+- Two curated CSVs: all platforms and Steam only, with 42 fields each.
+- Compact multi-value lists, aligned tag weights, and availability reasons.
+- Python standard library only; no Node.js runtime or API key required.
+
+## Quick start
+
+Python 3.11+ and Brave are required. Run from PowerShell:
+
+```powershell
+Set-Location 'C:\Users\dje\Documents\GitHub\list-boosteroid'
+python .\src-py\fetch_steam_appdetails.py --plan
+python .\src-py\enrich_boosteroid_csv.py -a .\data\audits\steam-availability\steam-availability-43.csv -f --force
+```
+
+The second command writes both curated CSVs. It reuses cached metadata and tags;
+`-f` can make network requests for missing tags. Use `--dry-run` for offline validation.
+
+For a fresh catalogue, run `src-js/export_boosteroid_catalogue.js` as a Brave
+DevTools snippet, not with Node. Save its export as `data/input/boosteroid-catalogue.csv`.
+
+## Project layout
+
+```text
+src-js/              Browser catalogue exporter
+src-py/              Python collectors, curator, tags module and availability audit
+tools/legacy/        Original standalone tags tool (superseded)
+tests/               Offline smoke tests
+devdocs/
+   guides/            Commands, workflow and script details
+   architecture/      Data flow and format contracts
+   current_dev_status.md
+data/                Local input, caches, audit evidence and generated CSVs (ignored)
+```
+
+No redundant launchers: run the Python CLI files directly from `src-py/`.
+Existing Downloads data was copied, not moved. The English/France cache is retained;
+old French caches and partial exports are excluded.
+
+## Documentation
+
+- [Workflow and commands](devdocs/guides/workflow.md)
+- [Browser export](devdocs/guides/export_boosteroid_catalogue.md)
+- [Steam collector](devdocs/guides/fetch_steam_appdetails.md)
+- [Curated CSV export](devdocs/guides/enrich_boosteroid_csv.md)
+- [Architecture](devdocs/architecture/pipeline.md)
+- [Validation and current status](devdocs/current_dev_status.md)
+
+## Checks
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Checks are offline. Live collection is deliberately separate from validation.

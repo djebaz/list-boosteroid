@@ -1,0 +1,22 @@
+# Auto-detect text files and normalize them to LF.
+* text=auto eol=lf
+
+# Keep common binary assets out of text normalization and diffs.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.zip  binary
+*.gz   binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary
+*.eot  binary
+*.wasm binary
+*.mp3  binary
+*.mp4  binary
+*.webm binary
+*.wav  binary

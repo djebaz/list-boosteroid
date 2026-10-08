@@ -1,0 +1,164 @@
+/* Run in Brave DevTools on your logged-in cloud.boosteroid.com catalogue tab.
+   Install this snippet, change a catalogue filter, then run:
+   await exportBoosteroidCatalogue()
+   Authentication stays in tab memory and is never printed or saved. */
+(() => {
+  'use strict';
+  if (location.origin !== 'https://cloud.boosteroid.com') {
+    throw new Error('Run this on https://cloud.boosteroid.com, not a local file.');
+  }
+  if (typeof window.cancelBoosteroidExport === 'function') window.cancelBoosteroidExport();
+  const originalFetch = window.fetch;
+  const originalOpen = XMLHttpRequest.prototype.open;
+  const originalSetHeader = XMLHttpRequest.prototype.setRequestHeader;
+  const originalSend = XMLHttpRequest.prototype.send;
+  const xhrState = new WeakMap();
+  let captured = false;
+  let running = false;
+  let cancelled = false;
+  let resolveHeaders;
+  const headersReady = new Promise(resolve => { resolveHeaders = resolve; });
+  const columns = ['id', 'title', 'is_free', 'price_status', 'collection',
+    'developer', 'publisher', 'genres', 'genre_ids', 'unavailable',
+    'store_urls', 'maintenance', 'controller_support', 'platforms',
+    'price_type', 'url'];
+
+  function restore() {
+    if (window.fetch === wrappedFetch) window.fetch = originalFetch;
+    if (XMLHttpRequest.prototype.open === wrappedOpen) XMLHttpRequest.prototype.open = originalOpen;
+    if (XMLHttpRequest.prototype.setRequestHeader === wrappedSetHeader) XMLHttpRequest.prototype.setRequestHeader = originalSetHeader;
+    if (XMLHttpRequest.prototype.send === wrappedSend) XMLHttpRequest.prototype.send = originalSend;
+  }
+  function isCatalogueRequest(value) {
+    try {
+      const url = new URL(value, location.href);
+      return url.origin === location.origin && /^\/api\/v1\/boostore\/applications\/?$/.test(url.pathname);
+    } catch { return false; }
+  }
+  function capture(url, incoming) {
+    if (captured || cancelled || !isCatalogueRequest(url)) return;
+    const headers = {};
+    new Headers(incoming).forEach((value, key) => {
+      if (['authorization', 'authorization-data', 'accept', 'accept-language'].includes(key)) headers[key] = value;
+    });
+    headers['accept-language'] = 'en-US,en;q=0.9';
+    captured = true;
+    restore();
+    resolveHeaders(headers);
+    console.info('Boosteroid request context captured in memory. Ready to export.');
+  }
+  function wrappedFetch(input, init) {
+    const headers = new Headers(input instanceof Request ? input.headers : undefined);
+    new Headers(init?.headers).forEach((value, key) => headers.set(key, value));
+    capture(input instanceof Request ? input.url : String(input), headers);
+    return originalFetch.apply(this, arguments);
+  }
+  function wrappedOpen(method, url) {
+    xhrState.set(this, {url: String(url), headers: {}});
+    return originalOpen.apply(this, arguments);
+  }
+  function wrappedSetHeader(key, value) {
+    const state = xhrState.get(this);
+    if (state) state.headers[String(key).toLowerCase()] = String(value);
+    return originalSetHeader.apply(this, arguments);
+  }
+  function wrappedSend() {
+    const state = xhrState.get(this);
+    if (state) capture(state.url, state.headers);
+    return originalSend.apply(this, arguments);
+  }
+  window.fetch = wrappedFetch;
+  XMLHttpRequest.prototype.open = wrappedOpen;
+  XMLHttpRequest.prototype.setRequestHeader = wrappedSetHeader;
+  XMLHttpRequest.prototype.send = wrappedSend;
+  window.cancelBoosteroidExport = () => { cancelled = true; restore(); };
+
+  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const cell = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
+  function makeCsv(rows) {
+    return '\uFEFF' + [columns, ...rows.map(row => columns.map(key => row[key]))]
+      .map(row => row.map(cell).join(';')).join('\r\n');
+  }
+  async function getJson(path, headers) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (cancelled) throw new Error('Export cancelled.');
+      const response = await originalFetch.call(window, path, {headers, credentials: 'same-origin'});
+      if (response.ok) return response.json();
+      if ([401, 403].includes(response.status)) throw new Error('Session rejected. Log in again, reinstall the snippet, and retry.');
+      if (attempt === 2 || (response.status !== 429 && response.status < 500)) {
+        throw new Error('Boosteroid HTTP ' + response.status);
+      }
+      const wait = response.status === 429 ? 60000 : 5000;
+      console.info('Boosteroid retry in ' + wait / 1000 + ' seconds.');
+      await sleep(wait);
+    }
+  }
+  window.exportBoosteroidCatalogue = async () => {
+    if (running) throw new Error('An export is already running.');
+    if (cancelled) throw new Error('Snippet cancelled. Reinstall it first.');
+    running = true;
+    let timer;
+    try {
+      if (!captured) console.info('Change a catalogue filter now; waiting for a fresh API request (120 seconds).');
+      const headers = await Promise.race([headersReady, new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('No catalogue request captured. Reinstall snippet and change a filter, without reloading.')), 120000);
+      })]);
+      clearTimeout(timer);
+      const genrePayload = await getJson('/api/v1/boostore/applications/genres', headers);
+      if (!Array.isArray(genrePayload.data)) throw new Error('Unexpected genres response. No CSV exported.');
+      const genreNames = new Map(genrePayload.data.map(g => [String(g.id), g.name]));
+      const rows = [];
+      const summaries = [];
+      for (const [collection, label] of [[1, 'Catalogue'], [5, 'Install']]) {
+        let last = 1, total, count = 0;
+        for (let page = 1; page <= last; page++) {
+          await sleep(300);
+          const data = await getJson('/api/v1/boostore/applications?collection=' + collection + '&page=' + page + '&orderBy=new&paginate=50', headers);
+          if (!Array.isArray(data.data) || !Number.isInteger(data.meta?.last_page) || !Number.isInteger(data.meta?.total)) {
+            throw new Error('Unexpected applications response. No CSV exported.');
+          }
+          if (total !== undefined && total !== data.meta.total) throw new Error('Catalogue changed during export. Retry for a consistent snapshot.');
+          total = data.meta.total;
+          last = data.meta.last_page;
+          if (last < 1 || last > 1000) throw new Error('Unexpected page count.');
+          count += data.data.length;
+          for (const game of data.data) {
+            const genreIds = Array.isArray(game.genre) ? game.genre : [];
+            const stores = Object.entries(game.stores || {});
+            rows.push({id: game.id, title: game.name,
+              is_free: game.monetizeType === 'free',
+              price_status: game.monetizeType === 'free' ? 'Free' : 'License required',
+              collection: label, developer: game.developer, publisher: game.publisher,
+              genres: genreIds.map(id => genreNames.get(String(id)) || 'Unknown (' + id + ')').join('|'),
+              genre_ids: genreIds.join('|'), unavailable: game.unavailable,
+              store_urls: stores.map(([, url]) => url).join('|'),
+              maintenance: game.maintenance, controller_support: game.controller,
+              platforms: stores.map(([platform]) => platform).join('|'),
+              price_type: game.monetizeType,
+              url: 'https://cloud.boosteroid.com/application/' + game.id});
+          }
+          console.info(label + ': page ' + page + '/' + last + ', ' + count + '/' + total + ' rows');
+        }
+        if (count !== total) throw new Error('Incomplete ' + label + ': ' + count + '/' + total + '. No CSV exported.');
+        summaries.push({collection: label, rows: count});
+      }
+      const date = new Date().toLocaleDateString('en-CA', {timeZone: 'Europe/Paris'});
+      const filename = 'boosteroid-catalogue-' + date + '.csv';
+      const url = URL.createObjectURL(new Blob([makeCsv(rows)], {type: 'text/csv;charset=utf-8'}));
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      console.info('CSV download requested. Check Brave Downloads for completion.');
+      return {filename, rows: rows.length, unique_ids: new Set(rows.map(r => String(r.id))).size, collections: summaries};
+    } finally {
+      clearTimeout(timer);
+      restore();
+      running = false;
+    }
+  };
+  console.info('Installed. Change a catalogue filter WITHOUT reloading, then run: await exportBoosteroidCatalogue()');
+})();

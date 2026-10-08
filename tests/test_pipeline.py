@@ -1,0 +1,70 @@
+"""Offline smoke checks; never contact Boosteroid or Steam."""
+import ast
+import csv
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / 'src-py'
+
+class PipelineSmokeTests(unittest.TestCase):
+    def run_script(self, name, *args):
+        result = subprocess.run([sys.executable, str(SCRIPTS / name), *map(str, args)],
+                                cwd=tempfile.gettempdir(), capture_output=True,
+                                text=True, encoding='utf-8', errors='replace')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return result.stdout
+
+    def test_python_syntax(self):
+        for path in list(SCRIPTS.rglob('*.py')) + list((ROOT / 'tools/legacy').rglob('*.py')):
+            with self.subTest(path=path.name):
+                ast.parse(path.read_text(encoding='utf-8-sig'))
+
+    def test_cli_help_without_network(self):
+        for name in ('fetch_steam_appdetails.py', 'enrich_boosteroid_csv.py',
+                     'audit_steam_availability.py'):
+            with self.subTest(name=name):
+                self.assertIn('usage:', self.run_script(name, '--help'))
+
+    def test_english_source_pipeline(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / 'input.csv'
+            fields = ['id', 'title', 'platforms', 'store_urls', 'is_free']
+            with source.open('w', encoding='utf-8-sig', newline='') as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields, delimiter=';')
+                writer.writeheader()
+                writer.writerows([
+                    dict(id='1', title='Example', platforms='fanatical|steam',
+                         store_urls='https://store.steampowered.com/app/10', is_free='false'),
+                    dict(id='2', title='Other', platforms='epic-games-store',
+                         store_urls='', is_free='false')])
+            cache = root / 'cache'
+            plan = json.loads(self.run_script('fetch_steam_appdetails.py', '-i', source,
+                                             '-o', cache, '--plan'))
+            self.assertEqual(plan['source_steam_rows'], 1)
+            self.assertEqual(plan['source_unique_appids'], 1)
+            self.assertFalse(cache.exists())
+            raw = root / 'raw'
+            raw.mkdir()
+            (raw / '10.json').write_text(json.dumps({'10': {'success': True, 'data': {
+                'steam_appid': 10, 'name': 'Example', 'type': 'game', 'is_free': False,
+                'genres': [{'id': '1', 'description': 'Action'}]}}}), encoding='utf-8')
+            output = root / 'output.csv'
+            summary = json.loads(self.run_script('enrich_boosteroid_csv.py', '-i', source,
+                                                '-j', raw, '-o', output))
+            self.assertEqual(summary['rows'], 2)
+            self.assertEqual(summary['columns'], 42)
+            with output.open(encoding='utf-8-sig', newline='') as handle:
+                records = list(csv.DictReader(handle, delimiter=';'))
+            self.assertEqual(records[0]['title'], 'Example')
+            self.assertEqual(records[1]['api_status'], 'not_steam')
+            with (root / 'boosteroid-only_steam_curated.csv').open(encoding='utf-8-sig', newline='') as handle:
+                self.assertEqual(len(list(csv.DictReader(handle, delimiter=';'))), 1)
+
+if __name__ == '__main__':
+    unittest.main()

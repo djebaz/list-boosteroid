@@ -1,0 +1,51 @@
+# Curated CSV export
+
+Run src-py/enrich_boosteroid_csv.py directly. See workflow.md for full commands.
+Defaults use data/input/boosteroid-catalogue.csv, data/cache/steam-appdetails/raw/
+and data/output/boosteroid-curated.csv. Both curated outputs have 42 fields.
+
+-i input, -j raw JSON folder (or parent containing raw/), -o output path,
+-a reviewed availability audit CSV, --steam-only single output, --force replace,
+--dry-run offline validation without writes or network.
+
+-f enables integrated English user tags via fetch_steam_tags.py. --tags-cache
+(default data/cache/steam-tags) and --tags-batch (1..100, default 100) control it.
+Cached IDs are skipped; batches pause 300 ms. HTTP 429/503 retry after 60 seconds.
+Missing/failed tag items are not cached as successful empty results.
+
+-t reads an existing tagged CSV offline; it is mutually exclusive with -f.
+Accepted weight columns: steam_tag_weights or the historical steam_tags_votes.
+All tag/weight pairs are retained and sorted descending with stable ties. Weights
+are the API's scores, not asserted literal vote counts. Noise is not discarded.
+Without -f or -t, tags are blank. Outputs may not overwrite any input CSV.
+
+## Fields (42)
+
+boosteroid_id, boosteroid_collection, title, steam_appid, store_url,
+developer, publisher, short_description, long_description,
+boosteroid_genres, boosteroid_genre_ids, steam_genres, steam_genre_ids,
+steam_categories, steam_category_ids, steam_tags, steam_tag_weights,
+content_type, single_player, multiplayer, coop, pvp, local_multiplayer,
+online_multiplayer, split_screen, controller_support,
+age_rating, content_warnings, is_free, availability,
+price_original, price_current, currency, discount_percent,
+release_date, coming_soon, metacritic_score, recommendations_count,
+dlc_count, cover_image, api_status, collected_at.
+
+## Rules
+
+- English headers only. Steam selection is a case-insensitive substring match.
+- Preserve source order and original game titles; non-Steam source data is retained.
+- English Steam descriptions/categories/genres require English JSON; no translation.
+- Long descriptions are HTML-cleaned about_the_game, falling back to detailed_description.
+- Prices use France context and numeric major units; unknown values remain blank.
+- Compact | lists preserve aligned labels/IDs and tag weights.
+- Join by App ID, never guessed title similarity.
+- Demo variants and redirect mismatches do not inherit incorrect full-game metadata.
+- api_status distinguishes ok, not_steam, missing_appid, api_success_false,
+  variant_appid, appid_redirect and other cache/error conditions.
+- availability is true or a short reason, not a universal checkout guarantee.
+  API heuristics include coming_soon, check_package, requires_base, no_offer,
+  unknown_<status>. Reviewed audit classifications override matching IDs.
+- Empty prices are not conclusive evidence of delisting. Reviewed audit evidence
+  is dated; refresh it explicitly rather than presenting it as current availability.

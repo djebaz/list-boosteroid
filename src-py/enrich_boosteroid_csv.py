@@ -1,0 +1,411 @@
+"""Offline enrichment of a Boosteroid CSV from saved Steam appdetails JSON."""
+import argparse
+import csv
+import json
+import re
+from collections import Counter
+from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
+from html.parser import HTMLParser
+from pathlib import Path
+
+FIELDS = [
+    'boosteroid_id', 'boosteroid_collection', 'title', 'steam_appid', 'store_url',
+    'developer', 'publisher', 'short_description', 'long_description',
+    'boosteroid_genres', 'boosteroid_genre_ids', 'steam_genres', 'steam_genre_ids',
+    'steam_categories', 'steam_category_ids', 'steam_tags', 'steam_tag_weights', 'content_type',
+    'single_player', 'multiplayer', 'coop', 'pvp', 'local_multiplayer',
+    'online_multiplayer', 'split_screen', 'controller_support',
+    'age_rating', 'content_warnings',
+    'is_free', 'availability', 'price_original', 'price_current', 'currency', 'discount_percent',
+    'release_date', 'coming_soon', 'metacritic_score', 'recommendations_count',
+    'dlc_count', 'cover_image', 'api_status', 'collected_at',
+]
+assert len(FIELDS) == 42
+APP_URL = re.compile(r'https?://store\.steampowered\.com/(?:agecheck/)?app/(\d+)', re.I)
+
+
+class PlainText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.hidden = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script', 'style'):
+            self.hidden += 1
+        if tag in ('br', 'p', 'li', 'div'):
+            self.parts.append(' ')
+
+    def handle_endtag(self, tag):
+        if tag in ('script', 'style') and self.hidden:
+            self.hidden -= 1
+        if tag in ('p', 'li', 'div'):
+            self.parts.append(' ')
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.parts.append(data)
+
+
+def text(value):
+    if not value:
+        return ''
+    parser = PlainText()
+    parser.feed(str(value))
+    parser.close()
+    return ' '.join(''.join(parser.parts).split())
+
+
+def joined(values):
+    if not isinstance(values, list):
+        return ''
+    return '|'.join(dict.fromkeys(str(v).strip() for v in values if v is not None and str(v).strip()))
+
+
+def boolean(value):
+    if value is True or str(value).strip().lower() == 'true':
+        return 'true'
+    if value is False or str(value).strip().lower() == 'false':
+        return 'false'
+    return ''
+
+
+def money(value):
+    if value is None or isinstance(value, bool):
+        return ''
+    try:
+        amount = Decimal(str(value)) / Decimal(100)
+        return format(amount, '.2f') if amount.is_finite() else ''
+    except (InvalidOperation, ValueError):
+        return ''
+
+
+def resolve_json_folder(folder):
+    if not folder.is_dir():
+        raise ValueError(f'JSON folder does not exist: {folder}')
+    # Accept either the raw folder or its parent export folder.
+    return folder / 'raw' if (folder / 'raw').is_dir() else folder
+
+
+def load_response(folder, appid, cache):
+    if appid in cache:
+        return cache[appid]
+    path = folder / f'{appid}.json'
+    data, stamp = {}, ''
+    if not path.is_file():
+        status = 'missing_json'
+    else:
+        try:
+            payload = json.loads(path.read_text(encoding='utf-8-sig'))
+            entry = payload.get(appid) if isinstance(payload, dict) else None
+            if not isinstance(entry, dict) or not isinstance(entry.get('success'), bool):
+                raise ValueError('Expected {appid: {success: boolean, data: ...}}')
+            stamp = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat()
+            if entry['success'] is False:
+                status = 'api_success_false'
+            else:
+                if not isinstance(entry.get('data'), dict):
+                    raise ValueError('Successful response has no data object')
+                data = entry['data']
+                if str(data.get('steam_appid')) != appid:
+                    status, data = 'appid_redirect', {}
+                else:
+                    status = 'ok'
+        except (OSError, ValueError, TypeError):
+            status, data = 'invalid_json', {}
+    cache[appid] = (status, data, stamp)
+    return cache[appid]
+
+
+def has_steam(value):
+    return 'steam' in (value or '').lower()
+
+
+def availability(data, status, audit=None):
+    """Acquisition evidence, not Boosteroid playability or a global guarantee."""
+    if status != 'ok':
+        return 'unknown_' + status
+    if audit:
+        codes = {
+            'delisted': 'delisted',
+            'unlisted_no_base_purchase': 'unlisted',
+            'withdrawn_no_base_purchase': 'delisted',
+            'coming_soon': 'coming_soon',
+            'invite_only': 'invite_only',
+            'hub_with_purchases': 'true',
+            'subscription_only_wrong_edition': 'ea_play',
+            'free_friend_pass': 'true',
+            'included_with_purchase': 'true',
+            'bundle_purchase': 'true',
+        }
+        return codes[audit['availability']]
+    if (data.get('release_date') or {}).get('coming_soon') is True:
+        return 'coming_soon'
+    if data.get('is_free') is True:
+        return 'true'
+    price = data.get('price_overview')
+    if isinstance(price, dict) and money(price.get('final')) != '':
+        return 'true'
+    subs = [sub for group in data.get('package_groups', []) if isinstance(group, dict)
+            for sub in group.get('subs', []) if isinstance(sub, dict)]
+    if subs:
+        # Packages can represent commercial licenses, subscriptions or other games.
+        # Never treat a zero-priced subscription entitlement as a free full game.
+        return 'check_package'
+    if data.get('fullgame') or data.get('type') == 'dlc':
+        return 'requires_base'
+    return 'no_offer'
+
+
+def load_availability_audit(path):
+    if path is None:
+        return {}
+    valid = {'delisted', 'unlisted_no_base_purchase', 'withdrawn_no_base_purchase',
+             'coming_soon', 'invite_only', 'hub_with_purchases',
+             'subscription_only_wrong_edition', 'free_friend_pass',
+             'included_with_purchase', 'bundle_purchase'}
+    with path.open(encoding='utf-8-sig', newline='') as handle:
+        reader = csv.DictReader(handle, delimiter=';')
+        if not {'appid', 'availability', 'checked_at'} <= set(reader.fieldnames or []):
+            raise ValueError('Invalid availability audit CSV header')
+        result = {}
+        for row in reader:
+            if row['availability'] not in valid or not row['appid'].isdigit():
+                raise ValueError('Invalid availability audit entry')
+            if row['appid'] in result:
+                raise ValueError('Duplicate availability audit App ID')
+            result[row['appid']] = row
+        return result
+
+def load_user_tags(path):
+    """Read aligned English tag/weight pairs by App ID; never infer missing tags."""
+    if path is None:
+        return {}
+    result = {}
+    with path.open(encoding='utf-8-sig', newline='') as handle:
+        reader = csv.DictReader(handle, delimiter=';')
+        fields = set(reader.fieldnames or [])
+        weights_column = 'steam_tag_weights' if 'steam_tag_weights' in fields else 'steam_tags_votes'
+        if not {'steam_appid', 'steam_tags', weights_column} <= fields:
+            raise ValueError('Tags CSV requires steam_appid, steam_tags and steam_tag_weights (or steam_tags_votes).')
+        for line, row in enumerate(reader, 2):
+            appid = (row.get('steam_appid') or '').strip()
+            names_text = row.get('steam_tags') or ''
+            weights_text = row.get(weights_column) or ''
+            if not names_text.strip() and not weights_text.strip():
+                continue
+            if not appid.isdigit() or int(appid) <= 0:
+                raise ValueError(f'Invalid tags App ID at line {line}')
+            names = [value.strip() for value in names_text.split('|')]
+            weights = [value.strip() for value in weights_text.split('|')]
+            if len(names) != len(weights) or any(not name for name in names):
+                raise ValueError(f'Misaligned or empty tags at line {line}')
+            if any(not weight.isascii() or not weight.isdigit() for weight in weights):
+                raise ValueError(f'Invalid tag weight at line {line}')
+            # Sort pairs, never columns separately; retain every supplied tag.
+            pairs = sorted(zip(names, map(int, weights)), key=lambda pair: -pair[1])
+            value = ('|'.join(name for name, _ in pairs), '|'.join(str(weight) for _, weight in pairs))
+            if appid in result and result[appid] != value:
+                raise ValueError(f'Conflicting tag records for App ID {appid}')
+            result[appid] = value
+    return result
+
+
+def apply_user_tags(record, tags):
+    # Do not assign the full game's tags to a mismatched demo or redirected app.
+    if record['api_status'] not in {'not_steam', 'missing_appid', 'variant_appid', 'appid_redirect'}:
+        record['steam_tags'], record['steam_tag_weights'] = tags.get(record['steam_appid'], ('', ''))
+
+def enrich(row, folder, cache, audit=None):
+    result = dict.fromkeys(FIELDS, '')
+    result.update({
+        'boosteroid_id': row.get('id', ''),
+        'boosteroid_collection': row.get('collection', ''),
+        'title': row.get('title', ''),
+        'store_url': row.get('store_urls', ''),
+        'developer': row.get('developer', ''),
+        'publisher': row.get('publisher', ''),
+        'boosteroid_genres': row.get('genres', ''),
+        'boosteroid_genre_ids': row.get('genre_ids', ''),
+        'is_free': boolean(row.get('is_free', '')),
+        'availability': 'unknown_not_steam',
+    })
+    if not has_steam(row.get('platforms', '')):
+        result['api_status'] = 'not_steam'
+        return result
+    match = APP_URL.search(row.get('store_urls', ''))
+    if not match:
+        result['api_status'] = 'missing_appid'
+        result['availability'] = 'unknown_missing_appid'
+        return result
+    appid = match.group(1)
+    result['steam_appid'] = appid
+    result['store_url'] = f'https://store.steampowered.com/app/{appid}/'
+    status, data, stamp = load_response(folder, appid, cache)
+    result.update(api_status=status, collected_at=stamp)
+    result['availability'] = availability(data, status, (audit or {}).get(appid))
+    if status != 'ok':
+        return result
+    if re.search(r'\bdemo\b', row.get('title', ''), re.I) and data.get('type') != 'demo':
+        # The store link identifies the parent game, not this demo variant.
+        result['api_status'] = 'variant_appid'
+        result['availability'] = 'unknown_variant_appid'
+        result['content_type'] = 'demo'
+        return result
+    result.update({
+        'developer': joined(data.get('developers')) or result['developer'],
+        'publisher': joined(data.get('publishers')) or result['publisher'],
+        'short_description': text(data.get('short_description')),
+        'long_description': text(data.get('about_the_game')) or text(data.get('detailed_description')),
+        'content_type': data.get('type', ''),
+        'is_free': boolean(data.get('is_free')),
+        'cover_image': data.get('header_image', ''),
+    })
+    for key, label_column, id_column in [
+        ('genres', 'steam_genres', 'steam_genre_ids'),
+        ('categories', 'steam_categories', 'steam_category_ids'),
+    ]:
+        items = data.get(key)
+        if isinstance(items, list):
+            # Keep label/ID positions aligned: different IDs may share a label.
+            pairs = list(dict.fromkeys(
+                (str(i.get('id', '')).strip(), text(i.get('description')))
+                for i in items if isinstance(i, dict)))
+            result[label_column] = '|'.join(label for _, label in pairs)
+            result[id_column] = '|'.join(identifier for identifier, _ in pairs)
+    categories = data.get('categories')
+    if isinstance(categories, list):
+        ids = {str(c.get('id')) for c in categories if isinstance(c, dict)}
+        flags = {
+            'single_player': {'2'},
+            'multiplayer': {'1', '9', '20', '24', '36', '37', '38', '39', '47', '48', '49'},
+            'coop': {'9', '38', '39', '48'},
+            'pvp': {'36', '37', '47', '49'},
+            'local_multiplayer': {'24', '37', '39'},
+            'online_multiplayer': {'36', '38', '20'},
+            'split_screen': {'24', '37', '39'},
+        }
+        for column, category_ids in flags.items():
+            result[column] = boolean(bool(ids & category_ids))
+        if '28' in ids:
+            result['controller_support'] = 'full'
+        elif '18' in ids:
+            result['controller_support'] = 'partial'
+    if data.get('controller_support'):
+        result['controller_support'] = data['controller_support']
+    # No controller category is not proof of incompatibility: leave unknown blank.
+    ratings = data.get('ratings') or {}
+    pegi = ratings.get('pegi') or {} if isinstance(ratings, dict) else {}
+    if isinstance(pegi, dict) and pegi.get('rating'):
+        result['age_rating'] = f"PEGI {pegi['rating']}"
+    elif str(data.get('required_age', '')).isdigit() and int(data['required_age']) > 0:
+        result['age_rating'] = f"Required age {data['required_age']}+"
+    descriptors = data.get('content_descriptors') or {}
+    warnings = [text(pegi.get('descriptors'))] if isinstance(pegi, dict) else []
+    if isinstance(descriptors, dict):
+        warnings.append(text(descriptors.get('notes')))
+        if descriptors.get('ids'):
+            warnings.append('Steam content descriptor IDs: ' + joined(descriptors['ids']))
+    result['content_warnings'] = joined([w for w in warnings if w])
+    price = data.get('price_overview')
+    if isinstance(price, dict):
+        result.update(price_original=money(price.get('initial')), price_current=money(price.get('final')),
+                      currency=price.get('currency', ''), discount_percent=price.get('discount_percent', ''))
+    release = data.get('release_date')
+    if isinstance(release, dict):
+        result.update(release_date=release.get('date', ''), coming_soon=boolean(release.get('coming_soon')))
+    metacritic = data.get('metacritic') or {}
+    recommendations = data.get('recommendations') or {}
+    if isinstance(metacritic, dict):
+        result['metacritic_score'] = metacritic.get('score', '')
+    if isinstance(recommendations, dict):
+        result['recommendations_count'] = recommendations.get('total', '')
+    if isinstance(data.get('dlc'), list):
+        result['dlc_count'] = len(data['dlc'])
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Build the curated 42-column CSV from cached appdetails. Exports all source rows plus boosteroid-only_steam_curated.csv; enriches Steam rows only. Optional batched tag fetching with -f.')
+    parser.add_argument('-i', '--input', type=Path, default=Path(__file__).resolve().parents[1] / 'data/input/boosteroid-catalogue.csv', help='Original Boosteroid CSV, semicolon-delimited UTF-8.')
+    parser.add_argument('-j', '--json-folder', type=Path, default=Path(__file__).resolve().parents[1] / 'data/cache/steam-appdetails/raw', help='Folder of <appid>.json files, or parent containing raw/.')
+    parser.add_argument('-o', '--output', type=Path, default=Path(__file__).resolve().parents[1] / 'data/output/boosteroid-curated.csv', help='Destination CSV (UTF-8 BOM, semicolon-delimited).')
+    tag_source = parser.add_mutually_exclusive_group()
+    tag_source.add_argument('-f', '--fetch-tags', action='store_true', help='Fetch English community tags in batches, with a resumable cache (network).')
+    parser.add_argument('--tags-cache', type=Path, help='Tags cache folder (default: data/cache/steam-tags).')
+    parser.add_argument('--tags-batch', type=int, default=100, help='App IDs per tags request, 1..100 (default: 100).')
+    tag_source.add_argument('-t', '--tags-csv', type=Path, help='Optional English Steam user-tags CSV; retains all supplied tag/weight pairs, joined by App ID.')
+    parser.add_argument('-a', '--availability-audit', type=Path, help='Optional local Steam page audit CSV; overrides API heuristics for audited IDs.')
+    parser.add_argument('--steam-only', action='store_true', help='Keep only Steam rows instead of all source rows.')
+    parser.add_argument('--dry-run', action='store_true', help='Validate and summarize without writing output.')
+    parser.add_argument('--force', action='store_true', help='Allow replacing an existing output CSV.')
+    args = parser.parse_args()
+    try:
+        if not 1 <= args.tags_batch <= 100:
+            raise ValueError('--tags-batch must be between 1 and 100.')
+        folder = resolve_json_folder(args.json_folder)
+        steam_output = args.output.parent / 'boosteroid-only_steam_curated.csv'
+        output_paths = [args.output] if args.steam_only else [args.output, steam_output]
+        if len({p.resolve() for p in output_paths}) != len(output_paths):
+            raise ValueError('Use a different -o filename for the full export, or add --steam-only.')
+        input_paths = [args.input, args.tags_csv, args.availability_audit]
+        if any(source.resolve() == destination.resolve() for source in input_paths if source is not None for destination in output_paths):
+            raise ValueError('Outputs must differ from all input CSVs.')
+        if args.output.suffix.lower() != '.csv':
+            raise ValueError('Output filename must end with .csv.')
+        if any(p.exists() for p in output_paths) and not args.force and not args.dry_run:
+            raise ValueError('Output already exists; use --force to replace it.')
+        with args.input.open(encoding='utf-8-sig', newline='') as handle:
+            reader = csv.DictReader(handle, delimiter=';')
+            required = {'id', 'title', 'platforms', 'store_urls'}
+            if not required <= set(reader.fieldnames or []):
+                raise ValueError('Missing required source columns: ' + ', '.join(sorted(required - set(reader.fieldnames or []))))
+            rows = list(reader)
+        if args.steam_only:
+            rows = [r for r in rows if has_steam(r['platforms'])]
+        cache = {}
+        audit = load_availability_audit(args.availability_audit)
+        tags = load_user_tags(args.tags_csv)
+        enriched = [enrich(row, folder, cache, audit) for row in rows]
+        if args.fetch_tags and not args.dry_run:
+            from fetch_steam_tags import collect_user_tags
+            ids = [r['steam_appid'] for r in enriched if r['steam_appid'] and r['api_status'] not in {'not_steam', 'missing_appid', 'variant_appid', 'appid_redirect'}]
+            tags = collect_user_tags(ids, args.tags_cache or Path(__file__).resolve().parents[1] / 'data/cache/steam-tags', args.tags_batch)
+        # Normalize source lists too, but never prose such as descriptions/warnings.
+        for record in enriched:
+            apply_user_tags(record, tags)
+            for column in ('developer', 'publisher', 'store_url', 'boosteroid_genres', 'boosteroid_genre_ids'):
+                record[column] = '|'.join(part.strip() for part in record[column].split('|'))
+        steam_enriched = [record for row, record in zip(rows, enriched) if has_steam(row['platforms'])]
+        exports = [(args.output, enriched)]
+        if not args.steam_only:
+            exports.append((steam_output, steam_enriched))
+        summary = {'rows': len(enriched), 'columns': len(FIELDS), 'rows_with_tags': sum(bool(r['steam_tags']) for r in enriched), 'tags_source': 'steam_api' if args.fetch_tags else (str(args.tags_csv) if args.tags_csv else None), 'statuses': dict(Counter(r['api_status'] for r in enriched)), 'unique_steam_appids': len(cache), 'output': str(args.output), 'dry_run': args.dry_run, 'exports': [{'path': str(path), 'rows': len(records), 'columns': len(FIELDS)} for path, records in exports]}
+        if not args.dry_run:
+            for path, records in exports:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                temporary = path.with_suffix('.csv.tmp')
+                with temporary.open('w', encoding='utf-8-sig', newline='') as handle:
+                    writer = csv.DictWriter(handle, fieldnames=FIELDS, delimiter=';')
+                    writer.writeheader()
+                    writer.writerows(records)
+                temporary.replace(path)
+        print(json.dumps(summary, ensure_ascii=True, indent=2))
+    except (OSError, ValueError, csv.Error) as exc:
+        parser.exit(1, f'Error: {exc}\n')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
+
+
+
+
+
+
+
+
+
+

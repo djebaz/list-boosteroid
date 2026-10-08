@@ -1,0 +1,17 @@
+# Project instructions
+
+- Windows/PowerShell; use explicit cmdlets for filesystem work.
+- Python 3.11+ standard library only. Run CLI files directly; no launchers required.
+- src-py/ owns Python runtime code; src-js/ owns browser JavaScript.
+- tools/ is for auxiliary tooling; tools/legacy/ is not the active pipeline.
+- README is presentation and quick start; detailed material belongs in devdocs/.
+- data/ contains ignored local inputs, caches, audit evidence and outputs.
+- Source headers and generated metadata must be English; price country is FR.
+- Preserve proper names and game titles; no French-header compatibility layer.
+- Steam selection is case-insensitive platform substring matching.
+- Preserve aligned name/ID and tag/weight pairs; compact | separators.
+- Do not mix old French raw JSON with the marked English/France cache.
+- Never store credentials or browser authentication headers in files or logs.
+- Do not run network collectors simply to validate changes.
+- Offline checks: python -m unittest discover -s tests -v
+- Clearly distinguish offline/static checks from live browser/API validation.

@@ -1,0 +1,22 @@
+# Current development status
+
+## 2026-10-08 project organization
+
+- Code separated into src-js/ and src-py/, no launcher wrappers.
+- Auxiliary historical tags script retained in tools/legacy/; not active pipeline.
+- English source CSV, English/France appdetails cache, tags cache, audit evidence
+  and latest curated outputs copied from Downloads. Originals remain intact.
+- Inputs/outputs/cache are local and Git-ignored; the owner initialized Git. No
+  commits, remote configuration or publication were performed by the assistant.
+- Project-relative defaults work independently of PowerShell's current directory.
+- Python collector, curator and optional auditor expose their existing CLIs directly.
+- Optional auditor now has -i/-o arguments and a guarded main entry point.
+
+## Validation boundary
+
+Offline smoke tests cover syntax, CLI help, English source headers, substring Steam
+selection, plan-only no-write behavior, and generation of both curated exports.
+Full local collector plan and curator dry-run also validate the imported snapshot.
+No live API request or live browser export is part of the reorganization checks.
+The reconstructed JS scraper was previously syntax/mock checked, not freshly run
+end-to-end during this reorganization. Imported data is a snapshot, not current availability.
