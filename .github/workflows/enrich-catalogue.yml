@@ -6,6 +6,7 @@ on:
     branches: [catalogue-data]
     paths:
       - 'data/boosteroid-catalogue-*.csv'
+      - '.github/workflows/enrich-catalogue.yml'
   pull_request:
     branches: [main]
     paths:
