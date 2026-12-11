@@ -5,7 +5,7 @@ on:
   push:
     branches: [catalogue-data]
     paths:
-      - 'data/boosteroid-catalogue-????-??-??.csv'
+      - 'data/boosteroid-catalogue-*.csv'
   pull_request:
     branches: [main]
     paths:
