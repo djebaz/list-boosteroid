@@ -20,12 +20,38 @@ const payload={version:2,preview:false,fields,rows:[
  fixtureRow(5,'Other Game','',true,'https://store.steampowered.com/app/11/','7.99','Action','full'),
  fixtureRow(4,'Example 2 GOTY','',false,'https://store.epicgames.com/p/example-2-goty','','RPG','unknown'),
 ]};
-function load(payload){
+function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
- const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>null},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries};',context);
+ const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes};',context);
  return context.viewer;
 }
+const defaults={cards:50,compact:100,table:200,dense:400};
+for(const [mode,size] of Object.entries(defaults)){
+ const fresh=load(payload,{mode});
+ assert.equal(fresh.state.size,size);
+ const oldAutomatic=load(payload,{mode,size:24,manualSize:false});
+ assert.equal(oldAutomatic.state.size,size);
+ assert.ok(fresh.pageSizes.includes(size));
+}
+const auto=load(payload);
+assert.equal(auto.state.size,50);
+for(const [mode,size] of Object.entries(defaults)){
+ auto.changeViewMode(mode);
+ assert.equal(auto.state.size,size);
+}
+const manual=load(payload,{mode:'dense',size:48,manualSize:true});
+assert.equal(manual.state.size,48);
+manual.state.page=3;
+assert.ok(manual.changeViewMode('table'));
+assert.equal(manual.state.size,48);
+assert.equal(manual.state.page,1);
+const preview=load({...payload,preview:true});
+assert.equal(preview.state.size,4);
+preview.changeViewMode('dense');
+assert.equal(preview.state.size,10);
+const template=fs.readFileSync(path.join(__dirname,'../src-py/html-template/template.html'),'utf8');
+for(const size of Object.values(defaults))assert.ok(template.includes('<option value="'+size+'">'+size+'</option>'));
 const v=load(payload);
 const ids=()=>Array.from(v.filtered(),g=>g.id);
 assert.deepEqual(ids(),[1,5,4]); // highest group ID (9), representative Steam (1)

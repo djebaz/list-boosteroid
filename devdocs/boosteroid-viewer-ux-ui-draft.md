@@ -26,7 +26,7 @@
 | Covers | Remote URLs with lazy loading and a graceful fallback. No cover downloads or Base64 embedding during normal generation; optional offline image support is deferred. |
 | Pagination | Client-side pagination for a catalogue of more than 3,000 entries. Load metadata once, search/filter/sort the full selected dataset, and render only the current page in the active mode. Avoid infinite scrolling initially. |
 
-Production default page sizes are 24 (Cards), 48 (Compact cards), 50 (Table) and 100 (Compact table), with adjustable sizes, numbered pages and first/last/previous/next navigation above and below results. Explicit fixture-preview mode offers smaller demonstration sizes for ten records.
+Production default page sizes are 50 (Cards), 100 (Compact cards), 200 (Table) and 400 (Compact table), with adjustable sizes, numbered pages and first/last/previous/next navigation above and below results. Explicit fixture-preview mode offers smaller demonstration sizes for ten records.
 
 ### 1.2 Prototype history and validation scope
 
