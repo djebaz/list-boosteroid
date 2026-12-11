@@ -1,5 +1,6 @@
 /data/**
 !/data/README.md
+!/data/boosteroid-catalogue-????-??-??.csv
 __pycache__/
 *.py[cod]
 .venv/
