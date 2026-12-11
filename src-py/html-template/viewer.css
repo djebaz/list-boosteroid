@@ -200,3 +200,16 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 
 /* Show several warning categories without adding lines to the compact table. */
 .tablebox .table-warnings{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;align-items:center}.tablebox .table-warnings::-webkit-scrollbar{display:none}.tablebox .table-warnings .pill{flex:none}.tablebox .table-warnings .pill:focus-visible{outline-offset:-2px}
+
+/* Restrained warning palette: low-chroma fills, readable text, no color-only meanings. */
+.pill.warning{background:var(--warning-bg,#222932);border-color:var(--warning-border,#526070);color:var(--warning-fg,#c3ccd7)}
+.warning-violence{--warning-bg:#39252a;--warning-border:#80474f;--warning-fg:#f0b5b8}
+.warning-blood{--warning-bg:#421d29;--warning-border:#975064;--warning-fg:#f6aec4}
+.warning-fear{--warning-bg:#292735;--warning-border:#605875;--warning-fg:#c7bddc}
+.warning-intimate{--warning-bg:#34263d;--warning-border:#755584;--warning-fg:#e2c0ed}
+.warning-substance{--warning-bg:#382e1d;--warning-border:#806437;--warning-fg:#e9d29b}
+.warning-social{--warning-bg:#302b24;--warning-border:#736454;--warning-fg:#d9cabb}
+.warning-commerce{--warning-bg:#23313b;--warning-border:#496b7c;--warning-fg:#b4d7e5}
+.warning-neutral{--warning-bg:#252b33;--warning-border:#526070;--warning-fg:#c3ccd7}
+.pill.warning[aria-pressed=true]{background:var(--warning-bg);color:var(--warning-fg);border-color:var(--warning-border);outline:2px solid var(--cyan);outline-offset:1px}
+.warning-guide{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.warning-guide .pill{display:inline-flex;align-items:center;white-space:normal;overflow:visible}

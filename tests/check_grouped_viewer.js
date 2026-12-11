@@ -80,6 +80,10 @@ const sg=specific.data[0];
 for(const label of ['Violence','Blood / gore','Fear / horror','Online interaction','In-game purchases','Randomized purchases','Mature content','Language','Drugs'])assert.ok(sg.warnings.includes(label),label);
 for(const mode of ['table','dense']){specific.state.mode=mode;const marks=specific.tableWarnings(sg);assert.match(marks,/>V<\/button>/);assert.match(marks,/>BG<\/button>/);assert.match(marks,/>H<\/button>/);assert.match(marks,/more-pill/);}
 assert.match(specific.cardWarnings(sg,6),/Randomized purchases/);
+const colored=specific.cardWarnings(sg,16);
+for(const tone of ['violence','blood','fear','commerce','neutral','social','substance'])assert.match(colored,new RegExp('warning-'+tone+'\\b'));
+for(const mode of ['table','dense']){specific.state.mode=mode;const marks=specific.tableWarnings(sg);assert.match(marks,/warning-violence/);assert.match(marks,/warning-blood/);assert.match(marks,/warning-fear/);}
+
 assert.equal(unratedWarning.storeCounts().get('other'),1);
 assert.match(unratedWarning.storeFilterMarkup(),/Other \/ Unknown/);
 const ids=()=>Array.from(v.filtered(),g=>g.id);
