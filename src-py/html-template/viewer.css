@@ -197,3 +197,6 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 /* Omit empty result sections without changing unknown-value filters or details. */
 .grid .game .body .meta:empty,.grid .game .body .features:empty,.grid .game .body .pills:empty,.grid .game .body .card-status:has(.pills:empty){display:none}
 .tablebox .features:empty,.tablebox .pills:empty{display:none}
+
+/* Show several warning categories without adding lines to the compact table. */
+.tablebox .table-warnings{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;align-items:center}.tablebox .table-warnings::-webkit-scrollbar{display:none}.tablebox .table-warnings .pill{flex:none}.tablebox .table-warnings .pill:focus-visible{outline-offset:-2px}

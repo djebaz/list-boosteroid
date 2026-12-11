@@ -18,8 +18,39 @@ const split=v=>v?v.split('|').filter(Boolean):[];
 const bool=v=>v==='true'?true:v==='false'?false:null;
 const num=v=>v!==''&&Number.isFinite(Number(v))?Number(v):null;
 // Categories are text-derived, not official content ratings; raw warnings are retained.
-const warningRules=[["Violence",/\b(violence|violent|combat|blood|gore|brutal)\b/i],["Language",/\b(bad language|strong language|profanity|swearing|offensive language)\b/i],["Nudity",/\b(nudity|nude|naked)\b/i],["Sexual content",/\b(sexual|sex|erotic|sexualised|sexualized)\b/i],["Gambling",/\b(gambling|casino|betting)\b/i],["In-game purchases",/\b(in.game purchases?|microtransactions?|loot boxes?)\b/i],["Drugs / alcohol",/\b(drugs?|alcohol|tobacco|substance abuse)\b/i],["Horror",/\b(horror|disturbing|frightening)\b/i],["Discrimination",/\b(discrimination|racism|hate speech)\b/i],["Self-harm",/\b(self.harm|suicide)\b/i]];
-function warningCategories(parts){if(!parts.length)return [];const labels=new Set();for(const part of parts){const hits=warningRules.filter(([,re])=>re.test(part)).map(([label])=>label);for(const label of hits)labels.add(label);if(!hits.length&&!/^(?:Steam content descriptor IDs:\s*)?\d+(?:\s*[, ]\s*\d+)*$/i.test(part.trim()))labels.add('Other warning');}if(!labels.size)labels.add('Other warning');return [...labels];}
+const warningRules=[
+ ["Violence","V",/\b(violence|violent|combat|brutal(?:ity)?|shooting|killing|killings)\b/i],
+ ["Blood / gore","BG",/\b(blood(?:y)?|gore|gory|dismemberment|mutilation)\b/i],
+ ["Language","L",/\b(?:(?:bad|strong|offensive|coarse|explicit|foul|mild) language|profanity|swearing|cursing)\b/i],
+ ["Nudity","N",/\b(nudity|nude|naked)\b/i],
+ ["Sexual content","S",/\b(sexual|sex|erotic|sexualised|sexualized)\b/i],
+ ["Gambling","G",/\b(gambling|casino|betting)\b/i],
+ ["In-game purchases","IAP",/\b(in.game purchases?|microtransactions?)\b/i],
+ ["Randomized purchases","RP",/\b(loot boxes?|random(?:ized|ised)? items|random(?:ized|ised)? purchases)\b/i],
+ ["Drugs","D",/\b(drugs?|narcotics|substance abuse|drug use)\b/i],
+ ["Alcohol / tobacco","AT",/\b(alcohol(?:ic)?|tobacco|drinking alcohol|smoking)\b/i],
+ ["Fear / horror","H",/\b(fear|horror|disturbing|frightening|scary|terror)\b/i],
+ ["Discrimination","Dsc",/\b(discrimination|racism|hate speech)\b/i],
+ ["Self-harm","SH",/\b(self.harm|suicide)\b/i],
+ ["Mature content","M",/\b(?:general mature content|mature themes|adult themes|mature content)\b/i],
+ ["Online interaction","ON",/\b(?:online gameplay|online interaction(?:s)?|users interact|user.generated content|unmoderated chat)\b/i],
+ ["Other warning","!",/(?!)/],
+];
+const warningShort=Object.fromEntries(warningRules.map(([label,short])=>[label,short]));
+// Do not infer descriptor meanings from opaque IDs; keep original text in details.
+function warningCategories(parts){
+ const labels=new Set();
+ for(const part of parts){
+  const hits=warningRules.filter(([, ,re])=>re.test(part)).map(([label])=>label);
+  // Treat the terse standalone source label "Language" as a language warning.
+  if(/\b(?:violence|fear|sex|nudity)\s+language\b/i.test(part)||/^language$/i.test(part.trim()))hits.push('Language');
+  for(const label of hits)labels.add(label);
+  if(!hits.length&&!/^(?:Steam content descriptor IDs:\s*)?\d+(?:\s*[, ]\s*\d+)*$/i.test(part.trim()))labels.add('Other warning');
+ }
+ if(parts.length&&!labels.size)labels.add('Other warning');
+ return [...labels];
+}
+
 const data=raw.map(r=>({raw:r,id:Number(r.boosteroid_id),name:r.title,store:r.steam_member?'Steam':'Non-Steam',year:r.release_date.match(/\b(?:19|20)\d{2}\b/)?.[0]||'',rating:num(r.metacritic_score),price:bool(r.is_free)===true?0:num(r.price_current),original:num(r.price_original),discount:num(r.discount_percent),recommendations:num(r.recommendations_count),dlc:num(r.dlc_count),type:r.content_type||'Unknown',collection:r.boosteroid_collection||'Unknown',genres:split(r.boosteroid_genres),steamGenres:split(r.steam_genres),tags:split(r.steam_tags),categories:split(r.steam_categories),warningText:split(r.content_warnings),warnings:warningCategories(split(r.content_warnings)),age:r.age_rating||'Unknown',availability:r.availability==='true'?'Offer available':r.availability||'Unknown',free:bool(r.is_free),soon:bool(r.coming_soon),controller:r.controller_support||'unknown',single:bool(r.single_player),multi:bool(r.multiplayer),coop:bool(r.coop),pvp:bool(r.pvp),local:bool(r.local_multiplayer),online:bool(r.online_multiplayer),split:bool(r.split_screen)}));
 const gameGroups=new Map();
 for(const g of data){const key=g.raw.game_group_id;if(!key)continue;if(!gameGroups.has(key))gameGroups.set(key,[]);gameGroups.get(key).push(g);}
@@ -196,8 +227,7 @@ function groupStoreLinks(g){
   if(!old||(!old.url&&offer.url))offers.set(key,offer);
  }
  const sorted=[...offers.values()].sort((a,b)=>Number(b.kind==='steam')-Number(a.kind==='steam')||a.label.localeCompare(b.label));
- const known=sorted.filter(offer=>offer.label!=='Store unknown');
- return known.length?'<span class="store-links" aria-label="Available storefront entries">'+known.map(offerIcon).join('')+'</span>':'';
+ return sorted.length?'<span class="store-links" aria-label="Available storefront entries">'+sorted.map(offerIcon).join('')+'</span>':'';
 }
 function entryStoreLabel(g){return [...new Set(g.offers.map(offer=>offer.label))].join(' / ');}
 function displayPrice(g,dense=false){
@@ -217,7 +247,7 @@ function rating(g){return g.rating===null?'':`<span class="rating" data-tip="Met
 function release(g){const t=g.raw.release_date;const m=t.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b/i);const names=['January','February','March','April','May','June','July','August','September','October','November','December'];const full=m?names.find(n=>n.toLowerCase().startsWith(m[0].slice(0,3).toLowerCase())):'';return [full,g.year].filter(Boolean).join(' ')||'—'}
 function name(g){return `<button class="name" data-game="${g.id}" aria-label="${esc('Open '+g.name+' details')}" data-tip="${esc(g.name+' · Open details')}" title="${esc(g.name)}">${esc(g.name)}</button>`}
 function cardWarnings(g,limit){if(!g.warnings.length)return '';return g.warnings.slice(0,limit).map(v=>pill('warnings',v)).join('')+(g.warnings.length>limit?`<button class="pill more-pill" data-game="${g.id}" aria-label="View all content warnings" data-tip="Open all content warnings">+${g.warnings.length-limit}</button>`:'');}
-function card(g){const compact=state.mode==='compact';return `<article class="game">${cover(g)}<div class="body"><div class="heading">${name(g)}${groupStoreLinks(g)}</div>${displayPrice(g)}<div class="meta">${g.year?`<span>${esc(g.year)}</span>`:''}${rating(g)}${compact?'':`${g.recommendations===null?'':`<span data-tip="Recommendations">${g.recommendations} rec.</span>`}${resultPill('age',g.age)}`}</div><div class="card-status">${status(g)}</div><div class="pills card-genres">${listPills(g,'genres',compact?2:3)}${compact?'':listPills(g,'steamGenres',2)}${listPills(g,'tags',compact?1:3)}</div><div class="pills card-warnings">${cardWarnings(g,compact?2:3)}</div>${!compact&&g.raw.short_description?`<p class="description-preview">${esc(g.raw.short_description)}</p>`:''}${flags(g)}</div></article>`;}
+function card(g){const compact=state.mode==='compact';return `<article class="game">${cover(g)}<div class="body"><div class="heading">${name(g)}${groupStoreLinks(g)}</div>${displayPrice(g)}<div class="meta">${g.year?`<span>${esc(g.year)}</span>`:''}${rating(g)}${compact?'':`${g.recommendations===null?'':`<span data-tip="Recommendations">${g.recommendations} rec.</span>`}${resultPill('age',g.age)}`}</div><div class="card-status">${status(g)}</div><div class="pills card-genres">${listPills(g,'genres',compact?2:3)}${compact?'':listPills(g,'steamGenres',2)}${listPills(g,'tags',compact?1:3)}</div><div class="pills card-warnings">${cardWarnings(g,compact?4:6)}</div>${!compact&&g.raw.short_description?`<p class="description-preview">${esc(g.raw.short_description)}</p>`:''}${flags(g)}</div></article>`;}
 function tableMetadata(g,dense){
   const entries=[...g.genres.map(v=>['genres',v]),...g.steamGenres.map(v=>['steamGenres',v]),...g.tags.map(v=>['tags',v])];
   if(!entries.length)return '';
@@ -230,7 +260,7 @@ function tableMetadata(g,dense){
   const remaining=entries.length-selected.length;
   return selected.map(([k,v])=>pill(k,v)).join('')+(remaining>0?`<button class="pill more-pill" data-game="${g.id}" aria-label="View ${remaining} more genres and tags" data-tip="Open all genres and tags">+${remaining}</button>`:'');
 }
-function tableWarnings(g){if(!g.warnings.length)return '';const v=g.warnings[0],short={'Violence':'V','Language':'L','Nudity':'N','Sexual content':'S','Gambling':'G','In-game purchases':'IAP','Drugs / alcohol':'D','Horror':'H','Discrimination':'Dsc','Self-harm':'SH','Other warning':'!'}[v]||'!';return pill('warnings',v,short)+(g.warnings.length>1?`<button class="pill more-pill" data-game="${g.id}" aria-label="View all content warnings" data-tip="Open all content warnings">+${g.warnings.length-1}</button>`:'');}
+function tableWarnings(g){if(!g.warnings.length)return '';const limit=state.mode==='dense'?3:4;return g.warnings.slice(0,limit).map(v=>pill('warnings',v,warningShort[v]||'!')).join('')+(g.warnings.length>limit?`<button class="pill more-pill" data-game="${g.id}" aria-label="View all content warnings" data-tip="Open all content warnings">+${g.warnings.length-limit}</button>`:'');}
 function table(items){
   const cols=[['name','Game'],['price','Price'],['year','Year'],['rating','Score'],['type','Type'],['collection','Collection'],['recommendations','Recs.'],['dlc','DLC']];
   const dense=state.mode==='dense';
@@ -292,7 +322,7 @@ document.addEventListener('click',e=>{if(!$('storeOptions').hidden&&!$('storeDro
 document.addEventListener('focusin',e=>{if(!$('storeOptions').hidden&&!$('storeDropdown').contains(e.target))setStoreDropdown(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('storeOptions').hidden){e.preventDefault();setStoreDropdown(false,true)}});
 $('sort').addEventListener('change',e=>setSort(e.target.value));$('direction').addEventListener('click',()=>{if(state.sort==='id')return;state.dir*=-1;state.page=1;schedule()});$('pageSize').addEventListener('change',e=>{manualSize=true;state.size=Number(e.target.value);state.page=1;schedule()});$('clear').addEventListener('click',reset);$('filterToggle').addEventListener('click',()=>openDrawer(matchMedia('(max-width:900px)').matches?!$('layout').classList.contains('drawer-open'):!state.desktopOpen));$('shade').addEventListener('click',()=>openDrawer(false));$('closeDrawer').addEventListener('click',()=>openDrawer(false));$('applyDrawer').addEventListener('click',()=>openDrawer(false));
-$('help').addEventListener('click',()=>{$('guideBody').innerHTML=Object.entries(fields).map(([k,[label,ico]])=>`<p style="margin-bottom:10px">${icon(ico)} &nbsp; ${label}</p>`).join('')+'<p class="muted">Table warnings: V = violence, L = language, N = nudity, S = sexual content, G = gambling, IAP = in-game purchases, D = drugs / alcohol, H = horror, Dsc = discrimination, SH = self-harm, ! = other warning. Missing values are omitted from cards and tables; blank does not mean unrestricted or unsupported. One game is shown per matched group. Store symbols open the actual store, or entry details when no link exists. Prices and other offer fields describe the selected matching entry; open details to compare stores. The header Stores selector combines selected storefronts with OR; no selection shows all. Filters must be satisfied by a single entry; counts represent distinct games.</p><p class="muted">New first orders games by descending Boosteroid ID, an approximation of catalogue addition order, not a confirmed addition date. Re-enabled older entries may retain their original ID.</p><p class="muted">Green = supported or full controller support. Blue P = partial controller support. Grey = not supported. Amber with ? = unknown in details. Click any visible state to toggle its filter. Tags and badges also toggle filters; active filters can be removed at the top. On touch devices, use this guide for icon meanings. Use Tab and Enter to operate controls with a keyboard.</p>';$('guide').showModal()});
+$('help').addEventListener('click',()=>{$('guideBody').innerHTML=Object.entries(fields).map(([k,[label,ico]])=>`<p style="margin-bottom:10px">${icon(ico)} &nbsp; ${label}</p>`).join('')+'<p class="muted">Table warnings: '+esc(warningRules.map(([label,short])=>short+' = '+label).join(', '))+'. Missing values are omitted from cards and tables; blank does not mean unrestricted or unsupported. One game is shown per matched group. Store symbols open the actual store, or entry details when no link exists. Prices and other offer fields describe the selected matching entry; open details to compare stores. The header Stores selector combines selected storefronts with OR; no selection shows all. Filters must be satisfied by a single entry; counts represent distinct games.</p><p class="muted">New first orders games by descending Boosteroid ID, an approximation of catalogue addition order, not a confirmed addition date. Re-enabled older entries may retain their original ID.</p><p class="muted">Green = supported or full controller support. Blue P = partial controller support. Grey = not supported. Amber with ? = unknown in details. Click any visible state to toggle its filter. Tags and badges also toggle filters; active filters can be removed at the top. On touch devices, use this guide for icon meanings. Use Tab and Enter to operate controls with a keyboard.</p>';$('guide').showModal()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.facetToggle){const k=d.facetToggle;facetOpen.has(k)?facetOpen.delete(k):facetOpen.add(k);refreshFacets();return}if(d.facetMore){const k=d.facetMore;facetMore.has(k)?facetMore.delete(k):facetMore.add(k);refreshFacets();return}if(d.removeStore){setStoreSelected(d.removeStore,false);schedule();return}if(d.removeRange){delete state.ranges[d.removeRange];syncRanges();state.page=1;schedule();return}if(d.preview){togglePreview(b);return}if(d.filter){toggleFilter(d.filter,d.value);return}if(d.game){showDetail(d.game);return}if(d.mode){if(changeViewMode(d.mode))schedule();return}if(d.sort){setSort(d.sort);return}if(d.page){state.page=Number(d.page);schedule();$('paginationTop').scrollIntoView({block:'start'});return}if('reset'in d){reset();return}if(d.close)$(d.close).close()});
 for(const dialog of [$('detail'),$('guide')]){dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});} $('detail').addEventListener('close',()=>{const id=currentDetail?.id;currentDetail=null;if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else{const next=[...$('results').querySelectorAll('button[data-game]')].find(el=>Number(el.dataset.game)===id)||$('search');next.focus({preventScroll:true});}});
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)e.target.hidden=true},true);

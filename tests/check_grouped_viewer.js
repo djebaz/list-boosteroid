@@ -70,7 +70,16 @@ for(const mode of ['cards','compact','table','dense']){
 const unratedWarning=load({...payload,rows:[fixtureRow(101,'Warning fixture','',false,'','','','unknown').map((v,i)=>fields[i]==='content_warnings'?'Violence and alcohol':v)]});
 const warningGame=unratedWarning.data[0];
 assert.match(unratedWarning.card(warningGame),/Violence/);
-assert.doesNotMatch(unratedWarning.card(warningGame),/>Unknown<|Store unknown|Warnings unknown/);
+assert.doesNotMatch(unratedWarning.card(warningGame),/>Unknown<|Warnings unknown/);
+assert.match(unratedWarning.card(warningGame),/store-external/);
+assert.match(unratedWarning.card(warningGame),/Store unknown/);
+assert.ok(warningGame.warnings.includes('Alcohol / tobacco'));
+assert.ok(!warningGame.warnings.includes('Drugs'));
+const specific=load({...payload,rows:[fixtureRow(102,'Specific warning fixture','',false,'','','','unknown').map((v,i)=>fields[i]==='content_warnings'?'Violence Blood Gore|Fear|Online Gameplay|In-Game Purchases (Includes Random Items)|General Mature Content|Strong Language|Drugs':v)]});
+const sg=specific.data[0];
+for(const label of ['Violence','Blood / gore','Fear / horror','Online interaction','In-game purchases','Randomized purchases','Mature content','Language','Drugs'])assert.ok(sg.warnings.includes(label),label);
+for(const mode of ['table','dense']){specific.state.mode=mode;const marks=specific.tableWarnings(sg);assert.match(marks,/>V<\/button>/);assert.match(marks,/>BG<\/button>/);assert.match(marks,/>H<\/button>/);assert.match(marks,/more-pill/);}
+assert.match(specific.cardWarnings(sg,6),/Randomized purchases/);
 assert.equal(unratedWarning.storeCounts().get('other'),1);
 assert.match(unratedWarning.storeFilterMarkup(),/Other \/ Unknown/);
 const ids=()=>Array.from(v.filtered(),g=>g.id);
