@@ -26,3 +26,11 @@ end-to-end during this reorganization. Imported data is a snapshot, not current 
 - Added a separate src-ext/ package adapted from the existing browser exporter.
 - Page-context collection, progress, cancellation and a separate user-initiated CSV save.
 - Physical Orion installation, live authentication, catalogue retrieval and iOS download remain unvalidated. Python pipeline and Brave snippet unchanged.
+
+
+## 2026-12-11 catalogue viewer (issue #4)
+
+- Production generator and source assets are implemented; both curated CSVs remain authoritative.
+- Enrichment runs #17 and #18 at `ef0fba7deead11ab1d2a0450632f48a59eb24ded` succeeded. First publication added HTML; repeat changed only provenance. Owner confirmed fluid full-catalogue desktop operation and physical iPhone usability.
+- Fixture HTML is not tracked on the implementation branch. Source assets and offline fixtures remain tracked; the historical prototype remains on the preview branch.
+- [Validation evidence and remaining workflow checks](boosteroid-viewer-build.md#full-catalogue-validation-11-december-2026). Standalone production publication and manual dispatch require main registration; failure-path integration is source-reviewed.

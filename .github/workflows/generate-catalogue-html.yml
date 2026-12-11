@@ -1,0 +1,175 @@
+name: Generate Boosteroid HTML catalogue
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src-py/html-template/**'
+      - 'src-py/generate_catalogue_html.py'
+      - 'src-py/enrich_boosteroid_csv.py'
+      - 'tests/test_catalogue_html.py'
+      - 'tests/fixtures/catalogue.json'
+      - '.github/workflows/generate-catalogue-html.yml'
+      - 'data/output/boosteroid-curated.csv'
+      - 'data/output/boosteroid-only_steam_curated.csv'
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      data_commit: ${{ steps.build.outputs.data_commit }}
+      pipeline_commit: ${{ steps.build.outputs.pipeline_commit }}
+      html_sha256: ${{ steps.build.outputs.html_sha256 }}
+      production_code: ${{ steps.build.outputs.production_code }}
+    steps:
+      - name: Check out viewer code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name == 'catalogue-data' && 'main' || github.sha }}
+          persist-credentials: false
+
+      # During PR #5 review main does not yet contain the HTML generator.
+      # Use the trusted implementation branch only until the generator is merged.
+      - name: Check whether main has the viewer
+        id: pipeline
+        if: github.ref_name == 'catalogue-data'
+        run: |
+          if [ -f src-py/generate_catalogue_html.py ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out implementation branch before initial merge
+        if: github.ref_name == 'catalogue-data' && steps.pipeline.outputs.available == 'false'
+        uses: actions/checkout@v4
+        with:
+          ref: feat/4-catalogue-viewer
+          persist-credentials: false
+
+      - name: Check out curated CSV snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name == 'catalogue-data' && github.sha || 'catalogue-data' }}
+          path: catalogue-snapshot
+          sparse-checkout: |
+            /data/output/boosteroid-curated.csv
+            /data/output/boosteroid-only_steam_curated.csv
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Offline generator tests
+        run: python -m unittest discover -s tests -p test_catalogue_html.py -v
+
+      - name: Build and verify full catalogue
+        id: build
+        env:
+          SOURCE_BRANCH: ${{ github.ref_name }}
+          MAIN_AVAILABLE: ${{ steps.pipeline.outputs.available }}
+        run: |
+          python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --metrics data/output/html-build-metrics.json
+          python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --check
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+          import os
+          metrics = json.loads(Path("data/output/html-build-metrics.json").read_text())
+          metrics["data_commit"] = subprocess.check_output(["git", "-C", "catalogue-snapshot", "rev-parse", "HEAD"], text=True).strip()
+          metrics["pipeline_commit"] = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          Path("data/output/html-build-metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"data_commit={metrics['data_commit']}\n")
+              output.write(f"pipeline_commit={metrics['pipeline_commit']}\n")
+              output.write(f"html_sha256={metrics['sha256']}\n")
+              production = os.environ["SOURCE_BRANCH"] == "main" or (os.environ["SOURCE_BRANCH"] == "catalogue-data" and os.environ["MAIN_AVAILABLE"] == "true")
+              output.write(f"production_code={str(production).lower()}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## Full catalogue HTML build\n\n")
+              for key, value in metrics.items():
+                  summary.write(f"- **{key}**: {value}\n")
+          PY
+
+      - name: Upload standalone HTML
+        uses: actions/upload-artifact@v4
+        with:
+          name: boosteroid-catalogue-html
+          path: |
+            data/output/boosteroid-catalogue.html
+            data/output/html-build-metrics.json
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    # Feature-branch builds and pre-merge fallback builds remain artifact-only.
+    if: needs.generate.outputs.production_code == 'true' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/catalogue-data')
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: catalogue-html-publication
+      cancel-in-progress: false
+    steps:
+      - name: Check out exact curated data snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.generate.outputs.data_commit }}
+          path: catalogue-snapshot
+          sparse-checkout: |
+            /data/output/boosteroid-curated.csv
+            /data/output/boosteroid-only_steam_curated.csv
+            /data/output/boosteroid-catalogue.html
+          sparse-checkout-cone-mode: false
+          persist-credentials: true
+
+      - name: Download verified HTML
+        uses: actions/download-artifact@v4
+        with:
+          name: boosteroid-catalogue-html
+          path: generated
+
+      - name: Verify snapshot and publish only HTML
+        shell: bash
+        env:
+          DATA_COMMIT: ${{ needs.generate.outputs.data_commit }}
+          PIPELINE_COMMIT: ${{ needs.generate.outputs.pipeline_commit }}
+          HTML_SHA256: ${{ needs.generate.outputs.html_sha256 }}
+        run: |
+          set -euo pipefail
+          source=generated/boosteroid-catalogue.html
+          target=catalogue-snapshot/data/output/boosteroid-catalogue.html
+          test -s "$source"
+          test ! -L "$source"
+          test ! -L "$target"
+          test ! -L catalogue-snapshot/data
+          test ! -L catalogue-snapshot/data/output
+          printf '%s  %s\n' "$HTML_SHA256" "$source" | sha256sum --check
+          test "$(git -C catalogue-snapshot rev-parse HEAD)" = "$DATA_COMMIT"
+          # Never publish an older pipeline or data snapshot over a newer one.
+          current_main="$(git -C catalogue-snapshot ls-remote origin refs/heads/main | cut -f1)"
+          current_data="$(git -C catalogue-snapshot ls-remote origin refs/heads/catalogue-data | cut -f1)"
+          if [ "$current_main" != "$PIPELINE_COMMIT" ] || [ "$current_data" != "$DATA_COMMIT" ]; then
+            echo "::error::Pipeline or catalogue-data advanced during generation; run again against the latest snapshot."
+            exit 1
+          fi
+          if [ -f "$target" ] && cmp -s "$source" "$target"; then
+            echo "HTML unchanged; no commit needed." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          cp -- "$source" "$target"
+          git -C catalogue-snapshot add -f -- data/output/boosteroid-catalogue.html
+          git -C catalogue-snapshot config user.name "github-actions[bot]"
+          git -C catalogue-snapshot config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C catalogue-snapshot commit -m "Publish HTML catalogue (run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT)"
+          git -C catalogue-snapshot push origin HEAD:refs/heads/catalogue-data
+          echo "Published data/output/boosteroid-catalogue.html to catalogue-data." >> "$GITHUB_STEP_SUMMARY"

@@ -10,9 +10,9 @@ The **Enrich Boosteroid catalogue** workflow is manual-only. Uploads, pushes,
 pull requests and cache commits do not start enrichment. Once merged into
 main, use Actions > Run workflow and choose the maximum job duration:
 3, 5 (default), 10, 15 or 30 minutes. The job uses a standard Linux runner.
-The collection/curation subprocess stops before the hard job timeout,
+The collection/curation/HTML subprocess stops before the hard job timeout,
 reserving 90 seconds for cache persistence, output publication and artifact upload. A budget
-exhaustion fails the run rather than publishing incomplete CSVs. Dispatch
+exhaustion fails the run rather than publishing an incomplete output set. Dispatch
 again to resume from committed entries. Hard cancellation, insufficient time
 to push, or runner failure can still prevent persistence.
 
@@ -43,25 +43,25 @@ credentials, browser logs or temporary files to the data branch. The main
 branch continues to ignore local data.
 
 After successful collection and cache persistence, the job stages exactly
-three files to `catalogue-data:data/output/` with stable names:
+four files to `catalogue-data:data/output/` with stable names:
 
 - `boosteroid-curated.csv`
 - `boosteroid-only_steam_curated.csv`
+- `boosteroid-catalogue.html`
 - `run-provenance.json`
 
 The workflow enables `-S` / `--stable-timestamps` and seeds the previous
 published CSVs into the workspace. Unchanged rows retain their previous
 `collected_at` values; new or changed rows use the normal timestamp behavior.
 Rows are ordered by collection and descending numeric Boosteroid ID. When
-catalogue data is unchanged, the CSVs are byte-identical and only provenance
-changes. Git retains the history in normal commits. The commit message and provenance record the workflow
+catalogue data and viewer sources are unchanged, the CSVs and HTML are byte-identical and only provenance changes. HTML generation and deterministic verification run after successful curation within the existing budget. Any generation failure prevents publication of the entire output set, while the existing cache-persistence step still runs. Git retains the history in normal commits. The commit message and provenance record the workflow
 run ID and attempt. If collection fails or exhausts its budget, the previous
 published outputs remain unchanged, while new validated cache entries can
 still be saved. A rejected push fails the run without force-pushing.
 The ZIP remains an Actions artifact only; it is not committed to the branch.
 
 Download `boosteroid-curated-<run ID>` from a successful run. It includes both
-42-column curated CSVs and run-provenance.json (input filename and hash,
+42-column curated CSVs, the standalone HTML and run-provenance.json (input filename and hash,
 original data commit, pipeline commit, workflow run ID and attempt,
 row and unique-ID counts). Artifacts
 are retained for 30 days subject to repository settings.
@@ -73,5 +73,15 @@ The owner has since pushed the marked local cache to catalogue-data.
 Runs #10 and #11 validated incremental cache persistence, resumption and
 artifact generation. Runs #12 and #13 validated initial publication and
 fast-forward replacement from the feature branch; they revealed timestamp
-churn. The stable export mode requires a new manual validation on the
-updated feature branch; no such run is launched by this change.
+churn. Runs #15 and #16 verified stable CSV publication. Runs #17 and #18 verified the complete HTML integration: first publication added the HTML, and the repeat changed only provenance. See [full validation evidence](../boosteroid-viewer-build.md#full-catalogue-validation-11-december-2026).
+
+
+## Standalone HTML catalogue
+
+The new **Generate Boosteroid HTML catalogue** workflow builds the HTML from the
+two existing curated CSVs, without enrichment. Production builds can publish
+the fixed-name HTML to catalogue-data; feature builds are artifact-only.
+See [HTML generation](../boosteroid-viewer-build.md). Enrichment now generates
+HTML inline rather than relying on a recursive workflow trigger. The owner successfully dispatched runs #17 and #18 from the implementation
+branch. Standalone manual dispatch and its production publication guards still
+need verification after main registration.

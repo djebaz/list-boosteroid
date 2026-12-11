@@ -2,7 +2,7 @@
 
 - Windows/PowerShell; use explicit cmdlets for filesystem work.
 - Python 3.11+ standard library only. Run CLI files directly; no launchers required.
-- src-py/ owns Python runtime code; src-js/ owns the Brave snippet; src-ext/ owns the Orion WebExtension.
+- src-py/ owns Python runtime code; src-py/html-template/ owns the catalogue viewer HTML, CSS and JavaScript source assets; src-js/ owns the Brave snippet; src-ext/ owns the Orion WebExtension.
 - Keep the extension and snippet CSV contracts aligned. Scope extension permissions to Boosteroid; keep authentication in the page context. Physical iOS compatibility must be reported separately from offline checks.
 - tools/ is for auxiliary tooling; tools/legacy/ is not the active pipeline.
 - README is presentation and quick start; detailed material belongs in devdocs/.
@@ -16,3 +16,6 @@
 - Do not run network collectors simply to validate changes.
 - Offline checks: python -m unittest discover -s tests -v
 - Clearly distinguish offline/static checks from live browser/API validation.
+
+- The standalone viewer is generated from both curated CSVs and src-py/html-template/; never hand-edit generated HTML. Keep only source and offline fixtures on code branches; publish the fixed-name production HTML on catalogue-data/data/output/.
+- Preserve the existing CSV schema, stable timestamps, time budget and cache persistence when changing either workflow. Keep enrichment and HTML-only validation separate; no network collection just to validate the viewer.

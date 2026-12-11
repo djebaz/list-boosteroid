@@ -208,7 +208,7 @@ jobs:
           PY
           python "$RUNNER_TEMP/steam-cache-sync.py" seed
 
-      - name: Collect missing metadata and generate curated CSVs
+      - name: Collect missing metadata and generate curated outputs
         id: collect
         env:
           MAX_MINUTES: ${{ inputs.max_minutes }}
@@ -218,7 +218,7 @@ jobs:
             echo "::error::Not enough time remaining for collection; increase the manual budget."
             exit 1
           fi
-          echo "Collection and curation budget: ${remaining}s (90s reserved for cache and output persistence and upload)"
+          echo "Collection, curation and HTML generation budget: ${remaining}s (90s reserved for cache and output persistence and upload)"
           set +e
           timeout --kill-after=5s "${remaining}s" bash -e -s <<'BASH'
           python src-py/fetch_steam_appdetails.py --plan
@@ -241,11 +241,13 @@ jobs:
           PY
           fi
           python src-py/enrich_boosteroid_csv.py -f -S --force
+          python src-py/generate_catalogue_html.py --metrics "$RUNNER_TEMP/catalogue-html-metrics.json"
+          python src-py/generate_catalogue_html.py --check
           BASH
           result=$?
           set -e
           if [ "$result" -eq 124 ] || [ "$result" -eq 137 ]; then
-            echo "::error::Collection budget exhausted; completed cache entries will be committed where possible. Dispatch again to resume."
+            echo "::error::Collection or generation budget exhausted; completed cache entries will be committed where possible. Dispatch again to resume."
           fi
           exit "$result"
 
@@ -271,7 +273,7 @@ jobs:
 
           source = Path("data/output")
           target = Path("catalogue-snapshot/data/output")
-          names = ("boosteroid-curated.csv", "boosteroid-only_steam_curated.csv", "run-provenance.json")
+          names = ("boosteroid-curated.csv", "boosteroid-only_steam_curated.csv", "boosteroid-catalogue.html", "run-provenance.json")
           for name in names:
               path = source / name
               if not path.is_file() or path.is_symlink() or not path.stat().st_size:
@@ -283,7 +285,7 @@ jobs:
           for name in names:
               shutil.copyfile(source / name, target / name)
           PY
-          git -C catalogue-snapshot add -f -- data/output/boosteroid-curated.csv data/output/boosteroid-only_steam_curated.csv data/output/run-provenance.json
+          git -C catalogue-snapshot add -f -- data/output/boosteroid-curated.csv data/output/boosteroid-only_steam_curated.csv data/output/boosteroid-catalogue.html data/output/run-provenance.json
           if git -C catalogue-snapshot diff --cached --quiet; then
             echo "No output changes."
             exit 0
@@ -293,13 +295,14 @@ jobs:
           git -C catalogue-snapshot commit -m "Publish curated catalogue (run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT)"
           git -C catalogue-snapshot push origin HEAD:refs/heads/catalogue-data
 
-      - name: Publish enriched CSVs
+      - name: Upload enriched catalogue
         uses: actions/upload-artifact@v4
         with:
           name: boosteroid-curated-${{ github.run_id }}
           path: |
             data/output/boosteroid-curated.csv
             data/output/boosteroid-only_steam_curated.csv
+            data/output/boosteroid-catalogue.html
             data/output/run-provenance.json
           if-no-files-found: error
           retention-days: 30

@@ -66,7 +66,19 @@ Both preview outputs stay in data/output/preview/. Outputs cannot overwrite any
 input CSV. -i, -j, -o and --tags-cache override the default paths.
 --steam-only produces a single output. --force allows replacing generated files.
 
-## 4. Optional store-page audit
+## 4. Standalone HTML catalogue
+
+```powershell
+python .\src-py\generate_catalogue_html.py
+python .\src-py\generate_catalogue_html.py --check
+```
+
+Reads the two curated CSVs in `data/output/` and writes the deterministic
+`boosteroid-catalogue.html`. The generator makes no network requests and preserves
+the CSVs. See [viewer build notes](../boosteroid-viewer-build.md) for alternate
+input/output locations, fixture preview, workflow triggers and validation.
+
+## 5. Optional store-page audit
 
 ```powershell
 python .\src-py\audit_steam_availability.py --help
@@ -85,5 +97,6 @@ a game is unavailable. The imported audit is dated, not live status.
 python -m unittest discover -s tests -v
 ```
 
-Syntax, CLI help, tiny English CSV fixtures, collector plan and dual curator export
-are checked offline. Live scraper/API behavior must be reported separately.
+Syntax, CLI help, tiny English CSV fixtures, collector plan, dual curator export,
+stable timestamps and deterministic HTML generation have offline tests. Live
+scraper/API behavior and owner browser/device checks are reported separately.
