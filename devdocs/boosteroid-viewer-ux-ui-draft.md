@@ -118,11 +118,78 @@ Reference files: [V16 gallery generator](https://github.com/djebaz/p0rnClassCola
 | Table | Thumbnail/title plus selected comparable fields such as price, release, score and capabilities; sortable headers. |
 | Compact table | Reduced row height and spacing, condensed metadata and minimal thumbnail treatment; same sorting behavior. |
 
-Exact columns and card contents are not yet approved. Group related fields rather than displaying all 42 as separate columns. Technical identifiers and long descriptions belong primarily in details. Keep Steam-specific fields visibly unknown/not applicable on non-Steam entries when unavailable.
+The field visibility matrix below records the current alignment baseline. Group related fields rather than displaying all 42 as separate columns. The eight technical metadata fields are internal-only and must never be exposed in any listing or detail view. Long descriptions belong in details. Keep Steam-specific fields visibly unknown/not applicable on non-Steam entries when unavailable.
 
 **Filters:** combine different dimensions with AND and values within a multiselect facet with OR, as agreed. Clicking icons, enum badges or tags accumulates filters; individual active chips can be removed. Treat Steam genres, Boosteroid genres and Steam tags as separate source dimensions unless an explicit mapping is agreed. Include numerical ranges for price and score where meaningful. Make unknown values distinguishable from false and zero. Reset should be predictable; decide separately whether it preserves display mode and scope.
 
-**Details:** show cover, title, description, developer/publisher, release, price, genres, tags, capabilities, store link and technical/provenance fields where useful. Keep the browsing position on dismissal. Desktop inspector or overlay; mobile full-screen or sheet. Use accessible SVG capability icons with names or tooltips; never rely on color or hover alone.
+**Details:** use a single shared, richer detail view with cover, title, descriptions, developer/publisher, release month and year, pricing, genres, tags, categories, capabilities, content warnings, ratings and an external store-link icon. Do not display technical/provenance fields or add a technical metadata section. Keep the browsing position on dismissal. Desktop inspector or overlay; mobile full-screen or sheet. Use accessible SVG capability icons with names or tooltips; never rely on color or hover alone.
+
+### 5.1 Field visibility and display conventions (owner review, 11 December 2026)
+
+The following 42-field matrix is the current review baseline, including the owner's explicit corrections. It is based on the [curated CSV contract](guides/enrich_boosteroid_csv.md). A dash means the field is not displayed in that view. Table and Compact table share the same fields; only density differs. The common detail view is shared by all four modes. Other field placements retain the latest proposed baseline pending further review.
+
+| CSV field | Cards | Compact cards | Table | Compact table | Shared detail |
+| --- | --- | --- | --- | --- | --- |
+| **Identity and presentation** | | | | | |
+| `title` | Title | Title | Title | Title | Game title |
+| `cover_image` | Cover | Cover | Thumbnail | Thumbnail | Cover |
+| `developer` | — | — | — | — | Developer |
+| `publisher` | — | — | — | — | Publisher |
+| `short_description` | Truncated | — | — | — | Full short description |
+| `long_description` | — | — | — | — | Full long description |
+| `release_date` | Year | Year | Year | Year | Month and year |
+| `content_type` | Badge | Badge | Badge | Badge | Badge and label |
+| `boosteroid_collection` | Badge | Badge | Badge | Badge | Badge and label |
+| **Pricing and availability** | | | | | |
+| `price_current` | Price | Price | Price | Price | Price |
+| `price_original` | If discounted | If discounted | If discounted | If discounted | Original price |
+| `discount_percent` | Badge | Badge | Badge | Badge | Discount |
+| `currency` | In price | In price | In price | In price | In price |
+| `is_free` | Free label | Free label | Free label | Free label | Free status |
+| `availability` | Badge | Badge | Badge | Badge | Offer availability |
+| `coming_soon` | Badge | Badge | Badge | Badge | Release status |
+| `store_url` | Link icon | Link icon | Link icon | Link icon | Link icon |
+| **Capabilities** | | | | | |
+| `single_player` | Icon | Icon | Icon | Icon | Icon and label |
+| `multiplayer` | Icon | Icon | Icon | Icon | Icon and label |
+| `coop` | Icon | Icon | Icon | Icon | Icon and label |
+| `pvp` | Icon | Icon | Icon | Icon | Icon and label |
+| `local_multiplayer` | Icon | Icon | Icon | Icon | Icon and label |
+| `online_multiplayer` | Icon | Icon | Icon | Icon | Icon and label |
+| `split_screen` | Icon | Icon | Icon | Icon | Icon and label |
+| `controller_support` | Icon | Icon | Icon | Icon | Icon and label |
+| **Genres, tags and categories** | | | | | |
+| `boosteroid_genres` | Pills | Pills | Pills | Pills | Complete list |
+| `steam_genres` | Pills | — | Pills | Pills | Complete list |
+| `steam_tags` | Preview pills | Preview pills | Preview pills | Preview pills | Complete list |
+| `steam_categories` | — | — | — | — | Complete list |
+| `age_rating` | Badge | — | Badge | Badge | Rating |
+| `content_warnings` | Warning badges | Warning badges | Warning badges | Warning badges | Full warning wording |
+| **Ratings and additional content** | | | | | |
+| `metacritic_score` | Score | Score | Score | Score | Score |
+| `recommendations_count` | Count | — | Count | Count | Count |
+| `dlc_count` | — | — | Count | Count | Count |
+| **Technical metadata (internal only)** | | | | | |
+| `boosteroid_id` | — | — | — | — | — |
+| `steam_appid` | — | — | — | — | — |
+| `boosteroid_genre_ids` | — | — | — | — | — |
+| `steam_genre_ids` | — | — | — | — | — |
+| `steam_category_ids` | — | — | — | — | — |
+| `steam_tag_weights` | — | — | — | — | — |
+| `api_status` | — | — | — | — | — |
+| `collected_at` | — | — | — | — | — |
+
+**Owner-confirmed refinements**
+
+- Developer is detail-only; never show it in the listings.
+- Release date: display only the year in all four listings; month and year in details if the source supplies them. Do not invent a missing month or year.
+- Store URL: render a small accessible external-link icon, not raw URL text, in all views. Use a validated link with `target="_blank"` and `rel="noopener noreferrer"`; omit or disable the action when no usable URL exists.
+- Price is important in all four listings. Show current price with its currency, original price and discount when applicable, a distinct Free label, and an unknown-price placeholder rather than zero.
+- Content warnings appear in all four listings, including both compact modes, as compact clickable warning badges that participate in the existing filter system. Show full warning wording in details. Distinguish missing metadata from an explicit absence of warnings where the source supports that distinction.
+- All eight technical fields listed above are hidden everywhere, including details; preserve them internally as needed. No technical metadata section.
+- The next prototype iteration should use ten representative actual curated records rather than invented sample metadata, covering Steam/non-Steam, free/paid and missing values. This is a proposed review improvement, not yet implemented. Use the real curated field values rather than fabricating missing prices or ratings.
+
+The existing HTML prototype predates these field-level decisions and has not been regenerated. Validate the richer detail view, price presentation and warning badges after the next iteration.
 
 ## 6. Efficiency and implementation guidelines
 
@@ -142,7 +209,7 @@ None of the four references guarantees a good mobile experience for this viewer.
 ## 8. Remaining alignment decisions
 
 - Exact palette tokens, typography, contrast, component spacing and interactive states within the selected dark V16-inspired direction.
-- Exact fields, densities, icon set, enum abbreviations and cover placement for each view; default view on desktop/mobile.
+- Review the remaining proposed field placements in the matrix, densities, icon set, enum abbreviations and cover placement for each view; default view on desktop/mobile. The owner-confirmed refinements in section 5.1 are already decided.
 - Desktop filter placement, facet presentation/counts, repeated-click behavior, reset scope, default sort and missing-value ordering. The initial OR/AND semantics and mobile full-height drawer are already decided.
 - Detail inspector placement, tooltip/tap behavior, navigation and whether view preferences persist across openings.
 - Validate the provisional page sizes, page navigation and rendering performance with the full catalogue on desktop and physical iPhone. Client-side pagination itself is already decided.
