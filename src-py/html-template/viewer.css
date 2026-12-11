@@ -54,12 +54,10 @@
  .tablebox .col-name{width:43%}.tablebox .col-price{width:22%}.tablebox .col-metadata{width:24%}.tablebox .col-warnings{width:11%}
  .tablebox .warning-heading{font-size:0}
  .tablebox .warning-heading::after{content:"!";font-size:12px}
- .tablebox .table-metadata .pill:not(.more-pill):nth-child(2){display:none}
  .tablebox .table-game .cover{width:32px}
  .tablebox .table-warnings .more-pill{display:none}
 }
 @container(max-width:360px){
  .tablebox .table-game .cover{width:26px}
- .tablebox .table-game .external{display:none}
  .tablebox .discount{display:none}
 }
