@@ -1,0 +1,63 @@
+// Offline regression checks executing the real viewer logic with a minimal DOM.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const source=fs.readFileSync(path.join(__dirname,'../src-py/html-template/viewer.js'),'utf8');
+const marker="$('catalogueNotice').textContent=";
+assert.equal(source.split(marker).length,2);
+const prefix=source.split(marker)[0];
+const fields=['boosteroid_id','title','steam_member','game_group_id','release_date','metacritic_score','price_current','price_original','discount_percent','recommendations_count','dlc_count','content_type','boosteroid_collection','boosteroid_genres','steam_genres','steam_tags','steam_categories','content_warnings','age_rating','availability','is_free','coming_soon','controller_support','single_player','multiplayer','coop','pvp','local_multiplayer','online_multiplayer','split_screen','developer','publisher','short_description','long_description','store_url','cover_image','currency'];
+function fixtureRow(id,title,group,steam,url,price,genre,controller){
+ const row=Object.fromEntries(fields.map(k=>[k,'']));
+ Object.assign(row,{boosteroid_id:String(id),title,game_group_id:group,steam_member:steam,store_url:url,price_current:price,currency:price?'EUR':'',boosteroid_genres:genre,controller_support:controller,is_free:price?'false':'',boosteroid_collection:'Catalogue'});
+ return fields.map(k=>row[k]);
+}
+const payload={version:2,preview:false,fields,rows:[
+ fixtureRow(1,'Example 2','alpha',true,'https://store.steampowered.com/app/10/','9.99','Action','full'),
+ fixtureRow(8,'Example 2 (Epic)','alpha',false,'https://store.epicgames.com/p/example-2','4.99','Action','unknown'),
+ fixtureRow(9,'Example 2 (Xbox)','alpha',false,'','','RPG','unknown'),
+ fixtureRow(5,'Other Game','',true,'https://store.steampowered.com/app/11/','7.99','Action','full'),
+ fixtureRow(4,'Example 2 GOTY','',false,'https://store.epicgames.com/p/example-2-goty','','RPG','unknown'),
+]};
+function load(payload){
+ const element={textContent:JSON.stringify(payload)};
+ const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>null},URL,Intl,console});
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries};',context);
+ return context.viewer;
+}
+const v=load(payload);
+const ids=()=>Array.from(v.filtered(),g=>g.id);
+assert.deepEqual(ids(),[1,5,4]); // highest group ID (9), representative Steam (1)
+const g=v.filtered()[0],icons=v.groupStoreLinks(g);
+assert.match(icons,/store-steam/);assert.match(icons,/store-epic/);assert.match(icons,/store-xbox/);
+assert.match(icons,/<button[^>]+store-xbox[^>]+data-game="9"/);
+assert.equal((icons.match(/class="external store-link/g)||[]).length,3);
+assert.match(v.displayPrice(g),/Steam/);
+assert.match(v.relatedEntries(g),/Xbox/);assert.match(v.relatedEntries(g),/Epic/);
+for(const mode of ['cards','compact','table','dense']){
+ v.state.mode=mode;
+ const markup=mode==='cards'||mode==='compact'?v.filtered().map(v.card).join(''):v.table(v.filtered());
+ assert.equal((markup.match(mode==='cards'||mode==='compact'?/<article class="game">/g:/<tbody>|<tr>/g)||[]).length,mode==='cards'||mode==='compact'?3:5);
+ assert.equal((markup.match(/class="store-links"/g)||[]).length,3);
+ assert.match(markup,/store-xbox/);
+}
+let counts=v.computeFacetCounts(v.data,['genres']);
+assert.equal(counts.genres.get('Action'),2); // duplicate storefront counts once
+assert.equal(counts.genres.get('RPG'),2);
+v.state.query='example 2';assert.deepEqual(ids(),[1,4]);
+v.state.dataset='Steam';assert.deepEqual(ids(),[1]);assert.match(v.groupStoreLinks(v.filtered()[0]),/store-epic/);
+v.state.dataset='all';v.state.ranges.price={min:null,max:5};assert.deepEqual(ids(),[8]);assert.match(v.displayPrice(v.filtered()[0]),/Epic/);
+v.state.filters.controller=new Set(['full']);assert.deepEqual(ids(),[]); // don't combine different store offers
+v.state.filters={};v.state.ranges={};v.state.query='';v.state.sort='price';v.state.dir=1;
+assert.deepEqual(ids(),[5,1,4]); // representative offer price, unknown last
+if(process.argv[2]){
+ const full=load(JSON.parse(fs.readFileSync(process.argv[2],'utf8')));
+ const expected=new Set(full.data.map(full.gameKey)).size;
+ const results=full.filtered();
+ assert.equal(results.length,expected);
+ assert.equal(new Set(results.map(full.gameKey)).size,expected);
+ assert.equal(full.collapseGames(full.data.filter(g=>g.raw.steam_member)).length,(()=>{full.state.dataset='Steam';return full.filtered().length;})());
+ console.log('Real catalogue: '+full.data.length+' entries, '+expected+' unique games; Steam subset and grouping verified.');
+}
+console.log('Grouped viewer regression checks passed.');

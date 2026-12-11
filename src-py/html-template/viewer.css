@@ -167,3 +167,6 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 
 /* Shared identity indicators and related storefront navigation. */
 .group-badge{white-space:nowrap;flex-shrink:0}.related-entries{display:grid;gap:.45rem}.related-entry{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.45rem 0}.related-entry .name{flex:1;min-width:9rem;text-align:left}
+
+/* Grouped game results: store links stay together and wrap at narrow widths. */
+.store-links{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap;flex:0 0 auto;max-width:100%}.store-links .store-link{flex:none}.heading:has(.store-links){flex-wrap:wrap}.heading .name{flex:1 1 8rem;min-width:0}.table-game-info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.table-game-info .name{max-width:100%;text-align:left}.table-game-info .store-links{justify-content:flex-start}.offer-source{display:block;color:var(--muted);font-size:10px;overflow-wrap:anywhere;line-height:1.2}.related-entry[aria-current=true],.related-entry .name[aria-current=true]{font-weight:700}.related-entry .name[aria-current=true]{color:var(--text);text-decoration:underline}

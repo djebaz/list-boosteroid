@@ -31,4 +31,6 @@ jobs:
       - name: Offline Python suite
         run: python -m unittest discover -s tests -v
       - name: Offline exporter inventory checks
-        run: node tests/check_native_inventory.js
+        run: |
+          node tests/check_native_inventory.js
+          node tests/check_grouped_viewer.js

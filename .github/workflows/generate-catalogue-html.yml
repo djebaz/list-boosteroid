@@ -9,6 +9,7 @@ on:
       - 'src-py/enrich_boosteroid_csv.py'
       - 'src-py/game_identity.py'
       - 'tests/test_catalogue_html.py'
+      - 'tests/check_grouped_viewer.js'
       - 'tests/fixtures/catalogue.json'
       - '.github/workflows/generate-catalogue-html.yml'
       - 'data/output/boosteroid-curated.csv'
@@ -79,6 +80,7 @@ jobs:
         run: |
           python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --metrics data/output/html-build-metrics.json
           python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --check
+          node tests/check_grouped_viewer.js data/output/boosteroid-catalogue.json
           python - <<'PY'
           import json
           import subprocess
