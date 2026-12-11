@@ -2,8 +2,6 @@
 import argparse
 import csv
 import json
-import re
-import unicodedata
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -12,65 +10,17 @@ from audit_cross_store_matches import (
     check_snapshot, companies, fingerprint, source_rows, steam_appids, VARIANT,
 )
 from generate_catalogue_html import FULL_NAME, STEAM_NAME, read_curated
+from game_identity import (normalized, first_word, numeric_conflicts, identity_decision,
+                           group_ids, NUMERIC_CONFLICT)
 
-SUFFIX = re.compile(r'\s*[([](?:xbox|steam|epic(?: games(?: store)?)?|gog|ea(?: app)?|origin|ubisoft(?: connect)?|uplay|battle\.?net|rockstar(?: games)?|microsoft store|windows store|fanatical|wargaming(?:net)?)[)\]]\s*$', re.I)
-ARTICLES = {'the', 'a', 'an'}
 EDITABLE = ('manual_decision', 'manual_confidence', 'issue_type', 'review_notes', 'suggested_steam_appid')
 BASE = ('target_id', 'target_title', 'target_collection', 'target_platforms', 'target_boosteroid_url', 'target_store_urls', 'target_developer', 'target_publisher', 'donor_id', 'donor_title', 'donor_collection', 'donor_boosteroid_url', 'donor_steam_appid', 'donor_steam_url', 'donor_developer', 'donor_publisher', 'steam_cached_developer', 'steam_cached_publisher', 'steam_content_type', 'steam_api_status', 'audit_status', 'automatic_confidence', 'corroborating_fields', 'audit_reasons', 'available_fields', 'fingerprint', *EDITABLE)
-EXTRA = ('match_strategy', 'title_similarity', 'candidate_rank', 'candidate_count', 'group_ids', 'group_size')
-
-
-def normalized(title):
-    """Preserve edition words and numbers; ignore typography and store suffixes."""
-    title = title.translate(str.maketrans('', '', '™®©℠'))
-    title = SUFFIX.sub('', title.strip())
-    title = unicodedata.normalize('NFKC', title).casefold()
-    return ' '.join(re.findall(r'[^\W_]+', title, re.UNICODE))
-
-
-def first_word(title):
-    return next((word for word in normalized(title).split() if word not in ARTICLES), '')
-
-
-# Limit Roman recognition to canonical standalone sequel numerals I–XXXIX.
-ROMANS = {
-    'X' * tens + units: tens * 10 + value
-    for tens in range(4)
-    for value, units in enumerate(('', 'I', 'II', 'III', 'IV', 'V',
-                                   'VI', 'VII', 'VIII', 'IX'))
-    if tens or value
-}
-NUMERIC_CONFLICT = 'numeric_conflict'
-
-
-def title_numbers(title):
-    """Extract explicit title years and sequel numbers; missing values are unknown."""
-    title = SUFFIX.sub('', title.translate(str.maketrans('', '', '™®©℠')).strip())
-    tokens = re.findall(r'[^\W_]+', unicodedata.normalize('NFKC', title), re.UNICODE)
-    years, numbers = [], []
-    for token in tokens:
-        if token.isascii() and token.isdecimal() and len(token) <= 8:
-            value = int(token)
-            if len(token) == 4 and 1900 <= value <= 2099:
-                years.append(value)
-            else:
-                numbers.append(value)
-        elif token.upper() in ROMANS and (len(token) > 1 or token.isupper()):
-            numbers.append(ROMANS[token.upper()])
-    return years, numbers
-
-
-def numeric_conflicts(left, right):
-    """Reject explicit differing aligned numbers only, never infer absent ones."""
-    a, b = title_numbers(left), title_numbers(right)
-    labels = ('conflicting_title_years', 'conflicting_title_numbers')
-    return [label for x, y, label in zip(a, b, labels)
-            if x and y and len(x) == len(y) and x != y]
+EXTRA = ('match_strategy', 'title_similarity', 'candidate_rank', 'candidate_count', 'group_ids', 'group_size', 'rule_decision')
 
 
 def effective_decision(row):
     """Automatic rejection takes precedence without erasing owner evidence."""
-    return 'different_game' if row['audit_status'] == NUMERIC_CONFLICT else row['manual_decision']
+    return 'different_game' if row['audit_status'] in (NUMERIC_CONFLICT, 'edition_conflict') else row['manual_decision']
 
 
 def pair_key(row):
@@ -94,6 +44,7 @@ def discover(source, full, steam, previous=()):
     """Return all candidate pairs and proposed groups; never auto-approve."""
     check_snapshot(source, full, steam)
     groups, donors, words = defaultdict(list), defaultdict(list), defaultdict(list)
+    automatic_groups = group_ids(full.values())
     for key in sorted(source, key=int):
         title = normalized(source[key]['title'])
         if title:
@@ -138,7 +89,11 @@ def discover(source, full, steam, previous=()):
             prior = old.get((key, donor_id, fp))
             is_broad = broad or (donor_id not in exact and donor_id not in retained)
             agreed, flags = [], []
-            conflicts = numeric_conflicts(target['title'], donor['title'])
+            rule_decision, conflicts = identity_decision(target['title'], donor['title'])
+            if rule_decision == 'same_game' and (not automatic_groups.get(key) or
+                    automatic_groups.get(key) != automatic_groups.get(donor_id)):
+                rule_decision = 'manual_review'
+                flags.append('ambiguous_group_appid')
             flags.extend(conflicts)
             for field in ('developer', 'publisher'):
                 a, b = companies(target[field]), companies(donor[field])
@@ -162,7 +117,8 @@ def discover(source, full, steam, previous=()):
             confidence = ('low' if is_broad or flags or len(proposed) > 1
                           else 'high' if len(agreed) == 2 else 'medium')
             if conflicts:
-                status, confidence = NUMERIC_CONFLICT, 'none'
+                status, confidence = (NUMERIC_CONFLICT if any(x != 'conflicting_title_editions' for x in conflicts)
+                                      else 'edition_conflict'), 'none'
             row = dict(base, donor_id=donor_id, donor_title=donor['title'],
                        donor_collection=donor['collection'], donor_boosteroid_url=donor.get('url', ''),
                        donor_steam_appid=appid,
@@ -173,7 +129,8 @@ def discover(source, full, steam, previous=()):
                        audit_status=status, automatic_confidence=confidence,
                        corroborating_fields='|'.join(agreed), audit_reasons='|'.join(flags),
                        available_fields='|'.join(f for f in ('short_description', 'long_description') if cached[f]),
-                       fingerprint=fp, match_strategy=strategy, title_similarity=str(similarity))
+                       fingerprint=fp, match_strategy=strategy, title_similarity=str(similarity),
+                       rule_decision=rule_decision)
             if prior:
                 for field in EDITABLE:
                     row[field] = prior[field]
@@ -254,7 +211,8 @@ def main():
             writer = csv.DictWriter(handle, fieldnames=BASE + EXTRA, delimiter=';')
             writer.writeheader()
             writer.writerows(rows)
-        report = {'candidate_groups': groups, 'confirmed_groups': confirmed_groups(rows)}
+        report = {'candidate_groups': groups, 'confirmed_groups': confirmed_groups(rows),
+                  'automatic_groups': group_ids(full.values())}
         (args.report_dir / 'groups.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         print(json.dumps({'targets': len({r['target_id'] for r in rows}), 'rows': len(rows),
                           'strategies': dict(Counter(r['match_strategy'] for r in rows)),

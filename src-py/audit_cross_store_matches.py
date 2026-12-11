@@ -11,9 +11,9 @@ from urllib.parse import urlsplit
 
 from enrich_boosteroid_csv import FIELDS, has_steam
 from generate_catalogue_html import FULL_NAME, STEAM_NAME, read_curated
+from game_identity import normalized as normalize_title
 
 ROOT = Path(__file__).resolve().parents[1]
-SUFFIX = re.compile(r'\s*\((?:xbox|epic(?: games)?|gog|ea(?: app)?|ubisoft(?: connect)?|battle\.?net|steam|origin)\)\s*$', re.I)
 VARIANT = re.compile(r'\b(?:demo|beta|alpha|playtest|test|preview|trial|dlc|soundtrack|edition|remaster(?:ed)?|remake|bundle|pack|upgrade|expansion|prologue|chapter)\b', re.I)
 STEAM_PATH = re.compile(r'^/(?:agecheck/)?app/([1-9][0-9]*)(?:/|$)')
 SAFE_COVER_HOSTS = {'shared.akamai.steamstatic.com', 'shared.fastly.steamstatic.com',
@@ -23,11 +23,6 @@ COPY_FIELDS = ('short_description', 'long_description', 'cover_image')
 IDENTITY_FIELDS = ('id', 'title', 'platforms', 'store_urls', 'developer', 'publisher', 'collection')
 REQUIRED = set(IDENTITY_FIELDS)
 UNKNOWN = {'', 'unknown', 'n/a', 'none', '-'}
-
-
-def normalize_title(title):
-    """Remove only a recognized trailing storefront suffix; preserve variants."""
-    return SUFFIX.sub('', title.strip()).strip().casefold()
 
 
 def companies(value):

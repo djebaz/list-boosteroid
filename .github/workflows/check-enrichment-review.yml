@@ -7,6 +7,11 @@ on:
       - 'src-ext/**'
       - 'src-py/audit_cross_store_matches.py'
       - 'src-py/discover_cross_store_groups.py'
+      - 'src-py/game_identity.py'
+      - 'src-py/enrich_boosteroid_csv.py'
+      - 'src-py/generate_catalogue_html.py'
+      - 'src-py/validate_catalogue_publish.py'
+      - 'src-py/html-template/**'
       - 'tests/**'
       - '.github/workflows/check-enrichment-review.yml'
   workflow_dispatch:

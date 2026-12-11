@@ -47,7 +47,7 @@ def validate(raw):
         not isinstance(payload, dict)
         or set(payload) != {"version", "preview", "fields", "rows"}
         or type(payload["version"]) is not int
-        or payload["version"] != 1
+        or payload["version"] != 2
         or payload["preview"] is not False
         or payload["fields"] != list(VIEWER_FIELDS)
         or not isinstance(payload["rows"], list)

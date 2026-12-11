@@ -58,7 +58,7 @@ class PipelineSmokeTests(unittest.TestCase):
             summary = json.loads(self.run_script('enrich_boosteroid_csv.py', '-i', source,
                                                 '-j', raw, '-o', output))
             self.assertEqual(summary['rows'], 2)
-            self.assertEqual(summary['columns'], 42)
+            self.assertEqual(summary['columns'], 43)
             with output.open(encoding='utf-8-sig', newline='') as handle:
                 records = list(csv.DictReader(handle, delimiter=';'))
             self.assertEqual(records[0]['title'], 'Example')
