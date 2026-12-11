@@ -26,3 +26,5 @@ The split preserves the current prototype, including its existing behavior and l
 During review, change only the template, CSS, JavaScript, fixture or Python generator; regenerate the standalone preview from those sources. Never hand-edit generated HTML.
 
 The review prototype now includes searchable bounded facets, numerical ranges, categorized warnings, optional local preferences and duplicate synchronized pagination. The fixture data remains unchanged.
+
+The visual review refinement also aligns card sections, uses storefront-specific link symbols, improves width-constrained table priorities and widens the desktop detail dialog. Actual browser and physical-device validation remain pending.

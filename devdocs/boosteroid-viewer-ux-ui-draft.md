@@ -203,6 +203,10 @@ The revised HTML prototype implements these field-level decisions for review. Va
 - Save display mode, sorting direction/key and page size in local storage when available; the viewer remains usable without storage. Provide synchronized pagination above and below results.
 - Compute contextual facet counts in one pass over the catalogue, ignoring each facet's own selection and respecting other active filters. Only calculate counts for open groups when the filter panel is visible; cache the result for unchanged filter state. Precompute unique facet values once.
 
+- Align card title, pricing and capability areas; bound card metadata and warning previews, retaining full values in details. Use storefront-specific symbols or short monograms derived from validated store-link hostnames, with a generic external-link fallback.
+- Both tables preserve current-price visibility and give title more width. Regular rows may show two title lines; compact rows remain single-line. At very narrow widths, metadata previews and other secondary fields move into details rather than creating horizontal scrolling. Original price/discount may be suppressed in narrow tables, but are retained in details.
+- Desktop details use a wider dialog (up to 1080px) and two-column hero/metadata layout. Cover, price, release, score, ratings, and capabilities precede long descriptions. Mobile retains a full-screen narrow layout.
+
 ## 6. Efficiency and implementation guidelines
 
 - Use the existing Python standard-library project conventions; read semicolon-delimited UTF-8-BOM CSV via `csv.DictReader` or equivalent. Normalize data types explicitly, preserve source values, avoid merging distinct games by title.
