@@ -81,6 +81,15 @@ for(const label of ['Violence','Blood / gore','Fear / horror','Online interactio
 for(const mode of ['table','dense']){specific.state.mode=mode;const marks=specific.tableWarnings(sg);assert.match(marks,/>V<\/button>/);assert.match(marks,/>BG<\/button>/);assert.match(marks,/>H<\/button>/);assert.match(marks,/more-pill/);}
 assert.match(specific.cardWarnings(sg,6),/Randomized purchases/);
 const colored=specific.cardWarnings(sg,16);
+specific.state.mode='table';
+const purchaseGame={...sg,warnings:['In-game purchases','Randomized purchases','Gambling','Drugs']};
+const purchaseMarks=specific.tableWarnings(purchaseGame);
+assert.match(purchaseMarks,/warning-commerce[^>]*>\$<\/button>/);
+assert.match(purchaseMarks,/warning-commerce[^>]*>\$\?<\/button>/);
+assert.match(purchaseMarks,/warning-commerce[^>]*>G<\/button>/);
+assert.match(purchaseMarks,/warning-substance[^>]*>D<\/button>/);
+assert.match(css,/\.warning-commerce\{--warning-bg:#382e1d;--warning-border:#806437;--warning-fg:#e9d29b\}/);
+assert.match(css,/\.warning-substance\{--warning-bg:#2c3225;--warning-border:#626d50;--warning-fg:#cbd5ae\}/);
 for(const tone of ['violence','blood','fear','commerce','neutral','social','substance'])assert.match(colored,new RegExp('warning-'+tone+'\\b'));
 for(const mode of ['table','dense']){specific.state.mode=mode;const marks=specific.tableWarnings(sg);assert.match(marks,/warning-violence/);assert.match(marks,/warning-blood/);assert.match(marks,/warning-fear/);}
 
