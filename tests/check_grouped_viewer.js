@@ -23,7 +23,7 @@ const payload={version:2,preview:false,fields,rows:[
 function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
  const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected};',context);
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings};',context);
  return context.viewer;
 }
 const defaults={cards:50,compact:100,table:200,dense:400};
@@ -54,6 +54,25 @@ const template=fs.readFileSync(path.join(__dirname,'../src-py/html-template/temp
 for(const size of Object.values(defaults))assert.ok(template.includes('<option value="'+size+'">'+size+'</option>'));
 assert.match(template,/id="storeToggle"/);assert.match(template,/id="storeChoices"/);assert.doesNotMatch(template,/id="dataset"/);
 const v=load(payload);
+const missingRow=v.data.find(g=>g.id===9);
+assert.equal(v.displayPrice(missingRow),'');
+assert.equal(v.cardWarnings(missingRow,3),'');
+assert.equal(v.tableWarnings(missingRow),'');
+assert.doesNotMatch(v.flags(missingRow),/feature unknown/);
+assert.match(v.flags(missingRow,true),/feature unknown/);
+assert.doesNotMatch(v.status(missingRow),/Unknown|Release \?/);
+assert.match(v.status(missingRow,true),/Unknown/);
+for(const mode of ['cards','compact','table','dense']){
+ v.state.mode=mode;
+ const markup=mode==='cards'||mode==='compact'?v.card(missingRow):v.table([missingRow]);
+ assert.doesNotMatch(markup,/Warnings unknown|Content warnings unknown|Price unknown|Release \?|>Unknown<|feature unknown|>—</);
+}
+const unratedWarning=load({...payload,rows:[fixtureRow(101,'Warning fixture','',false,'','','','unknown').map((v,i)=>fields[i]==='content_warnings'?'Violence and alcohol':v)]});
+const warningGame=unratedWarning.data[0];
+assert.match(unratedWarning.card(warningGame),/Violence/);
+assert.doesNotMatch(unratedWarning.card(warningGame),/>Unknown<|Store unknown|Warnings unknown/);
+assert.equal(unratedWarning.storeCounts().get('other'),1);
+assert.match(unratedWarning.storeFilterMarkup(),/Other \/ Unknown/);
 const ids=()=>Array.from(v.filtered(),g=>g.id);
 assert.deepEqual(ids(),[1,5,4]); // highest group ID (9), representative Steam (1)
 const g=v.filtered()[0],icons=v.groupStoreLinks(g);
