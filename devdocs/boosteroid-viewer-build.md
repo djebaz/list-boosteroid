@@ -66,6 +66,16 @@ needed. Concurrent non-fast-forward pushes are rejected rather than forced.
 
 For a manual update or retry, dispatch the publisher on **main**. Leave **publish** unchecked to validate the current private HTML without accessing the credential or writing to the public repository. Check **publish** to sync and verify the site. Neither mode runs enrichment or regeneration. If the HTML is rejected, inspect it privately and fix or regenerate the source; do not bypass the check to publish it. A run with unchanged HTML does not exercise the cross-repo push or verify a fresh Pages rebuild.
 
+## New first sorting
+
+Select **New first** in the existing Sort dropdown to order the selected dataset
+by descending numeric Boosteroid ID, across both collections and all four views.
+The sort respects search, filters and pagination, and is saved with the existing
+viewer preferences. Direction is fixed for this option; other sorts retain their
+direction toggle and default title-ascending order. Boosteroid IDs approximate
+addition order, not actual addition dates. Re-enabled entries may keep old IDs.
+No CSV schema, payload or enrichment changes are required.
+
 ## Full-catalogue validation (11 December 2026)
 
 - **Tested pipeline commit:** `ef0fba7deead11ab1d2a0450632f48a59eb24ded` (runs #17 and #18; preserve this exact reference).

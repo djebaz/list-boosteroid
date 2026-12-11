@@ -31,6 +31,11 @@ class CatalogueHtmlTests(unittest.TestCase):
         self.assertEqual(html, viewer.build(self.fixture, True)[0])
         self.assertNotIn(b"@@CATALOGUE_JSON@@", html)
 
+    def test_new_first_sort_option_is_embedded(self):
+        html, _ = viewer.build(self.fixture)
+        self.assertIn(b'<option value="id">New first</option>', html)
+        self.assertIn(b'New first orders games by descending Boosteroid ID', html)
+
     def test_script_safe_json(self):
         records = [dict(self.fixture[0], title="</script><script>alert(1)</script>")]
         payload = viewer.compact_json(viewer.encode_catalogue(records))

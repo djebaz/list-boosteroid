@@ -224,7 +224,7 @@ The owner accepted the revised UX and full-catalogue browsing on desktop and a p
 
 ## 8. Maintenance boundaries
 
-- Preserve the current visual identity, four views, default title-ascending sort, missing-value ordering and shared filter state. Preferences for mode, sort and page size persist when browser storage is available.
+- Preserve the current visual identity, four views, default title-ascending sort, missing-value ordering and shared filter state. The Sort dropdown also offers **New first**, using descending numeric Boosteroid ID as an approximation of addition order. Its direction is fixed; true addition timestamps are not exported. Preferences for mode, sort and page size persist when browser storage is available.
 - Change `src-py/html-template/` and the Python generator, not generated HTML; use the ten-record fixture for offline tests.
 - A remote-image-disabled option, offline cover bundle, further accessibility audit and GitHub Releases distribution are outside the current issue.
 - Production HTML is published on catalogue-data and in Actions artifacts. The original prototype is preserved on the preview branch. See [viewer build notes](boosteroid-viewer-build.md) for generation commands, exact validation evidence and outstanding post-merge workflow checks.
