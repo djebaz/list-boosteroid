@@ -80,6 +80,7 @@ const sg=specific.data[0];
 for(const label of ['Violence','Blood / gore','Fear / horror','Online interaction','In-game purchases','Randomized purchases','Mature content','Language','Drugs'])assert.ok(sg.warnings.includes(label),label);
 for(const mode of ['table','dense']){specific.state.mode=mode;const marks=specific.tableWarnings(sg);assert.match(marks,/>V<\/button>/);assert.match(marks,/>BG<\/button>/);assert.match(marks,/>H<\/button>/);assert.match(marks,/more-pill/);}
 assert.match(specific.cardWarnings(sg,6),/Randomized purchases/);
+const css=fs.readFileSync(path.join(__dirname,'../src-py/html-template/viewer.css'),'utf8');
 const colored=specific.cardWarnings(sg,16);
 specific.state.mode='table';
 const purchaseGame={...sg,warnings:['In-game purchases','Randomized purchases','Gambling','Drugs']};
@@ -105,7 +106,6 @@ assert.match(v.displayPrice(g),/Steam/);
 assert.match(v.displayPrice(g,true),/class="compact-offer-price"[^>]+aria-label="Price and offer metadata for Steam only"/);
 assert.match(v.displayPrice(g,true),/<small class="offer-source"[^>]*>Steam<\/small>/);
 assert.doesNotMatch(v.displayPrice(g),/compact-offer-price/);
-const css=fs.readFileSync(path.join(__dirname,'../src-py/html-template/viewer.css'),'utf8');
 assert.match(css,/\.tablebox\.dense \.table-game-info\{[^}]*flex-direction:row/);
 assert.match(css,/\.tablebox \.col-stores \.store-links\{[^}]*flex-wrap:nowrap/);
 assert.match(css,/\.tablebox\.dense \.compact-offer-price\{[^}]*flex-wrap:nowrap/);
