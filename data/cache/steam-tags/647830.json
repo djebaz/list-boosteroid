@@ -1,0 +1,86 @@
+{
+  "appid": "647830",
+  "pairs": [
+    [
+      "Multiplayer",
+      1195
+    ],
+    [
+      "Open World",
+      985
+    ],
+    [
+      "Superhero",
+      978
+    ],
+    [
+      "Co-op",
+      923
+    ],
+    [
+      "Action",
+      855
+    ],
+    [
+      "Adventure",
+      693
+    ],
+    [
+      "Local Co-Op",
+      662
+    ],
+    [
+      "Funny",
+      532
+    ],
+    [
+      "Family Friendly",
+      489
+    ],
+    [
+      "Singleplayer",
+      458
+    ],
+    [
+      "Comedy",
+      371
+    ],
+    [
+      "Character Customization",
+      353
+    ],
+    [
+      "Controller",
+      241
+    ],
+    [
+      "Action-Adventure",
+      241
+    ],
+    [
+      "Sandbox",
+      192
+    ],
+    [
+      "Comic Book",
+      192
+    ],
+    [
+      "Story Rich",
+      185
+    ],
+    [
+      "Heist",
+      179
+    ],
+    [
+      "Puzzle",
+      154
+    ],
+    [
+      "Split Screen",
+      111
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.993067+00:00"
+}

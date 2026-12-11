@@ -1,0 +1,86 @@
+{
+  "appid": "3683770",
+  "pairs": [
+    [
+      "Simulation",
+      575
+    ],
+    [
+      "Shop Keeper",
+      559
+    ],
+    [
+      "Life Sim",
+      558
+    ],
+    [
+      "Immersive Sim",
+      556
+    ],
+    [
+      "Casual",
+      547
+    ],
+    [
+      "Management",
+      536
+    ],
+    [
+      "Cooking",
+      536
+    ],
+    [
+      "Crafting",
+      527
+    ],
+    [
+      "Farming Sim",
+      517
+    ],
+    [
+      "RPG",
+      512
+    ],
+    [
+      "3D",
+      505
+    ],
+    [
+      "First-Person",
+      490
+    ],
+    [
+      "Relaxing",
+      477
+    ],
+    [
+      "Building",
+      466
+    ],
+    [
+      "Funny",
+      461
+    ],
+    [
+      "Realistic",
+      450
+    ],
+    [
+      "Singleplayer",
+      445
+    ],
+    [
+      "Co-op",
+      437
+    ],
+    [
+      "Online Co-Op",
+      421
+    ],
+    [
+      "Multiplayer",
+      414
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.952756+00:00"
+}

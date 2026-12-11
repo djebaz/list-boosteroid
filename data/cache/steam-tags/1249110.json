@@ -1,0 +1,86 @@
+{
+  "appid": "1249110",
+  "pairs": [
+    [
+      "Indie",
+      619
+    ],
+    [
+      "Adventure",
+      603
+    ],
+    [
+      "Puzzle",
+      592
+    ],
+    [
+      "Platformer",
+      584
+    ],
+    [
+      "3D Platformer",
+      581
+    ],
+    [
+      "Action-Adventure",
+      554
+    ],
+    [
+      "Arcade",
+      543
+    ],
+    [
+      "Exploration",
+      535
+    ],
+    [
+      "Collectathon",
+      527
+    ],
+    [
+      "Puzzle Platformer",
+      520
+    ],
+    [
+      "Runner",
+      489
+    ],
+    [
+      "Precision Platformer",
+      474
+    ],
+    [
+      "Third Person",
+      459
+    ],
+    [
+      "Atmospheric",
+      444
+    ],
+    [
+      "Comedy",
+      440
+    ],
+    [
+      "Fantasy",
+      429
+    ],
+    [
+      "Funny",
+      425
+    ],
+    [
+      "Story Rich",
+      413
+    ],
+    [
+      "Physics",
+      406
+    ],
+    [
+      "Casual",
+      353
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.765315+00:00"
+}

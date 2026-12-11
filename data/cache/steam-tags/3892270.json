@@ -1,0 +1,86 @@
+{
+  "appid": "3892270",
+  "pairs": [
+    [
+      "Multiplayer",
+      829
+    ],
+    [
+      "Online Co-Op",
+      772
+    ],
+    [
+      "Gambling",
+      729
+    ],
+    [
+      "Co-op",
+      698
+    ],
+    [
+      "Comedy",
+      636
+    ],
+    [
+      "Physics",
+      527
+    ],
+    [
+      "First-Person",
+      520
+    ],
+    [
+      "Adventure",
+      480
+    ],
+    [
+      "3D",
+      458
+    ],
+    [
+      "Exploration",
+      453
+    ],
+    [
+      "Character Customization",
+      425
+    ],
+    [
+      "Atmospheric",
+      420
+    ],
+    [
+      "Action Roguelike",
+      408
+    ],
+    [
+      "Simulation",
+      401
+    ],
+    [
+      "Procedural Generation",
+      389
+    ],
+    [
+      "Time Management",
+      387
+    ],
+    [
+      "Resource Management",
+      380
+    ],
+    [
+      "Sandbox",
+      361
+    ],
+    [
+      "Action",
+      358
+    ],
+    [
+      "Card Game",
+      358
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.745588+00:00"
+}

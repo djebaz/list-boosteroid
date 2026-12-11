@@ -1,0 +1,86 @@
+{
+  "appid": "604540",
+  "pairs": [
+    [
+      "Crime",
+      1051
+    ],
+    [
+      "Strategy",
+      1018
+    ],
+    [
+      "Management",
+      1005
+    ],
+    [
+      "RPG",
+      766
+    ],
+    [
+      "Turn-Based Tactics",
+      700
+    ],
+    [
+      "Turn-Based",
+      614
+    ],
+    [
+      "Noir",
+      572
+    ],
+    [
+      "Turn-Based Combat",
+      527
+    ],
+    [
+      "Turn-Based Strategy",
+      523
+    ],
+    [
+      "Action",
+      469
+    ],
+    [
+      "Isometric",
+      436
+    ],
+    [
+      "Singleplayer",
+      370
+    ],
+    [
+      "Tactical",
+      333
+    ],
+    [
+      "Sandbox",
+      284
+    ],
+    [
+      "Historical",
+      284
+    ],
+    [
+      "Simulation",
+      280
+    ],
+    [
+      "Strategy RPG",
+      255
+    ],
+    [
+      "Atmospheric",
+      193
+    ],
+    [
+      "Female Protagonist",
+      177
+    ],
+    [
+      "Villain Protagonist",
+      131
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.843440+00:00"
+}

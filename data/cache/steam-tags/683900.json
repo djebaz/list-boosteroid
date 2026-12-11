@@ -1,0 +1,46 @@
+{
+  "appid": "683900",
+  "pairs": [
+    [
+      "Management",
+      2154
+    ],
+    [
+      "Simulation",
+      1818
+    ],
+    [
+      "Strategy",
+      1414
+    ],
+    [
+      "Classic",
+      875
+    ],
+    [
+      "Singleplayer",
+      774
+    ],
+    [
+      "Pixel Graphics",
+      740
+    ],
+    [
+      "Retro",
+      707
+    ],
+    [
+      "Sandbox",
+      639
+    ],
+    [
+      "Building",
+      437
+    ],
+    [
+      "Isometric",
+      437
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.187326+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2567870",
+  "pairs": [
+    [
+      "Co-op",
+      1060
+    ],
+    [
+      "Adventure",
+      705
+    ],
+    [
+      "Platformer",
+      617
+    ],
+    [
+      "Casual",
+      615
+    ],
+    [
+      "Multiplayer",
+      602
+    ],
+    [
+      "Online Co-Op",
+      580
+    ],
+    [
+      "Puzzle Platformer",
+      572
+    ],
+    [
+      "3D Platformer",
+      511
+    ],
+    [
+      "Funny",
+      506
+    ],
+    [
+      "Simulation",
+      504
+    ],
+    [
+      "Action-Adventure",
+      500
+    ],
+    [
+      "Third Person",
+      495
+    ],
+    [
+      "Exploration",
+      473
+    ],
+    [
+      "Physics",
+      343
+    ],
+    [
+      "Emotional",
+      341
+    ],
+    [
+      "Post-apocalyptic",
+      340
+    ],
+    [
+      "Mystery",
+      338
+    ],
+    [
+      "Controller",
+      321
+    ],
+    [
+      "Surreal",
+      312
+    ],
+    [
+      "Choices Matter",
+      255
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.327835+00:00"
+}

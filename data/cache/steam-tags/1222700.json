@@ -1,0 +1,86 @@
+{
+  "appid": "1222700",
+  "pairs": [
+    [
+      "Online Co-Op",
+      1298
+    ],
+    [
+      "Co-op",
+      1169
+    ],
+    [
+      "Split Screen",
+      993
+    ],
+    [
+      "Story Rich",
+      874
+    ],
+    [
+      "Local Co-Op",
+      848
+    ],
+    [
+      "Multiplayer",
+      660
+    ],
+    [
+      "Action-Adventure",
+      526
+    ],
+    [
+      "Action",
+      485
+    ],
+    [
+      "Adventure",
+      439
+    ],
+    [
+      "Crime",
+      395
+    ],
+    [
+      "Third Person",
+      349
+    ],
+    [
+      "Emotional",
+      322
+    ],
+    [
+      "Dialogue Heavy",
+      271
+    ],
+    [
+      "Atmospheric",
+      238
+    ],
+    [
+      "Nudity",
+      222
+    ],
+    [
+      "Cinematic",
+      219
+    ],
+    [
+      "Sexual Content",
+      208
+    ],
+    [
+      "Singleplayer",
+      192
+    ],
+    [
+      "Violent",
+      184
+    ],
+    [
+      "Indie",
+      98
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.845583+00:00"
+}

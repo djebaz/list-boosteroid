@@ -1,0 +1,86 @@
+{
+  "appid": "22380",
+  "pairs": [
+    [
+      "Open World",
+      1092
+    ],
+    [
+      "RPG",
+      1045
+    ],
+    [
+      "Post-apocalyptic",
+      949
+    ],
+    [
+      "Singleplayer",
+      687
+    ],
+    [
+      "Moddable",
+      621
+    ],
+    [
+      "Story Rich",
+      525
+    ],
+    [
+      "Exploration",
+      502
+    ],
+    [
+      "First-Person",
+      485
+    ],
+    [
+      "Action",
+      466
+    ],
+    [
+      "Adventure",
+      423
+    ],
+    [
+      "FPS",
+      392
+    ],
+    [
+      "Sci-fi",
+      388
+    ],
+    [
+      "Western",
+      386
+    ],
+    [
+      "Atmospheric",
+      351
+    ],
+    [
+      "Action RPG",
+      329
+    ],
+    [
+      "Character Customization",
+      321
+    ],
+    [
+      "Survival",
+      303
+    ],
+    [
+      "Shooter",
+      275
+    ],
+    [
+      "Sandbox",
+      274
+    ],
+    [
+      "Third Person",
+      176
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.670704+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1805320",
+  "pairs": [
+    [
+      "2D",
+      620
+    ],
+    [
+      "Crafting",
+      620
+    ],
+    [
+      "Adventure",
+      602
+    ],
+    [
+      "RPG",
+      596
+    ],
+    [
+      "Survival",
+      585
+    ],
+    [
+      "Procedural Generation",
+      538
+    ],
+    [
+      "Top-Down",
+      533
+    ],
+    [
+      "Cute",
+      511
+    ],
+    [
+      "Action RPG",
+      495
+    ],
+    [
+      "Base Building",
+      486
+    ],
+    [
+      "Pixel Graphics",
+      476
+    ],
+    [
+      "Open World Survival Craft",
+      465
+    ],
+    [
+      "Online Co-Op",
+      460
+    ],
+    [
+      "Sandbox",
+      450
+    ],
+    [
+      "Building",
+      434
+    ],
+    [
+      "Dungeon Crawler",
+      433
+    ],
+    [
+      "Exploration",
+      428
+    ],
+    [
+      "Indie",
+      427
+    ],
+    [
+      "Open World",
+      427
+    ],
+    [
+      "Multiplayer",
+      404
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.698712+00:00"
+}

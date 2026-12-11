@@ -1,0 +1,86 @@
+{
+  "appid": "204450",
+  "pairs": [
+    [
+      "Western",
+      1501
+    ],
+    [
+      "FPS",
+      1076
+    ],
+    [
+      "Action",
+      884
+    ],
+    [
+      "Singleplayer",
+      621
+    ],
+    [
+      "Shooter",
+      606
+    ],
+    [
+      "Story Rich",
+      588
+    ],
+    [
+      "Bullet Time",
+      569
+    ],
+    [
+      "Comedy",
+      480
+    ],
+    [
+      "First-Person",
+      468
+    ],
+    [
+      "Adventure",
+      347
+    ],
+    [
+      "Dynamic Narration",
+      318
+    ],
+    [
+      "Funny",
+      313
+    ],
+    [
+      "Violent",
+      311
+    ],
+    [
+      "Atmospheric",
+      301
+    ],
+    [
+      "Gore",
+      299
+    ],
+    [
+      "Arcade",
+      296
+    ],
+    [
+      "Historical",
+      286
+    ],
+    [
+      "Alternate History",
+      286
+    ],
+    [
+      "Linear",
+      225
+    ],
+    [
+      "Soundtrack",
+      215
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.571687+00:00"
+}

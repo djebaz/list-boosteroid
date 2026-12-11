@@ -1,0 +1,86 @@
+{
+  "appid": "2437170",
+  "pairs": [
+    [
+      "MOBA",
+      657
+    ],
+    [
+      "Third Person",
+      642
+    ],
+    [
+      "Action",
+      642
+    ],
+    [
+      "Strategy",
+      571
+    ],
+    [
+      "Mythology",
+      558
+    ],
+    [
+      "Adventure",
+      546
+    ],
+    [
+      "Competitive",
+      524
+    ],
+    [
+      "Casual",
+      519
+    ],
+    [
+      "RPG",
+      511
+    ],
+    [
+      "Multiplayer",
+      509
+    ],
+    [
+      "Massively Multiplayer",
+      497
+    ],
+    [
+      "Team-Based",
+      489
+    ],
+    [
+      "PvP",
+      487
+    ],
+    [
+      "Online Co-Op",
+      433
+    ],
+    [
+      "Combat",
+      433
+    ],
+    [
+      "Co-op",
+      428
+    ],
+    [
+      "God Game",
+      413
+    ],
+    [
+      "Action-Adventure",
+      391
+    ],
+    [
+      "MMORPG",
+      376
+    ],
+    [
+      "Open World",
+      366
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.140450+00:00"
+}

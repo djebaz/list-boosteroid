@@ -1,0 +1,86 @@
+{
+  "appid": "2015270",
+  "pairs": [
+    [
+      "Dungeon Crawler",
+      616
+    ],
+    [
+      "Hack and Slash",
+      614
+    ],
+    [
+      "Roguelite",
+      600
+    ],
+    [
+      "Beat 'em up",
+      587
+    ],
+    [
+      "PvE",
+      565
+    ],
+    [
+      "Roguelike",
+      550
+    ],
+    [
+      "Family Friendly",
+      539
+    ],
+    [
+      "2D",
+      531
+    ],
+    [
+      "RPG",
+      528
+    ],
+    [
+      "Co-op",
+      526
+    ],
+    [
+      "Action",
+      524
+    ],
+    [
+      "Adventure",
+      504
+    ],
+    [
+      "Local Co-Op",
+      487
+    ],
+    [
+      "Local Multiplayer",
+      461
+    ],
+    [
+      "Multiplayer",
+      443
+    ],
+    [
+      "Online Co-Op",
+      419
+    ],
+    [
+      "Singleplayer",
+      384
+    ],
+    [
+      "Replay Value",
+      380
+    ],
+    [
+      "Fighting",
+      369
+    ],
+    [
+      "Action Roguelike",
+      362
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.405961+00:00"
+}

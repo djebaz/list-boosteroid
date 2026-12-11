@@ -1,0 +1,86 @@
+{
+  "appid": "1904790",
+  "pairs": [
+    [
+      "Investigation",
+      561
+    ],
+    [
+      "Detective",
+      551
+    ],
+    [
+      "Exploration",
+      545
+    ],
+    [
+      "Hidden Object",
+      542
+    ],
+    [
+      "Puzzle",
+      537
+    ],
+    [
+      "Visual Novel",
+      527
+    ],
+    [
+      "Trains",
+      524
+    ],
+    [
+      "Point & Click",
+      521
+    ],
+    [
+      "Third Person",
+      514
+    ],
+    [
+      "First-Person",
+      508
+    ],
+    [
+      "3D",
+      504
+    ],
+    [
+      "Text-Based",
+      501
+    ],
+    [
+      "Historical",
+      493
+    ],
+    [
+      "Story Rich",
+      485
+    ],
+    [
+      "Based On A Novel",
+      475
+    ],
+    [
+      "Action",
+      465
+    ],
+    [
+      "Simulation",
+      452
+    ],
+    [
+      "Thriller",
+      439
+    ],
+    [
+      "Mystery",
+      425
+    ],
+    [
+      "Adventure",
+      422
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.437257+00:00"
+}

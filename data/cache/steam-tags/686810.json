@@ -1,0 +1,86 @@
+{
+  "appid": "686810",
+  "pairs": [
+    [
+      "Shooter",
+      725
+    ],
+    [
+      "Realistic",
+      699
+    ],
+    [
+      "World War II",
+      692
+    ],
+    [
+      "Multiplayer",
+      689
+    ],
+    [
+      "Singleplayer",
+      686
+    ],
+    [
+      "FPS",
+      684
+    ],
+    [
+      "War",
+      629
+    ],
+    [
+      "Military",
+      565
+    ],
+    [
+      "Action",
+      556
+    ],
+    [
+      "Tactical",
+      465
+    ],
+    [
+      "First-Person",
+      439
+    ],
+    [
+      "Simulation",
+      427
+    ],
+    [
+      "Massively Multiplayer",
+      397
+    ],
+    [
+      "Gore",
+      384
+    ],
+    [
+      "Historical",
+      378
+    ],
+    [
+      "Strategy",
+      363
+    ],
+    [
+      "PvP",
+      362
+    ],
+    [
+      "Violent",
+      330
+    ],
+    [
+      "Indie",
+      270
+    ],
+    [
+      "Tanks",
+      250
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.798708+00:00"
+}

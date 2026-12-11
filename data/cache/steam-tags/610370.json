@@ -1,0 +1,86 @@
+{
+  "appid": "610370",
+  "pairs": [
+    [
+      "Real Time Tactics",
+      1384
+    ],
+    [
+      "Strategy",
+      1338
+    ],
+    [
+      "Stealth",
+      1241
+    ],
+    [
+      "Western",
+      914
+    ],
+    [
+      "Tactical",
+      873
+    ],
+    [
+      "Isometric",
+      812
+    ],
+    [
+      "Singleplayer",
+      658
+    ],
+    [
+      "Assassins",
+      418
+    ],
+    [
+      "Difficult",
+      296
+    ],
+    [
+      "Third Person",
+      260
+    ],
+    [
+      "Atmospheric",
+      234
+    ],
+    [
+      "Historical",
+      229
+    ],
+    [
+      "Action",
+      219
+    ],
+    [
+      "Top-Down",
+      214
+    ],
+    [
+      "Violent",
+      194
+    ],
+    [
+      "Adventure",
+      168
+    ],
+    [
+      "Indie",
+      158
+    ],
+    [
+      "RTS",
+      143
+    ],
+    [
+      "Survival",
+      122
+    ],
+    [
+      "Great Soundtrack",
+      117
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.862319+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2104890",
+  "pairs": [
+    [
+      "Simulation",
+      721
+    ],
+    [
+      "Building",
+      696
+    ],
+    [
+      "Driving",
+      654
+    ],
+    [
+      "Physics",
+      621
+    ],
+    [
+      "Online Co-Op",
+      609
+    ],
+    [
+      "Adventure",
+      601
+    ],
+    [
+      "Automobile Sim",
+      542
+    ],
+    [
+      "Multiplayer",
+      539
+    ],
+    [
+      "Automation",
+      531
+    ],
+    [
+      "Nature",
+      509
+    ],
+    [
+      "Exploration",
+      496
+    ],
+    [
+      "Co-op",
+      491
+    ],
+    [
+      "Destruction",
+      481
+    ],
+    [
+      "Transportation",
+      446
+    ],
+    [
+      "Immersive Sim",
+      406
+    ],
+    [
+      "Realistic",
+      389
+    ],
+    [
+      "3D",
+      383
+    ],
+    [
+      "Modern",
+      318
+    ],
+    [
+      "Base Building",
+      299
+    ],
+    [
+      "Controller",
+      259
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.993067+00:00"
+}

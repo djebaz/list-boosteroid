@@ -1,0 +1,86 @@
+{
+  "appid": "2582140",
+  "pairs": [
+    [
+      "Simulation",
+      832
+    ],
+    [
+      "Naval",
+      737
+    ],
+    [
+      "Casual",
+      730
+    ],
+    [
+      "Life Sim",
+      696
+    ],
+    [
+      "Exploration",
+      655
+    ],
+    [
+      "Immersive Sim",
+      627
+    ],
+    [
+      "3D",
+      607
+    ],
+    [
+      "Realistic",
+      593
+    ],
+    [
+      "Transportation",
+      587
+    ],
+    [
+      "Open World",
+      559
+    ],
+    [
+      "Multiplayer",
+      450
+    ],
+    [
+      "Atmospheric",
+      430
+    ],
+    [
+      "Singleplayer",
+      416
+    ],
+    [
+      "Moddable",
+      395
+    ],
+    [
+      "Early Access",
+      354
+    ],
+    [
+      "Sailing",
+      327
+    ],
+    [
+      "Management",
+      259
+    ],
+    [
+      "Controller",
+      252
+    ],
+    [
+      "Co-op",
+      245
+    ],
+    [
+      "Arcade",
+      238
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.263855+00:00"
+}

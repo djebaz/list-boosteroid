@@ -1,0 +1,86 @@
+{
+  "appid": "3341000",
+  "pairs": [
+    [
+      "Stealth",
+      923
+    ],
+    [
+      "Immersive Sim",
+      844
+    ],
+    [
+      "Heist",
+      801
+    ],
+    [
+      "First-Person",
+      757
+    ],
+    [
+      "Action",
+      698
+    ],
+    [
+      "Loot",
+      667
+    ],
+    [
+      "PvE",
+      623
+    ],
+    [
+      "Alternate History",
+      615
+    ],
+    [
+      "PvP",
+      560
+    ],
+    [
+      "Magic",
+      548
+    ],
+    [
+      "Atmospheric",
+      525
+    ],
+    [
+      "Mystery",
+      481
+    ],
+    [
+      "Singleplayer",
+      402
+    ],
+    [
+      "Multiplayer",
+      355
+    ],
+    [
+      "Immersive",
+      248
+    ],
+    [
+      "Co-op",
+      244
+    ],
+    [
+      "Choices Matter",
+      228
+    ],
+    [
+      "Colorful",
+      161
+    ],
+    [
+      "Steampunk",
+      157
+    ],
+    [
+      "Female Protagonist",
+      150
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.714337+00:00"
+}

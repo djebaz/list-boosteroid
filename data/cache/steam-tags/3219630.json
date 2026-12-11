@@ -1,0 +1,86 @@
+{
+  "appid": "3219630",
+  "pairs": [
+    [
+      "Horror",
+      1052
+    ],
+    [
+      "Multiplayer",
+      962
+    ],
+    [
+      "Survival",
+      713
+    ],
+    [
+      "Violent",
+      684
+    ],
+    [
+      "Stealth",
+      611
+    ],
+    [
+      "Singleplayer",
+      588
+    ],
+    [
+      "Online Co-Op",
+      560
+    ],
+    [
+      "Survival Horror",
+      554
+    ],
+    [
+      "Gore",
+      526
+    ],
+    [
+      "Sexual Content",
+      514
+    ],
+    [
+      "Action",
+      486
+    ],
+    [
+      "PvP",
+      401
+    ],
+    [
+      "Psychological Horror",
+      333
+    ],
+    [
+      "Atmospheric",
+      322
+    ],
+    [
+      "Asynchronous Multiplayer",
+      316
+    ],
+    [
+      "Strategy",
+      311
+    ],
+    [
+      "Simulation",
+      311
+    ],
+    [
+      "RPG",
+      305
+    ],
+    [
+      "Adventure",
+      220
+    ],
+    [
+      "Exploration",
+      220
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.812131+00:00"
+}

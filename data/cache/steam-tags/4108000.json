@@ -1,0 +1,86 @@
+{
+  "appid": "4108000",
+  "pairs": [
+    [
+      "Multiplayer",
+      860
+    ],
+    [
+      "Funny",
+      714
+    ],
+    [
+      "Party Game",
+      714
+    ],
+    [
+      "Co-op",
+      651
+    ],
+    [
+      "Casual",
+      588
+    ],
+    [
+      "Online Co-Op",
+      573
+    ],
+    [
+      "Gore",
+      530
+    ],
+    [
+      "Horror",
+      530
+    ],
+    [
+      "Violent",
+      520
+    ],
+    [
+      "Physics",
+      491
+    ],
+    [
+      "Action",
+      481
+    ],
+    [
+      "Dark",
+      481
+    ],
+    [
+      "Stylized",
+      452
+    ],
+    [
+      "3D",
+      447
+    ],
+    [
+      "Atmospheric",
+      398
+    ],
+    [
+      "Psychological Horror",
+      389
+    ],
+    [
+      "Indie",
+      355
+    ],
+    [
+      "PvP",
+      286
+    ],
+    [
+      "Combat",
+      286
+    ],
+    [
+      "Controller",
+      243
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.890257+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "550",
+  "pairs": [
+    [
+      "Zombies",
+      1798
+    ],
+    [
+      "Co-op",
+      973
+    ],
+    [
+      "FPS",
+      854
+    ],
+    [
+      "Multiplayer",
+      812
+    ],
+    [
+      "Shooter",
+      604
+    ],
+    [
+      "Online Co-Op",
+      582
+    ],
+    [
+      "Action",
+      567
+    ],
+    [
+      "Survival",
+      493
+    ],
+    [
+      "Horror",
+      481
+    ],
+    [
+      "Gore",
+      391
+    ],
+    [
+      "First-Person",
+      391
+    ],
+    [
+      "Team-Based",
+      308
+    ],
+    [
+      "Moddable",
+      272
+    ],
+    [
+      "Survival Horror",
+      260
+    ],
+    [
+      "Post-apocalyptic",
+      251
+    ],
+    [
+      "Singleplayer",
+      217
+    ],
+    [
+      "Adventure",
+      190
+    ],
+    [
+      "Local Co-Op",
+      189
+    ],
+    [
+      "Replay Value",
+      182
+    ],
+    [
+      "Tactical",
+      175
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.940442+00:00"
+}

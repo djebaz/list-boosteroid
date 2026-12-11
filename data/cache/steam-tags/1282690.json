@@ -1,0 +1,86 @@
+{
+  "appid": "1282690",
+  "pairs": [
+    [
+      "Action",
+      1367
+    ],
+    [
+      "Shooter",
+      1112
+    ],
+    [
+      "Adventure",
+      961
+    ],
+    [
+      "Multiplayer",
+      776
+    ],
+    [
+      "FPS",
+      695
+    ],
+    [
+      "Singleplayer",
+      672
+    ],
+    [
+      "Violent",
+      567
+    ],
+    [
+      "Gore",
+      533
+    ],
+    [
+      "Sci-fi",
+      533
+    ],
+    [
+      "Strategy",
+      521
+    ],
+    [
+      "Stealth",
+      382
+    ],
+    [
+      "First-Person",
+      359
+    ],
+    [
+      "Aliens",
+      278
+    ],
+    [
+      "Story Rich",
+      266
+    ],
+    [
+      "Open World",
+      243
+    ],
+    [
+      "Benchmark",
+      231
+    ],
+    [
+      "Post-apocalyptic",
+      162
+    ],
+    [
+      "Great Soundtrack",
+      150
+    ],
+    [
+      "Co-op",
+      104
+    ],
+    [
+      "Online Co-Op",
+      81
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.008692+00:00"
+}

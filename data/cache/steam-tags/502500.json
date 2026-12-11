@@ -1,0 +1,86 @@
+{
+  "appid": "502500",
+  "pairs": [
+    [
+      "Flight",
+      1179
+    ],
+    [
+      "Military",
+      624
+    ],
+    [
+      "War",
+      590
+    ],
+    [
+      "Arcade",
+      541
+    ],
+    [
+      "Shooter",
+      536
+    ],
+    [
+      "Cinematic",
+      505
+    ],
+    [
+      "3D",
+      492
+    ],
+    [
+      "Multiplayer",
+      478
+    ],
+    [
+      "PvP",
+      475
+    ],
+    [
+      "Action",
+      475
+    ],
+    [
+      "Story Rich",
+      465
+    ],
+    [
+      "Simulation",
+      464
+    ],
+    [
+      "First-Person",
+      463
+    ],
+    [
+      "Third Person",
+      449
+    ],
+    [
+      "Great Soundtrack",
+      427
+    ],
+    [
+      "Singleplayer",
+      402
+    ],
+    [
+      "Silent Protagonist",
+      370
+    ],
+    [
+      "Sci-fi",
+      368
+    ],
+    [
+      "Realistic",
+      349
+    ],
+    [
+      "VR",
+      338
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.114843+00:00"
+}

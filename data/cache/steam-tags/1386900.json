@@ -1,0 +1,86 @@
+{
+  "appid": "1386900",
+  "pairs": [
+    [
+      "Horror",
+      633
+    ],
+    [
+      "Investigation",
+      614
+    ],
+    [
+      "Cyberpunk",
+      606
+    ],
+    [
+      "Hacking",
+      589
+    ],
+    [
+      "Stealth",
+      579
+    ],
+    [
+      "Walking Simulator",
+      578
+    ],
+    [
+      "First-Person",
+      563
+    ],
+    [
+      "Story Rich",
+      541
+    ],
+    [
+      "Action-Adventure",
+      537
+    ],
+    [
+      "Alternate History",
+      531
+    ],
+    [
+      "Detective",
+      519
+    ],
+    [
+      "Psychological Horror",
+      496
+    ],
+    [
+      "Dynamic Narration",
+      474
+    ],
+    [
+      "Surreal",
+      455
+    ],
+    [
+      "Choices Matter",
+      424
+    ],
+    [
+      "Dialogue Heavy",
+      412
+    ],
+    [
+      "Multiple Endings",
+      385
+    ],
+    [
+      "Dystopian",
+      372
+    ],
+    [
+      "Stylized",
+      365
+    ],
+    [
+      "Sci-fi",
+      319
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.015255+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "3678970",
+  "pairs": [
+    [
+      "Idler",
+      1117
+    ],
+    [
+      "Trading",
+      1014
+    ],
+    [
+      "Free to Play",
+      883
+    ],
+    [
+      "Desktop Companion",
+      875
+    ],
+    [
+      "Pixel Graphics",
+      867
+    ],
+    [
+      "RPG",
+      701
+    ],
+    [
+      "Action RPG",
+      625
+    ],
+    [
+      "Indie",
+      479
+    ],
+    [
+      "Singleplayer",
+      467
+    ],
+    [
+      "Hack and Slash",
+      459
+    ],
+    [
+      "Casual",
+      416
+    ],
+    [
+      "PvE",
+      368
+    ],
+    [
+      "Auto Battler",
+      356
+    ],
+    [
+      "Fantasy",
+      320
+    ],
+    [
+      "Loot",
+      281
+    ],
+    [
+      "Platformer",
+      229
+    ],
+    [
+      "Party-Based RPG",
+      174
+    ],
+    [
+      "Incremental",
+      146
+    ],
+    [
+      "Multiplayer",
+      134
+    ],
+    [
+      "Anime",
+      79
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.683087+00:00"
+}

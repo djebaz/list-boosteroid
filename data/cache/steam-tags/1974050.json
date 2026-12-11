@@ -1,0 +1,86 @@
+{
+  "appid": "1974050",
+  "pairs": [
+    [
+      "RPG",
+      850
+    ],
+    [
+      "Hack and Slash",
+      832
+    ],
+    [
+      "Loot",
+      821
+    ],
+    [
+      "Action RPG",
+      776
+    ],
+    [
+      "Multiplayer",
+      648
+    ],
+    [
+      "Free to Play",
+      644
+    ],
+    [
+      "Action",
+      621
+    ],
+    [
+      "Adventure",
+      587
+    ],
+    [
+      "Dungeon Crawler",
+      583
+    ],
+    [
+      "Combat",
+      516
+    ],
+    [
+      "Top-Down",
+      502
+    ],
+    [
+      "Singleplayer",
+      480
+    ],
+    [
+      "Action-Adventure",
+      469
+    ],
+    [
+      "Fantasy",
+      343
+    ],
+    [
+      "Character Customization",
+      285
+    ],
+    [
+      "Story Rich",
+      273
+    ],
+    [
+      "Co-op",
+      217
+    ],
+    [
+      "Sexual Content",
+      206
+    ],
+    [
+      "Time Travel",
+      177
+    ],
+    [
+      "Magic",
+      161
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.665640+00:00"
+}

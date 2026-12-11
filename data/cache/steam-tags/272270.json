@@ -1,0 +1,86 @@
+{
+  "appid": "272270",
+  "pairs": [
+    [
+      "RPG",
+      1734
+    ],
+    [
+      "Isometric",
+      949
+    ],
+    [
+      "Story Rich",
+      886
+    ],
+    [
+      "Adventure",
+      769
+    ],
+    [
+      "CRPG",
+      753
+    ],
+    [
+      "Indie",
+      620
+    ],
+    [
+      "Singleplayer",
+      604
+    ],
+    [
+      "Choices Matter",
+      565
+    ],
+    [
+      "Turn-Based Combat",
+      502
+    ],
+    [
+      "Strategy",
+      431
+    ],
+    [
+      "Atmospheric",
+      408
+    ],
+    [
+      "Sci-fi",
+      353
+    ],
+    [
+      "Fantasy",
+      329
+    ],
+    [
+      "Turn-Based",
+      321
+    ],
+    [
+      "Party-Based RPG",
+      243
+    ],
+    [
+      "Dark Fantasy",
+      204
+    ],
+    [
+      "Great Soundtrack",
+      102
+    ],
+    [
+      "Female Protagonist",
+      86
+    ],
+    [
+      "Turn-Based Tactics",
+      70
+    ],
+    [
+      "Philosophical",
+      62
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.341981+00:00"
+}

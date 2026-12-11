@@ -1,0 +1,86 @@
+{
+  "appid": "1874880",
+  "pairs": [
+    [
+      "Military",
+      828
+    ],
+    [
+      "Simulation",
+      744
+    ],
+    [
+      "Shooter",
+      699
+    ],
+    [
+      "Realistic",
+      682
+    ],
+    [
+      "FPS",
+      623
+    ],
+    [
+      "Action",
+      610
+    ],
+    [
+      "Multiplayer",
+      552
+    ],
+    [
+      "Strategy",
+      549
+    ],
+    [
+      "First-Person",
+      512
+    ],
+    [
+      "Sandbox",
+      504
+    ],
+    [
+      "War",
+      501
+    ],
+    [
+      "Real Time Tactics",
+      456
+    ],
+    [
+      "Tactical",
+      452
+    ],
+    [
+      "Open World",
+      425
+    ],
+    [
+      "Third Person",
+      379
+    ],
+    [
+      "PvE",
+      346
+    ],
+    [
+      "PvP",
+      344
+    ],
+    [
+      "Singleplayer",
+      289
+    ],
+    [
+      "Cold War",
+      274
+    ],
+    [
+      "1980s",
+      220
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.118766+00:00"
+}

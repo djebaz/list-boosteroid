@@ -1,0 +1,86 @@
+{
+  "appid": "1370140",
+  "pairs": [
+    [
+      "3D Platformer",
+      652
+    ],
+    [
+      "Action",
+      609
+    ],
+    [
+      "Action-Adventure",
+      599
+    ],
+    [
+      "Combat",
+      577
+    ],
+    [
+      "Adventure",
+      565
+    ],
+    [
+      "Arcade",
+      538
+    ],
+    [
+      "Cartoony",
+      524
+    ],
+    [
+      "Cute",
+      522
+    ],
+    [
+      "Colorful",
+      516
+    ],
+    [
+      "Collectathon",
+      510
+    ],
+    [
+      "Retro",
+      506
+    ],
+    [
+      "Reboot",
+      480
+    ],
+    [
+      "Family Friendly",
+      472
+    ],
+    [
+      "Boxing",
+      461
+    ],
+    [
+      "Comedy",
+      445
+    ],
+    [
+      "Controller",
+      425
+    ],
+    [
+      "Singleplayer",
+      423
+    ],
+    [
+      "Soundtrack",
+      415
+    ],
+    [
+      "Funny",
+      386
+    ],
+    [
+      "Character Action Game",
+      364
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.701955+00:00"
+}

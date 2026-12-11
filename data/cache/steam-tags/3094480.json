@@ -1,0 +1,86 @@
+{
+  "appid": "3094480",
+  "pairs": [
+    [
+      "Horror",
+      802
+    ],
+    [
+      "Cartoony",
+      773
+    ],
+    [
+      "Psychological Horror",
+      766
+    ],
+    [
+      "First-Person",
+      752
+    ],
+    [
+      "Gore",
+      695
+    ],
+    [
+      "Atmospheric",
+      656
+    ],
+    [
+      "Singleplayer",
+      638
+    ],
+    [
+      "Walking Simulator",
+      602
+    ],
+    [
+      "Dark",
+      581
+    ],
+    [
+      "Hand-drawn",
+      542
+    ],
+    [
+      "Story Rich",
+      495
+    ],
+    [
+      "Adventure",
+      474
+    ],
+    [
+      "Indie",
+      467
+    ],
+    [
+      "Puzzle",
+      452
+    ],
+    [
+      "Action",
+      363
+    ],
+    [
+      "Surreal",
+      353
+    ],
+    [
+      "Thriller",
+      228
+    ],
+    [
+      "Mystery",
+      164
+    ],
+    [
+      "Casual",
+      99
+    ],
+    [
+      "Action-Adventure",
+      89
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.326356+00:00"
+}

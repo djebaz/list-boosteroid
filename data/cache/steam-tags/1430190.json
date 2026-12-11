@@ -1,0 +1,86 @@
+{
+  "appid": "1430190",
+  "pairs": [
+    [
+      "FPS",
+      737
+    ],
+    [
+      "Co-op",
+      675
+    ],
+    [
+      "PvE",
+      662
+    ],
+    [
+      "Zombies",
+      659
+    ],
+    [
+      "Shooter",
+      631
+    ],
+    [
+      "First-Person",
+      587
+    ],
+    [
+      "Horror",
+      535
+    ],
+    [
+      "Gore",
+      529
+    ],
+    [
+      "Cyberpunk",
+      498
+    ],
+    [
+      "Action",
+      488
+    ],
+    [
+      "Bullet Time",
+      483
+    ],
+    [
+      "Multiplayer",
+      451
+    ],
+    [
+      "Character Customization",
+      428
+    ],
+    [
+      "Sci-fi",
+      425
+    ],
+    [
+      "Survival Horror",
+      415
+    ],
+    [
+      "Futuristic",
+      381
+    ],
+    [
+      "Realistic",
+      371
+    ],
+    [
+      "Dark",
+      366
+    ],
+    [
+      "3D",
+      348
+    ],
+    [
+      "Combat",
+      322
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.435730+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1288320",
+  "pairs": [
+    [
+      "Adventure",
+      734
+    ],
+    [
+      "Hunting",
+      721
+    ],
+    [
+      "Shooter",
+      671
+    ],
+    [
+      "Exploration",
+      665
+    ],
+    [
+      "FPS",
+      617
+    ],
+    [
+      "Realistic",
+      602
+    ],
+    [
+      "Sports",
+      570
+    ],
+    [
+      "First-Person",
+      557
+    ],
+    [
+      "3D",
+      550
+    ],
+    [
+      "Nature",
+      496
+    ],
+    [
+      "Colorful",
+      489
+    ],
+    [
+      "Relaxing",
+      465
+    ],
+    [
+      "Multiplayer",
+      456
+    ],
+    [
+      "Open World",
+      444
+    ],
+    [
+      "Stealth",
+      413
+    ],
+    [
+      "Controller",
+      352
+    ],
+    [
+      "Simulation",
+      337
+    ],
+    [
+      "Co-op",
+      287
+    ],
+    [
+      "Singleplayer",
+      283
+    ],
+    [
+      "Gun Customization",
+      283
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.237178+00:00"
+}

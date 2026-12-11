@@ -1,0 +1,86 @@
+{
+  "appid": "860510",
+  "pairs": [
+    [
+      "Horror",
+      1115
+    ],
+    [
+      "Adventure",
+      888
+    ],
+    [
+      "Singleplayer",
+      839
+    ],
+    [
+      "Puzzle",
+      779
+    ],
+    [
+      "Dark",
+      698
+    ],
+    [
+      "Atmospheric",
+      682
+    ],
+    [
+      "Psychological Horror",
+      576
+    ],
+    [
+      "Story Rich",
+      569
+    ],
+    [
+      "Multiplayer",
+      554
+    ],
+    [
+      "Stealth",
+      381
+    ],
+    [
+      "Puzzle Platformer",
+      370
+    ],
+    [
+      "Action-Adventure",
+      362
+    ],
+    [
+      "Indie",
+      352
+    ],
+    [
+      "Platformer",
+      312
+    ],
+    [
+      "Co-op",
+      301
+    ],
+    [
+      "Great Soundtrack",
+      299
+    ],
+    [
+      "2.5D",
+      271
+    ],
+    [
+      "Thriller",
+      238
+    ],
+    [
+      "Action",
+      222
+    ],
+    [
+      "Violent",
+      181
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.223828+00:00"
+}

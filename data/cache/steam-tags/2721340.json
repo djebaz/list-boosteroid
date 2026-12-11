@@ -1,0 +1,86 @@
+{
+  "appid": "2721340",
+  "pairs": [
+    [
+      "Third Person",
+      623
+    ],
+    [
+      "PvP",
+      602
+    ],
+    [
+      "MOBA",
+      598
+    ],
+    [
+      "Hero Shooter",
+      598
+    ],
+    [
+      "Multiplayer",
+      573
+    ],
+    [
+      "Funny",
+      555
+    ],
+    [
+      "Team-Based",
+      548
+    ],
+    [
+      "Colorful",
+      523
+    ],
+    [
+      "Arena Shooter",
+      516
+    ],
+    [
+      "Family Friendly",
+      487
+    ],
+    [
+      "Shooter",
+      483
+    ],
+    [
+      "Competitive",
+      480
+    ],
+    [
+      "Controller",
+      469
+    ],
+    [
+      "Third-Person Shooter",
+      462
+    ],
+    [
+      "Online Co-Op",
+      458
+    ],
+    [
+      "PvE",
+      437
+    ],
+    [
+      "Arcade",
+      430
+    ],
+    [
+      "Co-op",
+      405
+    ],
+    [
+      "Stylized",
+      376
+    ],
+    [
+      "Action",
+      369
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.792464+00:00"
+}

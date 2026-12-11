@@ -1,0 +1,86 @@
+{
+  "appid": "881100",
+  "pairs": [
+    [
+      "Physics",
+      698
+    ],
+    [
+      "Roguelike",
+      664
+    ],
+    [
+      "Difficult",
+      658
+    ],
+    [
+      "Pixel Graphics",
+      658
+    ],
+    [
+      "Dungeon Crawler",
+      544
+    ],
+    [
+      "Sandbox",
+      541
+    ],
+    [
+      "Indie",
+      540
+    ],
+    [
+      "Open World",
+      527
+    ],
+    [
+      "2D",
+      527
+    ],
+    [
+      "Perma Death",
+      512
+    ],
+    [
+      "Action Roguelike",
+      457
+    ],
+    [
+      "Action",
+      453
+    ],
+    [
+      "Gun Customization",
+      448
+    ],
+    [
+      "Roguelite",
+      415
+    ],
+    [
+      "2D Platformer",
+      411
+    ],
+    [
+      "RPG",
+      400
+    ],
+    [
+      "Dark Humor",
+      398
+    ],
+    [
+      "Mythology",
+      388
+    ],
+    [
+      "Crafting",
+      376
+    ],
+    [
+      "Action-Adventure",
+      373
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.861209+00:00"
+}

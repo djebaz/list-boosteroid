@@ -1,0 +1,86 @@
+{
+  "appid": "1092790",
+  "pairs": [
+    [
+      "Card Battler",
+      827
+    ],
+    [
+      "Card Game",
+      782
+    ],
+    [
+      "Story Rich",
+      750
+    ],
+    [
+      "Deckbuilding",
+      742
+    ],
+    [
+      "Horror",
+      720
+    ],
+    [
+      "Dark",
+      590
+    ],
+    [
+      "Puzzle",
+      589
+    ],
+    [
+      "Roguelike",
+      586
+    ],
+    [
+      "Roguelite",
+      543
+    ],
+    [
+      "Strategy",
+      539
+    ],
+    [
+      "Psychological",
+      502
+    ],
+    [
+      "Surreal",
+      416
+    ],
+    [
+      "Experimental",
+      354
+    ],
+    [
+      "First-Person",
+      344
+    ],
+    [
+      "Point & Click",
+      331
+    ],
+    [
+      "3D",
+      323
+    ],
+    [
+      "2D",
+      302
+    ],
+    [
+      "Pixel Graphics",
+      292
+    ],
+    [
+      "FMV",
+      242
+    ],
+    [
+      "Adventure",
+      217
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.702816+00:00"
+}

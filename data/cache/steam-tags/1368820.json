@@ -1,0 +1,82 @@
+{
+  "appid": "1368820",
+  "pairs": [
+    [
+      "Management",
+      1102
+    ],
+    [
+      "Strategy",
+      947
+    ],
+    [
+      "Building",
+      942
+    ],
+    [
+      "Simulation",
+      878
+    ],
+    [
+      "City Builder",
+      813
+    ],
+    [
+      "Casual",
+      753
+    ],
+    [
+      "Sandbox",
+      744
+    ],
+    [
+      "Family Friendly",
+      568
+    ],
+    [
+      "Resource Management",
+      542
+    ],
+    [
+      "3D",
+      482
+    ],
+    [
+      "Cartoony",
+      447
+    ],
+    [
+      "Colorful",
+      396
+    ],
+    [
+      "Stylized",
+      309
+    ],
+    [
+      "Singleplayer",
+      284
+    ],
+    [
+      "Funny",
+      279
+    ],
+    [
+      "Multiplayer",
+      210
+    ],
+    [
+      "Base Building",
+      159
+    ],
+    [
+      "Cinematic",
+      111
+    ],
+    [
+      "Co-op",
+      25
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.202950+00:00"
+}

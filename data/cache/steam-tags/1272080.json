@@ -1,0 +1,86 @@
+{
+  "appid": "1272080",
+  "pairs": [
+    [
+      "Heist",
+      736
+    ],
+    [
+      "Co-op",
+      683
+    ],
+    [
+      "Crime",
+      645
+    ],
+    [
+      "Multiplayer",
+      642
+    ],
+    [
+      "Action",
+      641
+    ],
+    [
+      "FPS",
+      631
+    ],
+    [
+      "Shooter",
+      575
+    ],
+    [
+      "Stealth",
+      534
+    ],
+    [
+      "Tactical",
+      511
+    ],
+    [
+      "Online Co-Op",
+      499
+    ],
+    [
+      "Dark Humor",
+      444
+    ],
+    [
+      "First-Person",
+      439
+    ],
+    [
+      "PvE",
+      422
+    ],
+    [
+      "Gun Customization",
+      412
+    ],
+    [
+      "Combat",
+      400
+    ],
+    [
+      "RPG",
+      392
+    ],
+    [
+      "3D",
+      381
+    ],
+    [
+      "Realistic",
+      365
+    ],
+    [
+      "Shoot 'Em Up",
+      350
+    ],
+    [
+      "Looter Shooter",
+      288
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.076022+00:00"
+}

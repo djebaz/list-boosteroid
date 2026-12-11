@@ -1,0 +1,86 @@
+{
+  "appid": "214490",
+  "pairs": [
+    [
+      "Horror",
+      1145
+    ],
+    [
+      "Survival Horror",
+      913
+    ],
+    [
+      "Sci-fi",
+      817
+    ],
+    [
+      "Aliens",
+      736
+    ],
+    [
+      "Atmospheric",
+      727
+    ],
+    [
+      "Stealth",
+      691
+    ],
+    [
+      "First-Person",
+      667
+    ],
+    [
+      "Space",
+      642
+    ],
+    [
+      "Female Protagonist",
+      565
+    ],
+    [
+      "Singleplayer",
+      547
+    ],
+    [
+      "Survival",
+      520
+    ],
+    [
+      "Action",
+      327
+    ],
+    [
+      "Difficult",
+      296
+    ],
+    [
+      "Psychological Horror",
+      257
+    ],
+    [
+      "Adventure",
+      252
+    ],
+    [
+      "Great Soundtrack",
+      229
+    ],
+    [
+      "FPS",
+      224
+    ],
+    [
+      "Gore",
+      178
+    ],
+    [
+      "Shooter",
+      134
+    ],
+    [
+      "VR",
+      122
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.951023+00:00"
+}

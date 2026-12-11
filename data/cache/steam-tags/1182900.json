@@ -1,0 +1,86 @@
+{
+  "appid": "1182900",
+  "pairs": [
+    [
+      "Adventure",
+      665
+    ],
+    [
+      "Action",
+      618
+    ],
+    [
+      "Action-Adventure",
+      607
+    ],
+    [
+      "Cinematic",
+      585
+    ],
+    [
+      "Exploration",
+      582
+    ],
+    [
+      "Female Protagonist",
+      564
+    ],
+    [
+      "Third Person",
+      554
+    ],
+    [
+      "Atmospheric",
+      539
+    ],
+    [
+      "Interactive Fiction",
+      531
+    ],
+    [
+      "Realistic",
+      517
+    ],
+    [
+      "3D",
+      515
+    ],
+    [
+      "Dark",
+      506
+    ],
+    [
+      "Emotional",
+      495
+    ],
+    [
+      "Alternate History",
+      494
+    ],
+    [
+      "Medieval",
+      485
+    ],
+    [
+      "Singleplayer",
+      449
+    ],
+    [
+      "Historical",
+      421
+    ],
+    [
+      "Mystery",
+      377
+    ],
+    [
+      "Story Rich",
+      275
+    ],
+    [
+      "Thriller",
+      212
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.099217+00:00"
+}

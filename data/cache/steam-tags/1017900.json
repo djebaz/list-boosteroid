@@ -1,0 +1,86 @@
+{
+  "appid": "1017900",
+  "pairs": [
+    [
+      "Strategy",
+      1744
+    ],
+    [
+      "RTS",
+      1133
+    ],
+    [
+      "Multiplayer",
+      823
+    ],
+    [
+      "Singleplayer",
+      806
+    ],
+    [
+      "Base Building",
+      806
+    ],
+    [
+      "City Builder",
+      761
+    ],
+    [
+      "Historical",
+      735
+    ],
+    [
+      "Classic",
+      611
+    ],
+    [
+      "Remake",
+      407
+    ],
+    [
+      "Real-Time",
+      310
+    ],
+    [
+      "Medieval",
+      292
+    ],
+    [
+      "Co-op",
+      274
+    ],
+    [
+      "Story Rich",
+      265
+    ],
+    [
+      "Great Soundtrack",
+      230
+    ],
+    [
+      "War",
+      212
+    ],
+    [
+      "Isometric",
+      168
+    ],
+    [
+      "Action",
+      159
+    ],
+    [
+      "Retro",
+      124
+    ],
+    [
+      "Building",
+      70
+    ],
+    [
+      "1990's",
+      62
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.639454+00:00"
+}

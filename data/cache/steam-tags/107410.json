@@ -1,0 +1,86 @@
+{
+  "appid": "107410",
+  "pairs": [
+    [
+      "Military",
+      842
+    ],
+    [
+      "Action",
+      791
+    ],
+    [
+      "Multiplayer",
+      778
+    ],
+    [
+      "Shooter",
+      725
+    ],
+    [
+      "Simulation",
+      724
+    ],
+    [
+      "Realistic",
+      628
+    ],
+    [
+      "First-Person",
+      586
+    ],
+    [
+      "Open World",
+      549
+    ],
+    [
+      "Tactical",
+      530
+    ],
+    [
+      "FPS",
+      524
+    ],
+    [
+      "War",
+      492
+    ],
+    [
+      "Co-op",
+      468
+    ],
+    [
+      "Sandbox",
+      381
+    ],
+    [
+      "Strategy",
+      380
+    ],
+    [
+      "Singleplayer",
+      303
+    ],
+    [
+      "Moddable",
+      274
+    ],
+    [
+      "Combat",
+      268
+    ],
+    [
+      "Online Co-Op",
+      261
+    ],
+    [
+      "Team-Based",
+      244
+    ],
+    [
+      "Third-Person Shooter",
+      240
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.883691+00:00"
+}

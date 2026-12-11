@@ -1,0 +1,86 @@
+{
+  "appid": "466560",
+  "pairs": [
+    [
+      "Strategy",
+      868
+    ],
+    [
+      "City Builder",
+      842
+    ],
+    [
+      "RTS",
+      799
+    ],
+    [
+      "Simulation",
+      793
+    ],
+    [
+      "Base Building",
+      471
+    ],
+    [
+      "Multiplayer",
+      445
+    ],
+    [
+      "Colony Sim",
+      436
+    ],
+    [
+      "Building",
+      430
+    ],
+    [
+      "Economy",
+      425
+    ],
+    [
+      "Tactical",
+      424
+    ],
+    [
+      "War",
+      419
+    ],
+    [
+      "Management",
+      417
+    ],
+    [
+      "4X",
+      414
+    ],
+    [
+      "Co-op",
+      413
+    ],
+    [
+      "PvP",
+      410
+    ],
+    [
+      "Singleplayer",
+      405
+    ],
+    [
+      "Vikings",
+      404
+    ],
+    [
+      "PvE",
+      393
+    ],
+    [
+      "Moddable",
+      391
+    ],
+    [
+      "Resource Management",
+      391
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.767457+00:00"
+}

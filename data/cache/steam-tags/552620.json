@@ -1,0 +1,86 @@
+{
+  "appid": "552620",
+  "pairs": [
+    [
+      "CRPG",
+      703
+    ],
+    [
+      "Exploration",
+      671
+    ],
+    [
+      "Turn-Based",
+      660
+    ],
+    [
+      "Survival",
+      654
+    ],
+    [
+      "RPG",
+      645
+    ],
+    [
+      "Post-apocalyptic",
+      641
+    ],
+    [
+      "Puzzle",
+      620
+    ],
+    [
+      "Sandbox",
+      618
+    ],
+    [
+      "Isometric",
+      592
+    ],
+    [
+      "Strategy",
+      569
+    ],
+    [
+      "Alternate History",
+      563
+    ],
+    [
+      "Open World",
+      445
+    ],
+    [
+      "Turn-Based Combat",
+      427
+    ],
+    [
+      "Story Rich",
+      412
+    ],
+    [
+      "Tactical",
+      325
+    ],
+    [
+      "Simulation",
+      323
+    ],
+    [
+      "Atmospheric",
+      298
+    ],
+    [
+      "Singleplayer",
+      281
+    ],
+    [
+      "Mystery",
+      278
+    ],
+    [
+      "Indie",
+      265
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.829957+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2091020",
+  "pairs": [
+    [
+      "Action",
+      1048
+    ],
+    [
+      "Adventure",
+      913
+    ],
+    [
+      "Action-Adventure",
+      687
+    ],
+    [
+      "Dark Fantasy",
+      653
+    ],
+    [
+      "Singleplayer",
+      586
+    ],
+    [
+      "Souls-like",
+      563
+    ],
+    [
+      "Choose Your Own Adventure",
+      541
+    ],
+    [
+      "Combat",
+      529
+    ],
+    [
+      "Tactical",
+      473
+    ],
+    [
+      "Exploration",
+      450
+    ],
+    [
+      "3D",
+      439
+    ],
+    [
+      "Hack and Slash",
+      405
+    ],
+    [
+      "Cinematic",
+      394
+    ],
+    [
+      "Third Person",
+      383
+    ],
+    [
+      "Fighting",
+      338
+    ],
+    [
+      "Colorful",
+      338
+    ],
+    [
+      "Magic",
+      326
+    ],
+    [
+      "Violent",
+      326
+    ],
+    [
+      "Atmospheric",
+      304
+    ],
+    [
+      "Gore",
+      293
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.714337+00:00"
+}

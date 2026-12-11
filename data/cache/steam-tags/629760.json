@@ -1,0 +1,86 @@
+{
+  "appid": "629760",
+  "pairs": [
+    [
+      "Medieval",
+      908
+    ],
+    [
+      "Multiplayer",
+      870
+    ],
+    [
+      "First-Person",
+      848
+    ],
+    [
+      "Gore",
+      777
+    ],
+    [
+      "Swordplay",
+      613
+    ],
+    [
+      "PvP",
+      572
+    ],
+    [
+      "Online Co-Op",
+      559
+    ],
+    [
+      "Action",
+      559
+    ],
+    [
+      "Fighting",
+      401
+    ],
+    [
+      "Hack and Slash",
+      372
+    ],
+    [
+      "Character Customization",
+      371
+    ],
+    [
+      "PvE",
+      371
+    ],
+    [
+      "Third Person",
+      362
+    ],
+    [
+      "Team-Based",
+      361
+    ],
+    [
+      "Realistic",
+      352
+    ],
+    [
+      "Competitive",
+      348
+    ],
+    [
+      "Historical",
+      346
+    ],
+    [
+      "Indie",
+      334
+    ],
+    [
+      "FPS",
+      333
+    ],
+    [
+      "Survival",
+      332
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.940442+00:00"
+}

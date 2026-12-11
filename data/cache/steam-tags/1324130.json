@@ -1,0 +1,86 @@
+{
+  "appid": "1324130",
+  "pairs": [
+    [
+      "Base Building",
+      1004
+    ],
+    [
+      "Survival",
+      1001
+    ],
+    [
+      "Simulation",
+      794
+    ],
+    [
+      "Strategy",
+      784
+    ],
+    [
+      "Crafting",
+      651
+    ],
+    [
+      "Colony Sim",
+      600
+    ],
+    [
+      "3D",
+      574
+    ],
+    [
+      "Combat",
+      528
+    ],
+    [
+      "Management",
+      498
+    ],
+    [
+      "Hunting",
+      457
+    ],
+    [
+      "Destruction",
+      449
+    ],
+    [
+      "Cooking",
+      421
+    ],
+    [
+      "Resource Management",
+      416
+    ],
+    [
+      "Inventory Management",
+      383
+    ],
+    [
+      "Choices Matter",
+      367
+    ],
+    [
+      "Sci-fi",
+      296
+    ],
+    [
+      "Singleplayer",
+      283
+    ],
+    [
+      "Building",
+      181
+    ],
+    [
+      "Tutorial",
+      168
+    ],
+    [
+      "Space",
+      135
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.452882+00:00"
+}

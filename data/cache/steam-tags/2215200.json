@@ -1,0 +1,86 @@
+{
+  "appid": "2215200",
+  "pairs": [
+    [
+      "Open World",
+      756
+    ],
+    [
+      "Co-op",
+      750
+    ],
+    [
+      "Superhero",
+      665
+    ],
+    [
+      "Multiplayer",
+      623
+    ],
+    [
+      "Comic Book",
+      611
+    ],
+    [
+      "Action",
+      593
+    ],
+    [
+      "Action-Adventure",
+      587
+    ],
+    [
+      "Local Co-Op",
+      581
+    ],
+    [
+      "Funny",
+      569
+    ],
+    [
+      "3D Platformer",
+      544
+    ],
+    [
+      "Third Person",
+      544
+    ],
+    [
+      "Adventure",
+      441
+    ],
+    [
+      "Controller",
+      423
+    ],
+    [
+      "Story Rich",
+      417
+    ],
+    [
+      "Family Friendly",
+      393
+    ],
+    [
+      "Singleplayer",
+      387
+    ],
+    [
+      "Parody",
+      363
+    ],
+    [
+      "Combat",
+      308
+    ],
+    [
+      "Casual",
+      308
+    ],
+    [
+      "Sexual Content",
+      127
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.946192+00:00"
+}

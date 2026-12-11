@@ -1,0 +1,86 @@
+{
+  "appid": "3764200",
+  "pairs": [
+    [
+      "Survival Horror",
+      923
+    ],
+    [
+      "Zombies",
+      796
+    ],
+    [
+      "Horror",
+      792
+    ],
+    [
+      "Third-Person Shooter",
+      746
+    ],
+    [
+      "Action",
+      737
+    ],
+    [
+      "FPS",
+      680
+    ],
+    [
+      "First-Person",
+      533
+    ],
+    [
+      "Singleplayer",
+      497
+    ],
+    [
+      "Action-Adventure",
+      484
+    ],
+    [
+      "Cinematic",
+      475
+    ],
+    [
+      "Realistic",
+      431
+    ],
+    [
+      "Story Rich",
+      416
+    ],
+    [
+      "3D",
+      402
+    ],
+    [
+      "Dark",
+      400
+    ],
+    [
+      "Female Protagonist",
+      363
+    ],
+    [
+      "Post-apocalyptic",
+      334
+    ],
+    [
+      "Violent",
+      305
+    ],
+    [
+      "Inventory Management",
+      289
+    ],
+    [
+      "Modern",
+      243
+    ],
+    [
+      "Gore",
+      145
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.993067+00:00"
+}

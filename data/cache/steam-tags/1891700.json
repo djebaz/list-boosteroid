@@ -1,0 +1,86 @@
+{
+  "appid": "1891700",
+  "pairs": [
+    [
+      "Incremental",
+      561
+    ],
+    [
+      "Idler",
+      549
+    ],
+    [
+      "Casual",
+      540
+    ],
+    [
+      "Pixel Graphics",
+      538
+    ],
+    [
+      "Ninja",
+      531
+    ],
+    [
+      "Adventure",
+      529
+    ],
+    [
+      "Roguelike",
+      515
+    ],
+    [
+      "Side Scroller",
+      515
+    ],
+    [
+      "Singleplayer",
+      506
+    ],
+    [
+      "2D",
+      505
+    ],
+    [
+      "Action-Adventure",
+      505
+    ],
+    [
+      "Free to Play",
+      500
+    ],
+    [
+      "Action",
+      496
+    ],
+    [
+      "Medieval",
+      488
+    ],
+    [
+      "Auto Battler",
+      487
+    ],
+    [
+      "PvE",
+      470
+    ],
+    [
+      "Linear",
+      456
+    ],
+    [
+      "RPG",
+      442
+    ],
+    [
+      "Collectathon",
+      435
+    ],
+    [
+      "Creature Collector",
+      421
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.811330+00:00"
+}

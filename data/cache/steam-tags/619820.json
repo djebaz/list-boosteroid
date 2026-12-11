@@ -1,0 +1,86 @@
+{
+  "appid": "619820",
+  "pairs": [
+    [
+      "RPG",
+      660
+    ],
+    [
+      "Action Roguelike",
+      626
+    ],
+    [
+      "Action RPG",
+      623
+    ],
+    [
+      "Dungeon Crawler",
+      607
+    ],
+    [
+      "Action",
+      606
+    ],
+    [
+      "Roguelike",
+      595
+    ],
+    [
+      "Roguelite",
+      550
+    ],
+    [
+      "Adventure",
+      547
+    ],
+    [
+      "Pixel Graphics",
+      546
+    ],
+    [
+      "Procedural Generation",
+      530
+    ],
+    [
+      "Hack and Slash",
+      522
+    ],
+    [
+      "2D",
+      495
+    ],
+    [
+      "Top-Down",
+      455
+    ],
+    [
+      "Fantasy",
+      430
+    ],
+    [
+      "Multiplayer",
+      411
+    ],
+    [
+      "Character Customization",
+      407
+    ],
+    [
+      "Medieval",
+      405
+    ],
+    [
+      "Combat",
+      357
+    ],
+    [
+      "Class-Based",
+      345
+    ],
+    [
+      "Retro",
+      274
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.140450+00:00"
+}

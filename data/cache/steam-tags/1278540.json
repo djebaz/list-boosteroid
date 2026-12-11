@@ -1,0 +1,86 @@
+{
+  "appid": "1278540",
+  "pairs": [
+    [
+      "Management",
+      944
+    ],
+    [
+      "Strategy",
+      920
+    ],
+    [
+      "Card Battler",
+      858
+    ],
+    [
+      "eSports",
+      858
+    ],
+    [
+      "Simulation",
+      809
+    ],
+    [
+      "Turn-Based Tactics",
+      723
+    ],
+    [
+      "Card Game",
+      576
+    ],
+    [
+      "Indie",
+      539
+    ],
+    [
+      "Character Customization",
+      539
+    ],
+    [
+      "Deckbuilding",
+      429
+    ],
+    [
+      "Voxel",
+      392
+    ],
+    [
+      "Tactical",
+      380
+    ],
+    [
+      "Casual",
+      368
+    ],
+    [
+      "Singleplayer",
+      355
+    ],
+    [
+      "RPG",
+      319
+    ],
+    [
+      "Auto Battler",
+      257
+    ],
+    [
+      "Sports",
+      245
+    ],
+    [
+      "3D",
+      184
+    ],
+    [
+      "Cartoon",
+      147
+    ],
+    [
+      "Turn-Based Strategy",
+      147
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.359087+00:00"
+}

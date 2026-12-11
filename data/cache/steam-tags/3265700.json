@@ -1,0 +1,86 @@
+{
+  "appid": "3265700",
+  "pairs": [
+    [
+      "Card Battler",
+      944
+    ],
+    [
+      "Dungeon Crawler",
+      758
+    ],
+    [
+      "Deckbuilding",
+      726
+    ],
+    [
+      "Strategy",
+      685
+    ],
+    [
+      "Roguelike",
+      674
+    ],
+    [
+      "Card Game",
+      643
+    ],
+    [
+      "Pixel Graphics",
+      643
+    ],
+    [
+      "Action",
+      591
+    ],
+    [
+      "Singleplayer",
+      529
+    ],
+    [
+      "Indie",
+      519
+    ],
+    [
+      "First-Person",
+      519
+    ],
+    [
+      "Action Roguelike",
+      488
+    ],
+    [
+      "Vampires",
+      488
+    ],
+    [
+      "Turn-Based Combat",
+      404
+    ],
+    [
+      "Roguelite",
+      373
+    ],
+    [
+      "Roguelike Deckbuilder",
+      321
+    ],
+    [
+      "Combat",
+      259
+    ],
+    [
+      "Grid-Based Movement",
+      197
+    ],
+    [
+      "Casual",
+      124
+    ],
+    [
+      "Great Soundtrack",
+      103
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.776838+00:00"
+}

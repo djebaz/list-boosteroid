@@ -1,0 +1,86 @@
+{
+  "appid": "669330",
+  "pairs": [
+    [
+      "Auto Battler",
+      605
+    ],
+    [
+      "Mechs",
+      590
+    ],
+    [
+      "Strategy",
+      586
+    ],
+    [
+      "Wargame",
+      534
+    ],
+    [
+      "Robots",
+      529
+    ],
+    [
+      "Tactical",
+      521
+    ],
+    [
+      "PvP",
+      519
+    ],
+    [
+      "Multiplayer",
+      488
+    ],
+    [
+      "RTS",
+      485
+    ],
+    [
+      "Competitive",
+      483
+    ],
+    [
+      "Sci-fi",
+      483
+    ],
+    [
+      "Co-op",
+      478
+    ],
+    [
+      "Online Co-Op",
+      475
+    ],
+    [
+      "PvE",
+      473
+    ],
+    [
+      "Singleplayer",
+      466
+    ],
+    [
+      "3D",
+      463
+    ],
+    [
+      "War",
+      459
+    ],
+    [
+      "Turn-Based Strategy",
+      456
+    ],
+    [
+      "Roguelite",
+      453
+    ],
+    [
+      "Strategy RPG",
+      447
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.281076+00:00"
+}

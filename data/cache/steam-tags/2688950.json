@@ -1,0 +1,82 @@
+{
+  "appid": "2688950",
+  "pairs": [
+    [
+      "Simulation",
+      1107
+    ],
+    [
+      "Sandbox",
+      857
+    ],
+    [
+      "Strategy",
+      837
+    ],
+    [
+      "Building",
+      829
+    ],
+    [
+      "City Builder",
+      708
+    ],
+    [
+      "3D",
+      653
+    ],
+    [
+      "Singleplayer",
+      626
+    ],
+    [
+      "Economy",
+      606
+    ],
+    [
+      "God Game",
+      587
+    ],
+    [
+      "Management",
+      473
+    ],
+    [
+      "Realistic",
+      461
+    ],
+    [
+      "Online Co-Op",
+      422
+    ],
+    [
+      "Colorful",
+      410
+    ],
+    [
+      "Family Friendly",
+      367
+    ],
+    [
+      "Atmospheric",
+      363
+    ],
+    [
+      "Relaxing",
+      234
+    ],
+    [
+      "Funny",
+      199
+    ],
+    [
+      "Multiplayer",
+      176
+    ],
+    [
+      "Asynchronous Multiplayer",
+      74
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.221553+00:00"
+}

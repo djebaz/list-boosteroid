@@ -1,0 +1,86 @@
+{
+  "appid": "1122340",
+  "pairs": [
+    [
+      "Simulation",
+      647
+    ],
+    [
+      "Cooking",
+      639
+    ],
+    [
+      "Immersive Sim",
+      629
+    ],
+    [
+      "Casual",
+      612
+    ],
+    [
+      "Singleplayer",
+      610
+    ],
+    [
+      "Management",
+      602
+    ],
+    [
+      "Relaxing",
+      596
+    ],
+    [
+      "Family Friendly",
+      593
+    ],
+    [
+      "Life Sim",
+      582
+    ],
+    [
+      "Colorful",
+      573
+    ],
+    [
+      "Cartoony",
+      560
+    ],
+    [
+      "Stylized",
+      540
+    ],
+    [
+      "Resource Management",
+      525
+    ],
+    [
+      "Inventory Management",
+      523
+    ],
+    [
+      "Replay Value",
+      385
+    ],
+    [
+      "Quick-Time Events",
+      325
+    ],
+    [
+      "Controller",
+      268
+    ],
+    [
+      "Job Simulator",
+      267
+    ],
+    [
+      "Character Customization",
+      266
+    ],
+    [
+      "Choices Matter",
+      246
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.484085+00:00"
+}

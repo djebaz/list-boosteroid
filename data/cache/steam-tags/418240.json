@@ -1,0 +1,86 @@
+{
+  "appid": "418240",
+  "pairs": [
+    [
+      "Stealth",
+      1538
+    ],
+    [
+      "Strategy",
+      1237
+    ],
+    [
+      "Tactical",
+      1217
+    ],
+    [
+      "Ninja",
+      924
+    ],
+    [
+      "Real Time Tactics",
+      859
+    ],
+    [
+      "Singleplayer",
+      555
+    ],
+    [
+      "Indie",
+      489
+    ],
+    [
+      "Isometric",
+      479
+    ],
+    [
+      "Assassins",
+      395
+    ],
+    [
+      "Historical",
+      364
+    ],
+    [
+      "Action",
+      334
+    ],
+    [
+      "RTS",
+      315
+    ],
+    [
+      "Difficult",
+      303
+    ],
+    [
+      "Violent",
+      213
+    ],
+    [
+      "Atmospheric",
+      184
+    ],
+    [
+      "Third Person",
+      162
+    ],
+    [
+      "Adventure",
+      119
+    ],
+    [
+      "Puzzle",
+      109
+    ],
+    [
+      "Samurai",
+      101
+    ],
+    [
+      "Survival",
+      93
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.609065+00:00"
+}

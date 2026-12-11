@@ -1,0 +1,58 @@
+{
+  "appid": "402130",
+  "pairs": [
+    [
+      "Racing",
+      2415
+    ],
+    [
+      "Multiplayer",
+      1264
+    ],
+    [
+      "Automobile Sim",
+      1235
+    ],
+    [
+      "Destruction",
+      1095
+    ],
+    [
+      "Action",
+      842
+    ],
+    [
+      "Arcade",
+      646
+    ],
+    [
+      "Singleplayer",
+      646
+    ],
+    [
+      "Driving",
+      589
+    ],
+    [
+      "Physics",
+      365
+    ],
+    [
+      "Open World",
+      280
+    ],
+    [
+      "Combat Racing",
+      252
+    ],
+    [
+      "Co-op",
+      224
+    ],
+    [
+      "Psychological Horror",
+      140
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.670704+00:00"
+}

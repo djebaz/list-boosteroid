@@ -1,0 +1,86 @@
+{
+  "appid": "2144830",
+  "pairs": [
+    [
+      "Tower Defense",
+      706
+    ],
+    [
+      "Action",
+      664
+    ],
+    [
+      "Strategy",
+      646
+    ],
+    [
+      "Third-Person Shooter",
+      609
+    ],
+    [
+      "3D",
+      592
+    ],
+    [
+      "First-Person",
+      555
+    ],
+    [
+      "Third Person",
+      535
+    ],
+    [
+      "Combat",
+      518
+    ],
+    [
+      "Online Co-Op",
+      512
+    ],
+    [
+      "Exploration",
+      510
+    ],
+    [
+      "Demons",
+      498
+    ],
+    [
+      "PvE",
+      484
+    ],
+    [
+      "Stylized",
+      464
+    ],
+    [
+      "Multiplayer",
+      438
+    ],
+    [
+      "Colorful",
+      430
+    ],
+    [
+      "Fantasy",
+      407
+    ],
+    [
+      "Tactical",
+      398
+    ],
+    [
+      "Magic",
+      387
+    ],
+    [
+      "Singleplayer",
+      339
+    ],
+    [
+      "Arcade",
+      296
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.639454+00:00"
+}

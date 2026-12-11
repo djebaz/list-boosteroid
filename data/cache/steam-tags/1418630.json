@@ -1,0 +1,86 @@
+{
+  "appid": "1418630",
+  "pairs": [
+    [
+      "Multiplayer",
+      740
+    ],
+    [
+      "Survival",
+      678
+    ],
+    [
+      "Social Deduction",
+      646
+    ],
+    [
+      "Online Co-Op",
+      644
+    ],
+    [
+      "Co-op",
+      572
+    ],
+    [
+      "Horror",
+      548
+    ],
+    [
+      "Psychological",
+      535
+    ],
+    [
+      "PvP",
+      525
+    ],
+    [
+      "Gore",
+      506
+    ],
+    [
+      "Team-Based",
+      502
+    ],
+    [
+      "Strategy",
+      465
+    ],
+    [
+      "Indie",
+      454
+    ],
+    [
+      "Funny",
+      454
+    ],
+    [
+      "Action",
+      450
+    ],
+    [
+      "First-Person",
+      428
+    ],
+    [
+      "Dark",
+      406
+    ],
+    [
+      "Adventure",
+      402
+    ],
+    [
+      "Atmospheric",
+      384
+    ],
+    [
+      "Crafting",
+      328
+    ],
+    [
+      "Difficult",
+      323
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.783083+00:00"
+}

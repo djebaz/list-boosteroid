@@ -1,0 +1,86 @@
+{
+  "appid": "2753000",
+  "pairs": [
+    [
+      "Sports",
+      692
+    ],
+    [
+      "Free to Play",
+      672
+    ],
+    [
+      "Multiplayer",
+      672
+    ],
+    [
+      "Football (Soccer)",
+      672
+    ],
+    [
+      "eSports",
+      634
+    ],
+    [
+      "Competitive",
+      626
+    ],
+    [
+      "PvP",
+      624
+    ],
+    [
+      "Tactical",
+      616
+    ],
+    [
+      "Management",
+      608
+    ],
+    [
+      "3D",
+      512
+    ],
+    [
+      "Realistic",
+      492
+    ],
+    [
+      "Female Protagonist",
+      484
+    ],
+    [
+      "Stylized",
+      451
+    ],
+    [
+      "Family Friendly",
+      446
+    ],
+    [
+      "Character Customization",
+      436
+    ],
+    [
+      "Team-Based",
+      413
+    ],
+    [
+      "Controller",
+      279
+    ],
+    [
+      "Inventory Management",
+      238
+    ],
+    [
+      "Procedural Generation",
+      228
+    ],
+    [
+      "Singleplayer",
+      197
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.651838+00:00"
+}

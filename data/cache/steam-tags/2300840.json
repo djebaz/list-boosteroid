@@ -1,0 +1,86 @@
+{
+  "appid": "2300840",
+  "pairs": [
+    [
+      "Realistic",
+      542
+    ],
+    [
+      "Psychological Horror",
+      540
+    ],
+    [
+      "Singleplayer",
+      536
+    ],
+    [
+      "Atmospheric",
+      535
+    ],
+    [
+      "Mystery",
+      534
+    ],
+    [
+      "Thriller",
+      533
+    ],
+    [
+      "Horror",
+      525
+    ],
+    [
+      "First-Person",
+      502
+    ],
+    [
+      "Dungeon Crawler",
+      497
+    ],
+    [
+      "3D",
+      496
+    ],
+    [
+      "Multiple Endings",
+      496
+    ],
+    [
+      "Exploration",
+      488
+    ],
+    [
+      "Adventure",
+      487
+    ],
+    [
+      "Surreal",
+      486
+    ],
+    [
+      "Immersive Sim",
+      477
+    ],
+    [
+      "Story Rich",
+      473
+    ],
+    [
+      "Strategy",
+      464
+    ],
+    [
+      "Investigation",
+      461
+    ],
+    [
+      "Simulation",
+      461
+    ],
+    [
+      "Action-Adventure",
+      457
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.839339+00:00"
+}

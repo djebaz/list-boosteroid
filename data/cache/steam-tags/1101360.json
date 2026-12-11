@@ -1,0 +1,86 @@
+{
+  "appid": "1101360",
+  "pairs": [
+    [
+      "Strategy",
+      659
+    ],
+    [
+      "Action",
+      645
+    ],
+    [
+      "Comedy",
+      622
+    ],
+    [
+      "Indie",
+      616
+    ],
+    [
+      "Racing",
+      613
+    ],
+    [
+      "Funny",
+      601
+    ],
+    [
+      "Destruction",
+      587
+    ],
+    [
+      "Multiplayer",
+      561
+    ],
+    [
+      "Adventure",
+      524
+    ],
+    [
+      "Casual",
+      512
+    ],
+    [
+      "Puzzle",
+      498
+    ],
+    [
+      "Turn-Based Strategy",
+      469
+    ],
+    [
+      "Arcade",
+      434
+    ],
+    [
+      "Third Person",
+      420
+    ],
+    [
+      "Surreal",
+      411
+    ],
+    [
+      "Cartoony",
+      408
+    ],
+    [
+      "Building",
+      383
+    ],
+    [
+      "PvP",
+      357
+    ],
+    [
+      "Level Editor",
+      336
+    ],
+    [
+      "Tower Defense",
+      334
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.765315+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "383120",
+  "pairs": [
+    [
+      "Simulation",
+      621
+    ],
+    [
+      "Co-op",
+      613
+    ],
+    [
+      "Space",
+      558
+    ],
+    [
+      "Open World Survival Craft",
+      557
+    ],
+    [
+      "Survival",
+      549
+    ],
+    [
+      "Building",
+      543
+    ],
+    [
+      "Open World",
+      536
+    ],
+    [
+      "Exploration",
+      524
+    ],
+    [
+      "Space Sim",
+      488
+    ],
+    [
+      "Sandbox",
+      477
+    ],
+    [
+      "Voxel",
+      473
+    ],
+    [
+      "Physics",
+      461
+    ],
+    [
+      "Multiplayer",
+      460
+    ],
+    [
+      "Singleplayer",
+      460
+    ],
+    [
+      "Sci-fi",
+      456
+    ],
+    [
+      "PvE",
+      450
+    ],
+    [
+      "Crafting",
+      449
+    ],
+    [
+      "PvP",
+      449
+    ],
+    [
+      "Strategy",
+      439
+    ],
+    [
+      "FPS",
+      427
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.248233+00:00"
+}

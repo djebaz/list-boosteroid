@@ -1,0 +1,86 @@
+{
+  "appid": "292000",
+  "pairs": [
+    [
+      "Zombies",
+      785
+    ],
+    [
+      "Multiplayer",
+      715
+    ],
+    [
+      "Online Co-Op",
+      705
+    ],
+    [
+      "Co-op",
+      634
+    ],
+    [
+      "Survival Horror",
+      629
+    ],
+    [
+      "Survival",
+      597
+    ],
+    [
+      "Action",
+      595
+    ],
+    [
+      "FPS",
+      554
+    ],
+    [
+      "First-Person",
+      544
+    ],
+    [
+      "Horror",
+      532
+    ],
+    [
+      "Indie",
+      529
+    ],
+    [
+      "Shooter",
+      507
+    ],
+    [
+      "Outbreak Sim",
+      468
+    ],
+    [
+      "Looter Shooter",
+      392
+    ],
+    [
+      "Atmospheric",
+      380
+    ],
+    [
+      "Dark",
+      380
+    ],
+    [
+      "PvE",
+      344
+    ],
+    [
+      "Lore-Rich",
+      278
+    ],
+    [
+      "Adventure",
+      212
+    ],
+    [
+      "Character Customization",
+      209
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.080927+00:00"
+}

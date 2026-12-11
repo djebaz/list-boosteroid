@@ -1,0 +1,86 @@
+{
+  "appid": "1995520",
+  "pairs": [
+    [
+      "MMORPG",
+      528
+    ],
+    [
+      "Sandbox",
+      524
+    ],
+    [
+      "Open World",
+      520
+    ],
+    [
+      "Medieval",
+      520
+    ],
+    [
+      "Crafting",
+      515
+    ],
+    [
+      "Base Building",
+      511
+    ],
+    [
+      "RPG",
+      508
+    ],
+    [
+      "Exploration",
+      505
+    ],
+    [
+      "PvP",
+      505
+    ],
+    [
+      "PvE",
+      504
+    ],
+    [
+      "Character Customization",
+      499
+    ],
+    [
+      "Realistic",
+      499
+    ],
+    [
+      "Third Person",
+      496
+    ],
+    [
+      "Fantasy",
+      491
+    ],
+    [
+      "Multiplayer",
+      488
+    ],
+    [
+      "Adventure",
+      484
+    ],
+    [
+      "Atmospheric",
+      478
+    ],
+    [
+      "Magic",
+      475
+    ],
+    [
+      "Cinematic",
+      472
+    ],
+    [
+      "Dungeon Crawler",
+      469
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.327835+00:00"
+}

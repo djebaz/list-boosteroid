@@ -1,0 +1,86 @@
+{
+  "appid": "3716600",
+  "pairs": [
+    [
+      "Magic",
+      778
+    ],
+    [
+      "PvP",
+      747
+    ],
+    [
+      "Dark Fantasy",
+      716
+    ],
+    [
+      "Action",
+      696
+    ],
+    [
+      "Medieval",
+      637
+    ],
+    [
+      "First-Person",
+      606
+    ],
+    [
+      "Casual",
+      588
+    ],
+    [
+      "Combat",
+      577
+    ],
+    [
+      "Action RPG",
+      506
+    ],
+    [
+      "FPS",
+      486
+    ],
+    [
+      "eSports",
+      477
+    ],
+    [
+      "3D",
+      440
+    ],
+    [
+      "Cartoony",
+      426
+    ],
+    [
+      "Immersive Sim",
+      424
+    ],
+    [
+      "Colorful",
+      382
+    ],
+    [
+      "Atmospheric",
+      367
+    ],
+    [
+      "Comedy",
+      353
+    ],
+    [
+      "Fantasy",
+      287
+    ],
+    [
+      "Crafting",
+      261
+    ],
+    [
+      "Co-op",
+      234
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.420105+00:00"
+}

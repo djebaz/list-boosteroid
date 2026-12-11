@@ -1,0 +1,86 @@
+{
+  "appid": "1150530",
+  "pairs": [
+    [
+      "Action",
+      636
+    ],
+    [
+      "Adventure",
+      620
+    ],
+    [
+      "Sandbox",
+      585
+    ],
+    [
+      "Action-Adventure",
+      583
+    ],
+    [
+      "Dungeon Crawler",
+      563
+    ],
+    [
+      "Exploration",
+      558
+    ],
+    [
+      "Roguelike",
+      553
+    ],
+    [
+      "Hack and Slash",
+      537
+    ],
+    [
+      "Roguelite",
+      524
+    ],
+    [
+      "Top-Down Shooter",
+      520
+    ],
+    [
+      "2.5D",
+      500
+    ],
+    [
+      "Cartoon",
+      484
+    ],
+    [
+      "Colorful",
+      467
+    ],
+    [
+      "Cute",
+      444
+    ],
+    [
+      "Isometric",
+      438
+    ],
+    [
+      "Stylized",
+      420
+    ],
+    [
+      "Crafting",
+      415
+    ],
+    [
+      "Third Person",
+      390
+    ],
+    [
+      "Multiplayer",
+      379
+    ],
+    [
+      "Dark Fantasy",
+      374
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.499757+00:00"
+}

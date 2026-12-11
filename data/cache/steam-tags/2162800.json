@@ -1,0 +1,86 @@
+{
+  "appid": "2162800",
+  "pairs": [
+    [
+      "Automation",
+      691
+    ],
+    [
+      "Management",
+      671
+    ],
+    [
+      "Building",
+      550
+    ],
+    [
+      "Strategy",
+      547
+    ],
+    [
+      "Futuristic",
+      532
+    ],
+    [
+      "Simulation",
+      526
+    ],
+    [
+      "Puzzle",
+      519
+    ],
+    [
+      "Sandbox",
+      517
+    ],
+    [
+      "Crafting",
+      509
+    ],
+    [
+      "Base Building",
+      497
+    ],
+    [
+      "Transportation",
+      486
+    ],
+    [
+      "Logic",
+      479
+    ],
+    [
+      "3D",
+      461
+    ],
+    [
+      "Casual",
+      448
+    ],
+    [
+      "Sci-fi",
+      441
+    ],
+    [
+      "Procedural Generation",
+      437
+    ],
+    [
+      "Singleplayer",
+      436
+    ],
+    [
+      "Indie",
+      418
+    ],
+    [
+      "Moddable",
+      415
+    ],
+    [
+      "Exploration",
+      410
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.080927+00:00"
+}

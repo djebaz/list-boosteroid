@@ -1,0 +1,78 @@
+{
+  "appid": "2494340",
+  "pairs": [
+    [
+      "Simulation",
+      982
+    ],
+    [
+      "Sports",
+      971
+    ],
+    [
+      "Singleplayer",
+      815
+    ],
+    [
+      "Management",
+      789
+    ],
+    [
+      "Casual",
+      767
+    ],
+    [
+      "Realistic",
+      746
+    ],
+    [
+      "Third Person",
+      697
+    ],
+    [
+      "Strategy",
+      687
+    ],
+    [
+      "Family Friendly",
+      617
+    ],
+    [
+      "Atmospheric",
+      520
+    ],
+    [
+      "First-Person",
+      509
+    ],
+    [
+      "3D",
+      450
+    ],
+    [
+      "Racing",
+      424
+    ],
+    [
+      "Controller",
+      375
+    ],
+    [
+      "Relaxing",
+      220
+    ],
+    [
+      "Cycling",
+      182
+    ],
+    [
+      "Bikes",
+      150
+    ],
+    [
+      "Multiplayer",
+      91
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.284054+00:00"
+}

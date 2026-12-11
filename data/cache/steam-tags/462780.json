@@ -1,0 +1,86 @@
+{
+  "appid": "462780",
+  "pairs": [
+    [
+      "Action",
+      1242
+    ],
+    [
+      "Hack and Slash",
+      1018
+    ],
+    [
+      "Adventure",
+      970
+    ],
+    [
+      "Third Person",
+      671
+    ],
+    [
+      "Dark Fantasy",
+      655
+    ],
+    [
+      "Singleplayer",
+      644
+    ],
+    [
+      "RPG",
+      613
+    ],
+    [
+      "Violent",
+      549
+    ],
+    [
+      "Puzzle",
+      469
+    ],
+    [
+      "Gore",
+      437
+    ],
+    [
+      "Fantasy",
+      426
+    ],
+    [
+      "Demons",
+      421
+    ],
+    [
+      "Post-apocalyptic",
+      383
+    ],
+    [
+      "Open World",
+      309
+    ],
+    [
+      "Story Rich",
+      255
+    ],
+    [
+      "Metroidvania",
+      229
+    ],
+    [
+      "Controller",
+      218
+    ],
+    [
+      "Remake",
+      202
+    ],
+    [
+      "Difficult",
+      181
+    ],
+    [
+      "Action RPG",
+      101
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.868067+00:00"
+}

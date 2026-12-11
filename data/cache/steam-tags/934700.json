@@ -1,0 +1,86 @@
+{
+  "appid": "934700",
+  "pairs": [
+    [
+      "Co-op",
+      865
+    ],
+    [
+      "Zombies",
+      698
+    ],
+    [
+      "Gore",
+      628
+    ],
+    [
+      "First-Person",
+      600
+    ],
+    [
+      "Action-Adventure",
+      584
+    ],
+    [
+      "Post-apocalyptic",
+      580
+    ],
+    [
+      "Horror",
+      574
+    ],
+    [
+      "Adventure",
+      540
+    ],
+    [
+      "Action RPG",
+      485
+    ],
+    [
+      "Dark",
+      478
+    ],
+    [
+      "Crafting",
+      465
+    ],
+    [
+      "FPS",
+      452
+    ],
+    [
+      "Controller",
+      432
+    ],
+    [
+      "Dark Humor",
+      417
+    ],
+    [
+      "Action",
+      415
+    ],
+    [
+      "PvE",
+      415
+    ],
+    [
+      "Character Customization",
+      368
+    ],
+    [
+      "Combat",
+      342
+    ],
+    [
+      "Hack and Slash",
+      333
+    ],
+    [
+      "Multiplayer",
+      318
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.237178+00:00"
+}

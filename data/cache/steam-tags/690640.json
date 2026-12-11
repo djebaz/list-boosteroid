@@ -1,0 +1,86 @@
+{
+  "appid": "690640",
+  "pairs": [
+    [
+      "Puzzle Platformer",
+      603
+    ],
+    [
+      "Local Co-Op",
+      590
+    ],
+    [
+      "Online Co-Op",
+      583
+    ],
+    [
+      "Action-Adventure",
+      574
+    ],
+    [
+      "Co-op",
+      566
+    ],
+    [
+      "Fantasy",
+      552
+    ],
+    [
+      "2.5D",
+      548
+    ],
+    [
+      "Co-op Campaign",
+      544
+    ],
+    [
+      "Family Friendly",
+      535
+    ],
+    [
+      "Magic",
+      524
+    ],
+    [
+      "Colorful",
+      519
+    ],
+    [
+      "4 Player Local",
+      506
+    ],
+    [
+      "Platformer",
+      480
+    ],
+    [
+      "Puzzle",
+      473
+    ],
+    [
+      "Singleplayer",
+      444
+    ],
+    [
+      "Adventure",
+      416
+    ],
+    [
+      "Side Scroller",
+      400
+    ],
+    [
+      "Physics",
+      392
+    ],
+    [
+      "Action",
+      378
+    ],
+    [
+      "Combat",
+      363
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.924818+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1556200",
+  "pairs": [
+    [
+      "Multiplayer",
+      848
+    ],
+    [
+      "PvP",
+      737
+    ],
+    [
+      "FPS",
+      731
+    ],
+    [
+      "Shooter",
+      700
+    ],
+    [
+      "Character Customization",
+      676
+    ],
+    [
+      "First-Person",
+      639
+    ],
+    [
+      "3D",
+      623
+    ],
+    [
+      "Action",
+      574
+    ],
+    [
+      "Controller",
+      559
+    ],
+    [
+      "Third Person",
+      547
+    ],
+    [
+      "Gun Customization",
+      540
+    ],
+    [
+      "Military",
+      445
+    ],
+    [
+      "Sci-fi",
+      439
+    ],
+    [
+      "Realistic",
+      436
+    ],
+    [
+      "Stealth",
+      390
+    ],
+    [
+      "Tactical",
+      322
+    ],
+    [
+      "Survival",
+      267
+    ],
+    [
+      "Aliens",
+      208
+    ],
+    [
+      "Cinematic",
+      175
+    ],
+    [
+      "Combat",
+      135
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.114843+00:00"
+}

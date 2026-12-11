@@ -1,0 +1,86 @@
+{
+  "appid": "1840080",
+  "pairs": [
+    [
+      "Space",
+      785
+    ],
+    [
+      "RTS",
+      756
+    ],
+    [
+      "Strategy",
+      704
+    ],
+    [
+      "Sci-fi",
+      620
+    ],
+    [
+      "Story Rich",
+      575
+    ],
+    [
+      "Singleplayer",
+      543
+    ],
+    [
+      "Multiplayer",
+      521
+    ],
+    [
+      "Tactical",
+      514
+    ],
+    [
+      "Co-op",
+      505
+    ],
+    [
+      "Roguelike",
+      466
+    ],
+    [
+      "Atmospheric",
+      460
+    ],
+    [
+      "Combat",
+      453
+    ],
+    [
+      "Female Protagonist",
+      444
+    ],
+    [
+      "Real-Time",
+      440
+    ],
+    [
+      "3D",
+      418
+    ],
+    [
+      "Competitive",
+      408
+    ],
+    [
+      "Isometric",
+      357
+    ],
+    [
+      "Simulation",
+      357
+    ],
+    [
+      "Roguelite",
+      337
+    ],
+    [
+      "Management",
+      328
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.374712+00:00"
+}

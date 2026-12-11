@@ -1,0 +1,62 @@
+{
+  "appid": "619700",
+  "pairs": [
+    [
+      "Action",
+      1844
+    ],
+    [
+      "Racing",
+      1550
+    ],
+    [
+      "Platformer",
+      1229
+    ],
+    [
+      "Arcade",
+      802
+    ],
+    [
+      "Singleplayer",
+      695
+    ],
+    [
+      "Bikes",
+      668
+    ],
+    [
+      "2.5D",
+      508
+    ],
+    [
+      "Violent",
+      481
+    ],
+    [
+      "Physics",
+      481
+    ],
+    [
+      "Side Scroller",
+      481
+    ],
+    [
+      "Controller",
+      454
+    ],
+    [
+      "3D Platformer",
+      320
+    ],
+    [
+      "Indie",
+      294
+    ],
+    [
+      "Motorbike",
+      187
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.655079+00:00"
+}

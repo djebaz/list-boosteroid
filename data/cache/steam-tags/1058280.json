@@ -1,0 +1,86 @@
+{
+  "appid": "1058280",
+  "pairs": [
+    [
+      "Arcade",
+      652
+    ],
+    [
+      "Fast-Paced",
+      638
+    ],
+    [
+      "Difficult",
+      620
+    ],
+    [
+      "Pixel Graphics",
+      602
+    ],
+    [
+      "Retro",
+      573
+    ],
+    [
+      "Score Attack",
+      548
+    ],
+    [
+      "Runner",
+      537
+    ],
+    [
+      "2D Platformer",
+      527
+    ],
+    [
+      "Precision Platformer",
+      505
+    ],
+    [
+      "Shoot 'Em Up",
+      491
+    ],
+    [
+      "Top-Down Shooter",
+      484
+    ],
+    [
+      "Vehicular Combat",
+      466
+    ],
+    [
+      "Flight",
+      458
+    ],
+    [
+      "Psychedelic",
+      455
+    ],
+    [
+      "Action",
+      426
+    ],
+    [
+      "1980s",
+      426
+    ],
+    [
+      "Indie",
+      412
+    ],
+    [
+      "Platformer",
+      401
+    ],
+    [
+      "Shooter",
+      394
+    ],
+    [
+      "Singleplayer",
+      376
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.826955+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1129580",
+  "pairs": [
+    [
+      "Building",
+      790
+    ],
+    [
+      "Crafting",
+      774
+    ],
+    [
+      "Multiplayer",
+      590
+    ],
+    [
+      "Medieval",
+      587
+    ],
+    [
+      "Survival",
+      576
+    ],
+    [
+      "Co-op",
+      574
+    ],
+    [
+      "Open World",
+      546
+    ],
+    [
+      "Base Building",
+      500
+    ],
+    [
+      "Sandbox",
+      484
+    ],
+    [
+      "Immersive Sim",
+      470
+    ],
+    [
+      "RPG",
+      445
+    ],
+    [
+      "Singleplayer",
+      430
+    ],
+    [
+      "Simulation",
+      424
+    ],
+    [
+      "Management",
+      409
+    ],
+    [
+      "Realistic",
+      406
+    ],
+    [
+      "Atmospheric",
+      405
+    ],
+    [
+      "First-Person",
+      397
+    ],
+    [
+      "Adventure",
+      397
+    ],
+    [
+      "Historical",
+      395
+    ],
+    [
+      "Agriculture",
+      394
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.099217+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2806050",
+  "pairs": [
+    [
+      "FPS",
+      1079
+    ],
+    [
+      "Action",
+      881
+    ],
+    [
+      "Co-op",
+      763
+    ],
+    [
+      "Singleplayer",
+      750
+    ],
+    [
+      "Sci-fi",
+      691
+    ],
+    [
+      "Shooter",
+      677
+    ],
+    [
+      "Remake",
+      564
+    ],
+    [
+      "Artificial Intelligence",
+      510
+    ],
+    [
+      "First-Person",
+      510
+    ],
+    [
+      "Space",
+      478
+    ],
+    [
+      "Aliens",
+      478
+    ],
+    [
+      "Adventure",
+      411
+    ],
+    [
+      "Story Rich",
+      384
+    ],
+    [
+      "Atmospheric",
+      302
+    ],
+    [
+      "Violent",
+      293
+    ],
+    [
+      "Cinematic",
+      289
+    ],
+    [
+      "Lore-Rich",
+      257
+    ],
+    [
+      "Political Sim",
+      234
+    ],
+    [
+      "Great Soundtrack",
+      221
+    ],
+    [
+      "Multiplayer",
+      216
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.046768+00:00"
+}

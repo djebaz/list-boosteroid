@@ -1,0 +1,86 @@
+{
+  "appid": "526870",
+  "pairs": [
+    [
+      "Base Building",
+      1002
+    ],
+    [
+      "Automation",
+      921
+    ],
+    [
+      "Open World",
+      775
+    ],
+    [
+      "Crafting",
+      741
+    ],
+    [
+      "Multiplayer",
+      727
+    ],
+    [
+      "Co-op",
+      664
+    ],
+    [
+      "Building",
+      654
+    ],
+    [
+      "Resource Management",
+      643
+    ],
+    [
+      "Sandbox",
+      583
+    ],
+    [
+      "Exploration",
+      481
+    ],
+    [
+      "Open World Survival Craft",
+      361
+    ],
+    [
+      "Adventure",
+      356
+    ],
+    [
+      "Survival",
+      344
+    ],
+    [
+      "First-Person",
+      320
+    ],
+    [
+      "Simulation",
+      308
+    ],
+    [
+      "Strategy",
+      275
+    ],
+    [
+      "Sci-fi",
+      246
+    ],
+    [
+      "Singleplayer",
+      246
+    ],
+    [
+      "Indie",
+      194
+    ],
+    [
+      "Early Access",
+      149
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.671565+00:00"
+}

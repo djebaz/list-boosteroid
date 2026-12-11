@@ -1,0 +1,86 @@
+{
+  "appid": "1018010",
+  "pairs": [
+    [
+      "Action",
+      1141
+    ],
+    [
+      "Adventure",
+      1018
+    ],
+    [
+      "Classic",
+      755
+    ],
+    [
+      "RPG",
+      746
+    ],
+    [
+      "Platformer",
+      728
+    ],
+    [
+      "Metroidvania",
+      728
+    ],
+    [
+      "Retro",
+      667
+    ],
+    [
+      "2D",
+      579
+    ],
+    [
+      "Vampires",
+      474
+    ],
+    [
+      "Side Scroller",
+      447
+    ],
+    [
+      "Great Soundtrack",
+      430
+    ],
+    [
+      "Pixel Graphics",
+      333
+    ],
+    [
+      "Singleplayer",
+      333
+    ],
+    [
+      "Difficult",
+      316
+    ],
+    [
+      "Gothic",
+      245
+    ],
+    [
+      "1980s",
+      245
+    ],
+    [
+      "Simulation",
+      228
+    ],
+    [
+      "Horror",
+      228
+    ],
+    [
+      "2D Platformer",
+      201
+    ],
+    [
+      "Atmospheric",
+      149
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.252805+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "3660220",
+  "pairs": [
+    [
+      "Exploration",
+      695
+    ],
+    [
+      "Puzzle",
+      667
+    ],
+    [
+      "Point & Click",
+      653
+    ],
+    [
+      "Visual Novel",
+      629
+    ],
+    [
+      "Female Protagonist",
+      614
+    ],
+    [
+      "3D",
+      586
+    ],
+    [
+      "First-Person",
+      571
+    ],
+    [
+      "Third Person",
+      557
+    ],
+    [
+      "Detective",
+      548
+    ],
+    [
+      "Steampunk",
+      538
+    ],
+    [
+      "Lore-Rich",
+      529
+    ],
+    [
+      "Story Rich",
+      519
+    ],
+    [
+      "Logic",
+      486
+    ],
+    [
+      "Atmospheric",
+      433
+    ],
+    [
+      "Comedy",
+      395
+    ],
+    [
+      "Emotional",
+      371
+    ],
+    [
+      "Investigation",
+      347
+    ],
+    [
+      "Adventure",
+      328
+    ],
+    [
+      "Cinematic",
+      276
+    ],
+    [
+      "Singleplayer",
+      247
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.495371+00:00"
+}

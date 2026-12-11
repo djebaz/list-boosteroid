@@ -1,0 +1,86 @@
+{
+  "appid": "3446920",
+  "pairs": [
+    [
+      "Strategy",
+      902
+    ],
+    [
+      "Mechs",
+      750
+    ],
+    [
+      "Turn-Based Strategy",
+      736
+    ],
+    [
+      "Turn-Based Tactics",
+      677
+    ],
+    [
+      "Tactical RPG",
+      647
+    ],
+    [
+      "Robots",
+      623
+    ],
+    [
+      "Military",
+      588
+    ],
+    [
+      "3D",
+      569
+    ],
+    [
+      "Top-Down",
+      539
+    ],
+    [
+      "Free to Play",
+      525
+    ],
+    [
+      "Singleplayer",
+      485
+    ],
+    [
+      "RPG",
+      426
+    ],
+    [
+      "Strategy RPG",
+      353
+    ],
+    [
+      "Anime",
+      348
+    ],
+    [
+      "Card Game",
+      338
+    ],
+    [
+      "PvP",
+      323
+    ],
+    [
+      "Futuristic",
+      314
+    ],
+    [
+      "Co-op",
+      299
+    ],
+    [
+      "Multiplayer",
+      279
+    ],
+    [
+      "Online Co-Op",
+      269
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.404480+00:00"
+}

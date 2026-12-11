@@ -1,0 +1,86 @@
+{
+  "appid": "214950",
+  "pairs": [
+    [
+      "Strategy",
+      1901
+    ],
+    [
+      "Historical",
+      942
+    ],
+    [
+      "Turn-Based Strategy",
+      920
+    ],
+    [
+      "Grand Strategy",
+      824
+    ],
+    [
+      "Rome",
+      788
+    ],
+    [
+      "Tactical",
+      644
+    ],
+    [
+      "War",
+      539
+    ],
+    [
+      "Multiplayer",
+      524
+    ],
+    [
+      "RTS",
+      431
+    ],
+    [
+      "Real Time Tactics",
+      425
+    ],
+    [
+      "Turn-Based",
+      400
+    ],
+    [
+      "Singleplayer",
+      327
+    ],
+    [
+      "Online Co-Op",
+      201
+    ],
+    [
+      "Turn-Based Tactics",
+      187
+    ],
+    [
+      "Simulation",
+      187
+    ],
+    [
+      "Co-op",
+      185
+    ],
+    [
+      "Moddable",
+      181
+    ],
+    [
+      "Action",
+      157
+    ],
+    [
+      "Atmospheric",
+      146
+    ],
+    [
+      "Education",
+      83
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.008692+00:00"
+}

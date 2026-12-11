@@ -1,0 +1,86 @@
+{
+  "appid": "2329160",
+  "pairs": [
+    [
+      "Action Roguelike",
+      784
+    ],
+    [
+      "Arena Shooter",
+      758
+    ],
+    [
+      "Bullet Hell",
+      747
+    ],
+    [
+      "Top-Down Shooter",
+      729
+    ],
+    [
+      "Roguelite",
+      706
+    ],
+    [
+      "Perma Death",
+      666
+    ],
+    [
+      "Arcade",
+      640
+    ],
+    [
+      "Roguelike",
+      614
+    ],
+    [
+      "2D",
+      584
+    ],
+    [
+      "Top-Down",
+      551
+    ],
+    [
+      "Action",
+      532
+    ],
+    [
+      "Controller",
+      510
+    ],
+    [
+      "Procedural Generation",
+      466
+    ],
+    [
+      "Pixel Graphics",
+      410
+    ],
+    [
+      "Sci-fi",
+      347
+    ],
+    [
+      "Aliens",
+      292
+    ],
+    [
+      "Retro",
+      229
+    ],
+    [
+      "Indie",
+      166
+    ],
+    [
+      "Combat",
+      159
+    ],
+    [
+      "Singleplayer",
+      99
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.156075+00:00"
+}

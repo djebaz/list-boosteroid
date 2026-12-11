@@ -1,0 +1,86 @@
+{
+  "appid": "1260320",
+  "pairs": [
+    [
+      "Multiplayer",
+      907
+    ],
+    [
+      "Funny",
+      804
+    ],
+    [
+      "Casual",
+      781
+    ],
+    [
+      "Cute",
+      676
+    ],
+    [
+      "Party Game",
+      602
+    ],
+    [
+      "Co-op",
+      517
+    ],
+    [
+      "Fighting",
+      497
+    ],
+    [
+      "Action",
+      479
+    ],
+    [
+      "PvP",
+      477
+    ],
+    [
+      "Online Co-Op",
+      438
+    ],
+    [
+      "Local Multiplayer",
+      432
+    ],
+    [
+      "Party",
+      417
+    ],
+    [
+      "Family Friendly",
+      401
+    ],
+    [
+      "4 Player Local",
+      397
+    ],
+    [
+      "Local Co-Op",
+      384
+    ],
+    [
+      "Physics",
+      380
+    ],
+    [
+      "3D Fighter",
+      375
+    ],
+    [
+      "Team-Based",
+      345
+    ],
+    [
+      "Indie",
+      342
+    ],
+    [
+      "Action-Adventure",
+      338
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.562258+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "3763830",
+  "pairs": [
+    [
+      "Action",
+      803
+    ],
+    [
+      "Beat 'em up",
+      755
+    ],
+    [
+      "Rhythm",
+      737
+    ],
+    [
+      "Action-Adventure",
+      692
+    ],
+    [
+      "Hack and Slash",
+      679
+    ],
+    [
+      "Spectacle fighter",
+      640
+    ],
+    [
+      "Colorful",
+      625
+    ],
+    [
+      "Anime",
+      595
+    ],
+    [
+      "Stylized",
+      580
+    ],
+    [
+      "Third Person",
+      571
+    ],
+    [
+      "Atmospheric",
+      489
+    ],
+    [
+      "Cyberpunk",
+      465
+    ],
+    [
+      "Futuristic",
+      453
+    ],
+    [
+      "Martial Arts",
+      447
+    ],
+    [
+      "Sci-fi",
+      356
+    ],
+    [
+      "Combat",
+      350
+    ],
+    [
+      "Controller",
+      256
+    ],
+    [
+      "Score Attack",
+      211
+    ],
+    [
+      "Singleplayer",
+      151
+    ],
+    [
+      "Character Action Game",
+      135
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.745588+00:00"
+}

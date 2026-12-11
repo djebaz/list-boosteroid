@@ -1,0 +1,86 @@
+{
+  "appid": "284160",
+  "pairs": [
+    [
+      "Simulation",
+      813
+    ],
+    [
+      "Driving",
+      803
+    ],
+    [
+      "Physics",
+      748
+    ],
+    [
+      "Realistic",
+      747
+    ],
+    [
+      "Destruction",
+      739
+    ],
+    [
+      "Automobile Sim",
+      700
+    ],
+    [
+      "Sandbox",
+      634
+    ],
+    [
+      "Open World",
+      631
+    ],
+    [
+      "Racing",
+      560
+    ],
+    [
+      "Multiplayer",
+      552
+    ],
+    [
+      "Moddable",
+      535
+    ],
+    [
+      "Singleplayer",
+      419
+    ],
+    [
+      "Early Access",
+      337
+    ],
+    [
+      "First-Person",
+      307
+    ],
+    [
+      "VR",
+      296
+    ],
+    [
+      "Third Person",
+      285
+    ],
+    [
+      "Funny",
+      274
+    ],
+    [
+      "Action",
+      250
+    ],
+    [
+      "Adventure",
+      214
+    ],
+    [
+      "Exploration",
+      145
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.515382+00:00"
+}

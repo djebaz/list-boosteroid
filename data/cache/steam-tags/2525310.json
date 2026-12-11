@@ -1,0 +1,86 @@
+{
+  "appid": "2525310",
+  "pairs": [
+    [
+      "Falling Blocks",
+      588
+    ],
+    [
+      "Turn-Based Tactics",
+      569
+    ],
+    [
+      "Card Battler",
+      564
+    ],
+    [
+      "Real Time Tactics",
+      555
+    ],
+    [
+      "Roguelite",
+      555
+    ],
+    [
+      "Puzzle",
+      533
+    ],
+    [
+      "Medieval",
+      524
+    ],
+    [
+      "Board Game",
+      522
+    ],
+    [
+      "Tabletop",
+      517
+    ],
+    [
+      "Arcade",
+      510
+    ],
+    [
+      "Logic",
+      505
+    ],
+    [
+      "Roguelike",
+      498
+    ],
+    [
+      "Strategy",
+      491
+    ],
+    [
+      "Historical",
+      467
+    ],
+    [
+      "Procedural Generation",
+      457
+    ],
+    [
+      "Action",
+      446
+    ],
+    [
+      "Simulation",
+      439
+    ],
+    [
+      "Colorful",
+      436
+    ],
+    [
+      "Adventure",
+      417
+    ],
+    [
+      "Singleplayer",
+      398
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.373230+00:00"
+}

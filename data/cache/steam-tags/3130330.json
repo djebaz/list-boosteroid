@@ -1,0 +1,86 @@
+{
+  "appid": "3130330",
+  "pairs": [
+    [
+      "RPG",
+      821
+    ],
+    [
+      "Action",
+      781
+    ],
+    [
+      "Adventure",
+      759
+    ],
+    [
+      "Action RPG",
+      726
+    ],
+    [
+      "JRPG",
+      726
+    ],
+    [
+      "Party-Based RPG",
+      674
+    ],
+    [
+      "Strategy RPG",
+      645
+    ],
+    [
+      "Turn-Based Strategy",
+      619
+    ],
+    [
+      "Dungeon Crawler",
+      579
+    ],
+    [
+      "Exploration",
+      546
+    ],
+    [
+      "Time Management",
+      509
+    ],
+    [
+      "Anime",
+      473
+    ],
+    [
+      "Colorful",
+      462
+    ],
+    [
+      "Hand-drawn",
+      407
+    ],
+    [
+      "Third Person",
+      359
+    ],
+    [
+      "Dark Fantasy",
+      293
+    ],
+    [
+      "Fantasy",
+      234
+    ],
+    [
+      "Story Rich",
+      172
+    ],
+    [
+      "Turn-Based Combat",
+      110
+    ],
+    [
+      "Singleplayer",
+      99
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.982271+00:00"
+}

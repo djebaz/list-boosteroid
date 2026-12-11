@@ -1,0 +1,86 @@
+{
+  "appid": "1808500",
+  "pairs": [
+    [
+      "Extraction Shooter",
+      884
+    ],
+    [
+      "Multiplayer",
+      752
+    ],
+    [
+      "PvP",
+      751
+    ],
+    [
+      "PvE",
+      751
+    ],
+    [
+      "Third-Person Shooter",
+      682
+    ],
+    [
+      "Shooter",
+      552
+    ],
+    [
+      "Post-apocalyptic",
+      548
+    ],
+    [
+      "Online Co-Op",
+      546
+    ],
+    [
+      "Survival",
+      513
+    ],
+    [
+      "Sci-fi",
+      438
+    ],
+    [
+      "Third Person",
+      410
+    ],
+    [
+      "Atmospheric",
+      402
+    ],
+    [
+      "Crafting",
+      394
+    ],
+    [
+      "Inventory Management",
+      382
+    ],
+    [
+      "Action",
+      377
+    ],
+    [
+      "Open World",
+      375
+    ],
+    [
+      "Combat",
+      335
+    ],
+    [
+      "Futuristic",
+      330
+    ],
+    [
+      "Character Customization",
+      306
+    ],
+    [
+      "Realistic",
+      262
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.500370+00:00"
+}

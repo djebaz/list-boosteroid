@@ -1,0 +1,86 @@
+{
+  "appid": "2183900",
+  "pairs": [
+    [
+      "Co-op",
+      776
+    ],
+    [
+      "Action",
+      768
+    ],
+    [
+      "Multiplayer",
+      745
+    ],
+    [
+      "Third-Person Shooter",
+      740
+    ],
+    [
+      "PvE",
+      694
+    ],
+    [
+      "Adventure",
+      561
+    ],
+    [
+      "Third Person",
+      551
+    ],
+    [
+      "Action-Adventure",
+      548
+    ],
+    [
+      "Sci-fi",
+      505
+    ],
+    [
+      "Singleplayer",
+      492
+    ],
+    [
+      "Wargame",
+      472
+    ],
+    [
+      "War",
+      439
+    ],
+    [
+      "Space",
+      430
+    ],
+    [
+      "3D",
+      425
+    ],
+    [
+      "Fantasy",
+      405
+    ],
+    [
+      "Futuristic",
+      313
+    ],
+    [
+      "Cinematic",
+      307
+    ],
+    [
+      "Realistic",
+      297
+    ],
+    [
+      "Gore",
+      279
+    ],
+    [
+      "PvP",
+      243
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.982271+00:00"
+}

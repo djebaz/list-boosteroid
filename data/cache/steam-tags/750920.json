@@ -1,0 +1,86 @@
+{
+  "appid": "750920",
+  "pairs": [
+    [
+      "Adventure",
+      1192
+    ],
+    [
+      "Action",
+      916
+    ],
+    [
+      "Female Protagonist",
+      755
+    ],
+    [
+      "Singleplayer",
+      711
+    ],
+    [
+      "Open World",
+      701
+    ],
+    [
+      "Third Person",
+      675
+    ],
+    [
+      "Story Rich",
+      671
+    ],
+    [
+      "Puzzle",
+      574
+    ],
+    [
+      "Stealth",
+      544
+    ],
+    [
+      "Action-Adventure",
+      532
+    ],
+    [
+      "Exploration",
+      491
+    ],
+    [
+      "Survival",
+      428
+    ],
+    [
+      "Violent",
+      317
+    ],
+    [
+      "Atmospheric",
+      310
+    ],
+    [
+      "Shooter",
+      292
+    ],
+    [
+      "Gore",
+      230
+    ],
+    [
+      "Multiplayer",
+      203
+    ],
+    [
+      "Great Soundtrack",
+      183
+    ],
+    [
+      "Dark",
+      168
+    ],
+    [
+      "Heist",
+      95
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.883691+00:00"
+}

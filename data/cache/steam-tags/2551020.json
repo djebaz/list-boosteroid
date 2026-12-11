@@ -1,0 +1,86 @@
+{
+  "appid": "2551020",
+  "pairs": [
+    [
+      "Free to Play",
+      1231
+    ],
+    [
+      "Multiplayer",
+      1152
+    ],
+    [
+      "Co-op",
+      751
+    ],
+    [
+      "Heist",
+      684
+    ],
+    [
+      "Action",
+      576
+    ],
+    [
+      "Simulation",
+      550
+    ],
+    [
+      "FPS",
+      512
+    ],
+    [
+      "Funny",
+      491
+    ],
+    [
+      "First-Person",
+      439
+    ],
+    [
+      "Stealth",
+      436
+    ],
+    [
+      "Shooter",
+      433
+    ],
+    [
+      "Strategy",
+      433
+    ],
+    [
+      "3D",
+      346
+    ],
+    [
+      "Singleplayer",
+      340
+    ],
+    [
+      "VR",
+      326
+    ],
+    [
+      "Physics",
+      285
+    ],
+    [
+      "Tactical",
+      282
+    ],
+    [
+      "Indie",
+      262
+    ],
+    [
+      "Real Time Tactics",
+      250
+    ],
+    [
+      "Stylized",
+      212
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.484085+00:00"
+}

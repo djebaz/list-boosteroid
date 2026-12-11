@@ -1,0 +1,86 @@
+{
+  "appid": "491540",
+  "pairs": [
+    [
+      "Simulation",
+      1091
+    ],
+    [
+      "Driving",
+      971
+    ],
+    [
+      "Automobile Sim",
+      903
+    ],
+    [
+      "Multiplayer",
+      794
+    ],
+    [
+      "Realistic",
+      762
+    ],
+    [
+      "Relaxing",
+      574
+    ],
+    [
+      "First-Person",
+      512
+    ],
+    [
+      "Moddable",
+      470
+    ],
+    [
+      "Singleplayer",
+      412
+    ],
+    [
+      "Early Access",
+      391
+    ],
+    [
+      "Atmospheric",
+      386
+    ],
+    [
+      "Level Editor",
+      370
+    ],
+    [
+      "Open World",
+      365
+    ],
+    [
+      "Economy",
+      360
+    ],
+    [
+      "Management",
+      350
+    ],
+    [
+      "Transportation",
+      318
+    ],
+    [
+      "Time Management",
+      303
+    ],
+    [
+      "Tutorial",
+      276
+    ],
+    [
+      "Casual",
+      198
+    ],
+    [
+      "Exploration",
+      182
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.533299+00:00"
+}

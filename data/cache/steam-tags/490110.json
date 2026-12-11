@@ -1,0 +1,86 @@
+{
+  "appid": "490110",
+  "pairs": [
+    [
+      "Crime",
+      563
+    ],
+    [
+      "Detective",
+      558
+    ],
+    [
+      "Sandbox",
+      544
+    ],
+    [
+      "Open World",
+      540
+    ],
+    [
+      "Top-Down Shooter",
+      540
+    ],
+    [
+      "Singleplayer",
+      528
+    ],
+    [
+      "Investigation",
+      512
+    ],
+    [
+      "Noir",
+      509
+    ],
+    [
+      "Simulation",
+      505
+    ],
+    [
+      "3D",
+      498
+    ],
+    [
+      "Action",
+      488
+    ],
+    [
+      "Procedural Generation",
+      486
+    ],
+    [
+      "Realistic",
+      484
+    ],
+    [
+      "Heist",
+      478
+    ],
+    [
+      "Arcade",
+      478
+    ],
+    [
+      "Old School",
+      470
+    ],
+    [
+      "Nonlinear",
+      460
+    ],
+    [
+      "Immersive Sim",
+      456
+    ],
+    [
+      "1980s",
+      455
+    ],
+    [
+      "Driving",
+      437
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.127804+00:00"
+}

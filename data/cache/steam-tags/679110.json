@@ -1,0 +1,86 @@
+{
+  "appid": "679110",
+  "pairs": [
+    [
+      "Action",
+      552
+    ],
+    [
+      "Singleplayer",
+      540
+    ],
+    [
+      "Third Person",
+      538
+    ],
+    [
+      "Adventure",
+      536
+    ],
+    [
+      "Gore",
+      533
+    ],
+    [
+      "Violent",
+      523
+    ],
+    [
+      "Stealth",
+      521
+    ],
+    [
+      "Beat 'em up",
+      518
+    ],
+    [
+      "Werewolves",
+      510
+    ],
+    [
+      "Controller",
+      500
+    ],
+    [
+      "Superhero",
+      494
+    ],
+    [
+      "Hack and Slash",
+      491
+    ],
+    [
+      "Dark",
+      485
+    ],
+    [
+      "RPG",
+      484
+    ],
+    [
+      "Action-Adventure",
+      475
+    ],
+    [
+      "Fighting",
+      469
+    ],
+    [
+      "Fantasy",
+      465
+    ],
+    [
+      "Horror",
+      458
+    ],
+    [
+      "Dark Fantasy",
+      456
+    ],
+    [
+      "Action RPG",
+      442
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.484085+00:00"
+}

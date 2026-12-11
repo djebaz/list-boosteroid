@@ -1,0 +1,86 @@
+{
+  "appid": "2058180",
+  "pairs": [
+    [
+      "Action",
+      682
+    ],
+    [
+      "Adventure",
+      655
+    ],
+    [
+      "Beat 'em up",
+      633
+    ],
+    [
+      "Action-Adventure",
+      612
+    ],
+    [
+      "3D Fighter",
+      600
+    ],
+    [
+      "Cinematic",
+      565
+    ],
+    [
+      "3D",
+      554
+    ],
+    [
+      "Third Person",
+      548
+    ],
+    [
+      "Crime",
+      536
+    ],
+    [
+      "Hack and Slash",
+      534
+    ],
+    [
+      "Realistic",
+      530
+    ],
+    [
+      "Detective",
+      529
+    ],
+    [
+      "Conspiracy",
+      511
+    ],
+    [
+      "Dark",
+      475
+    ],
+    [
+      "Investigation",
+      408
+    ],
+    [
+      "Gambling",
+      394
+    ],
+    [
+      "Martial Arts",
+      352
+    ],
+    [
+      "Logic",
+      344
+    ],
+    [
+      "Modern",
+      279
+    ],
+    [
+      "Mystery",
+      251
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.008692+00:00"
+}

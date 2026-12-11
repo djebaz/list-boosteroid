@@ -1,0 +1,86 @@
+{
+  "appid": "1067360",
+  "pairs": [
+    [
+      "Base Building",
+      588
+    ],
+    [
+      "Action Roguelike",
+      579
+    ],
+    [
+      "Colony Sim",
+      572
+    ],
+    [
+      "Crafting",
+      568
+    ],
+    [
+      "Vehicular Combat",
+      563
+    ],
+    [
+      "Mechs",
+      556
+    ],
+    [
+      "Automation",
+      554
+    ],
+    [
+      "Survival",
+      548
+    ],
+    [
+      "Military",
+      548
+    ],
+    [
+      "Cult",
+      543
+    ],
+    [
+      "Management",
+      536
+    ],
+    [
+      "Roguelite",
+      530
+    ],
+    [
+      "PvE",
+      514
+    ],
+    [
+      "Building",
+      490
+    ],
+    [
+      "Action-Adventure",
+      437
+    ],
+    [
+      "Action RPG",
+      429
+    ],
+    [
+      "Strategy",
+      396
+    ],
+    [
+      "3D",
+      372
+    ],
+    [
+      "Looter Shooter",
+      336
+    ],
+    [
+      "Singleplayer",
+      333
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.921506+00:00"
+}

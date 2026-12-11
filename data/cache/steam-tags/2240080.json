@@ -1,0 +1,86 @@
+{
+  "appid": "2240080",
+  "pairs": [
+    [
+      "Short",
+      700
+    ],
+    [
+      "Relaxing",
+      683
+    ],
+    [
+      "Casual",
+      653
+    ],
+    [
+      "Linear",
+      639
+    ],
+    [
+      "Cozy",
+      613
+    ],
+    [
+      "Wholesome",
+      587
+    ],
+    [
+      "Simulation",
+      574
+    ],
+    [
+      "Cleaning",
+      561
+    ],
+    [
+      "Indie",
+      531
+    ],
+    [
+      "Cute",
+      500
+    ],
+    [
+      "Pixel Graphics",
+      483
+    ],
+    [
+      "Family Friendly",
+      452
+    ],
+    [
+      "Sailing",
+      426
+    ],
+    [
+      "Stylized",
+      413
+    ],
+    [
+      "Nature",
+      413
+    ],
+    [
+      "Singleplayer",
+      400
+    ],
+    [
+      "Colorful",
+      391
+    ],
+    [
+      "Naval",
+      383
+    ],
+    [
+      "Adventure",
+      322
+    ],
+    [
+      "Top-Down",
+      265
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.190303+00:00"
+}

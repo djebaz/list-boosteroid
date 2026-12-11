@@ -1,0 +1,86 @@
+{
+  "appid": "238210",
+  "pairs": [
+    [
+      "Cyberpunk",
+      948
+    ],
+    [
+      "RPG",
+      937
+    ],
+    [
+      "Sci-fi",
+      832
+    ],
+    [
+      "Horror",
+      830
+    ],
+    [
+      "Classic",
+      804
+    ],
+    [
+      "FPS",
+      750
+    ],
+    [
+      "Immersive Sim",
+      660
+    ],
+    [
+      "Survival Horror",
+      550
+    ],
+    [
+      "Action",
+      474
+    ],
+    [
+      "First-Person",
+      468
+    ],
+    [
+      "Space",
+      451
+    ],
+    [
+      "Story Rich",
+      416
+    ],
+    [
+      "Atmospheric",
+      401
+    ],
+    [
+      "Great Soundtrack",
+      332
+    ],
+    [
+      "Singleplayer",
+      311
+    ],
+    [
+      "Inventory Management",
+      209
+    ],
+    [
+      "Co-op",
+      202
+    ],
+    [
+      "Shooter",
+      181
+    ],
+    [
+      "Survival",
+      141
+    ],
+    [
+      "Adventure",
+      93
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.639454+00:00"
+}

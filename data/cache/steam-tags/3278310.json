@@ -1,0 +1,86 @@
+{
+  "appid": "3278310",
+  "pairs": [
+    [
+      "Racing",
+      664
+    ],
+    [
+      "Multiplayer",
+      639
+    ],
+    [
+      "Driving",
+      614
+    ],
+    [
+      "Sports",
+      603
+    ],
+    [
+      "Bikes",
+      585
+    ],
+    [
+      "Arcade",
+      581
+    ],
+    [
+      "First-Person",
+      549
+    ],
+    [
+      "Singleplayer",
+      542
+    ],
+    [
+      "Third Person",
+      513
+    ],
+    [
+      "3D",
+      509
+    ],
+    [
+      "Simulation",
+      502
+    ],
+    [
+      "Realistic",
+      495
+    ],
+    [
+      "Automobile Sim",
+      488
+    ],
+    [
+      "Controller",
+      463
+    ],
+    [
+      "Open World",
+      441
+    ],
+    [
+      "Physics",
+      420
+    ],
+    [
+      "Immersive",
+      366
+    ],
+    [
+      "Atmospheric",
+      344
+    ],
+    [
+      "Immersive Sim",
+      341
+    ],
+    [
+      "Cinematic",
+      333
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.507372+00:00"
+}

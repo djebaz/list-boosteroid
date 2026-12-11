@@ -1,0 +1,86 @@
+{
+  "appid": "2440510",
+  "pairs": [
+    [
+      "Racing",
+      800
+    ],
+    [
+      "Automobile Sim",
+      681
+    ],
+    [
+      "Multiplayer",
+      668
+    ],
+    [
+      "Driving",
+      649
+    ],
+    [
+      "Simulation",
+      645
+    ],
+    [
+      "Sports",
+      617
+    ],
+    [
+      "First-Person",
+      590
+    ],
+    [
+      "Realistic",
+      590
+    ],
+    [
+      "Singleplayer",
+      526
+    ],
+    [
+      "Third Person",
+      517
+    ],
+    [
+      "Physics",
+      485
+    ],
+    [
+      "PvP",
+      439
+    ],
+    [
+      "VR",
+      402
+    ],
+    [
+      "Immersive Sim",
+      398
+    ],
+    [
+      "Family Friendly",
+      370
+    ],
+    [
+      "Management",
+      343
+    ],
+    [
+      "Transportation",
+      329
+    ],
+    [
+      "Science",
+      324
+    ],
+    [
+      "Character Customization",
+      315
+    ],
+    [
+      "Open World",
+      302
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.374712+00:00"
+}

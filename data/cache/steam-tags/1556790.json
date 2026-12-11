@@ -1,0 +1,86 @@
+{
+  "appid": "1556790",
+  "pairs": [
+    [
+      "Atmospheric",
+      646
+    ],
+    [
+      "Simulation",
+      623
+    ],
+    [
+      "Team-Based",
+      621
+    ],
+    [
+      "Indie",
+      619
+    ],
+    [
+      "PvP",
+      618
+    ],
+    [
+      "Realistic",
+      615
+    ],
+    [
+      "Wargame",
+      601
+    ],
+    [
+      "Military",
+      594
+    ],
+    [
+      "Class-Based",
+      591
+    ],
+    [
+      "Massively Multiplayer",
+      540
+    ],
+    [
+      "War",
+      427
+    ],
+    [
+      "World War I",
+      425
+    ],
+    [
+      "FPS",
+      400
+    ],
+    [
+      "Historical",
+      391
+    ],
+    [
+      "First-Person",
+      391
+    ],
+    [
+      "Singleplayer",
+      386
+    ],
+    [
+      "Multiplayer",
+      382
+    ],
+    [
+      "Shooter",
+      380
+    ],
+    [
+      "Action",
+      372
+    ],
+    [
+      "Tactical",
+      367
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.720582+00:00"
+}

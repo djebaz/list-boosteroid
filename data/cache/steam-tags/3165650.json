@@ -1,0 +1,86 @@
+{
+  "appid": "3165650",
+  "pairs": [
+    [
+      "Strategy",
+      610
+    ],
+    [
+      "Simulation",
+      573
+    ],
+    [
+      "God Game",
+      561
+    ],
+    [
+      "City Builder",
+      543
+    ],
+    [
+      "Management",
+      524
+    ],
+    [
+      "Base Building",
+      514
+    ],
+    [
+      "Combat",
+      509
+    ],
+    [
+      "Magic",
+      506
+    ],
+    [
+      "Survival",
+      501
+    ],
+    [
+      "PvE",
+      497
+    ],
+    [
+      "Narrative",
+      496
+    ],
+    [
+      "Third Person",
+      492
+    ],
+    [
+      "Historical",
+      484
+    ],
+    [
+      "Singleplayer",
+      484
+    ],
+    [
+      "Early Access",
+      479
+    ],
+    [
+      "Exploration",
+      477
+    ],
+    [
+      "Crafting",
+      475
+    ],
+    [
+      "Resource Management",
+      462
+    ],
+    [
+      "Building",
+      450
+    ],
+    [
+      "Story Rich",
+      352
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.776838+00:00"
+}

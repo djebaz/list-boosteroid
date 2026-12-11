@@ -1,0 +1,86 @@
+{
+  "appid": "867210",
+  "pairs": [
+    [
+      "Local Multiplayer",
+      611
+    ],
+    [
+      "Turn-Based Tactics",
+      595
+    ],
+    [
+      "Tactical",
+      550
+    ],
+    [
+      "4X",
+      547
+    ],
+    [
+      "Turn-Based Strategy",
+      544
+    ],
+    [
+      "Turn-Based Combat",
+      534
+    ],
+    [
+      "Fantasy",
+      525
+    ],
+    [
+      "Strategy RPG",
+      519
+    ],
+    [
+      "Pixel Graphics",
+      517
+    ],
+    [
+      "Strategy",
+      515
+    ],
+    [
+      "Magic",
+      503
+    ],
+    [
+      "Atmospheric",
+      496
+    ],
+    [
+      "Lore-Rich",
+      493
+    ],
+    [
+      "Retro",
+      493
+    ],
+    [
+      "Story Rich",
+      453
+    ],
+    [
+      "Tactical RPG",
+      438
+    ],
+    [
+      "2.5D",
+      427
+    ],
+    [
+      "Old School",
+      424
+    ],
+    [
+      "Co-op",
+      404
+    ],
+    [
+      "Controller",
+      402
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.482605+00:00"
+}

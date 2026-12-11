@@ -1,0 +1,86 @@
+{
+  "appid": "3150480",
+  "pairs": [
+    [
+      "Detective",
+      642
+    ],
+    [
+      "Investigation",
+      623
+    ],
+    [
+      "Exploration",
+      610
+    ],
+    [
+      "Hidden Object",
+      604
+    ],
+    [
+      "Puzzle",
+      585
+    ],
+    [
+      "Visual Novel",
+      566
+    ],
+    [
+      "Point & Click",
+      556
+    ],
+    [
+      "Arcade",
+      547
+    ],
+    [
+      "Third Person",
+      534
+    ],
+    [
+      "Text-Based",
+      512
+    ],
+    [
+      "Funny",
+      493
+    ],
+    [
+      "Story Rich",
+      484
+    ],
+    [
+      "Based On A Novel",
+      474
+    ],
+    [
+      "Action",
+      461
+    ],
+    [
+      "Simulation",
+      442
+    ],
+    [
+      "Realistic",
+      414
+    ],
+    [
+      "Stylized",
+      389
+    ],
+    [
+      "Colorful",
+      376
+    ],
+    [
+      "Thriller",
+      357
+    ],
+    [
+      "Logic",
+      322
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.478758+00:00"
+}

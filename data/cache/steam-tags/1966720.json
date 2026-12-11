@@ -1,0 +1,86 @@
+{
+  "appid": "1966720",
+  "pairs": [
+    [
+      "Online Co-Op",
+      1068
+    ],
+    [
+      "Horror",
+      982
+    ],
+    [
+      "First-Person",
+      699
+    ],
+    [
+      "Co-op",
+      695
+    ],
+    [
+      "Survival Horror",
+      654
+    ],
+    [
+      "Funny",
+      599
+    ],
+    [
+      "Exploration",
+      586
+    ],
+    [
+      "Psychological Horror",
+      556
+    ],
+    [
+      "Sci-fi",
+      440
+    ],
+    [
+      "PvE",
+      425
+    ],
+    [
+      "Atmospheric",
+      421
+    ],
+    [
+      "Procedural Generation",
+      396
+    ],
+    [
+      "Aliens",
+      383
+    ],
+    [
+      "Time Management",
+      361
+    ],
+    [
+      "Adventure",
+      327
+    ],
+    [
+      "Dungeon Crawler",
+      316
+    ],
+    [
+      "Action",
+      295
+    ],
+    [
+      "Early Access",
+      278
+    ],
+    [
+      "Action-Adventure",
+      259
+    ],
+    [
+      "Perma Death",
+      250
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.452882+00:00"
+}

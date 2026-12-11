@@ -1,0 +1,86 @@
+{
+  "appid": "1733690",
+  "pairs": [
+    [
+      "Strategy",
+      746
+    ],
+    [
+      "City Builder",
+      715
+    ],
+    [
+      "Simulation",
+      676
+    ],
+    [
+      "Building",
+      621
+    ],
+    [
+      "Indie",
+      617
+    ],
+    [
+      "Historical",
+      586
+    ],
+    [
+      "Wargame",
+      586
+    ],
+    [
+      "Base Building",
+      570
+    ],
+    [
+      "Military",
+      570
+    ],
+    [
+      "Resource Management",
+      562
+    ],
+    [
+      "RTS",
+      551
+    ],
+    [
+      "Singleplayer",
+      547
+    ],
+    [
+      "Management",
+      531
+    ],
+    [
+      "Medieval",
+      496
+    ],
+    [
+      "Sandbox",
+      422
+    ],
+    [
+      "War",
+      383
+    ],
+    [
+      "Grand Strategy",
+      367
+    ],
+    [
+      "4X",
+      203
+    ],
+    [
+      "Strategy RPG",
+      125
+    ],
+    [
+      "Political Sim",
+      117
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.905882+00:00"
+}

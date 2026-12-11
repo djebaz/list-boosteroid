@@ -1,0 +1,86 @@
+{
+  "appid": "892860",
+  "pairs": [
+    [
+      "Real Time Tactics",
+      1494
+    ],
+    [
+      "Stealth",
+      560
+    ],
+    [
+      "Crime",
+      557
+    ],
+    [
+      "Shooter",
+      537
+    ],
+    [
+      "Difficult",
+      526
+    ],
+    [
+      "Top-Down",
+      526
+    ],
+    [
+      "Strategy",
+      517
+    ],
+    [
+      "2D",
+      503
+    ],
+    [
+      "Team-Based",
+      474
+    ],
+    [
+      "Action",
+      471
+    ],
+    [
+      "Simulation",
+      454
+    ],
+    [
+      "Realistic",
+      442
+    ],
+    [
+      "Stylized",
+      411
+    ],
+    [
+      "Tactical",
+      379
+    ],
+    [
+      "Co-op",
+      376
+    ],
+    [
+      "Abstract",
+      376
+    ],
+    [
+      "Atmospheric",
+      353
+    ],
+    [
+      "Combat",
+      347
+    ],
+    [
+      "Local Co-Op",
+      347
+    ],
+    [
+      "Online Co-Op",
+      342
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.202950+00:00"
+}

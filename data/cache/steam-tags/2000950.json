@@ -1,0 +1,86 @@
+{
+  "appid": "2000950",
+  "pairs": [
+    [
+      "Singleplayer",
+      1001
+    ],
+    [
+      "FPS",
+      861
+    ],
+    [
+      "Action",
+      857
+    ],
+    [
+      "Multiplayer",
+      799
+    ],
+    [
+      "Shooter",
+      755
+    ],
+    [
+      "Military",
+      748
+    ],
+    [
+      "First-Person",
+      560
+    ],
+    [
+      "Tactical",
+      529
+    ],
+    [
+      "Story Rich",
+      519
+    ],
+    [
+      "Modern",
+      437
+    ],
+    [
+      "Co-op",
+      386
+    ],
+    [
+      "Gun Customization",
+      358
+    ],
+    [
+      "PvP",
+      334
+    ],
+    [
+      "Violent",
+      314
+    ],
+    [
+      "Gore",
+      311
+    ],
+    [
+      "Online Co-Op",
+      304
+    ],
+    [
+      "Realistic",
+      297
+    ],
+    [
+      "War",
+      266
+    ],
+    [
+      "Battle Royale",
+      218
+    ],
+    [
+      "Zombies",
+      136
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.280961+00:00"
+}

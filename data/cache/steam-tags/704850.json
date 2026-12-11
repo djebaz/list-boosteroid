@@ -1,0 +1,86 @@
+{
+  "appid": "704850",
+  "pairs": [
+    [
+      "Simulation",
+      1055
+    ],
+    [
+      "Singleplayer",
+      797
+    ],
+    [
+      "Stealth",
+      789
+    ],
+    [
+      "Crime",
+      724
+    ],
+    [
+      "First-Person",
+      585
+    ],
+    [
+      "Co-op",
+      568
+    ],
+    [
+      "Open World",
+      562
+    ],
+    [
+      "Adventure",
+      545
+    ],
+    [
+      "Heist",
+      527
+    ],
+    [
+      "Action",
+      506
+    ],
+    [
+      "Indie",
+      397
+    ],
+    [
+      "Sandbox",
+      353
+    ],
+    [
+      "Funny",
+      346
+    ],
+    [
+      "FPS",
+      327
+    ],
+    [
+      "Exploration",
+      325
+    ],
+    [
+      "Silent Protagonist",
+      325
+    ],
+    [
+      "Realistic",
+      321
+    ],
+    [
+      "RPG",
+      319
+    ],
+    [
+      "Atmospheric",
+      313
+    ],
+    [
+      "Immersive Sim",
+      306
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.811330+00:00"
+}

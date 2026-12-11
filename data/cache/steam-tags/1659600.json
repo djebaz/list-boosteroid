@@ -1,0 +1,86 @@
+{
+  "appid": "1659600",
+  "pairs": [
+    [
+      "Action",
+      1116
+    ],
+    [
+      "Retro",
+      883
+    ],
+    [
+      "Arcade",
+      870
+    ],
+    [
+      "2D Fighter",
+      766
+    ],
+    [
+      "Platformer",
+      701
+    ],
+    [
+      "Beat 'em up",
+      636
+    ],
+    [
+      "Local Co-Op",
+      610
+    ],
+    [
+      "Co-op",
+      571
+    ],
+    [
+      "Online Co-Op",
+      480
+    ],
+    [
+      "PvP",
+      454
+    ],
+    [
+      "Singleplayer",
+      428
+    ],
+    [
+      "Multiplayer",
+      415
+    ],
+    [
+      "Local Multiplayer",
+      402
+    ],
+    [
+      "Pixel Graphics",
+      363
+    ],
+    [
+      "Classic",
+      324
+    ],
+    [
+      "1990's",
+      272
+    ],
+    [
+      "1980s",
+      259
+    ],
+    [
+      "2D",
+      233
+    ],
+    [
+      "Fighting",
+      142
+    ],
+    [
+      "Cartoony",
+      64
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.704958+00:00"
+}

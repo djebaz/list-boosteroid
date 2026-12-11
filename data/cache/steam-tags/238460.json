@@ -1,0 +1,86 @@
+{
+  "appid": "238460",
+  "pairs": [
+    [
+      "Co-op",
+      759
+    ],
+    [
+      "Platformer",
+      741
+    ],
+    [
+      "Funny",
+      736
+    ],
+    [
+      "Comedy",
+      721
+    ],
+    [
+      "Level Editor",
+      720
+    ],
+    [
+      "Multiplayer",
+      585
+    ],
+    [
+      "Local Co-Op",
+      448
+    ],
+    [
+      "2D",
+      423
+    ],
+    [
+      "Online Co-Op",
+      421
+    ],
+    [
+      "Cats",
+      420
+    ],
+    [
+      "Local Multiplayer",
+      412
+    ],
+    [
+      "2D Platformer",
+      410
+    ],
+    [
+      "Action",
+      408
+    ],
+    [
+      "Side Scroller",
+      407
+    ],
+    [
+      "Singleplayer",
+      403
+    ],
+    [
+      "Casual",
+      403
+    ],
+    [
+      "Indie",
+      401
+    ],
+    [
+      "Puzzle Platformer",
+      399
+    ],
+    [
+      "Puzzle",
+      396
+    ],
+    [
+      "Adventure",
+      378
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.783083+00:00"
+}

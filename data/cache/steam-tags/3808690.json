@@ -1,0 +1,86 @@
+{
+  "appid": "3808690",
+  "pairs": [
+    [
+      "Roguelike",
+      581
+    ],
+    [
+      "Bullet Hell",
+      573
+    ],
+    [
+      "Top-Down Shooter",
+      567
+    ],
+    [
+      "Local Co-Op",
+      548
+    ],
+    [
+      "Bullet Heaven",
+      547
+    ],
+    [
+      "Action Roguelike",
+      540
+    ],
+    [
+      "Difficult",
+      534
+    ],
+    [
+      "Dungeon Crawler",
+      522
+    ],
+    [
+      "Shooter",
+      514
+    ],
+    [
+      "Character Customization",
+      504
+    ],
+    [
+      "2D",
+      493
+    ],
+    [
+      "Co-op",
+      488
+    ],
+    [
+      "Controller",
+      474
+    ],
+    [
+      "Roguelite",
+      466
+    ],
+    [
+      "Perma Death",
+      458
+    ],
+    [
+      "Procedural Generation",
+      457
+    ],
+    [
+      "Action",
+      440
+    ],
+    [
+      "Survival",
+      433
+    ],
+    [
+      "Replay Value",
+      432
+    ],
+    [
+      "Casual",
+      420
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.968382+00:00"
+}

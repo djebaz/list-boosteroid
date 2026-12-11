@@ -1,0 +1,86 @@
+{
+  "appid": "1310410",
+  "pairs": [
+    [
+      "Psychological Horror",
+      718
+    ],
+    [
+      "Horror",
+      704
+    ],
+    [
+      "Lovecraftian",
+      704
+    ],
+    [
+      "Action",
+      660
+    ],
+    [
+      "Adventure",
+      651
+    ],
+    [
+      "Noir",
+      637
+    ],
+    [
+      "Dark",
+      580
+    ],
+    [
+      "Cinematic",
+      575
+    ],
+    [
+      "Third Person",
+      540
+    ],
+    [
+      "Realistic",
+      524
+    ],
+    [
+      "Detective",
+      510
+    ],
+    [
+      "Female Protagonist",
+      501
+    ],
+    [
+      "Mystery",
+      462
+    ],
+    [
+      "Psychological",
+      450
+    ],
+    [
+      "Supernatural",
+      406
+    ],
+    [
+      "Survival Horror",
+      376
+    ],
+    [
+      "Surreal",
+      348
+    ],
+    [
+      "Thriller",
+      279
+    ],
+    [
+      "Combat",
+      219
+    ],
+    [
+      "Story Rich",
+      143
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.015255+00:00"
+}

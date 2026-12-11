@@ -1,0 +1,86 @@
+{
+  "appid": "1142710",
+  "pairs": [
+    [
+      "Strategy",
+      997
+    ],
+    [
+      "Turn-Based Strategy",
+      833
+    ],
+    [
+      "Grand Strategy",
+      793
+    ],
+    [
+      "RTS",
+      779
+    ],
+    [
+      "Fantasy",
+      684
+    ],
+    [
+      "Real Time Tactics",
+      605
+    ],
+    [
+      "War",
+      597
+    ],
+    [
+      "Dark Fantasy",
+      591
+    ],
+    [
+      "Dwarves",
+      470
+    ],
+    [
+      "Action",
+      453
+    ],
+    [
+      "Tactical",
+      437
+    ],
+    [
+      "Multiplayer",
+      409
+    ],
+    [
+      "Atmospheric",
+      388
+    ],
+    [
+      "Co-op",
+      348
+    ],
+    [
+      "Colorful",
+      326
+    ],
+    [
+      "PvP",
+      317
+    ],
+    [
+      "Singleplayer",
+      312
+    ],
+    [
+      "Online Co-Op",
+      273
+    ],
+    [
+      "Story Rich",
+      250
+    ],
+    [
+      "Tower Defense",
+      129
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.640316+00:00"
+}

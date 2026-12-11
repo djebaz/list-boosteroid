@@ -1,0 +1,86 @@
+{
+  "appid": "35140",
+  "pairs": [
+    [
+      "Action",
+      1429
+    ],
+    [
+      "Stealth",
+      1025
+    ],
+    [
+      "Superhero",
+      922
+    ],
+    [
+      "Third Person",
+      921
+    ],
+    [
+      "Adventure",
+      839
+    ],
+    [
+      "Singleplayer",
+      743
+    ],
+    [
+      "Open World",
+      599
+    ],
+    [
+      "Beat 'em up",
+      567
+    ],
+    [
+      "Detective",
+      396
+    ],
+    [
+      "Comic Book",
+      393
+    ],
+    [
+      "Atmospheric",
+      376
+    ],
+    [
+      "Story Rich",
+      343
+    ],
+    [
+      "Action-Adventure",
+      300
+    ],
+    [
+      "Fighting",
+      244
+    ],
+    [
+      "Controller",
+      214
+    ],
+    [
+      "Metroidvania",
+      192
+    ],
+    [
+      "Puzzle",
+      174
+    ],
+    [
+      "Horror",
+      141
+    ],
+    [
+      "Dark",
+      128
+    ],
+    [
+      "Classic",
+      44
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:40.046362+00:00"
+}

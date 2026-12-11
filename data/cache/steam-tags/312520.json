@@ -1,0 +1,86 @@
+{
+  "appid": "312520",
+  "pairs": [
+    [
+      "Difficult",
+      829
+    ],
+    [
+      "Atmospheric",
+      743
+    ],
+    [
+      "Survival",
+      734
+    ],
+    [
+      "Exploration",
+      658
+    ],
+    [
+      "Indie",
+      640
+    ],
+    [
+      "Pixel Graphics",
+      612
+    ],
+    [
+      "Platformer",
+      579
+    ],
+    [
+      "2D",
+      547
+    ],
+    [
+      "Open World",
+      478
+    ],
+    [
+      "Post-apocalyptic",
+      467
+    ],
+    [
+      "Adventure",
+      447
+    ],
+    [
+      "2D Platformer",
+      440
+    ],
+    [
+      "Metroidvania",
+      421
+    ],
+    [
+      "Cute",
+      409
+    ],
+    [
+      "Survival Horror",
+      389
+    ],
+    [
+      "Singleplayer",
+      352
+    ],
+    [
+      "Physics",
+      348
+    ],
+    [
+      "Simulation",
+      332
+    ],
+    [
+      "Action",
+      286
+    ],
+    [
+      "Souls-like",
+      280
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.065298+00:00"
+}

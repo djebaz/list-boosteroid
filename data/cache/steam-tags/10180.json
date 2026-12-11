@@ -1,0 +1,86 @@
+{
+  "appid": "10180",
+  "pairs": [
+    [
+      "Action",
+      1468
+    ],
+    [
+      "FPS",
+      1223
+    ],
+    [
+      "Multiplayer",
+      1047
+    ],
+    [
+      "Shooter",
+      827
+    ],
+    [
+      "First-Person",
+      683
+    ],
+    [
+      "Singleplayer",
+      650
+    ],
+    [
+      "War",
+      572
+    ],
+    [
+      "Military",
+      530
+    ],
+    [
+      "Co-op",
+      449
+    ],
+    [
+      "Online Co-Op",
+      415
+    ],
+    [
+      "PvP",
+      360
+    ],
+    [
+      "Great Soundtrack",
+      282
+    ],
+    [
+      "Story Rich",
+      268
+    ],
+    [
+      "Controller",
+      213
+    ],
+    [
+      "Atmospheric",
+      205
+    ],
+    [
+      "Adventure",
+      190
+    ],
+    [
+      "Tactical",
+      190
+    ],
+    [
+      "Linear",
+      156
+    ],
+    [
+      "Strategy",
+      132
+    ],
+    [
+      "Moddable",
+      129
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.327835+00:00"
+}

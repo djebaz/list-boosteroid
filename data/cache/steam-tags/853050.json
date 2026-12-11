@@ -1,0 +1,86 @@
+{
+  "appid": "853050",
+  "pairs": [
+    [
+      "Casual",
+      633
+    ],
+    [
+      "Exploration",
+      614
+    ],
+    [
+      "Stealth",
+      611
+    ],
+    [
+      "Strategy",
+      594
+    ],
+    [
+      "Tutorial",
+      594
+    ],
+    [
+      "3D",
+      561
+    ],
+    [
+      "Cute",
+      556
+    ],
+    [
+      "Third Person",
+      544
+    ],
+    [
+      "Puzzle",
+      536
+    ],
+    [
+      "Western",
+      517
+    ],
+    [
+      "Cartoony",
+      517
+    ],
+    [
+      "Family Friendly",
+      497
+    ],
+    [
+      "Colorful",
+      497
+    ],
+    [
+      "Atmospheric",
+      478
+    ],
+    [
+      "Comedy",
+      464
+    ],
+    [
+      "Emotional",
+      448
+    ],
+    [
+      "Adventure",
+      431
+    ],
+    [
+      "Singleplayer",
+      403
+    ],
+    [
+      "Indie",
+      376
+    ],
+    [
+      "Soundtrack",
+      118
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.686329+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "779340",
+  "pairs": [
+    [
+      "Strategy",
+      1709
+    ],
+    [
+      "Historical",
+      1311
+    ],
+    [
+      "War",
+      1029
+    ],
+    [
+      "Turn-Based Strategy",
+      831
+    ],
+    [
+      "Grand Strategy",
+      732
+    ],
+    [
+      "RTS",
+      688
+    ],
+    [
+      "Military",
+      535
+    ],
+    [
+      "Multiplayer",
+      485
+    ],
+    [
+      "Tactical",
+      466
+    ],
+    [
+      "Singleplayer",
+      368
+    ],
+    [
+      "Real Time Tactics",
+      295
+    ],
+    [
+      "Action",
+      239
+    ],
+    [
+      "Turn-Based",
+      226
+    ],
+    [
+      "Great Soundtrack",
+      219
+    ],
+    [
+      "Co-op",
+      211
+    ],
+    [
+      "Simulation",
+      198
+    ],
+    [
+      "Sandbox",
+      138
+    ],
+    [
+      "Violent",
+      124
+    ],
+    [
+      "Fantasy",
+      105
+    ],
+    [
+      "Destruction",
+      81
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.060396+00:00"
+}

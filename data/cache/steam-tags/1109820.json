@@ -1,0 +1,86 @@
+{
+  "appid": "1109820",
+  "pairs": [
+    [
+      "Co-op",
+      720
+    ],
+    [
+      "Local Co-Op",
+      712
+    ],
+    [
+      "Local Multiplayer",
+      705
+    ],
+    [
+      "Multiplayer",
+      689
+    ],
+    [
+      "Singleplayer",
+      662
+    ],
+    [
+      "3D",
+      461
+    ],
+    [
+      "Simulation",
+      456
+    ],
+    [
+      "Puzzle",
+      453
+    ],
+    [
+      "Physics",
+      449
+    ],
+    [
+      "PvP",
+      446
+    ],
+    [
+      "Basketball",
+      444
+    ],
+    [
+      "Platformer",
+      442
+    ],
+    [
+      "Cute",
+      438
+    ],
+    [
+      "Funny",
+      429
+    ],
+    [
+      "Controller",
+      424
+    ],
+    [
+      "Atmospheric",
+      419
+    ],
+    [
+      "Casual",
+      417
+    ],
+    [
+      "Colorful",
+      412
+    ],
+    [
+      "Adventure",
+      407
+    ],
+    [
+      "Cartoony",
+      404
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.655079+00:00"
+}

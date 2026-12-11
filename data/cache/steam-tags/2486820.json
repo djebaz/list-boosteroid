@@ -1,0 +1,86 @@
+{
+  "appid": "2486820",
+  "pairs": [
+    [
+      "Racing",
+      815
+    ],
+    [
+      "Multiplayer",
+      675
+    ],
+    [
+      "Family Friendly",
+      648
+    ],
+    [
+      "Combat Racing",
+      636
+    ],
+    [
+      "Singleplayer",
+      610
+    ],
+    [
+      "Local Multiplayer",
+      583
+    ],
+    [
+      "Action-Adventure",
+      555
+    ],
+    [
+      "Co-op",
+      548
+    ],
+    [
+      "PvP",
+      539
+    ],
+    [
+      "Local Co-Op",
+      539
+    ],
+    [
+      "Online Co-Op",
+      485
+    ],
+    [
+      "4 Player Local",
+      485
+    ],
+    [
+      "Split Screen",
+      456
+    ],
+    [
+      "3D",
+      421
+    ],
+    [
+      "Co-op Campaign",
+      406
+    ],
+    [
+      "Cartoon",
+      362
+    ],
+    [
+      "Arcade",
+      357
+    ],
+    [
+      "1990's",
+      308
+    ],
+    [
+      "Character Customization",
+      299
+    ],
+    [
+      "Vehicular Combat",
+      264
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.055568+00:00"
+}

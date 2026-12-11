@@ -1,0 +1,86 @@
+{
+  "appid": "360430",
+  "pairs": [
+    [
+      "Crime",
+      1141
+    ],
+    [
+      "Open World",
+      1066
+    ],
+    [
+      "Action",
+      904
+    ],
+    [
+      "Story Rich",
+      748
+    ],
+    [
+      "Singleplayer",
+      663
+    ],
+    [
+      "Third Person",
+      631
+    ],
+    [
+      "Violent",
+      600
+    ],
+    [
+      "Shooter",
+      546
+    ],
+    [
+      "Atmospheric",
+      518
+    ],
+    [
+      "Great Soundtrack",
+      514
+    ],
+    [
+      "Third-Person Shooter",
+      444
+    ],
+    [
+      "Adventure",
+      420
+    ],
+    [
+      "Nudity",
+      356
+    ],
+    [
+      "Stealth",
+      347
+    ],
+    [
+      "Multiplayer",
+      315
+    ],
+    [
+      "Classic",
+      270
+    ],
+    [
+      "Sandbox",
+      205
+    ],
+    [
+      "Gore",
+      172
+    ],
+    [
+      "FPS",
+      72
+    ],
+    [
+      "Co-op",
+      57
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.951023+00:00"
+}

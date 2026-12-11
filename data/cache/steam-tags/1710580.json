@@ -1,0 +1,58 @@
+{
+  "appid": "1710580",
+  "pairs": [
+    [
+      "Racing",
+      1490
+    ],
+    [
+      "Simulation",
+      1351
+    ],
+    [
+      "Sports",
+      1161
+    ],
+    [
+      "Split Screen",
+      797
+    ],
+    [
+      "First-Person",
+      762
+    ],
+    [
+      "Multiplayer",
+      745
+    ],
+    [
+      "Controller",
+      658
+    ],
+    [
+      "Bikes",
+      641
+    ],
+    [
+      "Third Person",
+      571
+    ],
+    [
+      "PvP",
+      519
+    ],
+    [
+      "Local Multiplayer",
+      485
+    ],
+    [
+      "Singleplayer",
+      415
+    ],
+    [
+      "Motorbike",
+      398
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.312210+00:00"
+}

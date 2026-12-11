@@ -1,0 +1,86 @@
+{
+  "appid": "3407390",
+  "pairs": [
+    [
+      "Strategy",
+      552
+    ],
+    [
+      "Simulation",
+      544
+    ],
+    [
+      "Grand Strategy",
+      543
+    ],
+    [
+      "4X",
+      538
+    ],
+    [
+      "Turn-Based Strategy",
+      535
+    ],
+    [
+      "Multiplayer",
+      529
+    ],
+    [
+      "Historical",
+      523
+    ],
+    [
+      "War",
+      519
+    ],
+    [
+      "Tactical",
+      511
+    ],
+    [
+      "Management",
+      505
+    ],
+    [
+      "Turn-Based",
+      505
+    ],
+    [
+      "Economy",
+      495
+    ],
+    [
+      "Diplomacy",
+      489
+    ],
+    [
+      "Co-op",
+      484
+    ],
+    [
+      "Singleplayer",
+      481
+    ],
+    [
+      "Moddable",
+      466
+    ],
+    [
+      "Sandbox",
+      457
+    ],
+    [
+      "Military",
+      451
+    ],
+    [
+      "Alternate History",
+      438
+    ],
+    [
+      "Replay Value",
+      425
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.279479+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2993780",
+  "pairs": [
+    [
+      "RPG",
+      874
+    ],
+    [
+      "Casual",
+      689
+    ],
+    [
+      "JRPG",
+      668
+    ],
+    [
+      "City Builder",
+      652
+    ],
+    [
+      "Action",
+      644
+    ],
+    [
+      "Action-Adventure",
+      636
+    ],
+    [
+      "Exploration",
+      609
+    ],
+    [
+      "Cute",
+      550
+    ],
+    [
+      "Party-Based RPG",
+      518
+    ],
+    [
+      "3D",
+      513
+    ],
+    [
+      "Character Customization",
+      473
+    ],
+    [
+      "Fantasy",
+      470
+    ],
+    [
+      "Open World",
+      459
+    ],
+    [
+      "Third Person",
+      449
+    ],
+    [
+      "PvE",
+      408
+    ],
+    [
+      "Online Co-Op",
+      347
+    ],
+    [
+      "Multiplayer",
+      299
+    ],
+    [
+      "Singleplayer",
+      278
+    ],
+    [
+      "Crafting",
+      259
+    ],
+    [
+      "Co-op",
+      197
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.112178+00:00"
+}

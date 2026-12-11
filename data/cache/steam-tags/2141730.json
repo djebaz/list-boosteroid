@@ -1,0 +1,86 @@
+{
+  "appid": "2141730",
+  "pairs": [
+    [
+      "Multiplayer",
+      942
+    ],
+    [
+      "Horror",
+      889
+    ],
+    [
+      "Online Co-Op",
+      774
+    ],
+    [
+      "Psychological Horror",
+      681
+    ],
+    [
+      "Survival Horror",
+      656
+    ],
+    [
+      "Co-op",
+      609
+    ],
+    [
+      "Atmospheric",
+      454
+    ],
+    [
+      "First-Person",
+      439
+    ],
+    [
+      "Realistic",
+      435
+    ],
+    [
+      "Early Access",
+      417
+    ],
+    [
+      "Exploration",
+      400
+    ],
+    [
+      "Procedural Generation",
+      387
+    ],
+    [
+      "Adventure",
+      386
+    ],
+    [
+      "Puzzle",
+      383
+    ],
+    [
+      "Casual",
+      369
+    ],
+    [
+      "Action",
+      367
+    ],
+    [
+      "3D",
+      364
+    ],
+    [
+      "Singleplayer",
+      358
+    ],
+    [
+      "Action-Adventure",
+      342
+    ],
+    [
+      "Sci-fi",
+      341
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.404480+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2975950",
+  "pairs": [
+    [
+      "CRPG",
+      550
+    ],
+    [
+      "Singleplayer",
+      543
+    ],
+    [
+      "Multiplayer",
+      540
+    ],
+    [
+      "Online Co-Op",
+      537
+    ],
+    [
+      "Party-Based RPG",
+      528
+    ],
+    [
+      "Co-op Campaign",
+      521
+    ],
+    [
+      "Choices Matter",
+      514
+    ],
+    [
+      "Class-Based",
+      506
+    ],
+    [
+      "Fantasy",
+      504
+    ],
+    [
+      "RPG",
+      499
+    ],
+    [
+      "Turn-Based Strategy",
+      494
+    ],
+    [
+      "Character Customization",
+      486
+    ],
+    [
+      "Adventure",
+      482
+    ],
+    [
+      "Story Rich",
+      479
+    ],
+    [
+      "Strategy RPG",
+      477
+    ],
+    [
+      "Controller",
+      472
+    ],
+    [
+      "Tactical RPG",
+      470
+    ],
+    [
+      "Team-Based",
+      467
+    ],
+    [
+      "Hex Grid",
+      462
+    ],
+    [
+      "Lore-Rich",
+      459
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.854963+00:00"
+}

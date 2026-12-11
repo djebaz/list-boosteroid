@@ -1,0 +1,86 @@
+{
+  "appid": "986130",
+  "pairs": [
+    [
+      "Detective",
+      824
+    ],
+    [
+      "Immersive Sim",
+      776
+    ],
+    [
+      "Sandbox",
+      672
+    ],
+    [
+      "Noir",
+      652
+    ],
+    [
+      "Voxel",
+      649
+    ],
+    [
+      "Procedural Generation",
+      606
+    ],
+    [
+      "Stealth",
+      577
+    ],
+    [
+      "Open World",
+      536
+    ],
+    [
+      "First-Person",
+      495
+    ],
+    [
+      "Singleplayer",
+      482
+    ],
+    [
+      "Puzzle",
+      470
+    ],
+    [
+      "Cyberpunk",
+      459
+    ],
+    [
+      "Adventure",
+      422
+    ],
+    [
+      "RPG",
+      406
+    ],
+    [
+      "Indie",
+      398
+    ],
+    [
+      "Action",
+      393
+    ],
+    [
+      "Pixel Graphics",
+      348
+    ],
+    [
+      "Action RPG",
+      339
+    ],
+    [
+      "Atmospheric",
+      305
+    ],
+    [
+      "Hacking",
+      180
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.041404+00:00"
+}

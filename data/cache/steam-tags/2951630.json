@@ -1,0 +1,66 @@
+{
+  "appid": "2951630",
+  "pairs": [
+    [
+      "Action",
+      1465
+    ],
+    [
+      "Strategy",
+      1405
+    ],
+    [
+      "4X",
+      883
+    ],
+    [
+      "Grand Strategy",
+      863
+    ],
+    [
+      "RTS",
+      763
+    ],
+    [
+      "Turn-Based Strategy",
+      662
+    ],
+    [
+      "Historical",
+      662
+    ],
+    [
+      "Atmospheric",
+      602
+    ],
+    [
+      "Capitalism",
+      562
+    ],
+    [
+      "War",
+      421
+    ],
+    [
+      "Tactical",
+      421
+    ],
+    [
+      "Rome",
+      361
+    ],
+    [
+      "PvP",
+      341
+    ],
+    [
+      "Multiplayer",
+      321
+    ],
+    [
+      "Singleplayer",
+      261
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.997896+00:00"
+}

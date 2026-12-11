@@ -1,0 +1,86 @@
+{
+  "appid": "1332010",
+  "pairs": [
+    [
+      "Cats",
+      1010
+    ],
+    [
+      "Adventure",
+      777
+    ],
+    [
+      "Atmospheric",
+      679
+    ],
+    [
+      "Singleplayer",
+      662
+    ],
+    [
+      "Cyberpunk",
+      660
+    ],
+    [
+      "Cute",
+      601
+    ],
+    [
+      "Exploration",
+      600
+    ],
+    [
+      "Robots",
+      518
+    ],
+    [
+      "Puzzle",
+      509
+    ],
+    [
+      "Beautiful",
+      496
+    ],
+    [
+      "Third Person",
+      468
+    ],
+    [
+      "Horror",
+      423
+    ],
+    [
+      "Indie",
+      404
+    ],
+    [
+      "Sci-fi",
+      404
+    ],
+    [
+      "Dystopian",
+      370
+    ],
+    [
+      "Open World",
+      342
+    ],
+    [
+      "Mystery",
+      316
+    ],
+    [
+      "Action",
+      255
+    ],
+    [
+      "Colorful",
+      253
+    ],
+    [
+      "Stealth",
+      243
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.798708+00:00"
+}

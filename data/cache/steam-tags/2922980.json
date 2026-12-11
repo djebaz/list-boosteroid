@@ -1,0 +1,70 @@
+{
+  "appid": "2922980",
+  "pairs": [
+    [
+      "Adventure",
+      1066
+    ],
+    [
+      "Point & Click",
+      919
+    ],
+    [
+      "Visual Novel",
+      890
+    ],
+    [
+      "Exploration",
+      861
+    ],
+    [
+      "Text-Based",
+      820
+    ],
+    [
+      "Colorful",
+      755
+    ],
+    [
+      "Atmospheric",
+      720
+    ],
+    [
+      "Crime",
+      679
+    ],
+    [
+      "Detective",
+      656
+    ],
+    [
+      "Investigation",
+      579
+    ],
+    [
+      "Historical",
+      568
+    ],
+    [
+      "Stealth",
+      492
+    ],
+    [
+      "Mystery",
+      415
+    ],
+    [
+      "Story Rich",
+      246
+    ],
+    [
+      "Singleplayer",
+      175
+    ],
+    [
+      "Heist",
+      152
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.478758+00:00"
+}

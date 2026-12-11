@@ -1,0 +1,86 @@
+{
+  "appid": "418530",
+  "pairs": [
+    [
+      "Platformer",
+      711
+    ],
+    [
+      "2D Platformer",
+      669
+    ],
+    [
+      "Difficult",
+      618
+    ],
+    [
+      "Online Co-Op",
+      596
+    ],
+    [
+      "Perma Death",
+      592
+    ],
+    [
+      "Co-op",
+      560
+    ],
+    [
+      "Replay Value",
+      547
+    ],
+    [
+      "Indie",
+      535
+    ],
+    [
+      "Procedural Generation",
+      515
+    ],
+    [
+      "Local Co-Op",
+      505
+    ],
+    [
+      "4 Player Local",
+      504
+    ],
+    [
+      "PvP",
+      474
+    ],
+    [
+      "Action",
+      442
+    ],
+    [
+      "2D",
+      440
+    ],
+    [
+      "Roguelike",
+      398
+    ],
+    [
+      "Side Scroller",
+      393
+    ],
+    [
+      "Cute",
+      392
+    ],
+    [
+      "Action Roguelike",
+      391
+    ],
+    [
+      "Funny",
+      367
+    ],
+    [
+      "Roguelite",
+      341
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.846692+00:00"
+}

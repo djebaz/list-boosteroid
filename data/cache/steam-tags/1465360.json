@@ -1,0 +1,86 @@
+{
+  "appid": "1465360",
+  "pairs": [
+    [
+      "Simulation",
+      765
+    ],
+    [
+      "Automobile Sim",
+      717
+    ],
+    [
+      "Multiplayer",
+      677
+    ],
+    [
+      "Driving",
+      653
+    ],
+    [
+      "Adventure",
+      639
+    ],
+    [
+      "Exploration",
+      610
+    ],
+    [
+      "Realistic",
+      574
+    ],
+    [
+      "Open World",
+      567
+    ],
+    [
+      "Sandbox",
+      538
+    ],
+    [
+      "First-Person",
+      483
+    ],
+    [
+      "Third Person",
+      451
+    ],
+    [
+      "Atmospheric",
+      427
+    ],
+    [
+      "Snow",
+      426
+    ],
+    [
+      "Physics",
+      411
+    ],
+    [
+      "Immersive Sim",
+      409
+    ],
+    [
+      "Racing",
+      405
+    ],
+    [
+      "Nature",
+      391
+    ],
+    [
+      "ATV",
+      355
+    ],
+    [
+      "Team-Based",
+      249
+    ],
+    [
+      "PvE",
+      244
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.146092+00:00"
+}

@@ -1,0 +1,74 @@
+{
+  "appid": "2058750",
+  "pairs": [
+    [
+      "Racing",
+      1031
+    ],
+    [
+      "Sports",
+      970
+    ],
+    [
+      "Simulation",
+      875
+    ],
+    [
+      "Arcade",
+      814
+    ],
+    [
+      "Bikes",
+      792
+    ],
+    [
+      "Motorbike",
+      737
+    ],
+    [
+      "Motocross",
+      698
+    ],
+    [
+      "Multiplayer",
+      692
+    ],
+    [
+      "Singleplayer",
+      598
+    ],
+    [
+      "PvP",
+      543
+    ],
+    [
+      "Local Multiplayer",
+      537
+    ],
+    [
+      "eSports",
+      454
+    ],
+    [
+      "Realistic",
+      399
+    ],
+    [
+      "Split Screen",
+      321
+    ],
+    [
+      "Character Customization",
+      238
+    ],
+    [
+      "Family Friendly",
+      149
+    ],
+    [
+      "Physics",
+      144
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.327835+00:00"
+}

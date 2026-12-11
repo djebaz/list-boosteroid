@@ -1,0 +1,86 @@
+{
+  "appid": "238320",
+  "pairs": [
+    [
+      "Horror",
+      1875
+    ],
+    [
+      "First-Person",
+      800
+    ],
+    [
+      "Survival Horror",
+      758
+    ],
+    [
+      "Atmospheric",
+      701
+    ],
+    [
+      "Psychological Horror",
+      674
+    ],
+    [
+      "Gore",
+      662
+    ],
+    [
+      "Singleplayer",
+      587
+    ],
+    [
+      "Survival",
+      552
+    ],
+    [
+      "Multiplayer",
+      484
+    ],
+    [
+      "Dark",
+      441
+    ],
+    [
+      "Adventure",
+      408
+    ],
+    [
+      "Action",
+      401
+    ],
+    [
+      "Stealth",
+      333
+    ],
+    [
+      "Indie",
+      332
+    ],
+    [
+      "Nudity",
+      284
+    ],
+    [
+      "Parkour",
+      192
+    ],
+    [
+      "Difficult",
+      186
+    ],
+    [
+      "Walking Simulator",
+      114
+    ],
+    [
+      "Co-op",
+      104
+    ],
+    [
+      "Sci-fi",
+      102
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.831067+00:00"
+}

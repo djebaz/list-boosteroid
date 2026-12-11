@@ -1,0 +1,86 @@
+{
+  "appid": "2138710",
+  "pairs": [
+    [
+      "Action",
+      1048
+    ],
+    [
+      "Martial Arts",
+      1045
+    ],
+    [
+      "Beat 'em up",
+      950
+    ],
+    [
+      "Difficult",
+      927
+    ],
+    [
+      "Third Person",
+      787
+    ],
+    [
+      "Singleplayer",
+      718
+    ],
+    [
+      "Souls-like",
+      669
+    ],
+    [
+      "Crime",
+      453
+    ],
+    [
+      "Indie",
+      450
+    ],
+    [
+      "Gore",
+      424
+    ],
+    [
+      "Fighting",
+      411
+    ],
+    [
+      "Swordplay",
+      323
+    ],
+    [
+      "Arcade",
+      320
+    ],
+    [
+      "Dark",
+      284
+    ],
+    [
+      "Action Roguelike",
+      244
+    ],
+    [
+      "Hack and Slash",
+      241
+    ],
+    [
+      "Roguelike",
+      212
+    ],
+    [
+      "Action-Adventure",
+      192
+    ],
+    [
+      "Action RPG",
+      146
+    ],
+    [
+      "War",
+      146
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.041404+00:00"
+}

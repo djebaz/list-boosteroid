@@ -1,0 +1,86 @@
+{
+  "appid": "1846380",
+  "pairs": [
+    [
+      "Racing",
+      1633
+    ],
+    [
+      "Multiplayer",
+      1018
+    ],
+    [
+      "Open World",
+      970
+    ],
+    [
+      "Driving",
+      867
+    ],
+    [
+      "Singleplayer",
+      795
+    ],
+    [
+      "Action",
+      777
+    ],
+    [
+      "Character Customization",
+      735
+    ],
+    [
+      "Controller",
+      512
+    ],
+    [
+      "Combat Racing",
+      494
+    ],
+    [
+      "Arcade",
+      421
+    ],
+    [
+      "Online Co-Op",
+      319
+    ],
+    [
+      "Casual",
+      229
+    ],
+    [
+      "Simulation",
+      198
+    ],
+    [
+      "Sports",
+      180
+    ],
+    [
+      "Adventure",
+      156
+    ],
+    [
+      "Atmospheric",
+      150
+    ],
+    [
+      "Anime",
+      144
+    ],
+    [
+      "Split Screen",
+      138
+    ],
+    [
+      "Music",
+      126
+    ],
+    [
+      "Immersive",
+      126
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.083593+00:00"
+}

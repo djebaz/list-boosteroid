@@ -1,0 +1,86 @@
+{
+  "appid": "2288340",
+  "pairs": [
+    [
+      "Flight",
+      1089
+    ],
+    [
+      "Action",
+      819
+    ],
+    [
+      "Shooter",
+      810
+    ],
+    [
+      "Military",
+      721
+    ],
+    [
+      "Vehicular Combat",
+      598
+    ],
+    [
+      "Wargame",
+      569
+    ],
+    [
+      "Cinematic",
+      544
+    ],
+    [
+      "War",
+      535
+    ],
+    [
+      "Story Rich",
+      535
+    ],
+    [
+      "Singleplayer",
+      486
+    ],
+    [
+      "Great Soundtrack",
+      461
+    ],
+    [
+      "Online Co-Op",
+      441
+    ],
+    [
+      "Multiplayer",
+      436
+    ],
+    [
+      "Arcade",
+      417
+    ],
+    [
+      "Realistic",
+      368
+    ],
+    [
+      "Co-op",
+      289
+    ],
+    [
+      "3D Platformer",
+      274
+    ],
+    [
+      "PvP",
+      260
+    ],
+    [
+      "Casual",
+      255
+    ],
+    [
+      "VR",
+      83
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.899317+00:00"
+}

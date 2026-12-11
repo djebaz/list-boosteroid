@@ -1,0 +1,86 @@
+{
+  "appid": "435150",
+  "pairs": [
+    [
+      "RPG",
+      671
+    ],
+    [
+      "Tactical RPG",
+      671
+    ],
+    [
+      "Turn-Based Strategy",
+      656
+    ],
+    [
+      "Story Rich",
+      641
+    ],
+    [
+      "Fantasy",
+      630
+    ],
+    [
+      "Character Customization",
+      624
+    ],
+    [
+      "CRPG",
+      623
+    ],
+    [
+      "Exploration",
+      615
+    ],
+    [
+      "Party-Based RPG",
+      611
+    ],
+    [
+      "Strategy RPG",
+      589
+    ],
+    [
+      "PvP",
+      563
+    ],
+    [
+      "Female Protagonist",
+      552
+    ],
+    [
+      "Co-op Campaign",
+      368
+    ],
+    [
+      "Local Co-Op",
+      336
+    ],
+    [
+      "Choices Matter",
+      325
+    ],
+    [
+      "Romance",
+      315
+    ],
+    [
+      "Isometric",
+      311
+    ],
+    [
+      "Strategy",
+      303
+    ],
+    [
+      "Moddable",
+      296
+    ],
+    [
+      "Funny",
+      290
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.702816+00:00"
+}

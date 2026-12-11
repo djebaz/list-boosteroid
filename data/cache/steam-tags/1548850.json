@@ -1,0 +1,86 @@
+{
+  "appid": "1548850",
+  "pairs": [
+    [
+      "Military",
+      625
+    ],
+    [
+      "Tactical",
+      605
+    ],
+    [
+      "Realistic",
+      603
+    ],
+    [
+      "FPS",
+      590
+    ],
+    [
+      "Singleplayer",
+      555
+    ],
+    [
+      "Co-op",
+      532
+    ],
+    [
+      "War",
+      521
+    ],
+    [
+      "Shooter",
+      506
+    ],
+    [
+      "Multiplayer",
+      504
+    ],
+    [
+      "Survival Horror",
+      495
+    ],
+    [
+      "Simulation",
+      479
+    ],
+    [
+      "Team-Based",
+      479
+    ],
+    [
+      "Stealth",
+      472
+    ],
+    [
+      "Online Co-Op",
+      461
+    ],
+    [
+      "First-Person",
+      451
+    ],
+    [
+      "Wargame",
+      441
+    ],
+    [
+      "Horror",
+      431
+    ],
+    [
+      "Historical",
+      424
+    ],
+    [
+      "Villain Protagonist",
+      413
+    ],
+    [
+      "PvE",
+      404
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.237178+00:00"
+}

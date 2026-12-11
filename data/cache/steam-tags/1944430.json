@@ -1,0 +1,86 @@
+{
+  "appid": "1944430",
+  "pairs": [
+    [
+      "Horror",
+      606
+    ],
+    [
+      "Survival Horror",
+      592
+    ],
+    [
+      "Atmospheric",
+      572
+    ],
+    [
+      "Immersive Sim",
+      565
+    ],
+    [
+      "Stealth",
+      561
+    ],
+    [
+      "First-Person",
+      558
+    ],
+    [
+      "Singleplayer",
+      544
+    ],
+    [
+      "Survival",
+      538
+    ],
+    [
+      "Difficult",
+      530
+    ],
+    [
+      "Resource Management",
+      519
+    ],
+    [
+      "Action",
+      518
+    ],
+    [
+      "Psychological Horror",
+      514
+    ],
+    [
+      "Exploration",
+      510
+    ],
+    [
+      "Action-Adventure",
+      508
+    ],
+    [
+      "FPS",
+      506
+    ],
+    [
+      "Story Rich",
+      376
+    ],
+    [
+      "Sandbox",
+      373
+    ],
+    [
+      "Open World",
+      373
+    ],
+    [
+      "Supernatural",
+      365
+    ],
+    [
+      "Adventure",
+      363
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.421586+00:00"
+}

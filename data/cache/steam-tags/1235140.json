@@ -1,0 +1,86 @@
+{
+  "appid": "1235140",
+  "pairs": [
+    [
+      "RPG",
+      1268
+    ],
+    [
+      "Adventure",
+      1034
+    ],
+    [
+      "Action",
+      962
+    ],
+    [
+      "Turn-Based Combat",
+      828
+    ],
+    [
+      "JRPG",
+      790
+    ],
+    [
+      "Story Rich",
+      621
+    ],
+    [
+      "Turn-Based",
+      584
+    ],
+    [
+      "Open World",
+      543
+    ],
+    [
+      "Singleplayer",
+      465
+    ],
+    [
+      "Funny",
+      428
+    ],
+    [
+      "Crime",
+      396
+    ],
+    [
+      "Comedy",
+      384
+    ],
+    [
+      "Violent",
+      337
+    ],
+    [
+      "Great Soundtrack",
+      334
+    ],
+    [
+      "Sexual Content",
+      309
+    ],
+    [
+      "Minigames",
+      281
+    ],
+    [
+      "Nudity",
+      137
+    ],
+    [
+      "Third Person",
+      121
+    ],
+    [
+      "Anime",
+      96
+    ],
+    [
+      "Party-Based RPG",
+      71
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.161718+00:00"
+}

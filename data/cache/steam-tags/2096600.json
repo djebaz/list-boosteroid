@@ -1,0 +1,86 @@
+{
+  "appid": "2096600",
+  "pairs": [
+    [
+      "Action",
+      1039
+    ],
+    [
+      "FPS",
+      881
+    ],
+    [
+      "Shooter",
+      857
+    ],
+    [
+      "Sandbox",
+      775
+    ],
+    [
+      "First-Person",
+      689
+    ],
+    [
+      "Aliens",
+      675
+    ],
+    [
+      "Hero Shooter",
+      613
+    ],
+    [
+      "Futuristic",
+      536
+    ],
+    [
+      "Dystopian",
+      522
+    ],
+    [
+      "Dark Humor",
+      517
+    ],
+    [
+      "Shoot 'Em Up",
+      483
+    ],
+    [
+      "Post-apocalyptic",
+      478
+    ],
+    [
+      "Sci-fi",
+      459
+    ],
+    [
+      "Tactical",
+      344
+    ],
+    [
+      "Singleplayer",
+      320
+    ],
+    [
+      "Combat",
+      263
+    ],
+    [
+      "PvE",
+      196
+    ],
+    [
+      "Violent",
+      167
+    ],
+    [
+      "Multiplayer",
+      90
+    ],
+    [
+      "Stealth",
+      86
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.008692+00:00"
+}

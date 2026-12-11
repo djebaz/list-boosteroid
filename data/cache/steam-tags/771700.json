@@ -1,0 +1,86 @@
+{
+  "appid": "771700",
+  "pairs": [
+    [
+      "Indie",
+      1298
+    ],
+    [
+      "Adventure",
+      1282
+    ],
+    [
+      "Action",
+      977
+    ],
+    [
+      "Metroidvania",
+      528
+    ],
+    [
+      "Puzzle Platformer",
+      528
+    ],
+    [
+      "Atmospheric",
+      512
+    ],
+    [
+      "Puzzle",
+      496
+    ],
+    [
+      "Surreal",
+      480
+    ],
+    [
+      "Difficult",
+      368
+    ],
+    [
+      "Singleplayer",
+      352
+    ],
+    [
+      "Platformer",
+      352
+    ],
+    [
+      "Physics",
+      336
+    ],
+    [
+      "Side Scroller",
+      336
+    ],
+    [
+      "Dark",
+      336
+    ],
+    [
+      "Cute",
+      320
+    ],
+    [
+      "Beautiful",
+      320
+    ],
+    [
+      "Emotional",
+      320
+    ],
+    [
+      "Mystery",
+      320
+    ],
+    [
+      "Great Soundtrack",
+      320
+    ],
+    [
+      "2.5D",
+      208
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.205928+00:00"
+}

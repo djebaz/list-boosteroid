@@ -1,0 +1,82 @@
+{
+  "appid": "1153640",
+  "pairs": [
+    [
+      "Action",
+      1832
+    ],
+    [
+      "Adventure",
+      1625
+    ],
+    [
+      "Indie",
+      1303
+    ],
+    [
+      "Space",
+      659
+    ],
+    [
+      "Female Protagonist",
+      605
+    ],
+    [
+      "Spaceships",
+      582
+    ],
+    [
+      "Shooter",
+      536
+    ],
+    [
+      "Sci-fi",
+      529
+    ],
+    [
+      "Singleplayer",
+      414
+    ],
+    [
+      "Flight",
+      398
+    ],
+    [
+      "Space Sim",
+      345
+    ],
+    [
+      "Third Person",
+      276
+    ],
+    [
+      "Open World",
+      276
+    ],
+    [
+      "Story Rich",
+      176
+    ],
+    [
+      "Arcade",
+      130
+    ],
+    [
+      "Difficult",
+      99
+    ],
+    [
+      "Exploration",
+      99
+    ],
+    [
+      "Futuristic",
+      69
+    ],
+    [
+      "Dark",
+      38
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.870587+00:00"
+}

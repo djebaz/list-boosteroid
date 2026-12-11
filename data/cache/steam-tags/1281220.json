@@ -1,0 +1,86 @@
+{
+  "appid": "1281220",
+  "pairs": [
+    [
+      "Naval",
+      603
+    ],
+    [
+      "Tactical",
+      575
+    ],
+    [
+      "Military",
+      560
+    ],
+    [
+      "Naval Combat",
+      540
+    ],
+    [
+      "Historical",
+      528
+    ],
+    [
+      "Simulation",
+      523
+    ],
+    [
+      "RTS",
+      512
+    ],
+    [
+      "Strategy",
+      511
+    ],
+    [
+      "World War II",
+      504
+    ],
+    [
+      "PvE",
+      503
+    ],
+    [
+      "Action RTS",
+      489
+    ],
+    [
+      "Grand Strategy",
+      482
+    ],
+    [
+      "Vehicular Combat",
+      482
+    ],
+    [
+      "Management",
+      481
+    ],
+    [
+      "Realistic",
+      468
+    ],
+    [
+      "Real Time Tactics",
+      459
+    ],
+    [
+      "3D",
+      454
+    ],
+    [
+      "Education",
+      442
+    ],
+    [
+      "Real-Time",
+      438
+    ],
+    [
+      "Wargame",
+      436
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.510416+00:00"
+}

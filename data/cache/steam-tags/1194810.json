@@ -1,0 +1,86 @@
+{
+  "appid": "1194810",
+  "pairs": [
+    [
+      "Action",
+      883
+    ],
+    [
+      "Base Building",
+      854
+    ],
+    [
+      "Strategy",
+      803
+    ],
+    [
+      "Co-op",
+      774
+    ],
+    [
+      "First-Person",
+      753
+    ],
+    [
+      "Building",
+      668
+    ],
+    [
+      "Asynchronous Multiplayer",
+      664
+    ],
+    [
+      "FPS",
+      622
+    ],
+    [
+      "Post-apocalyptic",
+      593
+    ],
+    [
+      "Shooter",
+      534
+    ],
+    [
+      "Level Editor",
+      534
+    ],
+    [
+      "Tactical",
+      492
+    ],
+    [
+      "Resource Management",
+      391
+    ],
+    [
+      "Multiplayer",
+      374
+    ],
+    [
+      "3D",
+      273
+    ],
+    [
+      "Online Co-Op",
+      239
+    ],
+    [
+      "Singleplayer",
+      155
+    ],
+    [
+      "Combat",
+      130
+    ],
+    [
+      "Violent",
+      130
+    ],
+    [
+      "Gore",
+      126
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.701955+00:00"
+}

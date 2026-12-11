@@ -1,0 +1,86 @@
+{
+  "appid": "333420",
+  "pairs": [
+    [
+      "Strategy",
+      881
+    ],
+    [
+      "RTS",
+      635
+    ],
+    [
+      "War",
+      563
+    ],
+    [
+      "Multiplayer",
+      552
+    ],
+    [
+      "Historical",
+      523
+    ],
+    [
+      "Resource Management",
+      520
+    ],
+    [
+      "Singleplayer",
+      519
+    ],
+    [
+      "Base Building",
+      509
+    ],
+    [
+      "Action RTS",
+      507
+    ],
+    [
+      "PvP",
+      495
+    ],
+    [
+      "PvE",
+      488
+    ],
+    [
+      "3D",
+      472
+    ],
+    [
+      "City Builder",
+      445
+    ],
+    [
+      "Action",
+      440
+    ],
+    [
+      "Isometric",
+      435
+    ],
+    [
+      "Open World",
+      431
+    ],
+    [
+      "Co-op",
+      427
+    ],
+    [
+      "Economy",
+      407
+    ],
+    [
+      "Replay Value",
+      372
+    ],
+    [
+      "Real-Time with Pause",
+      368
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.956066+00:00"
+}

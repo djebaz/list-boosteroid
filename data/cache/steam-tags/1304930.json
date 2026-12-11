@@ -1,0 +1,86 @@
+{
+  "appid": "1304930",
+  "pairs": [
+    [
+      "Horror",
+      1041
+    ],
+    [
+      "Multiplayer",
+      1022
+    ],
+    [
+      "Co-op",
+      937
+    ],
+    [
+      "Survival Horror",
+      746
+    ],
+    [
+      "Psychological Horror",
+      704
+    ],
+    [
+      "First-Person",
+      586
+    ],
+    [
+      "PvE",
+      472
+    ],
+    [
+      "Stealth",
+      426
+    ],
+    [
+      "Character Customization",
+      413
+    ],
+    [
+      "Action",
+      381
+    ],
+    [
+      "Survival",
+      374
+    ],
+    [
+      "Dark Humor",
+      364
+    ],
+    [
+      "Dark",
+      363
+    ],
+    [
+      "Action-Adventure",
+      359
+    ],
+    [
+      "Atmospheric",
+      339
+    ],
+    [
+      "Realistic",
+      337
+    ],
+    [
+      "Alternate History",
+      317
+    ],
+    [
+      "Gore",
+      286
+    ],
+    [
+      "Science",
+      267
+    ],
+    [
+      "Adventure",
+      257
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.639454+00:00"
+}

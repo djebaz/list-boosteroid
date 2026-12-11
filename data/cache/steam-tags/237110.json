@@ -1,0 +1,86 @@
+{
+  "appid": "237110",
+  "pairs": [
+    [
+      "Fighting",
+      2122
+    ],
+    [
+      "Gore",
+      1431
+    ],
+    [
+      "Action",
+      877
+    ],
+    [
+      "Violent",
+      686
+    ],
+    [
+      "Multiplayer",
+      654
+    ],
+    [
+      "Classic",
+      564
+    ],
+    [
+      "Co-op",
+      456
+    ],
+    [
+      "Arcade",
+      416
+    ],
+    [
+      "Nostalgia",
+      358
+    ],
+    [
+      "Singleplayer",
+      307
+    ],
+    [
+      "2D Fighter",
+      291
+    ],
+    [
+      "Local Multiplayer",
+      287
+    ],
+    [
+      "Competitive",
+      285
+    ],
+    [
+      "Local Co-Op",
+      273
+    ],
+    [
+      "Replay Value",
+      241
+    ],
+    [
+      "2.5D",
+      211
+    ],
+    [
+      "Remake",
+      155
+    ],
+    [
+      "Beat 'em up",
+      133
+    ],
+    [
+      "2D",
+      125
+    ],
+    [
+      "Controller",
+      119
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:40.077614+00:00"
+}

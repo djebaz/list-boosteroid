@@ -1,0 +1,86 @@
+{
+  "appid": "2427430",
+  "pairs": [
+    [
+      "Action",
+      870
+    ],
+    [
+      "Adventure",
+      854
+    ],
+    [
+      "RPG",
+      819
+    ],
+    [
+      "Shooter",
+      743
+    ],
+    [
+      "Exploration",
+      728
+    ],
+    [
+      "FPS",
+      684
+    ],
+    [
+      "Immersive Sim",
+      637
+    ],
+    [
+      "First-Person",
+      621
+    ],
+    [
+      "Realistic",
+      565
+    ],
+    [
+      "Atmospheric",
+      538
+    ],
+    [
+      "Post-apocalyptic",
+      526
+    ],
+    [
+      "Lore-Rich",
+      486
+    ],
+    [
+      "Sci-fi",
+      427
+    ],
+    [
+      "Survival",
+      395
+    ],
+    [
+      "Choices Matter",
+      316
+    ],
+    [
+      "Multiple Endings",
+      249
+    ],
+    [
+      "Nonlinear",
+      170
+    ],
+    [
+      "Singleplayer",
+      146
+    ],
+    [
+      "Story Rich",
+      118
+    ],
+    [
+      "Violent",
+      98
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.127804+00:00"
+}

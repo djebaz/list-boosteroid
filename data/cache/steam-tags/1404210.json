@@ -1,0 +1,86 @@
+{
+  "appid": "1404210",
+  "pairs": [
+    [
+      "Open World",
+      971
+    ],
+    [
+      "Multiplayer",
+      910
+    ],
+    [
+      "Western",
+      817
+    ],
+    [
+      "Action",
+      760
+    ],
+    [
+      "Adventure",
+      712
+    ],
+    [
+      "Horses",
+      704
+    ],
+    [
+      "Realistic",
+      607
+    ],
+    [
+      "Shooter",
+      582
+    ],
+    [
+      "Online Co-Op",
+      546
+    ],
+    [
+      "Third-Person Shooter",
+      481
+    ],
+    [
+      "Character Customization",
+      433
+    ],
+    [
+      "PvP",
+      412
+    ],
+    [
+      "Story Rich",
+      315
+    ],
+    [
+      "Singleplayer",
+      311
+    ],
+    [
+      "Co-op",
+      299
+    ],
+    [
+      "Violent",
+      234
+    ],
+    [
+      "Gore",
+      230
+    ],
+    [
+      "Controller",
+      226
+    ],
+    [
+      "First-Person",
+      226
+    ],
+    [
+      "MMORPG",
+      214
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.223828+00:00"
+}

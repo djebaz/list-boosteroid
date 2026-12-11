@@ -1,0 +1,58 @@
+{
+  "appid": "1558180",
+  "pairs": [
+    [
+      "Flight",
+      1221
+    ],
+    [
+      "Casual",
+      1170
+    ],
+    [
+      "2.5D",
+      1068
+    ],
+    [
+      "Procedural Generation",
+      992
+    ],
+    [
+      "Side Scroller",
+      916
+    ],
+    [
+      "Family Friendly",
+      839
+    ],
+    [
+      "Stylized",
+      687
+    ],
+    [
+      "Space Sim",
+      585
+    ],
+    [
+      "Free to Play",
+      559
+    ],
+    [
+      "Indie",
+      534
+    ],
+    [
+      "Linear",
+      534
+    ],
+    [
+      "Physics",
+      458
+    ],
+    [
+      "Singleplayer",
+      432
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.626833+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1659420",
+  "pairs": [
+    [
+      "Adventure",
+      900
+    ],
+    [
+      "Story Rich",
+      811
+    ],
+    [
+      "Action-Adventure",
+      799
+    ],
+    [
+      "Singleplayer",
+      751
+    ],
+    [
+      "Multiplayer",
+      632
+    ],
+    [
+      "Third Person",
+      558
+    ],
+    [
+      "Puzzle",
+      512
+    ],
+    [
+      "Third-Person Shooter",
+      492
+    ],
+    [
+      "Action",
+      488
+    ],
+    [
+      "Exploration",
+      465
+    ],
+    [
+      "Parkour",
+      420
+    ],
+    [
+      "Cinematic",
+      420
+    ],
+    [
+      "Shooter",
+      418
+    ],
+    [
+      "Controller",
+      401
+    ],
+    [
+      "Stealth",
+      387
+    ],
+    [
+      "Atmospheric",
+      350
+    ],
+    [
+      "Female Protagonist",
+      331
+    ],
+    [
+      "Combat",
+      304
+    ],
+    [
+      "Funny",
+      280
+    ],
+    [
+      "Platformer",
+      271
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.114843+00:00"
+}

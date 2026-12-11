@@ -1,0 +1,62 @@
+{
+  "appid": "425220",
+  "pairs": [
+    [
+      "Anime",
+      2362
+    ],
+    [
+      "Action",
+      1901
+    ],
+    [
+      "Fighting",
+      1714
+    ],
+    [
+      "Multiplayer",
+      1252
+    ],
+    [
+      "Pirates",
+      769
+    ],
+    [
+      "Singleplayer",
+      769
+    ],
+    [
+      "Local Multiplayer",
+      318
+    ],
+    [
+      "Beat 'em up",
+      252
+    ],
+    [
+      "Co-op",
+      153
+    ],
+    [
+      "Story Rich",
+      142
+    ],
+    [
+      "PvP",
+      131
+    ],
+    [
+      "3D Fighter",
+      109
+    ],
+    [
+      "RPG",
+      65
+    ],
+    [
+      "Split Screen",
+      54
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.919771+00:00"
+}

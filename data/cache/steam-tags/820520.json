@@ -1,0 +1,86 @@
+{
+  "appid": "820520",
+  "pairs": [
+    [
+      "Social Deduction",
+      590
+    ],
+    [
+      "Heist",
+      565
+    ],
+    [
+      "Battle Royale",
+      563
+    ],
+    [
+      "Hero Shooter",
+      533
+    ],
+    [
+      "Extraction Shooter",
+      527
+    ],
+    [
+      "PvP",
+      520
+    ],
+    [
+      "PvE",
+      515
+    ],
+    [
+      "Shooter",
+      508
+    ],
+    [
+      "First-Person",
+      496
+    ],
+    [
+      "Female Protagonist",
+      495
+    ],
+    [
+      "Strategy",
+      494
+    ],
+    [
+      "Detective",
+      493
+    ],
+    [
+      "Investigation",
+      482
+    ],
+    [
+      "Team-Based",
+      474
+    ],
+    [
+      "Colorful",
+      471
+    ],
+    [
+      "Stylized",
+      462
+    ],
+    [
+      "Assassins",
+      460
+    ],
+    [
+      "Stealth",
+      459
+    ],
+    [
+      "Asynchronous Multiplayer",
+      444
+    ],
+    [
+      "Action",
+      440
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.609132+00:00"
+}

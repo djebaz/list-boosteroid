@@ -1,0 +1,86 @@
+{
+  "appid": "2878980",
+  "pairs": [
+    [
+      "Sports",
+      951
+    ],
+    [
+      "Basketball",
+      909
+    ],
+    [
+      "Simulation",
+      825
+    ],
+    [
+      "eSports",
+      729
+    ],
+    [
+      "3D",
+      674
+    ],
+    [
+      "Controller",
+      632
+    ],
+    [
+      "Management",
+      616
+    ],
+    [
+      "PvP",
+      612
+    ],
+    [
+      "Character Customization",
+      558
+    ],
+    [
+      "Team-Based",
+      477
+    ],
+    [
+      "Immersive Sim",
+      454
+    ],
+    [
+      "Trading",
+      429
+    ],
+    [
+      "Co-op",
+      416
+    ],
+    [
+      "Multiplayer",
+      393
+    ],
+    [
+      "Local Co-Op",
+      370
+    ],
+    [
+      "Local Multiplayer",
+      309
+    ],
+    [
+      "Online Co-Op",
+      219
+    ],
+    [
+      "Gambling",
+      148
+    ],
+    [
+      "Singleplayer",
+      145
+    ],
+    [
+      "4 Player Local",
+      125
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.982271+00:00"
+}

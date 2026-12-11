@@ -1,0 +1,86 @@
+{
+  "appid": "2424010",
+  "pairs": [
+    [
+      "Simulation",
+      852
+    ],
+    [
+      "Automation",
+      766
+    ],
+    [
+      "First-Person",
+      675
+    ],
+    [
+      "Immersive Sim",
+      600
+    ],
+    [
+      "Management",
+      595
+    ],
+    [
+      "Casual",
+      589
+    ],
+    [
+      "3D",
+      546
+    ],
+    [
+      "Economy",
+      514
+    ],
+    [
+      "Life Sim",
+      514
+    ],
+    [
+      "Inventory Management",
+      493
+    ],
+    [
+      "Building",
+      466
+    ],
+    [
+      "Puzzle",
+      434
+    ],
+    [
+      "Resource Management",
+      423
+    ],
+    [
+      "Base Building",
+      407
+    ],
+    [
+      "Relaxing",
+      391
+    ],
+    [
+      "Education",
+      386
+    ],
+    [
+      "Investigation",
+      375
+    ],
+    [
+      "Realistic",
+      348
+    ],
+    [
+      "Nonlinear",
+      316
+    ],
+    [
+      "Choices Matter",
+      300
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.451354+00:00"
+}

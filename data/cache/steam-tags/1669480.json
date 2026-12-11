@@ -1,0 +1,62 @@
+{
+  "appid": "1669480",
+  "pairs": [
+    [
+      "Simulation",
+      1491
+    ],
+    [
+      "Action",
+      1491
+    ],
+    [
+      "Realistic",
+      907
+    ],
+    [
+      "3D",
+      866
+    ],
+    [
+      "Multiplayer",
+      725
+    ],
+    [
+      "Third Person",
+      645
+    ],
+    [
+      "Immersive Sim",
+      645
+    ],
+    [
+      "Co-op",
+      584
+    ],
+    [
+      "Family Friendly",
+      544
+    ],
+    [
+      "Physics",
+      504
+    ],
+    [
+      "Linear",
+      483
+    ],
+    [
+      "Singleplayer",
+      423
+    ],
+    [
+      "Online Co-Op",
+      423
+    ],
+    [
+      "Co-op Campaign",
+      262
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.295105+00:00"
+}

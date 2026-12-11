@@ -1,0 +1,86 @@
+{
+  "appid": "1282100",
+  "pairs": [
+    [
+      "Souls-like",
+      832
+    ],
+    [
+      "Co-op",
+      735
+    ],
+    [
+      "Action",
+      690
+    ],
+    [
+      "Third-Person Shooter",
+      671
+    ],
+    [
+      "Adventure",
+      639
+    ],
+    [
+      "RPG",
+      622
+    ],
+    [
+      "Shooter",
+      609
+    ],
+    [
+      "Dark",
+      524
+    ],
+    [
+      "Online Co-Op",
+      522
+    ],
+    [
+      "Multiplayer",
+      509
+    ],
+    [
+      "Action-Adventure",
+      478
+    ],
+    [
+      "Post-apocalyptic",
+      447
+    ],
+    [
+      "Third Person",
+      405
+    ],
+    [
+      "Horror",
+      396
+    ],
+    [
+      "Combat",
+      394
+    ],
+    [
+      "PvE",
+      385
+    ],
+    [
+      "Atmospheric",
+      357
+    ],
+    [
+      "Singleplayer",
+      304
+    ],
+    [
+      "Controller",
+      250
+    ],
+    [
+      "Looter Shooter",
+      222
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.608203+00:00"
+}

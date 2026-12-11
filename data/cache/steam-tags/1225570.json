@@ -1,0 +1,86 @@
+{
+  "appid": "1225570",
+  "pairs": [
+    [
+      "Co-op",
+      1560
+    ],
+    [
+      "Multiplayer",
+      1022
+    ],
+    [
+      "Local Co-Op",
+      996
+    ],
+    [
+      "Puzzle",
+      901
+    ],
+    [
+      "Split Screen",
+      774
+    ],
+    [
+      "Adventure",
+      648
+    ],
+    [
+      "Action",
+      448
+    ],
+    [
+      "Singleplayer",
+      442
+    ],
+    [
+      "Cute",
+      400
+    ],
+    [
+      "Local Multiplayer",
+      390
+    ],
+    [
+      "Family Friendly",
+      384
+    ],
+    [
+      "Platformer",
+      337
+    ],
+    [
+      "Colorful",
+      311
+    ],
+    [
+      "Atmospheric",
+      300
+    ],
+    [
+      "Action-Adventure",
+      237
+    ],
+    [
+      "Puzzle Platformer",
+      237
+    ],
+    [
+      "Controller",
+      210
+    ],
+    [
+      "Online Co-Op",
+      200
+    ],
+    [
+      "Indie",
+      121
+    ],
+    [
+      "2D",
+      73
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.239453+00:00"
+}

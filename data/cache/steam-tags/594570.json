@@ -1,0 +1,86 @@
+{
+  "appid": "594570",
+  "pairs": [
+    [
+      "Strategy",
+      1583
+    ],
+    [
+      "Fantasy",
+      1007
+    ],
+    [
+      "Turn-Based Strategy",
+      850
+    ],
+    [
+      "RTS",
+      838
+    ],
+    [
+      "Grand Strategy",
+      801
+    ],
+    [
+      "War",
+      649
+    ],
+    [
+      "Multiplayer",
+      565
+    ],
+    [
+      "Singleplayer",
+      421
+    ],
+    [
+      "Action",
+      408
+    ],
+    [
+      "Dark Fantasy",
+      378
+    ],
+    [
+      "Turn-Based",
+      373
+    ],
+    [
+      "Tactical",
+      337
+    ],
+    [
+      "Real Time Tactics",
+      325
+    ],
+    [
+      "Co-op",
+      309
+    ],
+    [
+      "Dwarves",
+      217
+    ],
+    [
+      "RPG",
+      191
+    ],
+    [
+      "Simulation",
+      188
+    ],
+    [
+      "Wargame",
+      186
+    ],
+    [
+      "4X",
+      184
+    ],
+    [
+      "Tactical RPG",
+      181
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.862319+00:00"
+}

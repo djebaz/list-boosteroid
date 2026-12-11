@@ -1,0 +1,86 @@
+{
+  "appid": "1934680",
+  "pairs": [
+    [
+      "RTS",
+      599
+    ],
+    [
+      "Strategy",
+      593
+    ],
+    [
+      "Base Building",
+      568
+    ],
+    [
+      "3D",
+      556
+    ],
+    [
+      "Mythology",
+      551
+    ],
+    [
+      "Story Rich",
+      548
+    ],
+    [
+      "Lore-Rich",
+      540
+    ],
+    [
+      "Resource Management",
+      531
+    ],
+    [
+      "Singleplayer",
+      520
+    ],
+    [
+      "Fantasy",
+      510
+    ],
+    [
+      "PvE",
+      496
+    ],
+    [
+      "Top-Down",
+      496
+    ],
+    [
+      "Level Editor",
+      480
+    ],
+    [
+      "Multiplayer",
+      473
+    ],
+    [
+      "Moddable",
+      468
+    ],
+    [
+      "Action RTS",
+      464
+    ],
+    [
+      "PvP",
+      451
+    ],
+    [
+      "Co-op",
+      430
+    ],
+    [
+      "Online Co-Op",
+      414
+    ],
+    [
+      "Tutorial",
+      302
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.296701+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2225070",
+  "pairs": [
+    [
+      "Racing",
+      1565
+    ],
+    [
+      "Multiplayer",
+      927
+    ],
+    [
+      "eSports",
+      813
+    ],
+    [
+      "Singleplayer",
+      706
+    ],
+    [
+      "3D",
+      691
+    ],
+    [
+      "Colorful",
+      562
+    ],
+    [
+      "Stylized",
+      539
+    ],
+    [
+      "Competitive",
+      539
+    ],
+    [
+      "Controller",
+      501
+    ],
+    [
+      "Arcade",
+      493
+    ],
+    [
+      "Split Screen",
+      448
+    ],
+    [
+      "Level Editor",
+      448
+    ],
+    [
+      "Driving",
+      402
+    ],
+    [
+      "PvP",
+      372
+    ],
+    [
+      "Time Attack",
+      265
+    ],
+    [
+      "Co-op",
+      220
+    ],
+    [
+      "Local Multiplayer",
+      189
+    ],
+    [
+      "VR",
+      129
+    ],
+    [
+      "Local Co-Op",
+      113
+    ],
+    [
+      "Free to Play",
+      68
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.076022+00:00"
+}

@@ -1,0 +1,42 @@
+{
+  "appid": "875800",
+  "pairs": [
+    [
+      "RPG",
+      2656
+    ],
+    [
+      "Strategy",
+      2421
+    ],
+    [
+      "Post-apocalyptic",
+      1210
+    ],
+    [
+      "Violent",
+      976
+    ],
+    [
+      "Retro",
+      781
+    ],
+    [
+      "Tactical RPG",
+      781
+    ],
+    [
+      "CRPG",
+      585
+    ],
+    [
+      "Singleplayer",
+      312
+    ],
+    [
+      "Sci-fi",
+      273
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.221553+00:00"
+}

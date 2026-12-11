@@ -1,0 +1,86 @@
+{
+  "appid": "582010",
+  "pairs": [
+    [
+      "Co-op",
+      1104
+    ],
+    [
+      "Multiplayer",
+      1038
+    ],
+    [
+      "Action",
+      948
+    ],
+    [
+      "Open World",
+      750
+    ],
+    [
+      "RPG",
+      715
+    ],
+    [
+      "Character Customization",
+      595
+    ],
+    [
+      "Third Person",
+      571
+    ],
+    [
+      "Adventure",
+      509
+    ],
+    [
+      "Fantasy",
+      485
+    ],
+    [
+      "Difficult",
+      443
+    ],
+    [
+      "Action RPG",
+      441
+    ],
+    [
+      "Singleplayer",
+      424
+    ],
+    [
+      "Exploration",
+      367
+    ],
+    [
+      "Great Soundtrack",
+      322
+    ],
+    [
+      "Replay Value",
+      320
+    ],
+    [
+      "Atmospheric",
+      253
+    ],
+    [
+      "Hack and Slash",
+      234
+    ],
+    [
+      "JRPG",
+      217
+    ],
+    [
+      "MMORPG",
+      130
+    ],
+    [
+      "Souls-like",
+      125
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:40.015116+00:00"
+}

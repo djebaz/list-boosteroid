@@ -1,0 +1,86 @@
+{
+  "appid": "1030830",
+  "pairs": [
+    [
+      "Action",
+      1135
+    ],
+    [
+      "Adventure",
+      1038
+    ],
+    [
+      "Crime",
+      745
+    ],
+    [
+      "Open World",
+      738
+    ],
+    [
+      "Story Rich",
+      717
+    ],
+    [
+      "Sexual Content",
+      648
+    ],
+    [
+      "Singleplayer",
+      529
+    ],
+    [
+      "Nudity",
+      515
+    ],
+    [
+      "Violent",
+      487
+    ],
+    [
+      "Third Person",
+      466
+    ],
+    [
+      "Noir",
+      439
+    ],
+    [
+      "Third-Person Shooter",
+      418
+    ],
+    [
+      "Gore",
+      411
+    ],
+    [
+      "Shooter",
+      362
+    ],
+    [
+      "Atmospheric",
+      341
+    ],
+    [
+      "Great Soundtrack",
+      264
+    ],
+    [
+      "Action-Adventure",
+      222
+    ],
+    [
+      "Classic",
+      209
+    ],
+    [
+      "Remake",
+      174
+    ],
+    [
+      "Multiplayer",
+      132
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.223828+00:00"
+}

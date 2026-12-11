@@ -1,0 +1,86 @@
+{
+  "appid": "220",
+  "pairs": [
+    [
+      "FPS",
+      1217
+    ],
+    [
+      "Action",
+      873
+    ],
+    [
+      "Sci-fi",
+      775
+    ],
+    [
+      "Classic",
+      709
+    ],
+    [
+      "Singleplayer",
+      707
+    ],
+    [
+      "Story Rich",
+      619
+    ],
+    [
+      "Shooter",
+      554
+    ],
+    [
+      "First-Person",
+      521
+    ],
+    [
+      "Adventure",
+      445
+    ],
+    [
+      "Dystopian",
+      412
+    ],
+    [
+      "Atmospheric",
+      381
+    ],
+    [
+      "Silent Protagonist",
+      357
+    ],
+    [
+      "Zombies",
+      353
+    ],
+    [
+      "Physics",
+      346
+    ],
+    [
+      "Great Soundtrack",
+      327
+    ],
+    [
+      "Aliens",
+      326
+    ],
+    [
+      "Horror",
+      314
+    ],
+    [
+      "Multiplayer",
+      284
+    ],
+    [
+      "Puzzle",
+      263
+    ],
+    [
+      "Moddable",
+      205
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.752942+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "234670",
+  "pairs": [
+    [
+      "Anime",
+      2184
+    ],
+    [
+      "Fighting",
+      1405
+    ],
+    [
+      "Action",
+      1158
+    ],
+    [
+      "Adventure",
+      1000
+    ],
+    [
+      "Ninja",
+      806
+    ],
+    [
+      "Multiplayer",
+      591
+    ],
+    [
+      "Controller",
+      324
+    ],
+    [
+      "Singleplayer",
+      262
+    ],
+    [
+      "Beat 'em up",
+      260
+    ],
+    [
+      "3D Fighter",
+      260
+    ],
+    [
+      "Open World",
+      252
+    ],
+    [
+      "Fantasy",
+      224
+    ],
+    [
+      "Local Multiplayer",
+      216
+    ],
+    [
+      "PvP",
+      211
+    ],
+    [
+      "Great Soundtrack",
+      196
+    ],
+    [
+      "Co-op",
+      145
+    ],
+    [
+      "Third Person",
+      142
+    ],
+    [
+      "RPG",
+      142
+    ],
+    [
+      "Atmospheric",
+      127
+    ],
+    [
+      "Local Co-Op",
+      84
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.935397+00:00"
+}

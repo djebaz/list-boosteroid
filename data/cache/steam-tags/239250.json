@@ -1,0 +1,86 @@
+{
+  "appid": "239250",
+  "pairs": [
+    [
+      "Action",
+      1761
+    ],
+    [
+      "Adventure",
+      1438
+    ],
+    [
+      "Vampires",
+      1320
+    ],
+    [
+      "Hack and Slash",
+      1078
+    ],
+    [
+      "Gothic",
+      720
+    ],
+    [
+      "Singleplayer",
+      580
+    ],
+    [
+      "Third Person",
+      438
+    ],
+    [
+      "Fantasy",
+      331
+    ],
+    [
+      "Sequel",
+      315
+    ],
+    [
+      "Metroidvania",
+      286
+    ],
+    [
+      "Action RPG",
+      272
+    ],
+    [
+      "Dark",
+      208
+    ],
+    [
+      "Epic",
+      184
+    ],
+    [
+      "Gore",
+      182
+    ],
+    [
+      "Violent",
+      170
+    ],
+    [
+      "Story Rich",
+      154
+    ],
+    [
+      "Atmospheric",
+      151
+    ],
+    [
+      "RPG",
+      135
+    ],
+    [
+      "Horror",
+      135
+    ],
+    [
+      "Great Soundtrack",
+      132
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.252805+00:00"
+}

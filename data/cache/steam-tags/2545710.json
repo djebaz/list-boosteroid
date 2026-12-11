@@ -1,0 +1,46 @@
+{
+  "appid": "2545710",
+  "pairs": [
+    [
+      "Sports",
+      1853
+    ],
+    [
+      "Skateboarding",
+      1658
+    ],
+    [
+      "Arcade",
+      1024
+    ],
+    [
+      "Character Customization",
+      975
+    ],
+    [
+      "Music",
+      975
+    ],
+    [
+      "3D Platformer",
+      804
+    ],
+    [
+      "Third Person",
+      731
+    ],
+    [
+      "Singleplayer",
+      707
+    ],
+    [
+      "Multiplayer",
+      658
+    ],
+    [
+      "3D",
+      609
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.466980+00:00"
+}

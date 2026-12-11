@@ -1,0 +1,86 @@
+{
+  "appid": "630",
+  "pairs": [
+    [
+      "Free to Play",
+      3685
+    ],
+    [
+      "Co-op",
+      788
+    ],
+    [
+      "Action",
+      600
+    ],
+    [
+      "Multiplayer",
+      554
+    ],
+    [
+      "Online Co-Op",
+      485
+    ],
+    [
+      "Aliens",
+      472
+    ],
+    [
+      "Shooter",
+      461
+    ],
+    [
+      "Sci-fi",
+      403
+    ],
+    [
+      "Top-Down",
+      377
+    ],
+    [
+      "Top-Down Shooter",
+      367
+    ],
+    [
+      "Survival",
+      248
+    ],
+    [
+      "PvE",
+      215
+    ],
+    [
+      "Third Person",
+      212
+    ],
+    [
+      "Class-Based",
+      210
+    ],
+    [
+      "Team-Based",
+      205
+    ],
+    [
+      "Third-Person Shooter",
+      180
+    ],
+    [
+      "Moddable",
+      149
+    ],
+    [
+      "Singleplayer",
+      132
+    ],
+    [
+      "Strategy",
+      125
+    ],
+    [
+      "Adventure",
+      122
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.827815+00:00"
+}

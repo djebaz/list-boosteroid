@@ -1,0 +1,86 @@
+{
+  "appid": "2934220",
+  "pairs": [
+    [
+      "Action",
+      529
+    ],
+    [
+      "Roguelite",
+      525
+    ],
+    [
+      "Tower Defense",
+      524
+    ],
+    [
+      "Top-Down",
+      520
+    ],
+    [
+      "Bullet Hell",
+      515
+    ],
+    [
+      "Action Roguelike",
+      514
+    ],
+    [
+      "Combat",
+      509
+    ],
+    [
+      "Score Attack",
+      506
+    ],
+    [
+      "Base Building",
+      506
+    ],
+    [
+      "Hack and Slash",
+      504
+    ],
+    [
+      "Arcade",
+      502
+    ],
+    [
+      "Building",
+      502
+    ],
+    [
+      "Indie",
+      496
+    ],
+    [
+      "Survival",
+      491
+    ],
+    [
+      "City Builder",
+      486
+    ],
+    [
+      "Singleplayer",
+      483
+    ],
+    [
+      "Controller",
+      475
+    ],
+    [
+      "Strategy",
+      473
+    ],
+    [
+      "Isometric",
+      466
+    ],
+    [
+      "Resource Management",
+      462
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.543332+00:00"
+}

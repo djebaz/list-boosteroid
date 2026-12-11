@@ -1,0 +1,86 @@
+{
+  "appid": "12210",
+  "pairs": [
+    [
+      "Open World",
+      1294
+    ],
+    [
+      "Action",
+      1000
+    ],
+    [
+      "Crime",
+      688
+    ],
+    [
+      "Automobile Sim",
+      683
+    ],
+    [
+      "Multiplayer",
+      682
+    ],
+    [
+      "Third Person",
+      617
+    ],
+    [
+      "Adventure",
+      571
+    ],
+    [
+      "Singleplayer",
+      501
+    ],
+    [
+      "Third-Person Shooter",
+      468
+    ],
+    [
+      "Moddable",
+      445
+    ],
+    [
+      "Sandbox",
+      439
+    ],
+    [
+      "Shooter",
+      426
+    ],
+    [
+      "Physics",
+      365
+    ],
+    [
+      "Atmospheric",
+      292
+    ],
+    [
+      "Classic",
+      277
+    ],
+    [
+      "Dark Humor",
+      276
+    ],
+    [
+      "Gore",
+      274
+    ],
+    [
+      "Funny",
+      268
+    ],
+    [
+      "Satire",
+      216
+    ],
+    [
+      "Co-op",
+      208
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.193130+00:00"
+}

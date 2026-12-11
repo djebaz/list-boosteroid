@@ -1,0 +1,66 @@
+{
+  "appid": "843260",
+  "pairs": [
+    [
+      "RPG",
+      1958
+    ],
+    [
+      "Dungeon Crawler",
+      1340
+    ],
+    [
+      "Classic",
+      979
+    ],
+    [
+      "Grid-Based Movement",
+      876
+    ],
+    [
+      "Fantasy",
+      670
+    ],
+    [
+      "First-Person",
+      644
+    ],
+    [
+      "Old School",
+      618
+    ],
+    [
+      "Singleplayer",
+      489
+    ],
+    [
+      "Party-Based RPG",
+      489
+    ],
+    [
+      "Remake",
+      463
+    ],
+    [
+      "Retro",
+      438
+    ],
+    [
+      "Turn-Based",
+      335
+    ],
+    [
+      "CRPG",
+      257
+    ],
+    [
+      "2D",
+      231
+    ],
+    [
+      "Turn-Based Combat",
+      206
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.466980+00:00"
+}

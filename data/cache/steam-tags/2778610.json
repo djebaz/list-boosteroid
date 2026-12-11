@@ -1,0 +1,86 @@
+{
+  "appid": "2778610",
+  "pairs": [
+    [
+      "Multiplayer",
+      611
+    ],
+    [
+      "World War I",
+      595
+    ],
+    [
+      "Action",
+      584
+    ],
+    [
+      "Third-Person Shooter",
+      573
+    ],
+    [
+      "FPS",
+      561
+    ],
+    [
+      "Shooter",
+      545
+    ],
+    [
+      "Historical",
+      538
+    ],
+    [
+      "Simulation",
+      527
+    ],
+    [
+      "3D",
+      518
+    ],
+    [
+      "Cinematic",
+      500
+    ],
+    [
+      "Third Person",
+      497
+    ],
+    [
+      "Realistic",
+      495
+    ],
+    [
+      "Destruction",
+      486
+    ],
+    [
+      "War",
+      479
+    ],
+    [
+      "Tactical",
+      477
+    ],
+    [
+      "PvP",
+      449
+    ],
+    [
+      "Team-Based",
+      422
+    ],
+    [
+      "Singleplayer",
+      408
+    ],
+    [
+      "PvE",
+      372
+    ],
+    [
+      "First-Person",
+      353
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.870587+00:00"
+}

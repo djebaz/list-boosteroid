@@ -1,0 +1,86 @@
+{
+  "appid": "2114740",
+  "pairs": [
+    [
+      "Difficult",
+      858
+    ],
+    [
+      "Combat",
+      770
+    ],
+    [
+      "Fantasy",
+      670
+    ],
+    [
+      "Metroidvania",
+      602
+    ],
+    [
+      "Souls-like",
+      575
+    ],
+    [
+      "Adventure",
+      523
+    ],
+    [
+      "Pixel Graphics",
+      514
+    ],
+    [
+      "2D Platformer",
+      499
+    ],
+    [
+      "Side Scroller",
+      469
+    ],
+    [
+      "Hack and Slash",
+      456
+    ],
+    [
+      "2D",
+      452
+    ],
+    [
+      "Platformer",
+      426
+    ],
+    [
+      "Action RPG",
+      419
+    ],
+    [
+      "Horror",
+      412
+    ],
+    [
+      "Lore-Rich",
+      400
+    ],
+    [
+      "Story Rich",
+      395
+    ],
+    [
+      "Action-Adventure",
+      394
+    ],
+    [
+      "Dark Fantasy",
+      392
+    ],
+    [
+      "Multiple Endings",
+      382
+    ],
+    [
+      "Nonlinear",
+      381
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.624758+00:00"
+}

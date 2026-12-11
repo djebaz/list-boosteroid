@@ -1,0 +1,86 @@
+{
+  "appid": "1757300",
+  "pairs": [
+    [
+      "Co-op",
+      565
+    ],
+    [
+      "PvE",
+      554
+    ],
+    [
+      "Space",
+      547
+    ],
+    [
+      "Sci-fi",
+      534
+    ],
+    [
+      "FPS",
+      533
+    ],
+    [
+      "Roguelite",
+      526
+    ],
+    [
+      "First-Person",
+      523
+    ],
+    [
+      "Action",
+      521
+    ],
+    [
+      "Exploration",
+      514
+    ],
+    [
+      "Shooter",
+      512
+    ],
+    [
+      "Spaceships",
+      503
+    ],
+    [
+      "Adventure",
+      500
+    ],
+    [
+      "Early Access",
+      483
+    ],
+    [
+      "Multiplayer",
+      475
+    ],
+    [
+      "Indie",
+      465
+    ],
+    [
+      "Flight",
+      454
+    ],
+    [
+      "Looter Shooter",
+      452
+    ],
+    [
+      "Dark",
+      445
+    ],
+    [
+      "Combat",
+      444
+    ],
+    [
+      "Atmospheric",
+      441
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.295105+00:00"
+}

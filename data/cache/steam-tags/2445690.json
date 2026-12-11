@@ -1,0 +1,86 @@
+{
+  "appid": "2445690",
+  "pairs": [
+    [
+      "Multiplayer",
+      573
+    ],
+    [
+      "Online Co-Op",
+      560
+    ],
+    [
+      "Local Co-Op",
+      555
+    ],
+    [
+      "Roguelike",
+      548
+    ],
+    [
+      "Beat 'em up",
+      540
+    ],
+    [
+      "Roguelite",
+      534
+    ],
+    [
+      "Action-Adventure",
+      526
+    ],
+    [
+      "Action Roguelike",
+      519
+    ],
+    [
+      "RPG",
+      515
+    ],
+    [
+      "Funny",
+      509
+    ],
+    [
+      "Cartoon",
+      493
+    ],
+    [
+      "Singleplayer",
+      490
+    ],
+    [
+      "Action",
+      483
+    ],
+    [
+      "Adventure",
+      477
+    ],
+    [
+      "Co-op",
+      469
+    ],
+    [
+      "2.5D",
+      468
+    ],
+    [
+      "Combat",
+      449
+    ],
+    [
+      "Indie",
+      436
+    ],
+    [
+      "Colorful",
+      429
+    ],
+    [
+      "4 Player Local",
+      418
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.074801+00:00"
+}

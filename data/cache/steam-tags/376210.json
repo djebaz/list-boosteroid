@@ -1,0 +1,86 @@
+{
+  "appid": "376210",
+  "pairs": [
+    [
+      "Dinosaurs",
+      1221
+    ],
+    [
+      "Survival",
+      974
+    ],
+    [
+      "Open World",
+      850
+    ],
+    [
+      "Multiplayer",
+      816
+    ],
+    [
+      "Simulation",
+      663
+    ],
+    [
+      "Hunting",
+      605
+    ],
+    [
+      "Realistic",
+      541
+    ],
+    [
+      "Massively Multiplayer",
+      492
+    ],
+    [
+      "Horror",
+      451
+    ],
+    [
+      "Adventure",
+      447
+    ],
+    [
+      "Early Access",
+      407
+    ],
+    [
+      "Action",
+      378
+    ],
+    [
+      "Third Person",
+      369
+    ],
+    [
+      "Co-op",
+      319
+    ],
+    [
+      "Sandbox",
+      289
+    ],
+    [
+      "Walking Simulator",
+      277
+    ],
+    [
+      "RPG",
+      232
+    ],
+    [
+      "Strategy",
+      227
+    ],
+    [
+      "Team-Based",
+      219
+    ],
+    [
+      "Indie",
+      214
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.780080+00:00"
+}

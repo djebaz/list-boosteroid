@@ -1,0 +1,86 @@
+{
+  "appid": "2695430",
+  "pairs": [
+    [
+      "Horror",
+      698
+    ],
+    [
+      "Psychological Horror",
+      687
+    ],
+    [
+      "Atmospheric",
+      661
+    ],
+    [
+      "Survival Horror",
+      657
+    ],
+    [
+      "Cinematic",
+      634
+    ],
+    [
+      "First-Person",
+      627
+    ],
+    [
+      "Realistic",
+      591
+    ],
+    [
+      "Surreal",
+      572
+    ],
+    [
+      "Thriller",
+      550
+    ],
+    [
+      "Combat",
+      534
+    ],
+    [
+      "Action",
+      506
+    ],
+    [
+      "Story Rich",
+      486
+    ],
+    [
+      "Choices Matter",
+      451
+    ],
+    [
+      "Multiple Endings",
+      424
+    ],
+    [
+      "Singleplayer",
+      417
+    ],
+    [
+      "Futuristic",
+      381
+    ],
+    [
+      "Sci-fi",
+      349
+    ],
+    [
+      "Demons",
+      299
+    ],
+    [
+      "Medieval",
+      255
+    ],
+    [
+      "Psychological",
+      212
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.608973+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2352620",
+  "pairs": [
+    [
+      "Dungeon Crawler",
+      1033
+    ],
+    [
+      "Online Co-Op",
+      942
+    ],
+    [
+      "PvE",
+      912
+    ],
+    [
+      "RPG",
+      842
+    ],
+    [
+      "Party-Based RPG",
+      722
+    ],
+    [
+      "Loot",
+      631
+    ],
+    [
+      "MMORPG",
+      601
+    ],
+    [
+      "Team-Based",
+      541
+    ],
+    [
+      "Fantasy",
+      511
+    ],
+    [
+      "Third Person",
+      501
+    ],
+    [
+      "Multiplayer",
+      471
+    ],
+    [
+      "3D",
+      451
+    ],
+    [
+      "Co-op",
+      401
+    ],
+    [
+      "Early Access",
+      371
+    ],
+    [
+      "Combat",
+      361
+    ],
+    [
+      "Adventure",
+      330
+    ],
+    [
+      "Action",
+      120
+    ],
+    [
+      "Massively Multiplayer",
+      100
+    ],
+    [
+      "Open World",
+      90
+    ],
+    [
+      "PvP",
+      60
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.695983+00:00"
+}

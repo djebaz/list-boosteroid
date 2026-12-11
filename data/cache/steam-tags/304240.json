@@ -1,0 +1,86 @@
+{
+  "appid": "304240",
+  "pairs": [
+    [
+      "Survival Horror",
+      1112
+    ],
+    [
+      "Zombies",
+      962
+    ],
+    [
+      "Horror",
+      950
+    ],
+    [
+      "Classic",
+      893
+    ],
+    [
+      "Remake",
+      787
+    ],
+    [
+      "Atmospheric",
+      636
+    ],
+    [
+      "Singleplayer",
+      610
+    ],
+    [
+      "Puzzle",
+      591
+    ],
+    [
+      "Survival",
+      500
+    ],
+    [
+      "Adventure",
+      425
+    ],
+    [
+      "Third Person",
+      413
+    ],
+    [
+      "Action",
+      399
+    ],
+    [
+      "Female Protagonist",
+      335
+    ],
+    [
+      "Story Rich",
+      275
+    ],
+    [
+      "Difficult",
+      257
+    ],
+    [
+      "Gore",
+      237
+    ],
+    [
+      "Shooter",
+      223
+    ],
+    [
+      "Great Soundtrack",
+      166
+    ],
+    [
+      "Third-Person Shooter",
+      157
+    ],
+    [
+      "Co-op",
+      62
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.013522+00:00"
+}

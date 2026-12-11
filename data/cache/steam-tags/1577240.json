@@ -1,0 +1,66 @@
+{
+  "appid": "1577240",
+  "pairs": [
+    [
+      "Adventure",
+      1574
+    ],
+    [
+      "Exploration",
+      1000
+    ],
+    [
+      "Mystery",
+      936
+    ],
+    [
+      "Walking Simulator",
+      872
+    ],
+    [
+      "Multiple Endings",
+      829
+    ],
+    [
+      "Atmospheric",
+      659
+    ],
+    [
+      "Nature",
+      617
+    ],
+    [
+      "Fantasy",
+      553
+    ],
+    [
+      "Immersive",
+      531
+    ],
+    [
+      "Realistic",
+      489
+    ],
+    [
+      "Indie",
+      489
+    ],
+    [
+      "First-Person",
+      468
+    ],
+    [
+      "3D",
+      404
+    ],
+    [
+      "Singleplayer",
+      361
+    ],
+    [
+      "Short",
+      212
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.734065+00:00"
+}

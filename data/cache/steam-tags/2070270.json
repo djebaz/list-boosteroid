@@ -1,0 +1,86 @@
+{
+  "appid": "2070270",
+  "pairs": [
+    [
+      "Action RPG",
+      651
+    ],
+    [
+      "Online Co-Op",
+      630
+    ],
+    [
+      "Crafting",
+      615
+    ],
+    [
+      "Physics",
+      575
+    ],
+    [
+      "Action-Adventure",
+      569
+    ],
+    [
+      "Adventure",
+      545
+    ],
+    [
+      "Fantasy",
+      542
+    ],
+    [
+      "Action",
+      536
+    ],
+    [
+      "Colorful",
+      521
+    ],
+    [
+      "Exploration",
+      518
+    ],
+    [
+      "Dungeon Crawler",
+      500
+    ],
+    [
+      "Building",
+      491
+    ],
+    [
+      "Co-op",
+      472
+    ],
+    [
+      "Third Person",
+      463
+    ],
+    [
+      "Multiplayer",
+      448
+    ],
+    [
+      "Singleplayer",
+      421
+    ],
+    [
+      "3D",
+      409
+    ],
+    [
+      "Hack and Slash",
+      406
+    ],
+    [
+      "Family Friendly",
+      345
+    ],
+    [
+      "RPG",
+      333
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.576746+00:00"
+}

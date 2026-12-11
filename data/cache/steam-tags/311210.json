@@ -1,0 +1,86 @@
+{
+  "appid": "311210",
+  "pairs": [
+    [
+      "Multiplayer",
+      1422
+    ],
+    [
+      "Zombies",
+      978
+    ],
+    [
+      "FPS",
+      968
+    ],
+    [
+      "Shooter",
+      831
+    ],
+    [
+      "Action",
+      768
+    ],
+    [
+      "First-Person",
+      728
+    ],
+    [
+      "Singleplayer",
+      694
+    ],
+    [
+      "Co-op",
+      659
+    ],
+    [
+      "Futuristic",
+      492
+    ],
+    [
+      "Robots",
+      334
+    ],
+    [
+      "Hero Shooter",
+      334
+    ],
+    [
+      "Sci-fi",
+      306
+    ],
+    [
+      "Gore",
+      256
+    ],
+    [
+      "Great Soundtrack",
+      215
+    ],
+    [
+      "Story Rich",
+      211
+    ],
+    [
+      "Atmospheric",
+      175
+    ],
+    [
+      "Parkour",
+      171
+    ],
+    [
+      "Split Screen",
+      166
+    ],
+    [
+      "Quick-Time Events",
+      157
+    ],
+    [
+      "Simulation",
+      126
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.327835+00:00"
+}

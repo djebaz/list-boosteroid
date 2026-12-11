@@ -1,0 +1,42 @@
+{
+  "appid": "501080",
+  "pairs": [
+    [
+      "Simulation",
+      2361
+    ],
+    [
+      "Fishing",
+      1936
+    ],
+    [
+      "Open World",
+      1851
+    ],
+    [
+      "Singleplayer",
+      1595
+    ],
+    [
+      "Naval",
+      872
+    ],
+    [
+      "Multiplayer",
+      638
+    ],
+    [
+      "Realistic",
+      319
+    ],
+    [
+      "Sailing",
+      297
+    ],
+    [
+      "First-Person",
+      127
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.171700+00:00"
+}

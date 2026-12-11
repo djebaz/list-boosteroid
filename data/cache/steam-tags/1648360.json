@@ -1,0 +1,86 @@
+{
+  "appid": "1648360",
+  "pairs": [
+    [
+      "Exploration",
+      585
+    ],
+    [
+      "Hack and Slash",
+      572
+    ],
+    [
+      "PvE",
+      558
+    ],
+    [
+      "Souls-like",
+      554
+    ],
+    [
+      "Fishing",
+      550
+    ],
+    [
+      "Action RPG",
+      542
+    ],
+    [
+      "Character Customization",
+      538
+    ],
+    [
+      "Action-Adventure",
+      534
+    ],
+    [
+      "Adventure",
+      520
+    ],
+    [
+      "RPG",
+      506
+    ],
+    [
+      "3D",
+      488
+    ],
+    [
+      "Open World",
+      484
+    ],
+    [
+      "Third Person",
+      480
+    ],
+    [
+      "Controller",
+      472
+    ],
+    [
+      "Action",
+      466
+    ],
+    [
+      "Casual",
+      457
+    ],
+    [
+      "Indie",
+      441
+    ],
+    [
+      "Atmospheric",
+      427
+    ],
+    [
+      "Colorful",
+      413
+    ],
+    [
+      "Co-op",
+      403
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.905882+00:00"
+}

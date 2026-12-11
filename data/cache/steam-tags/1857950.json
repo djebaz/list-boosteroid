@@ -1,0 +1,86 @@
+{
+  "appid": "1857950",
+  "pairs": [
+    [
+      "Survival",
+      859
+    ],
+    [
+      "Open World",
+      820
+    ],
+    [
+      "Zombies",
+      720
+    ],
+    [
+      "Base Building",
+      666
+    ],
+    [
+      "Multiplayer",
+      605
+    ],
+    [
+      "Post-apocalyptic",
+      584
+    ],
+    [
+      "Co-op",
+      578
+    ],
+    [
+      "Exploration",
+      528
+    ],
+    [
+      "Crafting",
+      480
+    ],
+    [
+      "Sandbox",
+      455
+    ],
+    [
+      "RPG",
+      448
+    ],
+    [
+      "Simulation",
+      442
+    ],
+    [
+      "Survival Horror",
+      408
+    ],
+    [
+      "Action",
+      396
+    ],
+    [
+      "Immersive Sim",
+      380
+    ],
+    [
+      "Character Customization",
+      364
+    ],
+    [
+      "First-Person",
+      335
+    ],
+    [
+      "Dark",
+      317
+    ],
+    [
+      "Action RPG",
+      312
+    ],
+    [
+      "Third-Person Shooter",
+      292
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.643424+00:00"
+}

@@ -1,0 +1,82 @@
+{
+  "appid": "1463920",
+  "pairs": [
+    [
+      "Free to Play",
+      1029
+    ],
+    [
+      "Casual",
+      993
+    ],
+    [
+      "Puzzle",
+      915
+    ],
+    [
+      "Relaxing",
+      822
+    ],
+    [
+      "Singleplayer",
+      796
+    ],
+    [
+      "Hex Grid",
+      765
+    ],
+    [
+      "Arcade",
+      631
+    ],
+    [
+      "Top-Down",
+      579
+    ],
+    [
+      "Isometric",
+      579
+    ],
+    [
+      "Colorful",
+      517
+    ],
+    [
+      "Retro",
+      496
+    ],
+    [
+      "Minimalist",
+      486
+    ],
+    [
+      "2.5D",
+      341
+    ],
+    [
+      "2D",
+      325
+    ],
+    [
+      "Cute",
+      206
+    ],
+    [
+      "Indie",
+      155
+    ],
+    [
+      "Nonlinear",
+      150
+    ],
+    [
+      "Tutorial",
+      139
+    ],
+    [
+      "Logic",
+      67
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.795704+00:00"
+}

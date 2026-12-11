@@ -1,0 +1,86 @@
+{
+  "appid": "585420",
+  "pairs": [
+    [
+      "Space",
+      665
+    ],
+    [
+      "Family Friendly",
+      665
+    ],
+    [
+      "Action",
+      664
+    ],
+    [
+      "Co-op Campaign",
+      641
+    ],
+    [
+      "Online Co-Op",
+      611
+    ],
+    [
+      "Singleplayer",
+      605
+    ],
+    [
+      "Adventure",
+      591
+    ],
+    [
+      "Action-Adventure",
+      586
+    ],
+    [
+      "Flight",
+      507
+    ],
+    [
+      "Colorful",
+      421
+    ],
+    [
+      "Sandbox",
+      417
+    ],
+    [
+      "Building",
+      417
+    ],
+    [
+      "Physics",
+      415
+    ],
+    [
+      "Multiplayer",
+      401
+    ],
+    [
+      "Vehicular Combat",
+      400
+    ],
+    [
+      "Open World",
+      400
+    ],
+    [
+      "Crafting",
+      398
+    ],
+    [
+      "Racing",
+      398
+    ],
+    [
+      "Exploration",
+      396
+    ],
+    [
+      "Survival",
+      394
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.484132+00:00"
+}

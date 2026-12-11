@@ -1,0 +1,86 @@
+{
+  "appid": "1658280",
+  "pairs": [
+    [
+      "JRPG",
+      886
+    ],
+    [
+      "RPG",
+      840
+    ],
+    [
+      "Pixel Graphics",
+      629
+    ],
+    [
+      "2.5D",
+      592
+    ],
+    [
+      "Story Rich",
+      573
+    ],
+    [
+      "Fantasy",
+      555
+    ],
+    [
+      "Turn-Based Combat",
+      550
+    ],
+    [
+      "Singleplayer",
+      546
+    ],
+    [
+      "Adventure",
+      500
+    ],
+    [
+      "Anime",
+      495
+    ],
+    [
+      "2D",
+      477
+    ],
+    [
+      "Combat",
+      472
+    ],
+    [
+      "Strategy",
+      449
+    ],
+    [
+      "Action-Adventure",
+      426
+    ],
+    [
+      "Action RPG",
+      422
+    ],
+    [
+      "Crafting",
+      408
+    ],
+    [
+      "Party-Based RPG",
+      362
+    ],
+    [
+      "Action",
+      321
+    ],
+    [
+      "Indie",
+      289
+    ],
+    [
+      "Turn-Based",
+      197
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.405961+00:00"
+}

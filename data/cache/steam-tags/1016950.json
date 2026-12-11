@@ -1,0 +1,86 @@
+{
+  "appid": "1016950",
+  "pairs": [
+    [
+      "PvP",
+      648
+    ],
+    [
+      "Multiplayer",
+      637
+    ],
+    [
+      "Singleplayer",
+      607
+    ],
+    [
+      "Strategy",
+      536
+    ],
+    [
+      "Fantasy",
+      529
+    ],
+    [
+      "Board Game",
+      525
+    ],
+    [
+      "Turn-Based",
+      516
+    ],
+    [
+      "Turn-Based Strategy",
+      502
+    ],
+    [
+      "RPG",
+      499
+    ],
+    [
+      "Tactical",
+      496
+    ],
+    [
+      "Gore",
+      486
+    ],
+    [
+      "Action",
+      485
+    ],
+    [
+      "Funny",
+      479
+    ],
+    [
+      "Dark Fantasy",
+      477
+    ],
+    [
+      "Turn-Based Tactics",
+      477
+    ],
+    [
+      "Sports",
+      468
+    ],
+    [
+      "Violent",
+      465
+    ],
+    [
+      "Medieval",
+      393
+    ],
+    [
+      "Management",
+      392
+    ],
+    [
+      "Tabletop",
+      373
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.484085+00:00"
+}

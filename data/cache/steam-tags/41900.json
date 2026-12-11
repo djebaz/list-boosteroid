@@ -1,0 +1,62 @@
+{
+  "appid": "41900",
+  "pairs": [
+    [
+      "RPG",
+      1906
+    ],
+    [
+      "Adventure",
+      1351
+    ],
+    [
+      "Comedy",
+      1337
+    ],
+    [
+      "Action",
+      867
+    ],
+    [
+      "Fantasy",
+      810
+    ],
+    [
+      "Funny",
+      711
+    ],
+    [
+      "Action RPG",
+      682
+    ],
+    [
+      "Parody",
+      625
+    ],
+    [
+      "Singleplayer",
+      540
+    ],
+    [
+      "Classic",
+      512
+    ],
+    [
+      "Hack and Slash",
+      270
+    ],
+    [
+      "Isometric",
+      170
+    ],
+    [
+      "Medieval",
+      142
+    ],
+    [
+      "Remake",
+      71
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.466980+00:00"
+}

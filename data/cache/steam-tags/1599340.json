@@ -1,0 +1,86 @@
+{
+  "appid": "1599340",
+  "pairs": [
+    [
+      "MMORPG",
+      1055
+    ],
+    [
+      "Free to Play",
+      894
+    ],
+    [
+      "Action RPG",
+      705
+    ],
+    [
+      "Multiplayer",
+      691
+    ],
+    [
+      "Hack and Slash",
+      658
+    ],
+    [
+      "Character Customization",
+      608
+    ],
+    [
+      "RPG",
+      588
+    ],
+    [
+      "Massively Multiplayer",
+      526
+    ],
+    [
+      "Sexual Content",
+      504
+    ],
+    [
+      "Action",
+      456
+    ],
+    [
+      "PvE",
+      431
+    ],
+    [
+      "Adventure",
+      423
+    ],
+    [
+      "Fantasy",
+      418
+    ],
+    [
+      "PvP",
+      394
+    ],
+    [
+      "Isometric",
+      385
+    ],
+    [
+      "Class-Based",
+      304
+    ],
+    [
+      "Online Co-Op",
+      293
+    ],
+    [
+      "Singleplayer",
+      233
+    ],
+    [
+      "Violent",
+      224
+    ],
+    [
+      "Gore",
+      202
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.189421+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "3844970",
+  "pairs": [
+    [
+      "Co-op",
+      1257
+    ],
+    [
+      "Funny",
+      1085
+    ],
+    [
+      "Multiplayer",
+      881
+    ],
+    [
+      "First-Person",
+      624
+    ],
+    [
+      "PvE",
+      587
+    ],
+    [
+      "Exploration",
+      515
+    ],
+    [
+      "Action",
+      488
+    ],
+    [
+      "Heist",
+      479
+    ],
+    [
+      "Horror",
+      470
+    ],
+    [
+      "Physics",
+      452
+    ],
+    [
+      "Stealth",
+      407
+    ],
+    [
+      "Loot",
+      384
+    ],
+    [
+      "3D",
+      361
+    ],
+    [
+      "Action-Adventure",
+      348
+    ],
+    [
+      "Adventure",
+      348
+    ],
+    [
+      "Crafting",
+      312
+    ],
+    [
+      "Procedural Generation",
+      284
+    ],
+    [
+      "Survival Horror",
+      271
+    ],
+    [
+      "Stylized",
+      244
+    ],
+    [
+      "Atmospheric",
+      194
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.636213+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2542120",
+  "pairs": [
+    [
+      "Action",
+      758
+    ],
+    [
+      "Ninja",
+      729
+    ],
+    [
+      "Platformer",
+      720
+    ],
+    [
+      "2D Platformer",
+      701
+    ],
+    [
+      "Pixel Graphics",
+      677
+    ],
+    [
+      "Side Scroller",
+      626
+    ],
+    [
+      "Retro",
+      616
+    ],
+    [
+      "2D",
+      616
+    ],
+    [
+      "Indie",
+      583
+    ],
+    [
+      "Singleplayer",
+      579
+    ],
+    [
+      "Difficult",
+      560
+    ],
+    [
+      "Gore",
+      541
+    ],
+    [
+      "Adventure",
+      517
+    ],
+    [
+      "Hack and Slash",
+      291
+    ],
+    [
+      "Soundtrack",
+      282
+    ],
+    [
+      "Violent",
+      273
+    ],
+    [
+      "Nostalgia",
+      249
+    ],
+    [
+      "Martial Arts",
+      240
+    ],
+    [
+      "Metroidvania",
+      221
+    ],
+    [
+      "Demons",
+      211
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.420105+00:00"
+}

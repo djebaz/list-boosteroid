@@ -1,0 +1,70 @@
+{
+  "appid": "2950340",
+  "pairs": [
+    [
+      "Casual",
+      1180
+    ],
+    [
+      "Action",
+      924
+    ],
+    [
+      "Family Friendly",
+      881
+    ],
+    [
+      "Adventure",
+      853
+    ],
+    [
+      "Multiplayer",
+      810
+    ],
+    [
+      "Local Co-Op",
+      753
+    ],
+    [
+      "Co-op",
+      739
+    ],
+    [
+      "3D Platformer",
+      725
+    ],
+    [
+      "Action-Adventure",
+      682
+    ],
+    [
+      "Local Multiplayer",
+      568
+    ],
+    [
+      "3D",
+      554
+    ],
+    [
+      "Puzzle",
+      497
+    ],
+    [
+      "Singleplayer",
+      426
+    ],
+    [
+      "Magic",
+      199
+    ],
+    [
+      "Fantasy",
+      128
+    ],
+    [
+      "Split Screen",
+      71
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.024318+00:00"
+}

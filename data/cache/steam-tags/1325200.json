@@ -1,0 +1,86 @@
+{
+  "appid": "1325200",
+  "pairs": [
+    [
+      "Action",
+      915
+    ],
+    [
+      "RPG",
+      910
+    ],
+    [
+      "Character Customization",
+      775
+    ],
+    [
+      "Souls-like",
+      773
+    ],
+    [
+      "Difficult",
+      693
+    ],
+    [
+      "Co-op",
+      602
+    ],
+    [
+      "Multiplayer",
+      510
+    ],
+    [
+      "JRPG",
+      486
+    ],
+    [
+      "Dark Fantasy",
+      467
+    ],
+    [
+      "Fantasy",
+      462
+    ],
+    [
+      "Hack and Slash",
+      445
+    ],
+    [
+      "Historical",
+      416
+    ],
+    [
+      "Story Rich",
+      400
+    ],
+    [
+      "Violent",
+      375
+    ],
+    [
+      "Singleplayer",
+      363
+    ],
+    [
+      "Dark",
+      303
+    ],
+    [
+      "Atmospheric",
+      289
+    ],
+    [
+      "Medieval",
+      281
+    ],
+    [
+      "Loot",
+      272
+    ],
+    [
+      "Female Protagonist",
+      250
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.812191+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1641960",
+  "pairs": [
+    [
+      "Singleplayer",
+      670
+    ],
+    [
+      "Co-op",
+      586
+    ],
+    [
+      "Exploration",
+      584
+    ],
+    [
+      "Survival",
+      560
+    ],
+    [
+      "Base Building",
+      558
+    ],
+    [
+      "Open World",
+      546
+    ],
+    [
+      "Crafting",
+      534
+    ],
+    [
+      "Open World Survival Craft",
+      526
+    ],
+    [
+      "Adventure",
+      524
+    ],
+    [
+      "Action",
+      509
+    ],
+    [
+      "Atmospheric",
+      505
+    ],
+    [
+      "Multiplayer",
+      475
+    ],
+    [
+      "Building",
+      447
+    ],
+    [
+      "Post-apocalyptic",
+      440
+    ],
+    [
+      "First-Person",
+      432
+    ],
+    [
+      "3D",
+      429
+    ],
+    [
+      "Sci-fi",
+      423
+    ],
+    [
+      "Futuristic",
+      422
+    ],
+    [
+      "Resource Management",
+      416
+    ],
+    [
+      "Science",
+      405
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.065298+00:00"
+}

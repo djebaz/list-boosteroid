@@ -1,0 +1,86 @@
+{
+  "appid": "225260",
+  "pairs": [
+    [
+      "Action",
+      1171
+    ],
+    [
+      "Comedy",
+      997
+    ],
+    [
+      "Adventure",
+      903
+    ],
+    [
+      "Great Soundtrack",
+      864
+    ],
+    [
+      "Open World",
+      863
+    ],
+    [
+      "Music",
+      761
+    ],
+    [
+      "Hack and Slash",
+      596
+    ],
+    [
+      "Strategy",
+      568
+    ],
+    [
+      "Third Person",
+      553
+    ],
+    [
+      "Funny",
+      451
+    ],
+    [
+      "RTS",
+      414
+    ],
+    [
+      "Fantasy",
+      376
+    ],
+    [
+      "Singleplayer",
+      306
+    ],
+    [
+      "Gothic",
+      212
+    ],
+    [
+      "Action-Adventure",
+      193
+    ],
+    [
+      "Multiplayer",
+      178
+    ],
+    [
+      "Atmospheric",
+      177
+    ],
+    [
+      "Beat 'em up",
+      161
+    ],
+    [
+      "RPG",
+      126
+    ],
+    [
+      "Action RPG",
+      121
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.341981+00:00"
+}

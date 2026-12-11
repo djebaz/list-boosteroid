@@ -1,0 +1,86 @@
+{
+  "appid": "320240",
+  "pairs": [
+    [
+      "Adventure",
+      869
+    ],
+    [
+      "Open World",
+      813
+    ],
+    [
+      "Survival",
+      757
+    ],
+    [
+      "Action",
+      752
+    ],
+    [
+      "Dystopian",
+      742
+    ],
+    [
+      "First-Person",
+      655
+    ],
+    [
+      "Indie",
+      616
+    ],
+    [
+      "Psychological Horror",
+      609
+    ],
+    [
+      "Singleplayer",
+      545
+    ],
+    [
+      "Horror",
+      538
+    ],
+    [
+      "Stealth",
+      482
+    ],
+    [
+      "Atmospheric",
+      482
+    ],
+    [
+      "Exploration",
+      406
+    ],
+    [
+      "Crafting",
+      336
+    ],
+    [
+      "Dark",
+      333
+    ],
+    [
+      "Survival Horror",
+      326
+    ],
+    [
+      "Procedural Generation",
+      253
+    ],
+    [
+      "Story Rich",
+      228
+    ],
+    [
+      "Early Access",
+      148
+    ],
+    [
+      "Multiplayer",
+      99
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.096553+00:00"
+}

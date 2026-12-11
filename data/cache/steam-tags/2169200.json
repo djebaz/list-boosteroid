@@ -1,0 +1,78 @@
+{
+  "appid": "2169200",
+  "pairs": [
+    [
+      "Action",
+      1121
+    ],
+    [
+      "Adventure",
+      910
+    ],
+    [
+      "Singleplayer",
+      857
+    ],
+    [
+      "Multiplayer",
+      831
+    ],
+    [
+      "Third-Person Shooter",
+      817
+    ],
+    [
+      "Stealth",
+      686
+    ],
+    [
+      "Sniper",
+      686
+    ],
+    [
+      "Action-Adventure",
+      593
+    ],
+    [
+      "War",
+      593
+    ],
+    [
+      "Third Person",
+      567
+    ],
+    [
+      "World War II",
+      554
+    ],
+    [
+      "Gore",
+      408
+    ],
+    [
+      "Co-op",
+      408
+    ],
+    [
+      "Violent",
+      395
+    ],
+    [
+      "Shooter",
+      237
+    ],
+    [
+      "Military",
+      171
+    ],
+    [
+      "Open World",
+      79
+    ],
+    [
+      "VR",
+      79
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.123766+00:00"
+}

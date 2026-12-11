@@ -1,0 +1,86 @@
+{
+  "appid": "2280",
+  "pairs": [
+    [
+      "FPS",
+      1020
+    ],
+    [
+      "Classic",
+      966
+    ],
+    [
+      "1990's",
+      647
+    ],
+    [
+      "Action",
+      608
+    ],
+    [
+      "Retro",
+      601
+    ],
+    [
+      "Great Soundtrack",
+      570
+    ],
+    [
+      "Boomer Shooter",
+      528
+    ],
+    [
+      "Old School",
+      506
+    ],
+    [
+      "Demons",
+      478
+    ],
+    [
+      "Shooter",
+      473
+    ],
+    [
+      "Gore",
+      467
+    ],
+    [
+      "First-Person",
+      439
+    ],
+    [
+      "Singleplayer",
+      420
+    ],
+    [
+      "Moddable",
+      413
+    ],
+    [
+      "Fast-Paced",
+      358
+    ],
+    [
+      "Sci-fi",
+      350
+    ],
+    [
+      "Violent",
+      348
+    ],
+    [
+      "Multiplayer",
+      287
+    ],
+    [
+      "2.5D",
+      278
+    ],
+    [
+      "Difficult",
+      233
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.280961+00:00"
+}

@@ -1,0 +1,54 @@
+{
+  "appid": "1812420",
+  "pairs": [
+    [
+      "RPG",
+      1583
+    ],
+    [
+      "Fantasy",
+      1300
+    ],
+    [
+      "Action",
+      1276
+    ],
+    [
+      "Action RPG",
+      1276
+    ],
+    [
+      "Singleplayer",
+      1229
+    ],
+    [
+      "Story Rich",
+      874
+    ],
+    [
+      "Violent",
+      732
+    ],
+    [
+      "Gore",
+      661
+    ],
+    [
+      "Nudity",
+      401
+    ],
+    [
+      "First-Person",
+      260
+    ],
+    [
+      "Classic",
+      212
+    ],
+    [
+      "Dungeon Crawler",
+      189
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.859008+00:00"
+}

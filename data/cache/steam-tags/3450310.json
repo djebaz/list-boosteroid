@@ -1,0 +1,86 @@
+{
+  "appid": "3450310",
+  "pairs": [
+    [
+      "Grand Strategy",
+      637
+    ],
+    [
+      "Strategy",
+      625
+    ],
+    [
+      "Historical",
+      618
+    ],
+    [
+      "Simulation",
+      609
+    ],
+    [
+      "Economy",
+      604
+    ],
+    [
+      "Trading",
+      582
+    ],
+    [
+      "Wargame",
+      581
+    ],
+    [
+      "Diplomacy",
+      571
+    ],
+    [
+      "Resource Management",
+      565
+    ],
+    [
+      "War",
+      552
+    ],
+    [
+      "Alternate History",
+      549
+    ],
+    [
+      "4X",
+      529
+    ],
+    [
+      "Immersive Sim",
+      518
+    ],
+    [
+      "Singleplayer",
+      420
+    ],
+    [
+      "Multiplayer",
+      416
+    ],
+    [
+      "Realistic",
+      329
+    ],
+    [
+      "Choices Matter",
+      329
+    ],
+    [
+      "Cinematic",
+      322
+    ],
+    [
+      "Building",
+      320
+    ],
+    [
+      "3D",
+      312
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.039942+00:00"
+}

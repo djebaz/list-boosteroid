@@ -1,0 +1,58 @@
+{
+  "appid": "1630",
+  "pairs": [
+    [
+      "Strategy",
+      1920
+    ],
+    [
+      "Turn-Based Strategy",
+      1638
+    ],
+    [
+      "Classic",
+      1101
+    ],
+    [
+      "Turn-Based",
+      988
+    ],
+    [
+      "Fantasy",
+      960
+    ],
+    [
+      "Dark Fantasy",
+      706
+    ],
+    [
+      "Atmospheric",
+      564
+    ],
+    [
+      "Dwarves",
+      564
+    ],
+    [
+      "RPG",
+      508
+    ],
+    [
+      "Great Soundtrack",
+      451
+    ],
+    [
+      "Old School",
+      225
+    ],
+    [
+      "Nostalgia",
+      225
+    ],
+    [
+      "Elves",
+      141
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.670704+00:00"
+}

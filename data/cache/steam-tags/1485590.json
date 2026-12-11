@@ -1,0 +1,86 @@
+{
+  "appid": "1485590",
+  "pairs": [
+    [
+      "Action",
+      704
+    ],
+    [
+      "Tower Defense",
+      678
+    ],
+    [
+      "Dungeon Crawler",
+      649
+    ],
+    [
+      "Roguelike",
+      644
+    ],
+    [
+      "Strategy",
+      636
+    ],
+    [
+      "Action RPG",
+      615
+    ],
+    [
+      "Roguelite",
+      598
+    ],
+    [
+      "Action Roguelike",
+      564
+    ],
+    [
+      "Twin Stick Shooter",
+      551
+    ],
+    [
+      "Mystery Dungeon",
+      509
+    ],
+    [
+      "Co-op",
+      492
+    ],
+    [
+      "Tactical RPG",
+      475
+    ],
+    [
+      "Sci-fi",
+      462
+    ],
+    [
+      "Replay Value",
+      390
+    ],
+    [
+      "Soundtrack",
+      390
+    ],
+    [
+      "Top-Down",
+      381
+    ],
+    [
+      "3D",
+      347
+    ],
+    [
+      "PvE",
+      313
+    ],
+    [
+      "Multiplayer",
+      301
+    ],
+    [
+      "Procedural Generation",
+      292
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.060396+00:00"
+}

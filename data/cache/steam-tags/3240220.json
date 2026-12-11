@@ -1,0 +1,86 @@
+{
+  "appid": "3240220",
+  "pairs": [
+    [
+      "Open World",
+      1033
+    ],
+    [
+      "Sexual Content",
+      797
+    ],
+    [
+      "Action",
+      766
+    ],
+    [
+      "Multiplayer",
+      717
+    ],
+    [
+      "Crime",
+      687
+    ],
+    [
+      "Shooter",
+      604
+    ],
+    [
+      "Third Person",
+      536
+    ],
+    [
+      "Adventure",
+      476
+    ],
+    [
+      "First-Person",
+      467
+    ],
+    [
+      "Racing",
+      418
+    ],
+    [
+      "Automobile Sim",
+      415
+    ],
+    [
+      "Sandbox",
+      390
+    ],
+    [
+      "Third-Person Shooter",
+      382
+    ],
+    [
+      "Funny",
+      354
+    ],
+    [
+      "Moddable",
+      351
+    ],
+    [
+      "Nudity",
+      331
+    ],
+    [
+      "Co-op",
+      321
+    ],
+    [
+      "Atmospheric",
+      320
+    ],
+    [
+      "PvP",
+      315
+    ],
+    [
+      "Comedy",
+      310
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.888521+00:00"
+}

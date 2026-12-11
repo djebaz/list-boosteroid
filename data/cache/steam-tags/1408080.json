@@ -1,0 +1,86 @@
+{
+  "appid": "1408080",
+  "pairs": [
+    [
+      "Minigames",
+      708
+    ],
+    [
+      "Multiplayer",
+      687
+    ],
+    [
+      "Sandbox",
+      681
+    ],
+    [
+      "Colorful",
+      657
+    ],
+    [
+      "3D Platformer",
+      584
+    ],
+    [
+      "Difficult",
+      500
+    ],
+    [
+      "Party Game",
+      497
+    ],
+    [
+      "Funny",
+      488
+    ],
+    [
+      "Action",
+      478
+    ],
+    [
+      "Arcade",
+      471
+    ],
+    [
+      "PvP",
+      465
+    ],
+    [
+      "Casual",
+      459
+    ],
+    [
+      "Building",
+      443
+    ],
+    [
+      "Comedy",
+      437
+    ],
+    [
+      "Simulation",
+      425
+    ],
+    [
+      "Physics",
+      415
+    ],
+    [
+      "Character Customization",
+      409
+    ],
+    [
+      "Party",
+      404
+    ],
+    [
+      "Massively Multiplayer",
+      392
+    ],
+    [
+      "Online Co-Op",
+      389
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.515336+00:00"
+}

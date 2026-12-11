@@ -1,0 +1,86 @@
+{
+  "appid": "200260",
+  "pairs": [
+    [
+      "Action",
+      1387
+    ],
+    [
+      "Open World",
+      1161
+    ],
+    [
+      "Stealth",
+      933
+    ],
+    [
+      "Superhero",
+      919
+    ],
+    [
+      "Adventure",
+      892
+    ],
+    [
+      "Third Person",
+      871
+    ],
+    [
+      "Singleplayer",
+      663
+    ],
+    [
+      "Beat 'em up",
+      476
+    ],
+    [
+      "Comic Book",
+      369
+    ],
+    [
+      "Detective",
+      369
+    ],
+    [
+      "Story Rich",
+      367
+    ],
+    [
+      "Atmospheric",
+      334
+    ],
+    [
+      "Fighting",
+      318
+    ],
+    [
+      "Action-Adventure",
+      280
+    ],
+    [
+      "Cinematic",
+      197
+    ],
+    [
+      "Controller",
+      179
+    ],
+    [
+      "Sandbox",
+      96
+    ],
+    [
+      "Metroidvania",
+      75
+    ],
+    [
+      "Great Soundtrack",
+      63
+    ],
+    [
+      "RPG",
+      46
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:40.030741+00:00"
+}

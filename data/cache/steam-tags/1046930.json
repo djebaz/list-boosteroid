@@ -1,0 +1,86 @@
+{
+  "appid": "1046930",
+  "pairs": [
+    [
+      "Free to Play",
+      1846
+    ],
+    [
+      "Strategy",
+      1505
+    ],
+    [
+      "Auto Battler",
+      1320
+    ],
+    [
+      "Casual",
+      1219
+    ],
+    [
+      "Multiplayer",
+      673
+    ],
+    [
+      "Tactical",
+      503
+    ],
+    [
+      "Chess",
+      503
+    ],
+    [
+      "Turn-Based Tactics",
+      478
+    ],
+    [
+      "Turn-Based",
+      392
+    ],
+    [
+      "Competitive",
+      234
+    ],
+    [
+      "Fantasy",
+      187
+    ],
+    [
+      "Board Game",
+      185
+    ],
+    [
+      "Card Game",
+      165
+    ],
+    [
+      "Deckbuilding",
+      162
+    ],
+    [
+      "Singleplayer",
+      145
+    ],
+    [
+      "PvP",
+      135
+    ],
+    [
+      "Co-op",
+      115
+    ],
+    [
+      "Automation",
+      103
+    ],
+    [
+      "MOBA",
+      101
+    ],
+    [
+      "Action",
+      19
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.940442+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2129530",
+  "pairs": [
+    [
+      "Horror",
+      918
+    ],
+    [
+      "Co-op",
+      838
+    ],
+    [
+      "Adventure",
+      713
+    ],
+    [
+      "Multiplayer",
+      659
+    ],
+    [
+      "Atmospheric",
+      657
+    ],
+    [
+      "Dark",
+      608
+    ],
+    [
+      "Local Co-Op",
+      599
+    ],
+    [
+      "Puzzle",
+      586
+    ],
+    [
+      "3D",
+      567
+    ],
+    [
+      "Third Person",
+      549
+    ],
+    [
+      "Online Co-Op",
+      539
+    ],
+    [
+      "Cinematic",
+      508
+    ],
+    [
+      "Local Multiplayer",
+      448
+    ],
+    [
+      "Exploration",
+      360
+    ],
+    [
+      "Surreal",
+      329
+    ],
+    [
+      "Controller",
+      295
+    ],
+    [
+      "Stylized",
+      226
+    ],
+    [
+      "Stealth",
+      226
+    ],
+    [
+      "Mystery",
+      196
+    ],
+    [
+      "Singleplayer",
+      168
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.434091+00:00"
+}

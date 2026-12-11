@@ -1,0 +1,86 @@
+{
+  "appid": "2016590",
+  "pairs": [
+    [
+      "Dungeon Crawler",
+      903
+    ],
+    [
+      "Multiplayer",
+      743
+    ],
+    [
+      "Loot",
+      718
+    ],
+    [
+      "Medieval",
+      699
+    ],
+    [
+      "Extraction Shooter",
+      672
+    ],
+    [
+      "PvP",
+      609
+    ],
+    [
+      "RPG",
+      559
+    ],
+    [
+      "Online Co-Op",
+      493
+    ],
+    [
+      "PvE",
+      474
+    ],
+    [
+      "Battle Royale",
+      468
+    ],
+    [
+      "First-Person",
+      464
+    ],
+    [
+      "Fantasy",
+      463
+    ],
+    [
+      "Survival",
+      431
+    ],
+    [
+      "Class-Based",
+      366
+    ],
+    [
+      "Magic",
+      354
+    ],
+    [
+      "Swordplay",
+      345
+    ],
+    [
+      "Exploration",
+      330
+    ],
+    [
+      "Dark",
+      322
+    ],
+    [
+      "Team-Based",
+      304
+    ],
+    [
+      "Free to Play",
+      274
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.343461+00:00"
+}

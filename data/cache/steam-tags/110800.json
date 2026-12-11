@@ -1,0 +1,86 @@
+{
+  "appid": "110800",
+  "pairs": [
+    [
+      "Detective",
+      1318
+    ],
+    [
+      "Crime",
+      920
+    ],
+    [
+      "Open World",
+      891
+    ],
+    [
+      "Noir",
+      873
+    ],
+    [
+      "Adventure",
+      754
+    ],
+    [
+      "Story Rich",
+      712
+    ],
+    [
+      "Mystery",
+      600
+    ],
+    [
+      "Investigation",
+      570
+    ],
+    [
+      "Third Person",
+      544
+    ],
+    [
+      "Singleplayer",
+      484
+    ],
+    [
+      "Cinematic",
+      469
+    ],
+    [
+      "Action",
+      442
+    ],
+    [
+      "Atmospheric",
+      412
+    ],
+    [
+      "Nudity",
+      222
+    ],
+    [
+      "Puzzle",
+      175
+    ],
+    [
+      "Third-Person Shooter",
+      166
+    ],
+    [
+      "Thriller",
+      160
+    ],
+    [
+      "Strategy",
+      160
+    ],
+    [
+      "Great Soundtrack",
+      64
+    ],
+    [
+      "RPG",
+      55
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.008692+00:00"
+}

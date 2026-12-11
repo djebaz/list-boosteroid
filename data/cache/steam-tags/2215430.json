@@ -1,0 +1,86 @@
+{
+  "appid": "2215430",
+  "pairs": [
+    [
+      "Open World",
+      931
+    ],
+    [
+      "Action",
+      789
+    ],
+    [
+      "Story Rich",
+      731
+    ],
+    [
+      "Singleplayer",
+      685
+    ],
+    [
+      "Adventure",
+      626
+    ],
+    [
+      "Stealth",
+      563
+    ],
+    [
+      "Combat",
+      532
+    ],
+    [
+      "Ninja",
+      516
+    ],
+    [
+      "Third Person",
+      486
+    ],
+    [
+      "Souls-like",
+      470
+    ],
+    [
+      "Action-Adventure",
+      427
+    ],
+    [
+      "Samurai",
+      417
+    ],
+    [
+      "Historical",
+      388
+    ],
+    [
+      "Action RPG",
+      386
+    ],
+    [
+      "Atmospheric",
+      382
+    ],
+    [
+      "Exploration",
+      365
+    ],
+    [
+      "Multiplayer",
+      359
+    ],
+    [
+      "Gore",
+      348
+    ],
+    [
+      "Violent",
+      333
+    ],
+    [
+      "Online Co-Op",
+      257
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.029147+00:00"
+}

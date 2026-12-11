@@ -1,0 +1,86 @@
+{
+  "appid": "1608070",
+  "pairs": [
+    [
+      "Action",
+      908
+    ],
+    [
+      "RPG",
+      852
+    ],
+    [
+      "JRPG",
+      778
+    ],
+    [
+      "Adventure",
+      764
+    ],
+    [
+      "Action RPG",
+      746
+    ],
+    [
+      "Action-Adventure",
+      704
+    ],
+    [
+      "Party-Based RPG",
+      589
+    ],
+    [
+      "Spectacle fighter",
+      571
+    ],
+    [
+      "3D",
+      553
+    ],
+    [
+      "3D Platformer",
+      532
+    ],
+    [
+      "Cinematic",
+      511
+    ],
+    [
+      "Third Person",
+      462
+    ],
+    [
+      "Realistic",
+      431
+    ],
+    [
+      "Fantasy",
+      406
+    ],
+    [
+      "Magic",
+      312
+    ],
+    [
+      "Sci-fi",
+      280
+    ],
+    [
+      "Singleplayer",
+      189
+    ],
+    [
+      "Story Rich",
+      182
+    ],
+    [
+      "Controller",
+      161
+    ],
+    [
+      "Anime",
+      59
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.642458+00:00"
+}

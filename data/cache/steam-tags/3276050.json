@@ -1,0 +1,86 @@
+{
+  "appid": "3276050",
+  "pairs": [
+    [
+      "Space",
+      589
+    ],
+    [
+      "Sci-fi",
+      577
+    ],
+    [
+      "Open World",
+      568
+    ],
+    [
+      "Massively Multiplayer",
+      564
+    ],
+    [
+      "Multiplayer",
+      552
+    ],
+    [
+      "Sandbox",
+      547
+    ],
+    [
+      "Exploration",
+      539
+    ],
+    [
+      "Adventure",
+      535
+    ],
+    [
+      "Simulation",
+      524
+    ],
+    [
+      "Space Sim",
+      506
+    ],
+    [
+      "Base Building",
+      502
+    ],
+    [
+      "Crafting",
+      499
+    ],
+    [
+      "First-Person",
+      477
+    ],
+    [
+      "Automation",
+      464
+    ],
+    [
+      "PvP",
+      445
+    ],
+    [
+      "Resource Management",
+      443
+    ],
+    [
+      "PvE",
+      438
+    ],
+    [
+      "Co-op",
+      419
+    ],
+    [
+      "Combat",
+      401
+    ],
+    [
+      "Singleplayer",
+      401
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.074801+00:00"
+}

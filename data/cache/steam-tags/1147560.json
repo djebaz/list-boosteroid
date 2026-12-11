@@ -1,0 +1,86 @@
+{
+  "appid": "1147560",
+  "pairs": [
+    [
+      "Indie",
+      1123
+    ],
+    [
+      "Action",
+      1080
+    ],
+    [
+      "Action Roguelike",
+      1000
+    ],
+    [
+      "Pixel Graphics",
+      904
+    ],
+    [
+      "Roguelike",
+      718
+    ],
+    [
+      "2D",
+      699
+    ],
+    [
+      "Roguelite",
+      667
+    ],
+    [
+      "Singleplayer",
+      523
+    ],
+    [
+      "Platformer",
+      392
+    ],
+    [
+      "Metroidvania",
+      382
+    ],
+    [
+      "Difficult",
+      380
+    ],
+    [
+      "Side Scroller",
+      331
+    ],
+    [
+      "Hack and Slash",
+      323
+    ],
+    [
+      "Villain Protagonist",
+      300
+    ],
+    [
+      "Adventure",
+      298
+    ],
+    [
+      "Action-Adventure",
+      208
+    ],
+    [
+      "Fantasy",
+      202
+    ],
+    [
+      "Story Rich",
+      186
+    ],
+    [
+      "Cute",
+      141
+    ],
+    [
+      "Souls-like",
+      133
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.827815+00:00"
+}

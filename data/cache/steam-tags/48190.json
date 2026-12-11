@@ -1,0 +1,86 @@
+{
+  "appid": "48190",
+  "pairs": [
+    [
+      "Action",
+      1050
+    ],
+    [
+      "Open World",
+      901
+    ],
+    [
+      "Adventure",
+      897
+    ],
+    [
+      "Stealth",
+      802
+    ],
+    [
+      "Parkour",
+      796
+    ],
+    [
+      "Assassins",
+      781
+    ],
+    [
+      "Third Person",
+      666
+    ],
+    [
+      "Multiplayer",
+      616
+    ],
+    [
+      "Historical",
+      606
+    ],
+    [
+      "Singleplayer",
+      477
+    ],
+    [
+      "Rome",
+      353
+    ],
+    [
+      "Story Rich",
+      338
+    ],
+    [
+      "Great Soundtrack",
+      302
+    ],
+    [
+      "Action-Adventure",
+      270
+    ],
+    [
+      "Atmospheric",
+      259
+    ],
+    [
+      "Conspiracy",
+      246
+    ],
+    [
+      "Medieval",
+      225
+    ],
+    [
+      "Controller",
+      180
+    ],
+    [
+      "Sandbox",
+      178
+    ],
+    [
+      "RPG",
+      48
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.999489+00:00"
+}

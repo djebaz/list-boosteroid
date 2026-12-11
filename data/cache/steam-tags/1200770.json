@@ -1,0 +1,86 @@
+{
+  "appid": "1200770",
+  "pairs": [
+    [
+      "Horror",
+      682
+    ],
+    [
+      "Dinosaurs",
+      678
+    ],
+    [
+      "Survival Horror",
+      658
+    ],
+    [
+      "PvE",
+      644
+    ],
+    [
+      "Stealth",
+      613
+    ],
+    [
+      "Hunting",
+      611
+    ],
+    [
+      "Survival",
+      582
+    ],
+    [
+      "Hacking",
+      566
+    ],
+    [
+      "Action-Adventure",
+      545
+    ],
+    [
+      "First-Person",
+      543
+    ],
+    [
+      "3D",
+      510
+    ],
+    [
+      "Team-Based",
+      461
+    ],
+    [
+      "Psychological Horror",
+      461
+    ],
+    [
+      "Action",
+      459
+    ],
+    [
+      "Thriller",
+      414
+    ],
+    [
+      "Atmospheric",
+      381
+    ],
+    [
+      "Crafting",
+      341
+    ],
+    [
+      "Adventure",
+      310
+    ],
+    [
+      "Physics",
+      302
+    ],
+    [
+      "Dark",
+      230
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.263855+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1106840",
+  "pairs": [
+    [
+      "Base Building",
+      736
+    ],
+    [
+      "Automation",
+      696
+    ],
+    [
+      "Mining",
+      694
+    ],
+    [
+      "Sandbox",
+      668
+    ],
+    [
+      "Co-op",
+      658
+    ],
+    [
+      "Multiplayer",
+      621
+    ],
+    [
+      "Open World",
+      608
+    ],
+    [
+      "Building",
+      586
+    ],
+    [
+      "Funny",
+      552
+    ],
+    [
+      "Simulation",
+      542
+    ],
+    [
+      "Resource Management",
+      538
+    ],
+    [
+      "Casual",
+      524
+    ],
+    [
+      "Indie",
+      500
+    ],
+    [
+      "Singleplayer",
+      440
+    ],
+    [
+      "Adventure",
+      386
+    ],
+    [
+      "Crafting",
+      342
+    ],
+    [
+      "First-Person",
+      293
+    ],
+    [
+      "Strategy",
+      259
+    ],
+    [
+      "Split Screen",
+      180
+    ],
+    [
+      "Family Friendly",
+      168
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.642458+00:00"
+}

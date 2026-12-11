@@ -1,0 +1,82 @@
+{
+  "appid": "3483510",
+  "pairs": [
+    [
+      "Action",
+      1122
+    ],
+    [
+      "Adventure",
+      1122
+    ],
+    [
+      "RPG",
+      953
+    ],
+    [
+      "Pixel Graphics",
+      805
+    ],
+    [
+      "JRPG",
+      635
+    ],
+    [
+      "Action RPG",
+      635
+    ],
+    [
+      "2.5D",
+      614
+    ],
+    [
+      "Singleplayer",
+      572
+    ],
+    [
+      "Fantasy",
+      487
+    ],
+    [
+      "Atmospheric",
+      402
+    ],
+    [
+      "Lore-Rich",
+      381
+    ],
+    [
+      "Story Rich",
+      360
+    ],
+    [
+      "Nostalgia",
+      338
+    ],
+    [
+      "Co-op",
+      317
+    ],
+    [
+      "Cats",
+      296
+    ],
+    [
+      "Local Co-Op",
+      254
+    ],
+    [
+      "Third Person",
+      254
+    ],
+    [
+      "Emotional",
+      233
+    ],
+    [
+      "Multiple Endings",
+      211
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.780881+00:00"
+}

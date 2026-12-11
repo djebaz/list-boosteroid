@@ -1,0 +1,86 @@
+{
+  "appid": "1013450",
+  "pairs": [
+    [
+      "Exploration",
+      660
+    ],
+    [
+      "Sandbox",
+      643
+    ],
+    [
+      "Building",
+      635
+    ],
+    [
+      "Crafting",
+      618
+    ],
+    [
+      "Space",
+      607
+    ],
+    [
+      "Survival",
+      579
+    ],
+    [
+      "Base Building",
+      566
+    ],
+    [
+      "Space Sim",
+      549
+    ],
+    [
+      "3D",
+      521
+    ],
+    [
+      "RPG",
+      521
+    ],
+    [
+      "Third Person",
+      504
+    ],
+    [
+      "Open World",
+      485
+    ],
+    [
+      "Action",
+      455
+    ],
+    [
+      "Simulation",
+      430
+    ],
+    [
+      "Sci-fi",
+      421
+    ],
+    [
+      "Inventory Management",
+      407
+    ],
+    [
+      "Singleplayer",
+      388
+    ],
+    [
+      "Indie",
+      371
+    ],
+    [
+      "Open World Survival Craft",
+      344
+    ],
+    [
+      "Adventure",
+      285
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.156075+00:00"
+}

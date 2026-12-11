@@ -1,0 +1,86 @@
+{
+  "appid": "2863640",
+  "pairs": [
+    [
+      "Adventure",
+      818
+    ],
+    [
+      "Horror",
+      757
+    ],
+    [
+      "Atmospheric",
+      737
+    ],
+    [
+      "Dark Fantasy",
+      707
+    ],
+    [
+      "Singleplayer",
+      690
+    ],
+    [
+      "VR",
+      684
+    ],
+    [
+      "Dark",
+      659
+    ],
+    [
+      "Stealth",
+      612
+    ],
+    [
+      "Cinematic",
+      579
+    ],
+    [
+      "Story Rich",
+      559
+    ],
+    [
+      "Action-Adventure",
+      478
+    ],
+    [
+      "Emotional",
+      462
+    ],
+    [
+      "Fantasy",
+      448
+    ],
+    [
+      "Puzzle",
+      398
+    ],
+    [
+      "Exploration",
+      361
+    ],
+    [
+      "Hand-drawn",
+      311
+    ],
+    [
+      "Controller",
+      253
+    ],
+    [
+      "First-Person",
+      225
+    ],
+    [
+      "Lore-Rich",
+      150
+    ],
+    [
+      "Walking Simulator",
+      103
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.159054+00:00"
+}

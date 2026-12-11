@@ -1,0 +1,86 @@
+{
+  "appid": "1385380",
+  "pairs": [
+    [
+      "Casual",
+      623
+    ],
+    [
+      "Adventure",
+      619
+    ],
+    [
+      "Tactical",
+      532
+    ],
+    [
+      "Turn-Based Strategy",
+      527
+    ],
+    [
+      "Roguelike Deckbuilder",
+      515
+    ],
+    [
+      "Card Game",
+      502
+    ],
+    [
+      "Roguelike",
+      500
+    ],
+    [
+      "Deckbuilding",
+      494
+    ],
+    [
+      "Card Battler",
+      494
+    ],
+    [
+      "Procedural Generation",
+      487
+    ],
+    [
+      "Indie",
+      482
+    ],
+    [
+      "Turn-Based",
+      479
+    ],
+    [
+      "Co-op",
+      479
+    ],
+    [
+      "Strategy",
+      475
+    ],
+    [
+      "Tactical RPG",
+      472
+    ],
+    [
+      "Singleplayer",
+      470
+    ],
+    [
+      "Roguelite",
+      465
+    ],
+    [
+      "Online Co-Op",
+      463
+    ],
+    [
+      "Replay Value",
+      458
+    ],
+    [
+      "Dungeon Crawler",
+      454
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.658082+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2210",
+  "pairs": [
+    [
+      "FPS",
+      1362
+    ],
+    [
+      "Action",
+      1054
+    ],
+    [
+      "Shooter",
+      819
+    ],
+    [
+      "Sci-fi",
+      786
+    ],
+    [
+      "Gore",
+      721
+    ],
+    [
+      "Horror",
+      648
+    ],
+    [
+      "Singleplayer",
+      632
+    ],
+    [
+      "Classic",
+      559
+    ],
+    [
+      "Multiplayer",
+      535
+    ],
+    [
+      "First-Person",
+      502
+    ],
+    [
+      "Fast-Paced",
+      437
+    ],
+    [
+      "Dark",
+      397
+    ],
+    [
+      "Atmospheric",
+      324
+    ],
+    [
+      "Arena Shooter",
+      267
+    ],
+    [
+      "Violent",
+      235
+    ],
+    [
+      "Aliens",
+      194
+    ],
+    [
+      "Adventure",
+      145
+    ],
+    [
+      "Boomer Shooter",
+      145
+    ],
+    [
+      "Moddable",
+      113
+    ],
+    [
+      "Retro",
+      113
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.592580+00:00"
+}

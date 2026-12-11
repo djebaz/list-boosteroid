@@ -1,0 +1,54 @@
+{
+  "appid": "1091980",
+  "pairs": [
+    [
+      "RPG",
+      3549
+    ],
+    [
+      "Turn-Based",
+      954
+    ],
+    [
+      "Dungeon Crawler",
+      954
+    ],
+    [
+      "Party-Based RPG",
+      916
+    ],
+    [
+      "First-Person",
+      725
+    ],
+    [
+      "Puzzle",
+      610
+    ],
+    [
+      "Fantasy",
+      610
+    ],
+    [
+      "CRPG",
+      496
+    ],
+    [
+      "Singleplayer",
+      381
+    ],
+    [
+      "Turn-Based Combat",
+      343
+    ],
+    [
+      "Character Customization",
+      267
+    ],
+    [
+      "Adventure",
+      190
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.466980+00:00"
+}

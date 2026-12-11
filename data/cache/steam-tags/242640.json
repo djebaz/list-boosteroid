@@ -1,0 +1,86 @@
+{
+  "appid": "242640",
+  "pairs": [
+    [
+      "Stealth",
+      1149
+    ],
+    [
+      "Singleplayer",
+      687
+    ],
+    [
+      "Action",
+      671
+    ],
+    [
+      "Adventure",
+      660
+    ],
+    [
+      "Atmospheric",
+      658
+    ],
+    [
+      "Assassins",
+      653
+    ],
+    [
+      "Violent",
+      653
+    ],
+    [
+      "Third Person",
+      651
+    ],
+    [
+      "Story Rich",
+      647
+    ],
+    [
+      "Parkour",
+      632
+    ],
+    [
+      "Dark Fantasy",
+      626
+    ],
+    [
+      "Fantasy",
+      619
+    ],
+    [
+      "RPG",
+      383
+    ],
+    [
+      "Steampunk",
+      273
+    ],
+    [
+      "Magic",
+      234
+    ],
+    [
+      "Difficult",
+      200
+    ],
+    [
+      "Open World",
+      194
+    ],
+    [
+      "Great Soundtrack",
+      160
+    ],
+    [
+      "Multiplayer",
+      130
+    ],
+    [
+      "Indie",
+      113
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.312326+00:00"
+}

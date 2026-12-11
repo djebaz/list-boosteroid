@@ -1,0 +1,86 @@
+{
+  "appid": "414700",
+  "pairs": [
+    [
+      "Horror",
+      1274
+    ],
+    [
+      "Psychological Horror",
+      893
+    ],
+    [
+      "Survival Horror",
+      760
+    ],
+    [
+      "First-Person",
+      720
+    ],
+    [
+      "Gore",
+      707
+    ],
+    [
+      "Singleplayer",
+      661
+    ],
+    [
+      "Dark",
+      601
+    ],
+    [
+      "Atmospheric",
+      550
+    ],
+    [
+      "Violent",
+      529
+    ],
+    [
+      "Multiplayer",
+      448
+    ],
+    [
+      "Survival",
+      434
+    ],
+    [
+      "Nudity",
+      381
+    ],
+    [
+      "Sexual Content",
+      378
+    ],
+    [
+      "Action",
+      368
+    ],
+    [
+      "Story Rich",
+      333
+    ],
+    [
+      "Adventure",
+      331
+    ],
+    [
+      "Parkour",
+      209
+    ],
+    [
+      "Indie",
+      202
+    ],
+    [
+      "Co-op",
+      122
+    ],
+    [
+      "FPS",
+      90
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.767457+00:00"
+}

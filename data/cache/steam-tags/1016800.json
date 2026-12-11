@@ -1,0 +1,86 @@
+{
+  "appid": "1016800",
+  "pairs": [
+    [
+      "Survival",
+      660
+    ],
+    [
+      "Post-apocalyptic",
+      651
+    ],
+    [
+      "Horror",
+      609
+    ],
+    [
+      "RPG",
+      585
+    ],
+    [
+      "Singleplayer",
+      577
+    ],
+    [
+      "Atmospheric",
+      571
+    ],
+    [
+      "Adventure",
+      542
+    ],
+    [
+      "First-Person",
+      532
+    ],
+    [
+      "Exploration",
+      517
+    ],
+    [
+      "Survival Horror",
+      505
+    ],
+    [
+      "Base Building",
+      504
+    ],
+    [
+      "Sci-fi",
+      469
+    ],
+    [
+      "Simulation",
+      454
+    ],
+    [
+      "Stealth",
+      448
+    ],
+    [
+      "Crafting",
+      437
+    ],
+    [
+      "Action-Adventure",
+      421
+    ],
+    [
+      "Realistic",
+      406
+    ],
+    [
+      "Supernatural",
+      382
+    ],
+    [
+      "Nonlinear",
+      372
+    ],
+    [
+      "Indie",
+      347
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.780940+00:00"
+}

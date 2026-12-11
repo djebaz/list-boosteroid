@@ -1,0 +1,86 @@
+{
+  "appid": "477160",
+  "pairs": [
+    [
+      "Co-op",
+      887
+    ],
+    [
+      "Funny",
+      825
+    ],
+    [
+      "Puzzle",
+      799
+    ],
+    [
+      "Multiplayer",
+      784
+    ],
+    [
+      "Physics",
+      776
+    ],
+    [
+      "Adventure",
+      776
+    ],
+    [
+      "Sandbox",
+      752
+    ],
+    [
+      "Puzzle Platformer",
+      749
+    ],
+    [
+      "Open World",
+      742
+    ],
+    [
+      "Action",
+      741
+    ],
+    [
+      "Local Co-Op",
+      323
+    ],
+    [
+      "Indie",
+      276
+    ],
+    [
+      "Local Multiplayer",
+      275
+    ],
+    [
+      "Comedy",
+      254
+    ],
+    [
+      "Parkour",
+      247
+    ],
+    [
+      "Casual",
+      179
+    ],
+    [
+      "Split Screen",
+      175
+    ],
+    [
+      "Singleplayer",
+      157
+    ],
+    [
+      "3D Platformer",
+      155
+    ],
+    [
+      "Simulation",
+      117
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.593507+00:00"
+}

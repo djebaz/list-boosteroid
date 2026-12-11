@@ -1,0 +1,86 @@
+{
+  "appid": "1092660",
+  "pairs": [
+    [
+      "Horror",
+      1058
+    ],
+    [
+      "Adventure",
+      976
+    ],
+    [
+      "Psychological Horror",
+      911
+    ],
+    [
+      "Indie",
+      828
+    ],
+    [
+      "First-Person",
+      626
+    ],
+    [
+      "Violent",
+      561
+    ],
+    [
+      "Dogs",
+      534
+    ],
+    [
+      "Dark",
+      497
+    ],
+    [
+      "Walking Simulator",
+      497
+    ],
+    [
+      "Atmospheric",
+      460
+    ],
+    [
+      "Story Rich",
+      451
+    ],
+    [
+      "Singleplayer",
+      432
+    ],
+    [
+      "Survival Horror",
+      377
+    ],
+    [
+      "Investigation",
+      377
+    ],
+    [
+      "Cinematic",
+      359
+    ],
+    [
+      "Survival",
+      331
+    ],
+    [
+      "Psychological",
+      267
+    ],
+    [
+      "Multiplayer",
+      202
+    ],
+    [
+      "Great Soundtrack",
+      128
+    ],
+    [
+      "Co-op",
+      119
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.999632+00:00"
+}

@@ -1,0 +1,54 @@
+{
+  "appid": "1812410",
+  "pairs": [
+    [
+      "Action",
+      2112
+    ],
+    [
+      "RPG",
+      1774
+    ],
+    [
+      "Fantasy",
+      1380
+    ],
+    [
+      "Story Rich",
+      1154
+    ],
+    [
+      "Action RPG",
+      1126
+    ],
+    [
+      "Singleplayer",
+      1014
+    ],
+    [
+      "Adventure",
+      478
+    ],
+    [
+      "Classic",
+      309
+    ],
+    [
+      "Action-Adventure",
+      197
+    ],
+    [
+      "Third Person",
+      169
+    ],
+    [
+      "Open World",
+      140
+    ],
+    [
+      "Exploration",
+      140
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.859008+00:00"
+}

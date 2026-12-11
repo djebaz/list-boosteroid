@@ -1,0 +1,86 @@
+{
+  "appid": "378720",
+  "pairs": [
+    [
+      "Strategy",
+      1098
+    ],
+    [
+      "RPG",
+      904
+    ],
+    [
+      "Turn-Based",
+      904
+    ],
+    [
+      "Survival",
+      739
+    ],
+    [
+      "Turn-Based Strategy",
+      703
+    ],
+    [
+      "Fantasy",
+      689
+    ],
+    [
+      "Indie",
+      617
+    ],
+    [
+      "Card Game",
+      603
+    ],
+    [
+      "4X",
+      473
+    ],
+    [
+      "Singleplayer",
+      452
+    ],
+    [
+      "Crafting",
+      445
+    ],
+    [
+      "Dark Fantasy",
+      430
+    ],
+    [
+      "Hex Grid",
+      373
+    ],
+    [
+      "Resource Management",
+      323
+    ],
+    [
+      "Choices Matter",
+      308
+    ],
+    [
+      "Replay Value",
+      287
+    ],
+    [
+      "Roguelike",
+      265
+    ],
+    [
+      "Co-op",
+      172
+    ],
+    [
+      "Mythology",
+      165
+    ],
+    [
+      "Board Game",
+      43
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.249827+00:00"
+}

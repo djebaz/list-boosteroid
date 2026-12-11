@@ -1,0 +1,86 @@
+{
+  "appid": "2540100",
+  "pairs": [
+    [
+      "Simulation",
+      754
+    ],
+    [
+      "Crime",
+      683
+    ],
+    [
+      "Life Sim",
+      663
+    ],
+    [
+      "Action",
+      641
+    ],
+    [
+      "Exploration",
+      635
+    ],
+    [
+      "Casual",
+      623
+    ],
+    [
+      "Hidden Object",
+      576
+    ],
+    [
+      "Immersive Sim",
+      568
+    ],
+    [
+      "Multiplayer",
+      540
+    ],
+    [
+      "3D",
+      540
+    ],
+    [
+      "Time Management",
+      536
+    ],
+    [
+      "First-Person",
+      521
+    ],
+    [
+      "Realistic",
+      479
+    ],
+    [
+      "Dark Humor",
+      441
+    ],
+    [
+      "Dark",
+      406
+    ],
+    [
+      "Heist",
+      352
+    ],
+    [
+      "Detective",
+      323
+    ],
+    [
+      "Psychological",
+      289
+    ],
+    [
+      "Stealth",
+      234
+    ],
+    [
+      "Conspiracy",
+      188
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.405961+00:00"
+}

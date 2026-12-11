@@ -1,0 +1,86 @@
+{
+  "appid": "1605220",
+  "pairs": [
+    [
+      "Management",
+      715
+    ],
+    [
+      "Singleplayer",
+      707
+    ],
+    [
+      "Sci-fi",
+      654
+    ],
+    [
+      "RTS",
+      503
+    ],
+    [
+      "Strategy",
+      502
+    ],
+    [
+      "4X",
+      495
+    ],
+    [
+      "Grand Strategy",
+      483
+    ],
+    [
+      "Simulation",
+      481
+    ],
+    [
+      "Real Time Tactics",
+      479
+    ],
+    [
+      "Building",
+      475
+    ],
+    [
+      "Tactical",
+      473
+    ],
+    [
+      "Economy",
+      470
+    ],
+    [
+      "War",
+      462
+    ],
+    [
+      "Diplomacy",
+      459
+    ],
+    [
+      "Multiplayer",
+      457
+    ],
+    [
+      "Base Building",
+      442
+    ],
+    [
+      "Co-op",
+      439
+    ],
+    [
+      "PvP",
+      435
+    ],
+    [
+      "PvE",
+      434
+    ],
+    [
+      "Indie",
+      425
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.624691+00:00"
+}

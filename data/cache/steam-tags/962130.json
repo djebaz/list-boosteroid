@@ -1,0 +1,86 @@
+{
+  "appid": "962130",
+  "pairs": [
+    [
+      "Survival",
+      1225
+    ],
+    [
+      "Multiplayer",
+      1027
+    ],
+    [
+      "Co-op",
+      875
+    ],
+    [
+      "Open World Survival Craft",
+      864
+    ],
+    [
+      "Base Building",
+      825
+    ],
+    [
+      "Crafting",
+      681
+    ],
+    [
+      "Open World",
+      610
+    ],
+    [
+      "Adventure",
+      609
+    ],
+    [
+      "Online Co-Op",
+      485
+    ],
+    [
+      "Horror",
+      479
+    ],
+    [
+      "Exploration",
+      409
+    ],
+    [
+      "Action",
+      354
+    ],
+    [
+      "Sandbox",
+      312
+    ],
+    [
+      "Singleplayer",
+      264
+    ],
+    [
+      "First-Person",
+      262
+    ],
+    [
+      "RPG",
+      201
+    ],
+    [
+      "Third Person",
+      173
+    ],
+    [
+      "Cute",
+      135
+    ],
+    [
+      "Funny",
+      126
+    ],
+    [
+      "Souls-like",
+      75
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.623829+00:00"
+}

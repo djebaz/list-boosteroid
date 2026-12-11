@@ -1,0 +1,86 @@
+{
+  "appid": "570710",
+  "pairs": [
+    [
+      "Hack and Slash",
+      776
+    ],
+    [
+      "Parkour",
+      740
+    ],
+    [
+      "Action",
+      709
+    ],
+    [
+      "Action-Adventure",
+      709
+    ],
+    [
+      "Third Person",
+      697
+    ],
+    [
+      "Anime",
+      631
+    ],
+    [
+      "3D",
+      594
+    ],
+    [
+      "Open World",
+      588
+    ],
+    [
+      "Fantasy",
+      576
+    ],
+    [
+      "Adventure",
+      558
+    ],
+    [
+      "Combat",
+      527
+    ],
+    [
+      "Multiplayer",
+      455
+    ],
+    [
+      "Singleplayer",
+      449
+    ],
+    [
+      "Gore",
+      418
+    ],
+    [
+      "Violent",
+      376
+    ],
+    [
+      "Heist",
+      279
+    ],
+    [
+      "RPG",
+      266
+    ],
+    [
+      "Casual",
+      242
+    ],
+    [
+      "Strategy",
+      212
+    ],
+    [
+      "Comedy",
+      188
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.780940+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1089090",
+  "pairs": [
+    [
+      "Anime",
+      874
+    ],
+    [
+      "Hack and Slash",
+      811
+    ],
+    [
+      "Beat 'em up",
+      760
+    ],
+    [
+      "Pirates",
+      735
+    ],
+    [
+      "Fighting",
+      727
+    ],
+    [
+      "Split Screen",
+      668
+    ],
+    [
+      "Action",
+      657
+    ],
+    [
+      "PvP",
+      619
+    ],
+    [
+      "Arcade",
+      594
+    ],
+    [
+      "Musou",
+      552
+    ],
+    [
+      "Multiplayer",
+      493
+    ],
+    [
+      "Co-op",
+      351
+    ],
+    [
+      "Adventure",
+      307
+    ],
+    [
+      "Local Co-Op",
+      307
+    ],
+    [
+      "RPG",
+      303
+    ],
+    [
+      "Online Co-Op",
+      278
+    ],
+    [
+      "Controller",
+      244
+    ],
+    [
+      "Singleplayer",
+      240
+    ],
+    [
+      "Comedy",
+      240
+    ],
+    [
+      "Open World",
+      231
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.966647+00:00"
+}

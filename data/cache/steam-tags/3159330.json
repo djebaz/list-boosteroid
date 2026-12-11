@@ -1,0 +1,86 @@
+{
+  "appid": "3159330",
+  "pairs": [
+    [
+      "Action-Adventure",
+      625
+    ],
+    [
+      "Open World",
+      616
+    ],
+    [
+      "Ninja",
+      614
+    ],
+    [
+      "Stealth",
+      608
+    ],
+    [
+      "Samurai",
+      608
+    ],
+    [
+      "Assassins",
+      595
+    ],
+    [
+      "Combat",
+      590
+    ],
+    [
+      "3D",
+      584
+    ],
+    [
+      "Action",
+      583
+    ],
+    [
+      "Historical",
+      533
+    ],
+    [
+      "Adventure",
+      527
+    ],
+    [
+      "RPG",
+      418
+    ],
+    [
+      "Singleplayer",
+      415
+    ],
+    [
+      "Base Building",
+      415
+    ],
+    [
+      "Swordplay",
+      404
+    ],
+    [
+      "Third Person",
+      399
+    ],
+    [
+      "Female Protagonist",
+      399
+    ],
+    [
+      "Parkour",
+      357
+    ],
+    [
+      "Exploration",
+      349
+    ],
+    [
+      "Violent",
+      349
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.872897+00:00"
+}

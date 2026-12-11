@@ -1,0 +1,74 @@
+{
+  "appid": "282530",
+  "pairs": [
+    [
+      "Action",
+      1563
+    ],
+    [
+      "Adventure",
+      1406
+    ],
+    [
+      "Metroidvania",
+      946
+    ],
+    [
+      "Platformer",
+      854
+    ],
+    [
+      "Vampires",
+      814
+    ],
+    [
+      "Hack and Slash",
+      722
+    ],
+    [
+      "Singleplayer",
+      604
+    ],
+    [
+      "2D",
+      512
+    ],
+    [
+      "Side Scroller",
+      473
+    ],
+    [
+      "2.5D",
+      446
+    ],
+    [
+      "Gothic",
+      394
+    ],
+    [
+      "Fantasy",
+      381
+    ],
+    [
+      "Atmospheric",
+      302
+    ],
+    [
+      "Dark Fantasy",
+      289
+    ],
+    [
+      "Dark",
+      144
+    ],
+    [
+      "Horror",
+      78
+    ],
+    [
+      "Third Person",
+      65
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.252805+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1190000",
+  "pairs": [
+    [
+      "Simulation",
+      1147
+    ],
+    [
+      "Automobile Sim",
+      1080
+    ],
+    [
+      "Realistic",
+      740
+    ],
+    [
+      "Sandbox",
+      719
+    ],
+    [
+      "Moddable",
+      646
+    ],
+    [
+      "Driving",
+      610
+    ],
+    [
+      "Singleplayer",
+      570
+    ],
+    [
+      "Racing",
+      549
+    ],
+    [
+      "3D",
+      485
+    ],
+    [
+      "Co-op",
+      437
+    ],
+    [
+      "Education",
+      431
+    ],
+    [
+      "First-Person",
+      421
+    ],
+    [
+      "Puzzle",
+      361
+    ],
+    [
+      "Immersive Sim",
+      343
+    ],
+    [
+      "Open World",
+      306
+    ],
+    [
+      "VR",
+      255
+    ],
+    [
+      "Atmospheric",
+      248
+    ],
+    [
+      "Adventure",
+      242
+    ],
+    [
+      "Minigames",
+      233
+    ],
+    [
+      "Indie",
+      166
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.546633+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "3280350",
+  "pairs": [
+    [
+      "Open World",
+      835
+    ],
+    [
+      "Exploration",
+      773
+    ],
+    [
+      "Sci-fi",
+      700
+    ],
+    [
+      "Walking Simulator",
+      654
+    ],
+    [
+      "Action",
+      604
+    ],
+    [
+      "Atmospheric",
+      598
+    ],
+    [
+      "Third-Person Shooter",
+      575
+    ],
+    [
+      "Post-apocalyptic",
+      570
+    ],
+    [
+      "Third Person",
+      553
+    ],
+    [
+      "Action-Adventure",
+      553
+    ],
+    [
+      "Emotional",
+      525
+    ],
+    [
+      "Adventure",
+      513
+    ],
+    [
+      "Singleplayer",
+      457
+    ],
+    [
+      "Stealth",
+      378
+    ],
+    [
+      "Asynchronous Multiplayer",
+      372
+    ],
+    [
+      "Realistic",
+      367
+    ],
+    [
+      "Dystopian",
+      299
+    ],
+    [
+      "Horror",
+      276
+    ],
+    [
+      "Great Soundtrack",
+      208
+    ],
+    [
+      "Violent",
+      180
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.977444+00:00"
+}

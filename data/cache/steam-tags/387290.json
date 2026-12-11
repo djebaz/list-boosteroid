@@ -1,0 +1,86 @@
+{
+  "appid": "387290",
+  "pairs": [
+    [
+      "Atmospheric",
+      1043
+    ],
+    [
+      "Metroidvania",
+      978
+    ],
+    [
+      "Great Soundtrack",
+      975
+    ],
+    [
+      "Platformer",
+      954
+    ],
+    [
+      "Adventure",
+      719
+    ],
+    [
+      "Story Rich",
+      640
+    ],
+    [
+      "Singleplayer",
+      585
+    ],
+    [
+      "Cute",
+      530
+    ],
+    [
+      "Difficult",
+      470
+    ],
+    [
+      "Action",
+      448
+    ],
+    [
+      "Fantasy",
+      433
+    ],
+    [
+      "2D",
+      400
+    ],
+    [
+      "Indie",
+      338
+    ],
+    [
+      "Puzzle",
+      286
+    ],
+    [
+      "Side Scroller",
+      248
+    ],
+    [
+      "Controller",
+      234
+    ],
+    [
+      "Open World",
+      227
+    ],
+    [
+      "Beautiful",
+      162
+    ],
+    [
+      "2.5D",
+      160
+    ],
+    [
+      "Family Friendly",
+      160
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.877942+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2909110",
+  "pairs": [
+    [
+      "Online Co-Op",
+      965
+    ],
+    [
+      "Survival Horror",
+      878
+    ],
+    [
+      "Horror",
+      846
+    ],
+    [
+      "Co-op",
+      713
+    ],
+    [
+      "First-Person",
+      600
+    ],
+    [
+      "Psychological Horror",
+      561
+    ],
+    [
+      "Multiplayer",
+      509
+    ],
+    [
+      "Atmospheric",
+      502
+    ],
+    [
+      "Exploration",
+      495
+    ],
+    [
+      "Open World",
+      477
+    ],
+    [
+      "Sci-fi",
+      449
+    ],
+    [
+      "Funny",
+      432
+    ],
+    [
+      "PvE",
+      425
+    ],
+    [
+      "Aliens",
+      400
+    ],
+    [
+      "Adventure",
+      379
+    ],
+    [
+      "Action",
+      361
+    ],
+    [
+      "Early Access",
+      305
+    ],
+    [
+      "Action-Adventure",
+      245
+    ],
+    [
+      "Perma Death",
+      228
+    ],
+    [
+      "Procedural Generation",
+      221
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.843380+00:00"
+}

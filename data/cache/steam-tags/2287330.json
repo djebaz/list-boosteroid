@@ -1,0 +1,86 @@
+{
+  "appid": "2287330",
+  "pairs": [
+    [
+      "Wargame",
+      551
+    ],
+    [
+      "Real Time Tactics",
+      546
+    ],
+    [
+      "Sandbox",
+      541
+    ],
+    [
+      "PvE",
+      539
+    ],
+    [
+      "PvP",
+      535
+    ],
+    [
+      "RTS",
+      529
+    ],
+    [
+      "Grand Strategy",
+      522
+    ],
+    [
+      "Strategy",
+      515
+    ],
+    [
+      "Third Person",
+      506
+    ],
+    [
+      "3D",
+      504
+    ],
+    [
+      "Story Rich",
+      496
+    ],
+    [
+      "Realistic",
+      492
+    ],
+    [
+      "Tactical",
+      490
+    ],
+    [
+      "Nature",
+      488
+    ],
+    [
+      "Survival",
+      474
+    ],
+    [
+      "War",
+      465
+    ],
+    [
+      "Resource Management",
+      461
+    ],
+    [
+      "Co-op",
+      457
+    ],
+    [
+      "Simulation",
+      444
+    ],
+    [
+      "Exploration",
+      436
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.202950+00:00"
+}

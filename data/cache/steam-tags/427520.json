@@ -1,0 +1,86 @@
+{
+  "appid": "427520",
+  "pairs": [
+    [
+      "Automation",
+      1146
+    ],
+    [
+      "Base Building",
+      1041
+    ],
+    [
+      "Resource Management",
+      895
+    ],
+    [
+      "Sandbox",
+      723
+    ],
+    [
+      "Crafting",
+      651
+    ],
+    [
+      "Strategy",
+      533
+    ],
+    [
+      "Multiplayer",
+      503
+    ],
+    [
+      "Survival",
+      491
+    ],
+    [
+      "Management",
+      440
+    ],
+    [
+      "Open World",
+      431
+    ],
+    [
+      "Building",
+      391
+    ],
+    [
+      "Co-op",
+      366
+    ],
+    [
+      "2D",
+      339
+    ],
+    [
+      "Moddable",
+      312
+    ],
+    [
+      "Singleplayer",
+      303
+    ],
+    [
+      "Trains",
+      301
+    ],
+    [
+      "Simulation",
+      296
+    ],
+    [
+      "Pixel Graphics",
+      289
+    ],
+    [
+      "City Builder",
+      281
+    ],
+    [
+      "Indie",
+      259
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.593435+00:00"
+}

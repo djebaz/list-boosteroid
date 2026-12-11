@@ -1,0 +1,86 @@
+{
+  "appid": "714010",
+  "pairs": [
+    [
+      "FPS",
+      815
+    ],
+    [
+      "Free to Play",
+      809
+    ],
+    [
+      "Shooter",
+      510
+    ],
+    [
+      "Simulation",
+      495
+    ],
+    [
+      "Action",
+      489
+    ],
+    [
+      "First-Person",
+      483
+    ],
+    [
+      "Software",
+      478
+    ],
+    [
+      "Third-Person Shooter",
+      476
+    ],
+    [
+      "eSports",
+      475
+    ],
+    [
+      "Score Attack",
+      474
+    ],
+    [
+      "Controller",
+      470
+    ],
+    [
+      "Level Editor",
+      461
+    ],
+    [
+      "Competitive",
+      457
+    ],
+    [
+      "Co-op",
+      456
+    ],
+    [
+      "PvP",
+      453
+    ],
+    [
+      "Education",
+      448
+    ],
+    [
+      "PvE",
+      445
+    ],
+    [
+      "Sniper",
+      439
+    ],
+    [
+      "3D",
+      439
+    ],
+    [
+      "Casual",
+      420
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.811330+00:00"
+}

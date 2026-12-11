@@ -1,0 +1,86 @@
+{
+  "appid": "2521380",
+  "pairs": [
+    [
+      "Action",
+      768
+    ],
+    [
+      "Adventure",
+      739
+    ],
+    [
+      "Dark Fantasy",
+      718
+    ],
+    [
+      "Third Person",
+      682
+    ],
+    [
+      "Action-Adventure",
+      670
+    ],
+    [
+      "Fantasy",
+      623
+    ],
+    [
+      "Platformer",
+      616
+    ],
+    [
+      "Atmospheric",
+      599
+    ],
+    [
+      "Puzzle",
+      570
+    ],
+    [
+      "3D Platformer",
+      558
+    ],
+    [
+      "Hack and Slash",
+      509
+    ],
+    [
+      "Puzzle Platformer",
+      468
+    ],
+    [
+      "3D",
+      449
+    ],
+    [
+      "Demons",
+      401
+    ],
+    [
+      "Magic",
+      368
+    ],
+    [
+      "Old School",
+      352
+    ],
+    [
+      "Dark",
+      306
+    ],
+    [
+      "Retro",
+      271
+    ],
+    [
+      "Combat",
+      185
+    ],
+    [
+      "Vampires",
+      137
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.904147+00:00"
+}

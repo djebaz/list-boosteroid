@@ -1,0 +1,86 @@
+{
+  "appid": "552500",
+  "pairs": [
+    [
+      "Co-op",
+      839
+    ],
+    [
+      "Dark Fantasy",
+      803
+    ],
+    [
+      "Hack and Slash",
+      591
+    ],
+    [
+      "Multiplayer",
+      586
+    ],
+    [
+      "Online Co-Op",
+      585
+    ],
+    [
+      "Dwarves",
+      573
+    ],
+    [
+      "Gore",
+      566
+    ],
+    [
+      "First-Person",
+      563
+    ],
+    [
+      "PvE",
+      563
+    ],
+    [
+      "Fantasy",
+      545
+    ],
+    [
+      "RPG",
+      412
+    ],
+    [
+      "Elves",
+      404
+    ],
+    [
+      "Roguelite",
+      396
+    ],
+    [
+      "Combat",
+      394
+    ],
+    [
+      "Action RPG",
+      380
+    ],
+    [
+      "Action",
+      379
+    ],
+    [
+      "Atmospheric",
+      377
+    ],
+    [
+      "FPS",
+      355
+    ],
+    [
+      "Singleplayer",
+      349
+    ],
+    [
+      "Adventure",
+      330
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.689333+00:00"
+}

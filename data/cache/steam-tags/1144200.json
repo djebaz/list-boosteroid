@@ -1,0 +1,86 @@
+{
+  "appid": "1144200",
+  "pairs": [
+    [
+      "Tactical",
+      979
+    ],
+    [
+      "Realistic",
+      869
+    ],
+    [
+      "FPS",
+      804
+    ],
+    [
+      "Shooter",
+      671
+    ],
+    [
+      "Multiplayer",
+      641
+    ],
+    [
+      "Singleplayer",
+      605
+    ],
+    [
+      "Co-op",
+      602
+    ],
+    [
+      "Horror",
+      599
+    ],
+    [
+      "First-Person",
+      502
+    ],
+    [
+      "Psychological Horror",
+      424
+    ],
+    [
+      "Action",
+      418
+    ],
+    [
+      "Violent",
+      378
+    ],
+    [
+      "Gun Customization",
+      364
+    ],
+    [
+      "Combat",
+      354
+    ],
+    [
+      "Crime",
+      353
+    ],
+    [
+      "Gore",
+      341
+    ],
+    [
+      "Modern",
+      311
+    ],
+    [
+      "Atmospheric",
+      294
+    ],
+    [
+      "Co-op Campaign",
+      258
+    ],
+    [
+      "VR",
+      223
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.626833+00:00"
+}

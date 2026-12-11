@@ -1,0 +1,86 @@
+{
+  "appid": "1583320",
+  "pairs": [
+    [
+      "Sports",
+      905
+    ],
+    [
+      "Football (Soccer)",
+      886
+    ],
+    [
+      "PvP",
+      867
+    ],
+    [
+      "Competitive",
+      838
+    ],
+    [
+      "eSports",
+      828
+    ],
+    [
+      "Character Customization",
+      790
+    ],
+    [
+      "3D",
+      781
+    ],
+    [
+      "First-Person",
+      776
+    ],
+    [
+      "Third Person",
+      743
+    ],
+    [
+      "Team-Based",
+      728
+    ],
+    [
+      "Multiplayer",
+      724
+    ],
+    [
+      "Simulation",
+      709
+    ],
+    [
+      "Controller",
+      90
+    ],
+    [
+      "Early Access",
+      76
+    ],
+    [
+      "Real Time Tactics",
+      61
+    ],
+    [
+      "VR",
+      47
+    ],
+    [
+      "Casual",
+      38
+    ],
+    [
+      "Action",
+      38
+    ],
+    [
+      "Singleplayer",
+      38
+    ],
+    [
+      "Psychological Horror",
+      28
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.531299+00:00"
+}

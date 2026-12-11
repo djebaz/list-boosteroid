@@ -1,0 +1,82 @@
+{
+  "appid": "2878600",
+  "pairs": [
+    [
+      "Sports",
+      968
+    ],
+    [
+      "Action",
+      948
+    ],
+    [
+      "Flight",
+      802
+    ],
+    [
+      "Arcade",
+      782
+    ],
+    [
+      "Third Person",
+      761
+    ],
+    [
+      "Magic",
+      756
+    ],
+    [
+      "PvP",
+      655
+    ],
+    [
+      "Supernatural",
+      625
+    ],
+    [
+      "Character Customization",
+      595
+    ],
+    [
+      "PvE",
+      519
+    ],
+    [
+      "Team-Based",
+      514
+    ],
+    [
+      "Multiplayer",
+      499
+    ],
+    [
+      "Co-op",
+      464
+    ],
+    [
+      "Online Co-Op",
+      338
+    ],
+    [
+      "Singleplayer",
+      252
+    ],
+    [
+      "Fantasy",
+      191
+    ],
+    [
+      "Competitive",
+      176
+    ],
+    [
+      "Villain Protagonist",
+      85
+    ],
+    [
+      "LGBTQ+",
+      60
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.997896+00:00"
+}

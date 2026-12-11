@@ -1,0 +1,86 @@
+{
+  "appid": "2713000",
+  "pairs": [
+    [
+      "Action",
+      731
+    ],
+    [
+      "Adventure",
+      705
+    ],
+    [
+      "Action-Adventure",
+      654
+    ],
+    [
+      "Puzzle",
+      645
+    ],
+    [
+      "Third Person",
+      610
+    ],
+    [
+      "Colorful",
+      584
+    ],
+    [
+      "Mystery Dungeon",
+      577
+    ],
+    [
+      "Atmospheric",
+      573
+    ],
+    [
+      "Emotional",
+      540
+    ],
+    [
+      "Fantasy",
+      531
+    ],
+    [
+      "Historical",
+      494
+    ],
+    [
+      "Logic",
+      461
+    ],
+    [
+      "Female Protagonist",
+      441
+    ],
+    [
+      "Lore-Rich",
+      439
+    ],
+    [
+      "Medieval",
+      412
+    ],
+    [
+      "Mystery",
+      408
+    ],
+    [
+      "Mythology",
+      386
+    ],
+    [
+      "Supernatural",
+      344
+    ],
+    [
+      "Combat",
+      298
+    ],
+    [
+      "PvE",
+      158
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.843380+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "475150",
+  "pairs": [
+    [
+      "RPG",
+      1268
+    ],
+    [
+      "Hack and Slash",
+      1048
+    ],
+    [
+      "Action RPG",
+      953
+    ],
+    [
+      "Loot",
+      860
+    ],
+    [
+      "Mythology",
+      751
+    ],
+    [
+      "Multiplayer",
+      622
+    ],
+    [
+      "Co-op",
+      518
+    ],
+    [
+      "Singleplayer",
+      463
+    ],
+    [
+      "Classic",
+      420
+    ],
+    [
+      "Isometric",
+      418
+    ],
+    [
+      "Adventure",
+      380
+    ],
+    [
+      "Top-Down",
+      378
+    ],
+    [
+      "Action",
+      371
+    ],
+    [
+      "Fantasy",
+      359
+    ],
+    [
+      "Open World",
+      309
+    ],
+    [
+      "Atmospheric",
+      248
+    ],
+    [
+      "Great Soundtrack",
+      171
+    ],
+    [
+      "Story Rich",
+      169
+    ],
+    [
+      "Dungeon Crawler",
+      168
+    ],
+    [
+      "Level Editor",
+      116
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.239453+00:00"
+}

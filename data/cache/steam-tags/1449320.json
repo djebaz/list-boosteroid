@@ -1,0 +1,78 @@
+{
+  "appid": "1449320",
+  "pairs": [
+    [
+      "Adventure",
+      1086
+    ],
+    [
+      "Thriller",
+      1011
+    ],
+    [
+      "Interactive Fiction",
+      947
+    ],
+    [
+      "Investigation",
+      920
+    ],
+    [
+      "Cinematic",
+      829
+    ],
+    [
+      "Dark",
+      733
+    ],
+    [
+      "Detective",
+      711
+    ],
+    [
+      "Psychological",
+      642
+    ],
+    [
+      "Singleplayer",
+      594
+    ],
+    [
+      "Choices Matter",
+      583
+    ],
+    [
+      "Exploration",
+      487
+    ],
+    [
+      "Choose Your Own Adventure",
+      417
+    ],
+    [
+      "Dialogue Heavy",
+      342
+    ],
+    [
+      "Action-Adventure",
+      230
+    ],
+    [
+      "Third Person",
+      176
+    ],
+    [
+      "3D",
+      171
+    ],
+    [
+      "Story Rich",
+      69
+    ],
+    [
+      "Point & Click",
+      42
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.717578+00:00"
+}

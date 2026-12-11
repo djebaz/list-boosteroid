@@ -1,0 +1,86 @@
+{
+  "appid": "213670",
+  "pairs": [
+    [
+      "RPG",
+      1672
+    ],
+    [
+      "Comedy",
+      1415
+    ],
+    [
+      "Adventure",
+      1001
+    ],
+    [
+      "Funny",
+      929
+    ],
+    [
+      "Dark Humor",
+      689
+    ],
+    [
+      "Turn-Based",
+      687
+    ],
+    [
+      "Singleplayer",
+      523
+    ],
+    [
+      "Action",
+      485
+    ],
+    [
+      "2D",
+      388
+    ],
+    [
+      "Satire",
+      365
+    ],
+    [
+      "Nudity",
+      352
+    ],
+    [
+      "Cartoon",
+      253
+    ],
+    [
+      "Open World",
+      239
+    ],
+    [
+      "Story Rich",
+      208
+    ],
+    [
+      "Fantasy",
+      198
+    ],
+    [
+      "Turn-Based Strategy",
+      178
+    ],
+    [
+      "Epic",
+      168
+    ],
+    [
+      "Zombies",
+      127
+    ],
+    [
+      "Character Customization",
+      59
+    ],
+    [
+      "JRPG",
+      55
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.930567+00:00"
+}

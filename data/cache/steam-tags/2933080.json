@@ -1,0 +1,86 @@
+{
+  "appid": "2933080",
+  "pairs": [
+    [
+      "Action",
+      612
+    ],
+    [
+      "Shooter",
+      569
+    ],
+    [
+      "Co-op",
+      569
+    ],
+    [
+      "Multiplayer",
+      566
+    ],
+    [
+      "FPS",
+      566
+    ],
+    [
+      "Heist",
+      562
+    ],
+    [
+      "Crime",
+      548
+    ],
+    [
+      "Action Roguelike",
+      540
+    ],
+    [
+      "Singleplayer",
+      511
+    ],
+    [
+      "Online Co-Op",
+      500
+    ],
+    [
+      "Looter Shooter",
+      500
+    ],
+    [
+      "Realistic",
+      498
+    ],
+    [
+      "Tactical",
+      476
+    ],
+    [
+      "3D",
+      453
+    ],
+    [
+      "PvE",
+      453
+    ],
+    [
+      "Combat",
+      445
+    ],
+    [
+      "Team-Based",
+      445
+    ],
+    [
+      "Stealth",
+      436
+    ],
+    [
+      "Funny",
+      381
+    ],
+    [
+      "1990's",
+      358
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.296586+00:00"
+}

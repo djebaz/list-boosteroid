@@ -1,0 +1,54 @@
+{
+  "appid": "1904540",
+  "pairs": [
+    [
+      "Simulation",
+      1563
+    ],
+    [
+      "Sports",
+      1461
+    ],
+    [
+      "Management",
+      1312
+    ],
+    [
+      "Football (Soccer)",
+      1312
+    ],
+    [
+      "Real Time Tactics",
+      810
+    ],
+    [
+      "eSports",
+      570
+    ],
+    [
+      "Multiplayer",
+      559
+    ],
+    [
+      "Strategy",
+      547
+    ],
+    [
+      "3D",
+      513
+    ],
+    [
+      "Singleplayer",
+      490
+    ],
+    [
+      "2D",
+      468
+    ],
+    [
+      "Text-Based",
+      388
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.099217+00:00"
+}

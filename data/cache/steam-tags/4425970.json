@@ -1,0 +1,86 @@
+{
+  "appid": "4425970",
+  "pairs": [
+    [
+      "Roguelike",
+      701
+    ],
+    [
+      "Auto Battler",
+      679
+    ],
+    [
+      "PvE",
+      667
+    ],
+    [
+      "Strategy",
+      649
+    ],
+    [
+      "Turn-Based Strategy",
+      627
+    ],
+    [
+      "Fantasy",
+      604
+    ],
+    [
+      "Deckbuilding",
+      597
+    ],
+    [
+      "Perma Death",
+      589
+    ],
+    [
+      "Indie",
+      564
+    ],
+    [
+      "Turn-Based Tactics",
+      538
+    ],
+    [
+      "Singleplayer",
+      508
+    ],
+    [
+      "Difficult",
+      482
+    ],
+    [
+      "Roguelite",
+      467
+    ],
+    [
+      "Class-Based",
+      434
+    ],
+    [
+      "Tactical",
+      400
+    ],
+    [
+      "Procedural Generation",
+      371
+    ],
+    [
+      "Isometric",
+      333
+    ],
+    [
+      "Choices Matter",
+      293
+    ],
+    [
+      "Character Customization",
+      274
+    ],
+    [
+      "Dragons",
+      215
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.968382+00:00"
+}

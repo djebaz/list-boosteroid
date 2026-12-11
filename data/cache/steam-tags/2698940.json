@@ -1,0 +1,86 @@
+{
+  "appid": "2698940",
+  "pairs": [
+    [
+      "Racing",
+      1060
+    ],
+    [
+      "Open World",
+      936
+    ],
+    [
+      "Driving",
+      836
+    ],
+    [
+      "Multiplayer",
+      824
+    ],
+    [
+      "Arcade",
+      787
+    ],
+    [
+      "Sandbox",
+      625
+    ],
+    [
+      "Singleplayer",
+      596
+    ],
+    [
+      "PvP",
+      567
+    ],
+    [
+      "Sports",
+      555
+    ],
+    [
+      "Online Co-Op",
+      550
+    ],
+    [
+      "Co-op",
+      521
+    ],
+    [
+      "3D",
+      484
+    ],
+    [
+      "Motorbike",
+      265
+    ],
+    [
+      "Automobile Sim",
+      252
+    ],
+    [
+      "Controller",
+      244
+    ],
+    [
+      "Simulation",
+      223
+    ],
+    [
+      "Family Friendly",
+      194
+    ],
+    [
+      "Massively Multiplayer",
+      169
+    ],
+    [
+      "Realistic",
+      161
+    ],
+    [
+      "Flight",
+      140
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.071193+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1805480",
+  "pairs": [
+    [
+      "Action",
+      936
+    ],
+    [
+      "Adventure",
+      784
+    ],
+    [
+      "Action-Adventure",
+      670
+    ],
+    [
+      "Beat 'em up",
+      649
+    ],
+    [
+      "JRPG",
+      600
+    ],
+    [
+      "Hack and Slash",
+      573
+    ],
+    [
+      "Singleplayer",
+      562
+    ],
+    [
+      "Violent",
+      530
+    ],
+    [
+      "Historical",
+      503
+    ],
+    [
+      "Samurai",
+      470
+    ],
+    [
+      "Story Rich",
+      459
+    ],
+    [
+      "Gore",
+      422
+    ],
+    [
+      "Open World",
+      405
+    ],
+    [
+      "Sexual Content",
+      389
+    ],
+    [
+      "Action RPG",
+      378
+    ],
+    [
+      "Funny",
+      373
+    ],
+    [
+      "Minigames",
+      357
+    ],
+    [
+      "Martial Arts",
+      346
+    ],
+    [
+      "Great Soundtrack",
+      335
+    ],
+    [
+      "Comedy",
+      248
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.052343+00:00"
+}
