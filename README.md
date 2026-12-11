@@ -32,10 +32,7 @@ Generate the standalone viewer from the existing curated CSVs (offline):
 python .\src-py\generate_catalogue_html.py
 ```
 
-Open `data/output/boosteroid-catalogue.html` in a browser. The published full
-catalogue is also available on the [catalogue-data branch](https://github.com/djebaz/list-boosteroid/blob/catalogue-data/data/output/boosteroid-catalogue.html)
-and in successful GitHub Actions artifacts. The standalone HTML-only workflow
-rebuilds it without contacting Steam.
+Open `data/output/boosteroid-catalogue.html` locally or browse the [public catalogue](https://djebaz.github.io/boosteroid-catalogue/). The standalone HTML-only workflow rebuilds the viewer without contacting Steam. See the [viewer build and Pages publishing guide](devdocs/boosteroid-viewer-build.md) for private workflow outputs and publication.
 
 For a fresh catalogue, run `src-js/export_boosteroid_catalogue.js` as a Brave
 DevTools snippet, not with Node. Save its export as `data/input/boosteroid-catalogue.csv`.

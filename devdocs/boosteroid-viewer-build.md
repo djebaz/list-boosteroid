@@ -56,6 +56,16 @@ Commits made with GITHUB_TOKEN do not recursively start push workflows;
 enrichment generates HTML inline for that reason. No additional dispatch is
 needed. Concurrent non-fast-forward pushes are rejected rather than forced.
 
+## Publish to the public GitHub Pages site
+
+`Publish Boosteroid catalogue to Pages` runs in the private repository after a successful production run of either `Generate Boosteroid HTML catalogue` or `Enrich Boosteroid catalogue`. It reads the latest fixed-name HTML from `catalogue-data`, not the upstream runner's files or artifacts. The separate completion trigger also covers upstream commits made with the private repository's `GITHUB_TOKEN`, which do not start a second push-triggered workflow.
+
+1. In GitHub, create a fine-grained PAT owned by a maintainer with admin access and a verified email on the public repository. Select only `djebaz/boosteroid-catalogue`, with **Contents: Read and write**. Add it as the Actions secret `PAGES_PUBLISH_TOKEN` in the private `djebaz/list-boosteroid` repository and renew it before expiry.
+2. Keep the public site's Pages source set to the root of `main`. The publisher validates the production schema, compares the complete document with the trusted viewer template, and checks for recognizable private-data patterns. This check is a safeguard, not a substitute for reviewing changes to the viewer or exported data.
+3. If the public `index.html` differs, the workflow makes a normal push that changes only that file. No change means no commit. The workflow then checks the exact served bytes at [the public catalogue URL](https://djebaz.github.io/boosteroid-catalogue/). A failed verification can mean the commit was pushed but Pages has not deployed it yet; inspect the public Pages run before retrying.
+
+For a manual update or retry, dispatch the publisher on **main**. Leave **publish** unchecked to validate the current private HTML without accessing the credential or writing to the public repository. Check **publish** to sync and verify the site. Neither mode runs enrichment or regeneration. If the HTML is rejected, inspect it privately and fix or regenerate the source; do not bypass the check to publish it. A run with unchanged HTML does not exercise the cross-repo push or verify a fresh Pages rebuild.
+
 ## Full-catalogue validation (11 December 2026)
 
 - **Tested pipeline commit:** `ef0fba7deead11ab1d2a0450632f48a59eb24ded` (runs #17 and #18; preserve this exact reference).

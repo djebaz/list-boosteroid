@@ -19,3 +19,4 @@
 
 - The standalone viewer is generated from both curated CSVs and src-py/html-template/; never hand-edit generated HTML. Keep only source and offline fixtures on code branches; publish the fixed-name production HTML on catalogue-data/data/output/.
 - Preserve the existing CSV schema, stable timestamps, time budget and cache persistence when changing either workflow. Keep enrichment and HTML-only validation separate; no network collection just to validate the viewer.
+- The Pages publisher copies only validated production HTML to the public repository's index.html. Keep the public credential in a private Actions secret and keep Pages publication independent of collection.
