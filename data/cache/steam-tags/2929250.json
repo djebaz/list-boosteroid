@@ -1,0 +1,86 @@
+{
+  "appid": "2929250",
+  "pairs": [
+    [
+      "Driving",
+      784
+    ],
+    [
+      "Co-op",
+      663
+    ],
+    [
+      "Adventure",
+      637
+    ],
+    [
+      "Multiplayer",
+      624
+    ],
+    [
+      "Offroad",
+      620
+    ],
+    [
+      "Open World",
+      607
+    ],
+    [
+      "Relaxing",
+      603
+    ],
+    [
+      "Exploration",
+      551
+    ],
+    [
+      "Indie",
+      508
+    ],
+    [
+      "Minimalist",
+      486
+    ],
+    [
+      "Racing",
+      482
+    ],
+    [
+      "Singleplayer",
+      456
+    ],
+    [
+      "Atmospheric",
+      430
+    ],
+    [
+      "Sports",
+      426
+    ],
+    [
+      "Nature",
+      409
+    ],
+    [
+      "Simulation",
+      374
+    ],
+    [
+      "Casual",
+      370
+    ],
+    [
+      "Online Co-Op",
+      331
+    ],
+    [
+      "Automobile Sim",
+      318
+    ],
+    [
+      "Controller",
+      310
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.525193+00:00"
+}

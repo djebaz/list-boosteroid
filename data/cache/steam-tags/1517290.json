@@ -1,0 +1,86 @@
+{
+  "appid": "1517290",
+  "pairs": [
+    [
+      "FPS",
+      817
+    ],
+    [
+      "Multiplayer",
+      753
+    ],
+    [
+      "Shooter",
+      734
+    ],
+    [
+      "Military",
+      721
+    ],
+    [
+      "Singleplayer",
+      687
+    ],
+    [
+      "War",
+      650
+    ],
+    [
+      "Action",
+      604
+    ],
+    [
+      "First-Person",
+      559
+    ],
+    [
+      "Combat",
+      526
+    ],
+    [
+      "Team-Based",
+      519
+    ],
+    [
+      "PvP",
+      487
+    ],
+    [
+      "Futuristic",
+      440
+    ],
+    [
+      "Vehicular Combat",
+      407
+    ],
+    [
+      "Modern",
+      396
+    ],
+    [
+      "Destruction",
+      354
+    ],
+    [
+      "Physics",
+      306
+    ],
+    [
+      "Cinematic",
+      292
+    ],
+    [
+      "Adventure",
+      270
+    ],
+    [
+      "Hero Shooter",
+      255
+    ],
+    [
+      "Casual",
+      213
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.528339+00:00"
+}

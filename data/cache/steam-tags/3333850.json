@@ -1,0 +1,86 @@
+{
+  "appid": "3333850",
+  "pairs": [
+    [
+      "Multiplayer",
+      705
+    ],
+    [
+      "Action",
+      668
+    ],
+    [
+      "PvP",
+      664
+    ],
+    [
+      "Team-Based",
+      654
+    ],
+    [
+      "MOBA",
+      641
+    ],
+    [
+      "Competitive",
+      634
+    ],
+    [
+      "Action RPG",
+      586
+    ],
+    [
+      "Battle Royale",
+      580
+    ],
+    [
+      "Hack and Slash",
+      569
+    ],
+    [
+      "RPG",
+      502
+    ],
+    [
+      "Isometric",
+      485
+    ],
+    [
+      "Dark Fantasy",
+      478
+    ],
+    [
+      "Dungeon Crawler",
+      471
+    ],
+    [
+      "Loot",
+      407
+    ],
+    [
+      "Fast-Paced",
+      383
+    ],
+    [
+      "Top-Down",
+      376
+    ],
+    [
+      "Survival",
+      312
+    ],
+    [
+      "Fantasy",
+      305
+    ],
+    [
+      "Third Person",
+      291
+    ],
+    [
+      "Looter Shooter",
+      281
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.520265+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1799840",
+  "pairs": [
+    [
+      "First-Person",
+      836
+    ],
+    [
+      "Dark Fantasy",
+      801
+    ],
+    [
+      "Exploration",
+      792
+    ],
+    [
+      "Dungeon Crawler",
+      783
+    ],
+    [
+      "Action RPG",
+      752
+    ],
+    [
+      "3D",
+      523
+    ],
+    [
+      "RPG",
+      510
+    ],
+    [
+      "Action-Adventure",
+      462
+    ],
+    [
+      "Fantasy",
+      435
+    ],
+    [
+      "PvE",
+      426
+    ],
+    [
+      "Swordplay",
+      413
+    ],
+    [
+      "Hack and Slash",
+      409
+    ],
+    [
+      "Underground",
+      382
+    ],
+    [
+      "Atmospheric",
+      378
+    ],
+    [
+      "Metroidvania",
+      369
+    ],
+    [
+      "Souls-like",
+      365
+    ],
+    [
+      "Medieval",
+      343
+    ],
+    [
+      "Adventure",
+      338
+    ],
+    [
+      "Loot",
+      338
+    ],
+    [
+      "Magic",
+      334
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.520118+00:00"
+}

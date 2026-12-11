@@ -1,0 +1,86 @@
+{
+  "appid": "2333000",
+  "pairs": [
+    [
+      "Exploration",
+      756
+    ],
+    [
+      "Horror",
+      750
+    ],
+    [
+      "Survival Horror",
+      704
+    ],
+    [
+      "Metroidvania",
+      702
+    ],
+    [
+      "2.5D",
+      693
+    ],
+    [
+      "Side Scroller",
+      673
+    ],
+    [
+      "Action-Adventure",
+      584
+    ],
+    [
+      "Inventory Management",
+      584
+    ],
+    [
+      "1990's",
+      535
+    ],
+    [
+      "Noir",
+      530
+    ],
+    [
+      "Dynamic Narration",
+      484
+    ],
+    [
+      "Psychological Horror",
+      478
+    ],
+    [
+      "Story Rich",
+      418
+    ],
+    [
+      "Open World",
+      415
+    ],
+    [
+      "Action",
+      406
+    ],
+    [
+      "Hand-drawn",
+      315
+    ],
+    [
+      "Atmospheric",
+      303
+    ],
+    [
+      "Mystery",
+      260
+    ],
+    [
+      "Adventure",
+      212
+    ],
+    [
+      "LGBTQ+",
+      189
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.526256+00:00"
+}

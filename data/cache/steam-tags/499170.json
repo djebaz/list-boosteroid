@@ -1,0 +1,86 @@
+{
+  "appid": "499170",
+  "pairs": [
+    [
+      "Puzzle",
+      1074
+    ],
+    [
+      "Adventure",
+      899
+    ],
+    [
+      "Sokoban",
+      872
+    ],
+    [
+      "Exploration",
+      684
+    ],
+    [
+      "3D",
+      631
+    ],
+    [
+      "Top-Down",
+      573
+    ],
+    [
+      "Fantasy",
+      534
+    ],
+    [
+      "Sci-fi",
+      469
+    ],
+    [
+      "Controller",
+      456
+    ],
+    [
+      "Nonlinear",
+      456
+    ],
+    [
+      "Dynamic Narration",
+      436
+    ],
+    [
+      "Singleplayer",
+      429
+    ],
+    [
+      "Indie",
+      410
+    ],
+    [
+      "Open World",
+      403
+    ],
+    [
+      "Story Rich",
+      384
+    ],
+    [
+      "Time Manipulation",
+      358
+    ],
+    [
+      "Grid-Based Movement",
+      286
+    ],
+    [
+      "Difficult",
+      267
+    ],
+    [
+      "Surreal",
+      188
+    ],
+    [
+      "Colorful",
+      182
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.526115+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2315050",
+  "pairs": [
+    [
+      "Co-op",
+      597
+    ],
+    [
+      "Puzzle",
+      578
+    ],
+    [
+      "Adventure",
+      567
+    ],
+    [
+      "Sci-fi",
+      559
+    ],
+    [
+      "Mystery",
+      553
+    ],
+    [
+      "Online Co-Op",
+      549
+    ],
+    [
+      "Escape Room",
+      536
+    ],
+    [
+      "Action-Adventure",
+      528
+    ],
+    [
+      "Futuristic",
+      519
+    ],
+    [
+      "Casual",
+      517
+    ],
+    [
+      "Thriller",
+      507
+    ],
+    [
+      "Psychological",
+      500
+    ],
+    [
+      "Co-op Campaign",
+      488
+    ],
+    [
+      "Story Rich",
+      471
+    ],
+    [
+      "Exploration",
+      450
+    ],
+    [
+      "Lore-Rich",
+      437
+    ],
+    [
+      "Retro",
+      427
+    ],
+    [
+      "Atmospheric",
+      408
+    ],
+    [
+      "Cozy",
+      404
+    ],
+    [
+      "First-Person",
+      396
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.524103+00:00"
+}

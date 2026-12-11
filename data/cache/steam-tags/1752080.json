@@ -1,0 +1,86 @@
+{
+  "appid": "1752080",
+  "pairs": [
+    [
+      "Combat",
+      726
+    ],
+    [
+      "PvP",
+      620
+    ],
+    [
+      "FPS",
+      538
+    ],
+    [
+      "Multiplayer",
+      530
+    ],
+    [
+      "Looter Shooter",
+      526
+    ],
+    [
+      "Zombies",
+      520
+    ],
+    [
+      "Horror",
+      500
+    ],
+    [
+      "Post-apocalyptic",
+      498
+    ],
+    [
+      "Alternate History",
+      496
+    ],
+    [
+      "Hero Shooter",
+      490
+    ],
+    [
+      "Action",
+      488
+    ],
+    [
+      "First-Person",
+      477
+    ],
+    [
+      "3D",
+      473
+    ],
+    [
+      "Loot",
+      471
+    ],
+    [
+      "Atmospheric",
+      470
+    ],
+    [
+      "Survival Horror",
+      459
+    ],
+    [
+      "Tactical",
+      458
+    ],
+    [
+      "Shooter",
+      457
+    ],
+    [
+      "Dark",
+      408
+    ],
+    [
+      "Historical",
+      385
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.519525+00:00"
+}

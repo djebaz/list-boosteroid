@@ -1,0 +1,86 @@
+{
+  "appid": "3681610",
+  "pairs": [
+    [
+      "RPG",
+      916
+    ],
+    [
+      "Creature Collector",
+      838
+    ],
+    [
+      "Adventure",
+      828
+    ],
+    [
+      "Turn-Based Combat",
+      808
+    ],
+    [
+      "JRPG",
+      784
+    ],
+    [
+      "Action",
+      750
+    ],
+    [
+      "Singleplayer",
+      589
+    ],
+    [
+      "Cute",
+      448
+    ],
+    [
+      "Party-Based RPG",
+      414
+    ],
+    [
+      "Turn-Based Tactics",
+      404
+    ],
+    [
+      "Collectathon",
+      389
+    ],
+    [
+      "3D",
+      370
+    ],
+    [
+      "Anime",
+      355
+    ],
+    [
+      "Dragons",
+      350
+    ],
+    [
+      "Fantasy",
+      331
+    ],
+    [
+      "Medieval",
+      311
+    ],
+    [
+      "Magic",
+      292
+    ],
+    [
+      "Deckbuilding",
+      272
+    ],
+    [
+      "Turn-Based",
+      272
+    ],
+    [
+      "Story Rich",
+      268
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.519676+00:00"
+}
