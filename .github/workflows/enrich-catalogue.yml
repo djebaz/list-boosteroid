@@ -43,6 +43,7 @@ jobs:
           ref: catalogue-data
           path: catalogue-snapshot
           sparse-checkout: |
+            /.gitignore
             /data/boosteroid-catalogue-*.csv
             /data/cache/steam-appdetails/
             /data/cache/steam-tags/
@@ -118,19 +119,19 @@ jobs:
           import subprocess
           import sys
           from pathlib import Path
-          
+
           DETAILS = Path("steam-appdetails")
           TAGS = Path("steam-tags")
           MARKERS = {
               DETAILS / "cache-locale.json": {"language": "english", "country": "fr"},
               TAGS / "context.json": {"language": "english", "country": "FR", "top": 20, "version": 1},
           }
-          
+
           def read_json(path):
               if not path.is_file() or any(p.is_symlink() for p in (path, *path.parents)):
                   raise ValueError(f"Expected a regular cache file: {path}")
               return json.loads(path.read_text(encoding="utf-8-sig"))
-          
+
           def entries(root):
               for relative, expected in MARKERS.items():
                   if read_json(root / relative) != expected:
@@ -159,7 +160,7 @@ jobs:
                   if not isinstance(value, dict) or not all(isinstance(v, str) for v in value.values()):
                       raise ValueError("Invalid tag dictionary")
                   yield names
-          
+
           def sync(source, destination, persist=False):
               selected = list(entries(source))
               if persist:
@@ -181,7 +182,7 @@ jobs:
               print(json.dumps({"event": "cache_sync", "mode": "persist" if persist else "seed", "validated_files": len(selected), "added_files": len(added),
                                 "appdetails": sum(p.parent == DETAILS / "raw" for p in selected),
                                 "tags": sum(p.parent == TAGS and p.stem.isdigit() for p in selected)}))
-          
+
           if __name__ == "__main__":
               snapshot = Path("catalogue-snapshot/data/cache")
               workspace = Path("data/cache")
