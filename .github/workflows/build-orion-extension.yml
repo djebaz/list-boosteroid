@@ -1,0 +1,72 @@
+name: Build Orion extension
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src-ext/**'
+      - '.github/workflows/build-orion-extension.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src-ext/**'
+      - '.github/workflows/build-orion-extension.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Package and verify extension
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+
+          source = Path("src-ext")
+          output = Path("dist/orion-boosteroid.zip")
+          files = ("manifest.json", "loader.js", "background.js", "exporter.js")
+          output.parent.mkdir(parents=True, exist_ok=True)
+
+          manifest = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
+          referenced = {manifest["background"]["service_worker"]}
+          for script in manifest["content_scripts"]:
+              referenced.update(script.get("js", []))
+          for resource in manifest["web_accessible_resources"]:
+              referenced.update(resource["resources"])
+          if referenced != set(files) - {"manifest.json"}:
+              raise SystemExit("Manifest references do not match the packaging allowlist.")
+
+          with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:
+              for name in files:
+                  archive.write(source / name, arcname=name)
+
+          with ZipFile(output) as archive:
+              if sorted(archive.namelist()) != sorted(files):
+                  raise SystemExit("Unexpected ZIP layout: manifest.json must be at the root.")
+              if archive.testzip() is not None:
+                  raise SystemExit("ZIP integrity check failed.")
+              for name in files:
+                  if archive.read(name) != (source / name).read_bytes():
+                      raise SystemExit(f"Packaged bytes differ for {name}")
+              print("Verified archive root:", ", ".join(archive.namelist()))
+          PY
+
+      - name: Upload installable ZIP (no outer archive)
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/orion-boosteroid.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 30
