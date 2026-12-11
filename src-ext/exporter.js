@@ -6,7 +6,7 @@
 if (location.origin !== 'https://cloud.boosteroid.com' || window.top !== window) return;
 if (document.getElementById('list-boosteroid-export-panel')) return;
 
-async function collectCatalogue(progress, signal) {
+async function collectCatalogue(progress, signal, inspect = false) {
   const originalFetch = window.fetch;
   const originalOpen = XMLHttpRequest.prototype.open;
   const originalSetHeader = XMLHttpRequest.prototype.setRequestHeader;
@@ -84,6 +84,23 @@ async function collectCatalogue(progress, signal) {
     return '\uFEFF' + [columns, ...rows.map(row => columns.map(key => row[key]))]
       .map(row => row.map(cell).join(';')).join('\r\n');
   }
+  // Diagnostic output contains field names from a metadata allowlist and type counts only.
+  // Never serialize raw game objects, headers, arbitrary strings or URLs.
+  function inspectFields(games) {
+    const allowed = /^(?:id|name|title|developer|publisher|genre[s]?|stores?|platform[s]?|controller(?:Support)?|maintenance|unavailable|monetizeType|(?:image|cover|poster|banner|thumbnail|artwork|screenshot|picture|description|summary|release|added|created|updated|published|available|date|time)(?:s|Url|Urls|URL|Id|At|Date|Time|Timestamp|_url|_urls|_id|_at|_date|_time|_timestamp)?|(?:short|long|header|background|portrait|landscape)[_-]?(?:image|cover|description|artwork|banner)(?:Url|_url|s)?)$/i;
+    const counts = Object.create(null);
+    const typeOf = value => value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
+    for (const game of games) {
+      if (!game || typeof game !== 'object' || Array.isArray(game)) continue;
+      for (const [key, value] of Object.entries(game)) {
+        if (!allowed.test(key)) continue;
+        const entry = counts[key] ||= Object.create(null);
+        const type = typeOf(value);
+        entry[type] = (entry[type] || 0) + 1;
+      }
+    }
+    return Object.fromEntries(Object.keys(counts).sort().map(key => [key, counts[key]]));
+  }
   async function getJson(path, headers) {
     for (let attempt = 0; attempt < 3; attempt++) {
       if (signal.aborted) throw new Error('Export cancelled.');
@@ -109,6 +126,17 @@ async function collectCatalogue(progress, signal) {
         timer = setTimeout(() => reject(new Error('No catalogue request received. Start again and change a filter without reloading.')), 120000);
       })]);
       clearTimeout(timer);
+      if (inspect) {
+        const samples = [];
+        for (const [collection, label] of [[1, 'Catalogue'], [5, 'Install']]) {
+          const payload = await getJson('/api/v1/boostore/applications?collection=' + collection + '&page=1&orderBy=new&paginate=50', headers);
+          if (!Array.isArray(payload.data)) throw new Error('Unexpected applications response.');
+          const games = payload.data.slice(0, 50);
+          samples.push({collection: label, rows: games.length, fields: inspectFields(games)});
+        }
+        const report = {version: 1, scope: 'first page of each collection', samples};
+        return {filename: 'boosteroid-field-inventory.json', content: JSON.stringify(report, null, 2), mime: 'application/json', inspection: true};
+      }
       const genrePayload = await getJson('/api/v1/boostore/applications/genres', headers);
       if (!Array.isArray(genrePayload.data)) throw new Error('Unexpected genres response. No CSV exported.');
       const genreNames = new Map(genrePayload.data.map(g => [String(g.id), g.name]));
@@ -149,7 +177,7 @@ async function collectCatalogue(progress, signal) {
       }
       const date = new Date().toLocaleDateString('en-CA', {timeZone: 'Europe/Paris'});
       const filename = 'boosteroid-catalogue-' + date + '.csv';
-      return {filename, csv: makeCsv(rows), rows: rows.length,
+      return {filename, content: makeCsv(rows), mime: 'text/csv;charset=utf-8', rows: rows.length,
         unique_ids: new Set(rows.map(r => String(r.id))).size, collections: summaries};
   } finally {
       clearTimeout(timer);
@@ -183,39 +211,43 @@ function button(label) {
   return b;
 }
 const startButton = button('Start export');
+const inspectButton = button('Inspect fields');
 const cancelButton = button('Cancel');
 const saveButton = button('Save CSV');
 cancelButton.hidden = true;
 saveButton.hidden = true;
-panel.append(title, status, startButton, cancelButton, saveButton);
+panel.append(title, status, startButton, inspectButton, cancelButton, saveButton);
 document.body.append(panel);
 
 let active = null;
 let completed = null;
-startButton.addEventListener('click', async () => {
+async function start(inspect = false) {
   if (active) return;
   completed = null;
   saveButton.hidden = true;
-  startButton.disabled = true;
+  startButton.disabled = inspectButton.disabled = true;
   cancelButton.hidden = false;
   active = new AbortController();
   try {
-    completed = await collectCatalogue(message => { status.textContent = message; }, active.signal);
-    status.textContent = completed.rows + ' rows; ' + completed.unique_ids + ' unique IDs. Tap Save CSV.';
+    completed = await collectCatalogue(message => { status.textContent = message; }, active.signal, inspect);
+    saveButton.textContent = inspect ? 'Save inventory' : 'Save CSV';
+    status.textContent = inspect ? 'Sanitized field inventory ready. No raw values included.' : completed.rows + ' rows; ' + completed.unique_ids + ' unique IDs. Tap Save CSV.';
     saveButton.hidden = false;
   } catch (error) {
     status.textContent = active.signal.aborted ? 'Export cancelled.' :
       (error instanceof Error ? error.message : 'Export failed. Retry.');
   } finally {
     active = null;
-    startButton.disabled = false;
+    startButton.disabled = inspectButton.disabled = false;
     cancelButton.hidden = true;
   }
-});
+}
+startButton.addEventListener('click', () => start(false));
+inspectButton.addEventListener('click', () => start(true));
 cancelButton.addEventListener('click', () => { if (active) active.abort(); });
 saveButton.addEventListener('click', () => {
   if (!completed) return;
-  const url = URL.createObjectURL(new Blob([completed.csv], {type: 'text/csv;charset=utf-8'}));
+  const url = URL.createObjectURL(new Blob([completed.content], {type: completed.mime}));
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.download = completed.filename;
