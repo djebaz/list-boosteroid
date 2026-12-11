@@ -19,6 +19,6 @@ python .\src-py\generate_catalogue_html.py
 python .\src-py\generate_catalogue_html.py --check
 ```
 
-The first command generates a fixture-only standalone preview at `data/output/boosteroid-viewer-preview.html` (ignored on the implementation branch). The second verifies that output without modifying it. Do not publish this fixture-only output to the catalogue-data branch. Edit the separate source files and regenerate the local HTML for subsequent preview changes. No runtime CSS, JS or JSON sidecar files are required when opening the generated HTML.
+The first command generates a fixture-only standalone preview at `data/output/boosteroid-viewer-preview.html` (ignored on the implementation branch). The second verifies that output without modifying it. Do not publish this fixture-only output to the catalogue-data branch. Edit the separate source files and regenerate the local HTML for subsequent preview changes. During draft PR #5 review, copy the generated HTML to [boosteroid-viewer-prototype.html](boosteroid-viewer-prototype.html) so the owner can download it directly from the implementation branch. This committed review artifact is temporary and must be removed before merging; the final production output belongs on `catalogue-data`. No runtime CSS, JS or JSON sidecar files are required when opening the generated HTML.
 
 The split preserves the current prototype, including its existing behavior and limitations. Production integration, full-catalogue performance, and physical-device validation remain outside this mechanical extraction.
