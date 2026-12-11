@@ -1,7 +1,7 @@
 # Boosteroid catalogue viewer — UX/UI and implementation guidelines
 
-**Status:** Working draft, for alignment before implementation of [issue #4](https://github.com/djebaz/list-boosteroid/issues/4).  
-**References reviewed:** `djebaz/hentscrap`, `djebaz/carrouf-promo` and `djebaz/FluxGymTrain` (Civitai explorer), main branches, 11 December 2026. Findings are based on source and documentation review, not visual or device testing. Proposed choices below remain subject to alignment unless explicitly agreed.
+**Status:** Working draft — owner-aligned decisions recorded on 11 December 2026; interactive prototype validation pending, before implementation of [issue #4](https://github.com/djebaz/list-boosteroid/issues/4).  
+**References reviewed:** `djebaz/hentscrap`, `djebaz/carrouf-promo`, `djebaz/FluxGymTrain` (Civitai explorer) and `djebaz/p0rnClassColab` (V16 HTML gallery and color gallery), main branches, 11 December 2026. Findings are based on source and documentation review, not visual or device testing. The agreed decisions below supersede earlier candidate directions in the reference findings. Prototype appearance and behavior remain subject to owner validation.
 
 ## 1. Agreed product direction
 
@@ -11,6 +11,28 @@
 - Boolean and categorical information should use compact, meaningful visual representations where appropriate, without conflating false and unknown.
 - Generate a single standalone HTML document in the existing enrichment workflow after successful CSV generation. No second workflow or additional collection requests. Publish with the existing fixed-name curated outputs and include in the existing ZIP.
 - GitHub Releases automation is a possible separate improvement, not part of this issue.
+
+### 1.1 Owner-aligned UX/UI decisions (11 December 2026)
+
+| Area | Agreed direction |
+| --- | --- |
+| Theme | Dark only; no light theme or system-theme switching in the initial viewer. |
+| Visual identity | Prefer the p0rnClassColab V16-inspired near-black/charcoal palette with turquoise primary accent over the other three reference styles. Exact tokens and component styling remain subject to the HTML review. |
+| Capability flags | Use a compact, consistent SVG icon vocabulary across all four views, with colored icons for true, greyed-out icons for false, and a distinct unknown indicator (for example, a question mark). Do not restrict cards to an arbitrary three metadata items. |
+| Enums | Use compact rectangular badges with short labels or recognizable icons where appropriate. Use consistent semantic colors and explain abbreviations. |
+| Interaction | Capability icons, enum badges and tags are filter shortcuts. Activating a shortcut adds its represented value to the existing filters rather than replacing unrelated selections. Active filters are visible and individually removable; provide a clear-all action. |
+| Filter semantics | OR within one multi-select facet; AND between independent facets. For example, RPG OR Strategy, AND controller support, AND online co-op. No configurable per-facet AND/OR operator in the first version. |
+| Mobile filters | Full-height drawer instead of separate bottom pop-ins; preserve the browsing context and provide an explicit close action. |
+| Covers | Remote URLs with lazy loading and a graceful fallback. No cover downloads or Base64 embedding during normal generation; optional offline image support is deferred. |
+| Pagination | Client-side pagination for a catalogue of more than 3,000 entries. Load metadata once, search/filter/sort the full selected dataset, and render only the current page in the active mode. Avoid infinite scrolling initially. |
+
+The provisional page sizes are 24 (Cards), 48 (Compact cards), 50 (Table) and 100 (Compact table). Provide adjustable page sizes, numbered pages, previous/next and first/last navigation. These defaults are not frozen until desktop and physical iPhone validation. The prototype also offers smaller demonstration sizes to exercise pagination with ten records.
+
+### 1.2 Interactive prototype and validation scope
+
+The [standalone HTML prototype](boosteroid-viewer-prototype.html) contains ten sample games with illustrative metadata. It is a disposable UX review artifact, not a production generator output or proof of catalogue correctness. The owner will use it to validate the four display modes, visual density, icons, pills, buttons, dropdowns, hover/focus/pressed/selected/disabled states, click and tap behavior, filter accumulation, sorting, pagination, detail interactions and the mobile drawer. All meaningful controls should work rather than serve as static decoration. Desktop hover must not be the only way to access information; provide a touch-accessible equivalent. Review tooltip/filter interaction on mobile so that explaining an icon does not interfere with applying a filter.
+
+No production implementation or physical-device acceptance is claimed by this alignment.
 
 ## 2. Reference findings: hentscrap
 
@@ -22,7 +44,7 @@
 | Desktop three-column composition: filters, content, inspector; responsive breakpoints at 1360px and 980px. | Adapt to a catalogue: allow maximum width for results; collapse filters into a drawer on smaller screens; open details as a sheet or full-screen view on mobile. These are proposals, not proven mobile behavior. |
 | Clickable metadata chips, inline SVG icons using `currentColor`, hover preview and selected-item inspector. | Provide filter shortcuts, compact capability icons, full details on click/tap, optional desktop hover previews that are never required to access information. |
 | Separate Python report builder, HTML template, CSS theme and vanilla JS source. | Maintain separate source assets and a simple Python generator; embed them in one distributed HTML file. |
-| Frozen-data browser report loads a sibling `.data.js` payload rather than fetching JSON from `file://`. Local thumbnail cache with remote URL fallback. | Avoid runtime fetches for catalogue data: embed one payload directly. Keep cover URLs remote and lazy-load initially, pending final agreement; provide graceful fallback. |
+| Frozen-data browser report loads a sibling `.data.js` payload rather than fetching JSON from `file://`. Local thumbnail cache with remote URL fallback. | Avoid runtime fetches for catalogue data: embed one payload directly. Keep cover URLs remote and lazy-load initially, as agreed; provide graceful fallback. |
 
 The actual Hentscrap dashboard and genre atlas are analytical relationship explorers. Their cluster walls and matrices are not implementations of the four requested catalogue modes. Do not import the analytical charts or domain-specific data processing into this PR.
 
@@ -39,7 +61,7 @@ The production HTML export is a closer reference for the listing/table view. The
 | Multi-select category dropdown with All/None, clearable product search and visible result count. | Extend the pattern to genres, Steam tags, availability, collection and capabilities; show active filters and counts. Propose searchable facets for large tag lists. |
 | Grouped Initial/Promo price headers, emphasis on current price, muted original price and distinct savings indicator. | Show current EUR price prominently, original price when discounted and discount percentage alongside. Distinguish Free from zero/missing/unknown; keep price comparisons on the same currency basis. |
 | Remote thumbnails with native `loading="lazy"`, missing-image handling, links opening in a separate tab. | Reuse lazy loading and safe links; improve on hidden failed images with a consistent placeholder. Do not download or base64-embed all covers in the default generator. |
-| Deep violet gradient shell, layered dark surfaces, warm amber/magenta accent language, compact typography; token-based design guidelines in `devdocs/design.md`. | Consider a restrained synthesis with Hentscrap's navy theme; choose one coherent palette, common spacing/radii and consistent control/focus states. Final palette is open. Use system fonts; no bundled proprietary font files. |
+| Deep violet gradient shell, layered dark surfaces, warm amber/magenta accent language, compact typography; token-based design guidelines in `devdocs/design.md`. | Consider a restrained synthesis with Hentscrap's navy theme; choose one coherent palette, common spacing/radii and consistent control/focus states. This is an earlier candidate; the owner subsequently preferred the V16-inspired palette. Use system fonts; no bundled proprietary font files. |
 | Export-time data projection shared with CSV, with standalone HTML containing CSS and JS; no database migration for presentation. | Reuse the existing curated data contract and create a presentation layer only. Maintain clear separation between source data, normalized display values and UI state. |
 | Table is horizontally scrollable with a 1200px minimum width; no dedicated small-screen catalogue layout in this exporter. | Do not treat it as evidence of mobile responsiveness. Keep horizontal scroll inside the table only; provide appropriate card density and mobile filter controls. |
 | Production code pre-renders rows and sorts/reorders DOM nodes, then hides rows that fail filters. | Useful simple baseline, but do not duplicate thousands of DOM nodes across four views. Filter and sort a shared data model, render only the active mode, and consider bounded rendering if profiling warrants it. |
@@ -53,19 +75,35 @@ This is the closest reference for the card views and the offline Python-to-HTML 
 
 | Observed reference pattern | Guideline for Boosteroid |
 | --- | --- |
-| Neutral charcoal palette (`#17191c` background, `#22252a` panels, `#292d33` elevated surfaces), cyan `#7dcfff` active accent, lavender `#bb9af7`, muted gray and semantic green/amber/red; system font fallback and 14px card radius. | Third candidate visual direction: restrained gaming-library styling, with cover art providing most of the visual color. Compare with Hentscrap navy and Carrouf violet; do not combine all three palettes indiscriminately. |
+| Neutral charcoal palette (`#17191c` background, `#22252a` panels, `#292d33` elevated surfaces), cyan `#7dcfff` active accent, lavender `#bb9af7`, muted gray and semantic green/amber/red; system font fallback and 14px card radius. | Third candidate visual direction: restrained gaming-library styling, with cover art providing most of the visual color. This is an earlier candidate; use the selected V16-inspired direction rather than combining palettes indiscriminately. |
 | Responsive CSS grid using `repeat(auto-fill, minmax(290px, 1fr))`, 14px gaps, fixed-aspect cover region (`1.18 / 1`), `object-fit: cover`, title, wrapped metadata chips, two-line text clamp and action row. | Use a shared card component with explicit regular/compact variants, stable image geometry, controlled text overflow and readable metadata. Choose the cover ratio from the actual game artwork rather than copying the LoRA preview ratio. |
 | Sticky translucent toolbar with search, multiple native selects, sort and result count; header statistics. At 850px, header stacks and controls become two columns; at 520px, controls and cards become single-column. | Adopt adaptive grid behavior and shared controls, but avoid keeping every filter permanently visible in a tall sticky stack on phones. Prefer a compact mobile toolbar and collapsible filters. The reference does not establish real-device usability. |
 | Native `dialog` detail view, sticky detail header, responsive two-column-to-one-column metadata layout, grouped sections, key/value rows, long-value wrapping and close/backdrop interaction. | Reuse progressive disclosure and semantic detail groups; adapt to a desktop inspector or modal and a near-full-screen mobile detail surface. Ensure keyboard focus restoration, accessible close action and independent scrolling. |
 | Embedded canonical registry; browser filters and sorts the underlying data array before rendering cards; explicit unknown states and separate numeric/date formatting; query parameter `q` can initialize search. | Strong precedent for one typed catalogue model, one shared filter/sort engine and four renderers. Consider optional shareable query state later; local file opening must work without fetching a separate JSON file. |
 | Ordinary generator uses only Python standard library, no network/credentials; validates exactly one template placeholder and uses a dedicated script-safe JSON serializer. Generated HTML is not hand-edited. | Follow this generation architecture, with separate reviewable assets where useful, a validated insertion contract and safe JSON serialization. Keep the existing CSVs authoritative; do not introduce a competing registry output unless necessary. |
 | Explicit optional cache downloads only the first image per item; URL-hash filenames, existing-file reuse, original bytes retained, 600px-wide JPEG thumbnails without upscaling, separate full-size JPEGs, remote fallback, two workers and a failure report. Ordinary generation remains offline. | Useful precedent if an optional offline cover bundle is desired later. For the initial viewer keep remote lazy-loaded covers and placeholders; do not add downloads or mandatory sibling files to the existing enrichment workflow. A sidecar cache is not equivalent to embedding images in one HTML. |
-| Historical snapshot: 714 entries and roughly 11 MB of embedded UI metadata; all matching cards render at once with lazy image loading. Documentation identifies separate detail payloads as a possible future improvement. | Avoid assuming lazy image loading solves DOM or payload costs. Embed only the actual curated data once, measure at full Boosteroid scale, and render bounded batches if necessary. Maintain the standalone file requirement. |
+| Historical snapshot: 714 entries and roughly 11 MB of embedded UI metadata; all matching cards render at once with lazy image loading. Documentation identifies separate detail payloads as a possible future improvement. | Avoid assuming lazy image loading solves DOM or payload costs. Embed only the actual curated data once, measure at full Boosteroid scale, and render only the current page, as agreed. Maintain the standalone file requirement. |
 | Python fixture/contract tests and a Node VM DOM-stub check execute inline UI logic offline (filters, counts, sorting, details, escaping and graph fallback). | Go beyond static string checks: exercise typed filtering, sorting, scope membership, missing values and view-state preservation in offline behavioral tests. Keep physical iPhone and desktop browser acceptance separate. |
 
 Do not copy the Civitai-specific classification, graph, model download, authentication or raw archive link logic. The explorer has one card layout, not the four requested views. Its optional cache has a fixed default output directory and documented repair/retry limitations; it is a useful architectural example, not a production-ready cache to transplant. No generation or browser performance benchmark was run during this review.
 
 Reference files: [README](https://github.com/djebaz/FluxGymTrain/blob/main/scripts/civitai/README.md), [workflow documentation](https://github.com/djebaz/FluxGymTrain/blob/main/scripts/civitai/WORKFLOW.md), [explorer template](https://github.com/djebaz/FluxGymTrain/blob/main/scripts/civitai/templates/krea2_explorer.html), [offline pipeline](https://github.com/djebaz/FluxGymTrain/blob/main/scripts/civitai/krea2_pipeline.py), [optional image cache](https://github.com/djebaz/FluxGymTrain/blob/main/scripts/civitai/krea2_image_cache.py), [HTML behavioral contract](https://github.com/djebaz/FluxGymTrain/blob/main/scripts/civitai/test_krea2_html_contract.cjs).
+
+## 4.1. Reference findings: p0rnClassColab — V16 gallery and color gallery
+
+The fourth reference supplies the strongest precedent for display-mode switching and bounded rendering. The following findings were recorded during the earlier source review; no benchmark or browser validation is claimed.
+
+| Observed reference pattern | Guideline for Boosteroid |
+| --- | --- |
+| Near-black background, charcoal surfaces, turquoise accent, semantic green/grey boolean states and colored metadata categories. | Primary visual reference selected by the owner. Keep a coherent semantic token system; verify exact colors and contrast in the interactive prototype. |
+| Detailed cards, compact cards and gallery layouts. | Reuse the shared layout/state concept, not the domain-specific gallery content. Boosteroid retains its four agreed modes, including both tables. |
+| Configurable pagination and first/previous/next/last controls. | Adopt client-side pagination and render only the current page; keep filtering and sorting global. |
+| Debounced search and scheduled rendering. | Coalesce rendering work, debounce text input and update the shared data-derived state before rendering; benchmark against the full catalogue. |
+| Responsive breakpoints at 1200, 720 and 520px, with mobile-adapted popovers. | Useful precedent, not evidence of Boosteroid device compatibility. Prefer the agreed full-height filter drawer on mobile; validate touch interactions. |
+| Optional Base64/compressed JPEG images, embedded or separate data scripts and ZIP packaging. | Retain single-file HTML with embedded metadata, but use remote lazy-loaded covers initially. Offline embedding is deferred. |
+| Color gallery dynamic facet counts, multi-select filtering and adjustable card sizes. | Consider useful counts and density controls; exact behavior and card sizing remain open unless already agreed. |
+
+Reference files: [V16 gallery generator](https://github.com/djebaz/p0rnClassColab/blob/main/notebooks/generate_html_gallery_descriptions_static_v16_header_zindex.py), [color gallery](https://github.com/djebaz/p0rnClassColab/blob/main/src/image_classifier/reporting/color_gallery.py), [HTML gallery generator](https://github.com/djebaz/p0rnClassColab/blob/main/generate_html_gallery.py).
 
 ## 5. Proposed combined UX architecture
 
@@ -82,7 +120,7 @@ Reference files: [README](https://github.com/djebaz/FluxGymTrain/blob/main/scrip
 
 Exact columns and card contents are not yet approved. Group related fields rather than displaying all 42 as separate columns. Technical identifiers and long descriptions belong primarily in details. Keep Steam-specific fields visibly unknown/not applicable on non-Steam entries when unavailable.
 
-**Filters:** combine different dimensions with AND; propose OR within a multiselect facet, with explicit semantics for any more advanced combinations. Treat Steam genres, Boosteroid genres and Steam tags as separate source dimensions unless an explicit mapping is agreed. Include numerical ranges for price and score where meaningful. Make unknown values distinguishable from false and zero. Reset should be predictable; decide separately whether it preserves display mode and scope.
+**Filters:** combine different dimensions with AND and values within a multiselect facet with OR, as agreed. Clicking icons, enum badges or tags accumulates filters; individual active chips can be removed. Treat Steam genres, Boosteroid genres and Steam tags as separate source dimensions unless an explicit mapping is agreed. Include numerical ranges for price and score where meaningful. Make unknown values distinguishable from false and zero. Reset should be predictable; decide separately whether it preserves display mode and scope.
 
 **Details:** show cover, title, description, developer/publisher, release, price, genres, tags, capabilities, store link and technical/provenance fields where useful. Keep the browsing position on dismissal. Desktop inspector or overlay; mobile full-screen or sheet. Use accessible SVG capability icons with names or tooltips; never rely on color or hover alone.
 
@@ -93,21 +131,21 @@ Exact columns and card contents are not yet approved. Group related fields rathe
 - Keep HTML/CSS/JS as reviewable source files, bundled into one static document at generation time. No runtime framework, server, external script or font dependency is required.
 - Serialize data safely for HTML embedding; handle script-closing sequences, escape untrusted descriptions and titles, validate allowed URL schemes, use DOM text APIs for text. External links must not take over the catalogue tab.
 - Maintain a single typed model and central state, with precomputed normalized search text and facet values where useful. Filter/sort data before rendering; use stable tie-breakers and explicit missing-value ordering.
-- Avoid eager creation of four complete layouts. Use batched rendering, event delegation, lazy image loading and fixed-aspect placeholders. Evaluate pagination or incremental rendering based on measured performance, especially on iPhone.
+- Avoid eager creation of four complete layouts. Use client-side pagination, debounced search, scheduled rendering, event delegation, lazy image loading and fixed-aspect placeholders. Render only the current page; measure performance, especially on iPhone.
 - Keep generation free of network collection and deterministic according to issue #4. Stage all outputs before publication; preserve previous successful files on failure.
-- Validate generation time, HTML size, initial render and interaction responsiveness against the current catalogue (~2,305 games, 1,619 Steam rows at the last known run). A few seconds of generation is a target, not a measured result.
+- Validate generation time, HTML size, initial render and interaction responsiveness against the current full catalogue, with more than 3,000 entries as the agreed design target. Earlier observed counts (approximately 2,305 games and 1,619 Steam rows) are historical, not the current acceptance scale. A few seconds of generation is a target, not a measured result.
 
 ## 7. Responsive and accessibility validation
 
-None of the three references guarantees a good mobile experience for this viewer. Verify narrow phone portrait/landscape, tablet and desktop layouts. Test all four modes, touch targets, keyboard focus, accessible names, sorted-header state, long titles, empty results, missing metadata, slow/unavailable remote images and local file opening. Ensure no unintended page-wide horizontal overflow. Explicitly validate on the owner's physical iPhone/Orion or supported browser; the iOS file-preview environment may not execute JavaScript the same way as a browser.
+None of the four references guarantees a good mobile experience for this viewer. Verify narrow phone portrait/landscape, tablet and desktop layouts. Test all four modes, touch targets, keyboard focus, accessible names, sorted-header state, long titles, empty results, missing metadata, slow/unavailable remote images and local file opening. Ensure no unintended page-wide horizontal overflow. Explicitly validate on the owner's physical iPhone/Orion or supported browser; the iOS file-preview environment may not execute JavaScript the same way as a browser.
 
 ## 8. Remaining alignment decisions
 
-- Final palette and typography (navy foundation versus violet emphasis versus neutral charcoal/cyan; one unified theme).
-- Exact fields, densities and cover placement for each view; default view on desktop/mobile.
-- Filter layout, facet logic, default sort and missing-value ordering.
-- Detail inspector placement, hover behavior and navigation; whether view preferences persist across openings.
-- Whether a remote-image-disabled option or optional fully offline cover bundle is useful later.
-- Performance measurements and rendering approach; avoid premature complexity.
+- Exact palette tokens, typography, contrast, component spacing and interactive states within the selected dark V16-inspired direction.
+- Exact fields, densities, icon set, enum abbreviations and cover placement for each view; default view on desktop/mobile.
+- Desktop filter placement, facet presentation/counts, repeated-click behavior, reset scope, default sort and missing-value ordering. The initial OR/AND semantics and mobile full-height drawer are already decided.
+- Detail inspector placement, tooltip/tap behavior, navigation and whether view preferences persist across openings.
+- Validate the provisional page sizes, page navigation and rendering performance with the full catalogue on desktop and physical iPhone. Client-side pagination itself is already decided.
+- A remote-image-disabled option or fully offline cover bundle may be evaluated later; neither is required initially.
 
-No production files or GitHub issues were changed while preparing this draft. The references were inspected at source level; rendered appearance and actual device performance have not been verified.
+This working draft and its companion prototype are maintained on the dedicated preview branch. No production files or GitHub issues were changed by this alignment update. The references were inspected at source level; rendered appearance and actual device performance have not been verified.
