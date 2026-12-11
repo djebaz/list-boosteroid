@@ -8,7 +8,7 @@ import re
 ROOT = Path(__file__).resolve().parent
 ASSET_ROOT = ROOT / "html-template"
 FIXTURE = ROOT.parent / "tests" / "fixtures" / "catalogue.json"
-OUTPUT = ROOT.parent / "data" / "output" / "boosteroid-catalogue.html"
+OUTPUT = ROOT.parent / "data" / "output" / "boosteroid-viewer-preview.html"
 ASSETS = {
     "@@VIEWER_CSS@@": "viewer.css",
     "@@CATALOGUE_JSON@@": "catalogue.json",
