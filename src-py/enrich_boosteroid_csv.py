@@ -326,6 +326,42 @@ def enrich(row, folder, cache, audit=None):
     return result
 
 
+def stable_catalogue_rows(records, previous_path):
+    """Preserve timestamps for unchanged rows and order by collection and ID."""
+    previous = {}
+    if previous_path.exists():
+        with previous_path.open(encoding='utf-8-sig', newline='') as handle:
+            reader = csv.DictReader(handle, delimiter=';', strict=True)
+            if reader.fieldnames != FIELDS:
+                raise ValueError(f'Unexpected previous CSV columns: {previous_path}')
+            for row in reader:
+                identifier = row['boosteroid_id']
+                if not identifier or identifier in previous or None in row or None in row.values():
+                    raise ValueError(f'Malformed or duplicate previous row: {previous_path}')
+                previous[identifier] = row
+
+    seen = set()
+    for record in records:
+        identifier = str(record['boosteroid_id'])
+        if not identifier or identifier in seen:
+            raise ValueError(f'Missing or duplicate Boosteroid ID: {identifier}')
+        seen.add(identifier)
+        old = previous.get(identifier)
+        if old is not None and all(
+            old[field] == ('' if record[field] is None else str(record[field]))
+            for field in FIELDS if field != 'collected_at'
+        ):
+            record['collected_at'] = old['collected_at']
+
+    def sort_key(record):
+        identifier = str(record['boosteroid_id'])
+        # Match the exporter convention: collection first, descending numeric ID.
+        return (record['boosteroid_collection'], not identifier.isdecimal(),
+                -int(identifier) if identifier.isdecimal() else 0, identifier)
+
+    records.sort(key=sort_key)
+
+
 def main():
     parser = argparse.ArgumentParser(description='Build the curated 42-column CSV from cached appdetails. Exports all source rows plus boosteroid-only_steam_curated.csv; enriches Steam rows only. Optional batched tag fetching with -f.')
     parser.add_argument('-i', '--input', type=Path, default=Path(__file__).resolve().parents[1] / 'data/input/boosteroid-catalogue.csv', help='Original Boosteroid CSV, semicolon-delimited UTF-8.')
@@ -339,6 +375,7 @@ def main():
     parser.add_argument('-a', '--availability-audit', type=Path, help='Optional local Steam page audit CSV; overrides API heuristics for audited IDs.')
     parser.add_argument('--steam-only', action='store_true', help='Keep only Steam rows instead of all source rows.')
     parser.add_argument('--dry-run', action='store_true', help='Validate and summarize without writing output.')
+    parser.add_argument('-S', '--stable-timestamps', action='store_true', help='Preserve collected_at for unchanged rows from the existing output CSV and use stable row ordering.')
     parser.add_argument('--force', action='store_true', help='Allow replacing an existing output CSV.')
     args = parser.parse_args()
     try:
@@ -378,6 +415,11 @@ def main():
             for column in ('developer', 'publisher', 'store_url', 'boosteroid_genres', 'boosteroid_genre_ids'):
                 record[column] = '|'.join(part.strip() for part in record[column].split('|'))
         steam_enriched = [record for row, record in zip(rows, enriched) if has_steam(row['platforms'])]
+        if args.stable_timestamps:
+            stable_catalogue_rows(enriched, args.output)
+            # The full export is authoritative; share its timestamps and order with the Steam subset.
+            steam_ids = {record['boosteroid_id'] for record in steam_enriched}
+            steam_enriched = [record for record in enriched if record['boosteroid_id'] in steam_ids]
         exports = [(args.output, enriched)]
         if not args.steam_only:
             exports.append((steam_output, steam_enriched))

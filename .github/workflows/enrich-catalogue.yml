@@ -32,10 +32,10 @@ jobs:
       - name: Record budget start
         run: echo "BUDGET_START=$(date +%s)" >> "$GITHUB_ENV"
 
-      - name: Check out trusted pipeline
+      - name: Check out dispatched pipeline
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Read catalogue snapshot
@@ -48,6 +48,7 @@ jobs:
             /data/boosteroid-catalogue-*.csv
             /data/cache/steam-appdetails/
             /data/cache/steam-tags/
+            /data/output/
           sparse-checkout-cone-mode: false
           persist-credentials: true
 
@@ -62,6 +63,8 @@ jobs:
           import datetime
           import re
           import hashlib
+          import shutil
+          import os
           import json
           from pathlib import Path
           import subprocess
@@ -97,11 +100,20 @@ jobs:
           target.write_bytes(raw)
           output = Path("data/output")
           output.mkdir(parents=True, exist_ok=True)
+          # Previous published CSVs are the baseline for stable timestamps.
+          for name in ("boosteroid-curated.csv", "boosteroid-only_steam_curated.csv"):
+              previous = directory / "output" / name
+              if previous.exists() or previous.is_symlink():
+                  if not previous.is_file() or any(p.is_symlink() for p in (previous, *previous.parents)):
+                      raise SystemExit(f"Invalid previous output: {name}")
+                  shutil.copyfile(previous, output / name)
           manifest = {
               "input_filename": source.name,
               "input_sha256": hashlib.sha256(raw).hexdigest(),
               "data_commit": subprocess.check_output(["git", "-C", "catalogue-snapshot", "rev-parse", "HEAD"], text=True).strip(),
               "pipeline_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "workflow_run_id": os.environ["GITHUB_RUN_ID"],
+              "workflow_run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
               "rows": len(rows),
               "unique_ids": len({row["id"] for row in rows}),
           }
@@ -206,7 +218,7 @@ jobs:
             echo "::error::Not enough time remaining for collection; increase the manual budget."
             exit 1
           fi
-          echo "Collection and curation budget: ${remaining}s (90s reserved for persistence and upload)"
+          echo "Collection and curation budget: ${remaining}s (90s reserved for cache and output persistence and upload)"
           set +e
           timeout --kill-after=5s "${remaining}s" bash -e -s <<'BASH'
           python src-py/fetch_steam_appdetails.py --plan
@@ -228,7 +240,7 @@ jobs:
           print("Some source rows lack verified Steam App IDs; retaining those rows in the export.")
           PY
           fi
-          python src-py/enrich_boosteroid_csv.py -f --force
+          python src-py/enrich_boosteroid_csv.py -f -S --force
           BASH
           result=$?
           set -e
@@ -248,6 +260,37 @@ jobs:
           git -C catalogue-snapshot config user.name "github-actions[bot]"
           git -C catalogue-snapshot config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C catalogue-snapshot commit -m "Extend Steam cache (run $GITHUB_RUN_ID)"
+          git -C catalogue-snapshot push origin HEAD:refs/heads/catalogue-data
+
+      - name: Commit successful curated outputs to catalogue-data
+        if: ${{ success() && steps.collect.outcome == 'success' }}
+        run: |
+          python - <<'PY'
+          import shutil
+          from pathlib import Path
+
+          source = Path("data/output")
+          target = Path("catalogue-snapshot/data/output")
+          names = ("boosteroid-curated.csv", "boosteroid-only_steam_curated.csv", "run-provenance.json")
+          for name in names:
+              path = source / name
+              if not path.is_file() or path.is_symlink() or not path.stat().st_size:
+                  raise SystemExit(f"Missing or invalid output: {name}")
+              destination = target / name
+              if any(p.is_symlink() for p in (destination, *destination.parents)):
+                  raise SystemExit(f"Unsafe output destination: {destination}")
+          target.mkdir(parents=True, exist_ok=True)
+          for name in names:
+              shutil.copyfile(source / name, target / name)
+          PY
+          git -C catalogue-snapshot add -f -- data/output/boosteroid-curated.csv data/output/boosteroid-only_steam_curated.csv data/output/run-provenance.json
+          if git -C catalogue-snapshot diff --cached --quiet; then
+            echo "No output changes."
+            exit 0
+          fi
+          git -C catalogue-snapshot config user.name "github-actions[bot]"
+          git -C catalogue-snapshot config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C catalogue-snapshot commit -m "Publish curated catalogue (run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT)"
           git -C catalogue-snapshot push origin HEAD:refs/heads/catalogue-data
 
       - name: Publish enriched CSVs
