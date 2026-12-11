@@ -29,7 +29,7 @@ def title_numbers(title):
                 years.append(value)
             else:
                 numbers.append(value)
-        elif token.upper() in ROMANS and (len(token) > 1 or token.isupper()):
+        elif token.upper() in ROMANS:
             numbers.append(ROMANS[token.upper()])
     return years, numbers
 
@@ -60,7 +60,7 @@ def normalized(title):
     """Canonical identity key; equivalent standalone Roman/Arabic numbers agree."""
     words = []
     for token in title_tokens(title):
-        if token.upper() in ROMANS and (len(token) > 1 or token.isupper()):
+        if token.upper() in ROMANS:
             words.append(str(ROMANS[token.upper()]))
         elif token.isascii() and token.isdecimal():
             words.append(str(int(token)))

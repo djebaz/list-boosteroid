@@ -333,19 +333,19 @@ def enrich(row, folder, cache, audit=None):
 def stable_catalogue_rows(records, previous_path):
     """Preserve timestamps for unchanged rows and order by collection and ID."""
     previous = {}
+    comparison_fields = FIELDS
     if previous_path.exists():
         with previous_path.open(encoding='utf-8-sig', newline='') as handle:
             reader = csv.DictReader(handle, delimiter=';', strict=True)
             if reader.fieldnames not in (FIELDS, LEGACY_FIELDS):
                 raise ValueError(f'Unexpected previous CSV columns: {previous_path}')
-            legacy = reader.fieldnames == LEGACY_FIELDS
+            if reader.fieldnames == LEGACY_FIELDS:
+                comparison_fields = LEGACY_FIELDS
             for row in reader:
                 identifier = row['boosteroid_id']
                 if not identifier or identifier in previous or None in row or None in row.values():
                     raise ValueError(f'Malformed or duplicate previous row: {previous_path}')
                 previous[identifier] = row
-            if legacy:
-                assign_groups(previous.values())
 
     seen = set()
     for record in records:
@@ -356,7 +356,7 @@ def stable_catalogue_rows(records, previous_path):
         old = previous.get(identifier)
         if old is not None and all(
             old[field] == ('' if record[field] is None else str(record[field]))
-            for field in FIELDS if field != 'collected_at'
+            for field in comparison_fields if field != 'collected_at'
         ):
             record['collected_at'] = old['collected_at']
 

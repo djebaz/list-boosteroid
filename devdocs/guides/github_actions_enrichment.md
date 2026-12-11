@@ -48,6 +48,7 @@ four files to `catalogue-data:data/output/` with stable names:
 - `boosteroid-curated.csv`
 - `boosteroid-only_steam_curated.csv`
 - `boosteroid-catalogue.html`
+- `boosteroid-catalogue.json`
 - `run-provenance.json`
 
 The workflow enables `-S` / `--stable-timestamps` and seeds the previous
@@ -61,7 +62,7 @@ still be saved. A rejected push fails the run without force-pushing.
 The ZIP remains an Actions artifact only; it is not committed to the branch.
 
 Download `boosteroid-curated-<run ID>` from a successful run. It includes both
-42-column curated CSVs, the standalone HTML and run-provenance.json (input filename and hash,
+43-column curated CSVs, standalone HTML and compact JSON, and run-provenance.json (input filename and hash,
 original data commit, pipeline commit, workflow run ID and attempt,
 row and unique-ID counts). Artifacts
 are retained for 30 days subject to repository settings.
@@ -80,7 +81,7 @@ churn. Runs #15 and #16 verified stable CSV publication. Runs #17 and #18 verifi
 
 The new **Generate Boosteroid HTML catalogue** workflow builds the HTML from the
 two existing curated CSVs, without enrichment. Production builds can publish
-the fixed-name HTML to catalogue-data; feature builds are artifact-only.
+the fixed-name HTML and JSON to catalogue-data; feature builds are artifact-only.
 See [HTML generation](../boosteroid-viewer-build.md). Enrichment now generates
 HTML inline rather than relying on a recursive workflow trigger. The owner successfully dispatched runs #17 and #18 from the implementation
 branch. Standalone manual dispatch and its production publication guards still

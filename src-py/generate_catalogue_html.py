@@ -74,7 +74,7 @@ def read_text(path: Path) -> str:
     return path.read_bytes().decode("utf-8")
 
 
-def read_curated(path: Path) -> dict:
+def read_curated(path: Path, *, include_schema=False):
     """Read and validate the authoritative curated schema and unique IDs."""
     records = {}
     if not path.is_file() or path.is_symlink():
@@ -83,6 +83,7 @@ def read_curated(path: Path) -> dict:
         reader = csv.DictReader(handle, delimiter=";", strict=True)
         if reader.fieldnames not in (FIELDS, LEGACY_FIELDS):
             raise ValueError(f"Unexpected curated headers: {path}")
+        legacy = reader.fieldnames == LEGACY_FIELDS
         for row in reader:
             if None in row or None in row.values():
                 raise ValueError(f"Malformed CSV row {reader.line_num}: {path}")
@@ -95,19 +96,21 @@ def read_curated(path: Path) -> dict:
             records[key] = row
     if not records:
         raise ValueError(f"Empty curated CSV: {path}")
-    return records
+    return (records, legacy) if include_schema else records
 
 
 def load_catalogue(directory: Path) -> list:
     """Join the Steam subset by Boosteroid identity without duplicating metadata."""
-    full = read_curated(directory / FULL_NAME)
-    steam = read_curated(directory / STEAM_NAME)
+    full, full_legacy = read_curated(directory / FULL_NAME, include_schema=True)
+    steam, steam_legacy = read_curated(directory / STEAM_NAME, include_schema=True)
+    if full_legacy != steam_legacy:
+        raise ValueError('Curated CSV schema versions differ')
     for key, row in steam.items():
         if key not in full or row != full[key]:
             raise ValueError(f"Steam row {key} does not match the full catalogue")
     expected = group_ids(full.values())
-    if any(row['game_group_id'] and row['game_group_id'] != expected.get(key, '')
-           for key, row in full.items()):
+    if not full_legacy and any(row['game_group_id'] != expected.get(key, '')
+                               for key, row in full.items()):
         raise ValueError('Curated group identifier does not match the current identity rules')
     records = [dict(row, steam_member=key in steam) for key, row in full.items()]
     assign_groups(records)  # Legacy 42-column snapshots can build immediately.

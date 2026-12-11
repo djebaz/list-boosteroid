@@ -1,11 +1,11 @@
 # Catalogue HTML generation
 
-The authoritative data is the two unchanged curated CSVs (42 columns each).
+The authoritative data is the two curated CSVs (43 columns each; legacy 42-column snapshots remain readable).
 The generator reads the complete full catalogue and validates Steam subset rows by
-Boosteroid ID and exact CSV values. It embeds each game once. The version-1 JSON
+Boosteroid ID and exact CSV values. It embeds each game once. The version-2 JSON
 payload contains one shared field array, positional records and a preview flag.
 The viewer retains all user-visible fields plus Boosteroid identity and Steam
-membership; the seven unused technical fields remain in the CSVs. Descriptions
+membership and game_group_id; the seven unused technical fields remain in the CSVs. Descriptions
 and source strings are preserved. No network calls, cover downloads, external
 runtime scripts or third-party Python packages are needed.
 
@@ -19,7 +19,7 @@ python .\src-py\generate_catalogue_html.py --preview --check
 ```
 
 By default read both CSVs from `data/output/` and write
-`data/output/boosteroid-catalogue.html`. Use `--input-dir` to select another
+`data/output/boosteroid-catalogue.html` and its byte-identical embedded payload as `data/output/boosteroid-catalogue.json`. Use `--input-dir` to select another
 CSV directory, `--output` to select a destination, and `--metrics` to write
 a separate JSON file reporting size, row counts, hash and generation duration.
 Only explicit `--preview` uses the ten-record fixture; it writes the ignored
@@ -37,12 +37,12 @@ HTML plus metrics as an artifact. It does not collect metadata. A separate
 publication job with contents-write permission runs only for main or
 catalogue-data builds using main's viewer code. It verifies the artifact hash,
 requires the exact source data and pipeline revisions to still be current,
-and commits only the fixed-name `data/output/boosteroid-catalogue.html` to
+and commits only the fixed-name HTML and JSON to
 catalogue-data via a normal fast-forward push. If bytes are unchanged, no
 commit is made. Feature branches and the pre-merge fallback are artifact-only.
 No ZIP or build metrics are committed. The existing enrichment workflow also
 builds and verifies HTML inline after successful curation, within the same time
-budget, before publishing both CSVs, HTML and provenance in a single output
+budget, before publishing both CSVs, HTML, JSON and provenance in a single output
 commit. The existing ZIP includes all four files. A generation failure or
 budget exhaustion prevents output publication; completed cache entries can
 still be persisted.
@@ -85,3 +85,7 @@ No CSV schema, payload or enrichment changes are required.
 - **Deterministic repeat:** [run #18](https://github.com/djebaz/list-boosteroid/actions/runs/48866379208) succeeded in 21 seconds; generation took 0.3352 seconds. Data commit `60f49b688953c9b03325739e656371416b859792` changed only `run-provenance.json` (two additions, two deletions). All 3,213 cache files were validated and zero were added. Both runs generated and independently checked the same SHA-256: `48ec99722b1b1a9cbbe719f499b8451bbf75b19f34557ef4bf3fa378140e35eb`.
 - **Owner validation, not automated:** the owner reported fluid search, filters and browsing with no noticeable latency on an older PC, and confirmed the full HTML catalogue works well on a physical iPhone. The owner accepted the revised UX. No formal per-interaction timing, device matrix or accessibility audit was performed.
 - **Remaining verification:** standalone manual dispatch and production publication/no-op/stale-revision guards require main registration; feature-branch build and pre-merge data-branch fallback were exercised and correctly skipped publication ([PR run](https://github.com/djebaz/list-boosteroid/actions/runs/48864119583), [data run](https://github.com/djebaz/list-boosteroid/actions/runs/48864141341)). A direct curated-CSV-change trigger has not been separately exercised. Failure/timeout protection is source-reviewed, not re-tested by deliberate failure. The synthetic 3,000-record facet logic test is not a real 3,000-entry browser benchmark.
+
+### Multi-store identity (PR #9)
+
+All viewer modes preserve one entry per Boosteroid ID. The shared `game_group_id` is derived from the canonical title and edition, not manual approvals. A count beside a grouped title opens the detail view, where related entries can be opened individually. The JSON is compact and uses the same positional rows as the embedded payload. HTML-only builds of a legacy CSV pair derive the group IDs without rewriting the input CSVs; the next enrichment emits the 43-column pair. Once migrated, mismatched group IDs or mixed schema versions fail validation.

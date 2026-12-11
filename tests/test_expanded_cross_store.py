@@ -26,8 +26,12 @@ class ExpandedMatchingTests(unittest.TestCase):
         self.assertEqual(groups['example game'], ['1', '2', '3', '4'])
         broad = [r for r in rows if r['target_id'] == '5']
         self.assertEqual({r['donor_id'] for r in broad}, {'1', '6'})
-        self.assertTrue(all(r['match_strategy'] == 'first_word' and
-                            r['automatic_confidence'] == 'low' for r in broad))
+        self.assertTrue(all(r['match_strategy'] == 'first_word' for r in broad))
+        by_donor = {r['donor_id']: r for r in broad}
+        self.assertEqual(by_donor['1']['automatic_confidence'], 'low')
+        self.assertEqual(by_donor['1']['rule_decision'], 'manual_review')
+        self.assertEqual(by_donor['6']['audit_status'], 'edition_conflict')
+        self.assertEqual(by_donor['6']['rule_decision'], 'different_game')
         self.assertTrue(all(not r['manual_decision'] for r in rows))
         self.assertEqual(first_word('The Example'), 'example')
         self.assertNotEqual(normalized('Example II'), normalized('Example III'))

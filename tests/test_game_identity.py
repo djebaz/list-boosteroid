@@ -16,6 +16,7 @@ class IdentityTests(unittest.TestCase):
         for a, b in (
             ('BioShock™: Game (Epic)', 'bioshock game (Steam)'),
             ('Example IV (Xbox)', 'Example 4'),
+            ('Example v (Xbox)', 'EXAMPLE V (Steam)'),
             ('Example GOTY (Xbox)', 'Example GOTY (Epic)'),
         ):
             self.assertEqual(identity_decision(a, b)[0], 'same_game')
@@ -75,3 +76,21 @@ class IdentityTests(unittest.TestCase):
             assign_groups(rows)
             stable_catalogue_rows(rows, path / viewer.FULL_NAME)
             self.assertEqual(next(r for r in rows if r['boosteroid_id'] == '1')['collected_at'], '')
+
+    def test_new_csv_groups_must_be_consistent(self):
+        rows = [curated(raw('1', 'Example', 'steam'), '10'),
+                curated(raw('2', 'Example (Xbox)', 'xbox'))]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            def write_pair():
+                for name, records in ((viewer.FULL_NAME, rows), (viewer.STEAM_NAME, rows[:1])):
+                    with (path / name).open('w', encoding='utf-8-sig', newline='') as handle:
+                        writer = csv.DictWriter(handle, fieldnames=viewer.FIELDS, delimiter=';')
+                        writer.writeheader()
+                        writer.writerows(records)
+            write_pair()
+            with self.assertRaisesRegex(ValueError, 'group identifier'):
+                viewer.load_catalogue(path)
+            assign_groups(rows)
+            write_pair()
+            self.assertEqual(viewer.load_catalogue(path)[1]['game_group_id'], rows[0]['game_group_id'])
