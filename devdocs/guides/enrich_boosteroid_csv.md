@@ -8,6 +8,14 @@ and data/output/boosteroid-curated.csv. Both curated outputs have 42 fields.
 -a reviewed availability audit CSV, --steam-only single output, --force replace,
 --dry-run offline validation without writes or network.
 
+`-S` / `--stable-timestamps` opts into Git-friendly exports. With `--force`,
+read the existing full output (or the selected output for `--steam-only`) as
+a baseline. Compare all 41 non-timestamp fields by unique Boosteroid ID;
+keep the previous `collected_at` for unchanged rows. New or changed rows keep
+the normally generated value. Sort by collection and descending numeric ID;
+both exports share the same row values. The default mode is unchanged.
+UTF-8 BOM, delimiter, column order and CSV line endings are unchanged.
+
 -f enables integrated English user tags via fetch_steam_tags.py. --tags-cache
 (default data/cache/steam-tags) and --tags-batch (1..100, default 100) control it.
 Cached IDs are skipped; batches pause 300 ms. HTTP 429/503 retry after 60 seconds.
@@ -35,7 +43,7 @@ dlc_count, cover_image, api_status, collected_at.
 ## Rules
 
 - English headers only. Steam selection is a case-insensitive substring match.
-- Preserve source order and original game titles; non-Steam source data is retained.
+- Preserve source order by default and original game titles; non-Steam source data is retained.
 - English Steam descriptions/categories/genres require English JSON; no translation.
 - Long descriptions are HTML-cleaned about_the_game, falling back to detailed_description.
 - Prices use France context and numeric major units; unknown values remain blank.
