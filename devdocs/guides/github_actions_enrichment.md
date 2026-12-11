@@ -9,9 +9,9 @@ same day. Do not merge the data branch into main.
 The **Enrich Boosteroid catalogue** workflow is manual-only. Uploads, pushes,
 pull requests and cache commits do not start enrichment. Once merged into
 main, use Actions > Run workflow and choose the maximum job duration:
-5 (default), 10, 15 or 30 minutes. The job uses a standard Linux runner.
+3, 5 (default), 10, 15 or 30 minutes. The job uses a standard Linux runner.
 The collection/curation subprocess stops before the hard job timeout,
-reserving 90 seconds for cache persistence and artifact upload. A budget
+reserving 90 seconds for cache persistence, output publication and artifact upload. A budget
 exhaustion fails the run rather than publishing incomplete CSVs. Dispatch
 again to resume from committed entries. Hard cancellation, insufficient time
 to push, or runner failure can still prevent persistence.
@@ -38,17 +38,33 @@ overwritten or deleted. No commit is made if nothing is new. A non-fast-forward
 push or branch protection rejects the save; no force push is used. Avoid
 editing the data branch while a job is running, and pull before the next local
 upload. No Actions cache or personal access token is needed. Never commit
-credentials, browser logs, local manifests, temporary files or generated CSVs
-to the cache branch. The main branch continues to ignore local data.
+credentials, browser logs or temporary files to the data branch. The main
+branch continues to ignore local data.
+
+After successful collection and cache persistence, the job commits exactly
+three files to `catalogue-data:data/output/` with stable names:
+
+- `boosteroid-curated.csv`
+- `boosteroid-only_steam_curated.csv`
+- `run-provenance.json`
+
+Each successful run replaces the previous versions in one normal commit;
+Git retains the history. The commit message and provenance record the workflow
+run ID and attempt. If collection fails or exhausts its budget, the previous
+published outputs remain unchanged, while new validated cache entries can
+still be saved. A rejected push fails the run without force-pushing.
+The ZIP remains an Actions artifact only; it is not committed to the branch.
 
 Download `boosteroid-curated-<run ID>` from a successful run. It includes both
 42-column curated CSVs and run-provenance.json (input filename and hash,
-original data commit, pipeline commit, row and unique-ID counts). Artifacts
+original data commit, pipeline commit, workflow run ID and attempt,
+row and unique-ID counts). Artifacts
 are retained for 30 days subject to repository settings.
 
 Offline tests: `python -m unittest discover -s tests -v`. No automatic PR run
 is configured by this workflow. The first trial (run #9) validated the CSV
 and started Steam requests, then the owner cancelled to preserve quota.
 The owner has since pushed the marked local cache to catalogue-data.
-Full enrichment, incremental Git persistence and budget behavior require
-a manual end-to-end run; no such run is launched by this change.
+Runs #10 and #11 validated incremental cache persistence, resumption and
+artifact generation. The new output publication step still requires a manual
+end-to-end run after merge; no such run is launched by this change.
