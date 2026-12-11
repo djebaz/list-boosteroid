@@ -228,3 +228,5 @@ The owner accepted the revised UX and full-catalogue browsing on desktop and a p
 - Change `src-py/html-template/` and the Python generator, not generated HTML; use the ten-record fixture for offline tests.
 - A remote-image-disabled option, offline cover bundle, further accessibility audit and GitHub Releases distribution are outside the current issue.
 - Production HTML is published on catalogue-data and in Actions artifacts. The original prototype is preserved on the preview branch. See [viewer build notes](boosteroid-viewer-build.md) for generation commands, exact validation evidence and outstanding post-merge workflow checks.
+
+The header Stores dropdown replaces the former single dataset selector. Multi-checkbox selections use OR, with distinct game counts under other filters and one visible result per group. No selection means all storefronts. Store selections combine with other filters on an individual matching entry; group icons continue showing all known storefronts.

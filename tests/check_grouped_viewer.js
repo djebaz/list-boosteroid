@@ -23,7 +23,7 @@ const payload={version:2,preview:false,fields,rows:[
 function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
  const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes};',context);
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected};',context);
  return context.viewer;
 }
 const defaults={cards:50,compact:100,table:200,dense:400};
@@ -52,6 +52,7 @@ preview.changeViewMode('dense');
 assert.equal(preview.state.size,10);
 const template=fs.readFileSync(path.join(__dirname,'../src-py/html-template/template.html'),'utf8');
 for(const size of Object.values(defaults))assert.ok(template.includes('<option value="'+size+'">'+size+'</option>'));
+assert.match(template,/id="storeToggle"/);assert.match(template,/id="storeChoices"/);assert.doesNotMatch(template,/id="dataset"/);
 const v=load(payload);
 const ids=()=>Array.from(v.filtered(),g=>g.id);
 assert.deepEqual(ids(),[1,5,4]); // highest group ID (9), representative Steam (1)
@@ -87,8 +88,16 @@ let counts=v.computeFacetCounts(v.data,['genres']);
 assert.equal(counts.genres.get('Action'),2); // duplicate storefront counts once
 assert.equal(counts.genres.get('RPG'),2);
 v.state.query='example 2';assert.deepEqual(ids(),[1,4]);
-v.state.dataset='Steam';assert.deepEqual(ids(),[1]);assert.match(v.groupStoreLinks(v.filtered()[0]),/store-epic/);
-v.state.dataset='all';v.state.ranges.price={min:null,max:5};assert.deepEqual(ids(),[8]);assert.match(v.displayPrice(v.filtered()[0]),/Epic/);
+assert.equal(v.storeCounts().get('steam'),1);
+assert.equal(v.storeCounts().get('epic'),2);
+assert.equal(v.storeCounts().get('xbox'),1);
+assert.match(v.storeFilterMarkup(),/data-store-choice="xbox"/);
+v.setStoreSelected('steam',true);assert.deepEqual(ids(),[1]);assert.match(v.groupStoreLinks(v.filtered()[0]),/store-epic/);
+v.setStoreSelected('epic',true);assert.deepEqual(ids(),[1,4]); // OR, same game once
+v.setStoreSelected('steam',false);assert.deepEqual(ids(),[8,4]);
+v.setStoreSelected('epic',false);v.setStoreSelected('xbox',true);assert.deepEqual(ids(),[9]); // no URL
+v.state.ranges.price={min:null,max:5};assert.deepEqual(ids(),[]); // Xbox cannot inherit Epic price
+v.state.stores.clear();v.state.ranges.price={min:null,max:5};assert.deepEqual(ids(),[8]);assert.match(v.displayPrice(v.filtered()[0]),/Epic/);
 v.state.filters.controller=new Set(['full']);assert.deepEqual(ids(),[]); // don't combine different store offers
 v.state.filters={};v.state.ranges={};v.state.query='';v.state.sort='price';v.state.dir=1;
 assert.deepEqual(ids(),[5,1,4]); // representative offer price, unknown last
@@ -98,7 +107,11 @@ if(process.argv[2]){
  const results=full.filtered();
  assert.equal(results.length,expected);
  assert.equal(new Set(results.map(full.gameKey)).size,expected);
- assert.equal(full.collapseGames(full.data.filter(g=>g.raw.steam_member)).length,(()=>{full.state.dataset='Steam';return full.filtered().length;})());
- console.log('Real catalogue: '+full.data.length+' entries, '+expected+' unique games; Steam subset and grouping verified.');
+ assert.equal(full.collapseGames(full.data.filter(g=>g.raw.steam_member)).length,(()=>{full.setStoreSelected('steam',true);return full.filtered().length;})());
+ full.state.stores.clear();
+ const counts=full.storeCounts();
+ for(const [key,count] of counts){full.state.stores.clear();full.setStoreSelected(key,true);assert.equal(full.filtered().length,count);}
+ full.state.stores.clear();
+ console.log('Real catalogue: '+full.data.length+' entries, '+expected+' unique games; Steam subset and storefront counts verified. '+JSON.stringify(Object.fromEntries(counts)));
 }
 console.log('Grouped viewer regression checks passed.');
