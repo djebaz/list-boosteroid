@@ -31,6 +31,7 @@ DevTools snippet, not with Node. Save its export as `data/input/boosteroid-catal
 
 ```text
 src-js/              Browser catalogue exporter
+src-ext/             Orion WebExtension (iOS proof of concept)
 src-py/              Python collectors, curator, tags module and availability audit
 tools/legacy/        Original standalone tags tool (superseded)
 tests/               Offline smoke tests
@@ -49,6 +50,7 @@ old French caches and partial exports are excluded.
 
 - [Workflow and commands](devdocs/guides/workflow.md)
 - [Browser export](devdocs/guides/export_boosteroid_catalogue.md)
+- [Orion extension: package, install and export](devdocs/guides/orion_extension.md)
 - [Steam collector](devdocs/guides/fetch_steam_appdetails.md)
 - [Curated CSV export](devdocs/guides/enrich_boosteroid_csv.md)
 - [Architecture](devdocs/architecture/pipeline.md)
