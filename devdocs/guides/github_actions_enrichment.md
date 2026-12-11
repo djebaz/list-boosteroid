@@ -8,15 +8,17 @@ file for another export on the same day. No manual renaming is needed. Do not
 upload browser logs, credentials, caches, or generated outputs. Do not merge the
 data branch into main.
 
-The **Enrich Boosteroid catalogue** workflow runs on pushes changing a matching dated CSV
-and can be launched manually after its definition exists on main. Select the
-catalogue-data branch when launching manually to reuse the same branch-scoped
-Steam caches as automatic runs. It reads the triggering data commit on push
-and the current catalogue-data tip on manual dispatch. Python code is checked
-out from main separately. The workflow definition must exist on the data branch
-for push triggers; synchronize that file when changing the workflow on main.
-The data branch is not intended to be a security boundary: only trusted
-repository writers should have access to it.
+The **Enrich Boosteroid catalogue** workflow is manual-only to protect the
+private repository's GitHub Actions allowance. Uploads, pushes, pull requests,
+and workflow edits do not start enrichment. After merging the workflow into
+main, launch it explicitly from Actions using the Run workflow button. Select
+the catalogue-data branch to reuse any existing branch-scoped Steam caches;
+the matching workflow definition is also maintained there. Each dispatch reads
+the current catalogue-data tip, with Python code checked out from main.
+Only trusted repository writers should have access to these branches.
+Before launching a cold-cache collection, budget for roughly an hour at the
+current request rate. Do not dispatch until the cache and runtime budget are
+acceptable; the existing three-hour job timeout is not a cost-control budget.
 
 The input is validated and copied byte-for-byte to the normal local input path.
 The workflow runs the existing appdetails collector at 30 requests/minute,
@@ -30,6 +32,11 @@ No extra token or Boosteroid credentials are required.
 Download the `boosteroid-curated-<run ID>` artifact from a successful run. It
 contains both 42-column CSVs and run-provenance.json (input filename, hash, data commit,
 pipeline commit, row and unique-ID counts). Artifacts are retained for 30 days
-subject to repository settings. PR runs execute the existing offline tests only.
+subject to repository settings. Offline Python tests can be run locally with
+`python -m unittest discover -s tests -v`; no automatic PR run is configured
+by this workflow.
 
-Live Steam access from GitHub runners and cache reuse remain to be validated.
+The first push-triggered trial validated the CSV and started Steam collection,
+but the owner cancelled it to protect the Actions allowance. Full output and
+cache reuse remain unvalidated. Cache seeding and a tighter execution budget
+are pending.
