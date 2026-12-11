@@ -6,7 +6,9 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-OUTPUT = ROOT.parent / "boosteroid-viewer-prototype.html"
+ASSET_ROOT = ROOT / "html-template"
+FIXTURE = ROOT.parent / "tests" / "fixtures" / "catalogue.json"
+OUTPUT = ROOT.parent / "data" / "output" / "boosteroid-catalogue.html"
 ASSETS = {
     "@@VIEWER_CSS@@": "viewer.css",
     "@@CATALOGUE_JSON@@": "catalogue.json",
@@ -21,8 +23,8 @@ def read_text(path: Path) -> str:
 
 def build() -> bytes:
     """Return deterministic HTML bytes without fetching external resources."""
-    template = read_text(ROOT / "template.html")
-    values = {marker: read_text(ROOT / name) for marker, name in ASSETS.items()}
+    template = read_text(ASSET_ROOT / "template.html")
+    values = {marker: read_text(FIXTURE if marker == "@@CATALOGUE_JSON@@" else ASSET_ROOT / name) for marker, name in ASSETS.items()}
     for marker in ASSETS:
         if template.count(marker) != 1:
             raise ValueError(f"Expected exactly one occurrence of {marker}")
@@ -54,6 +56,7 @@ def main() -> int:
         print(f"Preview matches: {OUTPUT}")
         return 0
     if not OUTPUT.is_file() or OUTPUT.read_bytes() != result:
+        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT.write_bytes(result)
     print(f"Preview ready: {OUTPUT}")
     return 0

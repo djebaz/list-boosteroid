@@ -2,7 +2,7 @@
 
 - Windows/PowerShell; use explicit cmdlets for filesystem work.
 - Python 3.11+ standard library only. Run CLI files directly; no launchers required.
-- src-py/ owns Python runtime code; src-js/ owns the Brave snippet; src-ext/ owns the Orion WebExtension.
+- src-py/ owns Python runtime code; src-py/html-template/ owns the catalogue viewer HTML, CSS and JavaScript source assets; src-js/ owns the Brave snippet; src-ext/ owns the Orion WebExtension.
 - Keep the extension and snippet CSV contracts aligned. Scope extension permissions to Boosteroid; keep authentication in the page context. Physical iOS compatibility must be reported separately from offline checks.
 - tools/ is for auxiliary tooling; tools/legacy/ is not the active pipeline.
 - README is presentation and quick start; detailed material belongs in devdocs/.
