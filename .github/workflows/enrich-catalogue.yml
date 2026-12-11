@@ -32,10 +32,10 @@ jobs:
       - name: Record budget start
         run: echo "BUDGET_START=$(date +%s)" >> "$GITHUB_ENV"
 
-      - name: Check out trusted pipeline
+      - name: Check out dispatched pipeline
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Read catalogue snapshot
@@ -63,6 +63,7 @@ jobs:
           import datetime
           import re
           import hashlib
+          import shutil
           import os
           import json
           from pathlib import Path
@@ -99,6 +100,13 @@ jobs:
           target.write_bytes(raw)
           output = Path("data/output")
           output.mkdir(parents=True, exist_ok=True)
+          # Previous published CSVs are the baseline for stable timestamps.
+          for name in ("boosteroid-curated.csv", "boosteroid-only_steam_curated.csv"):
+              previous = directory / "output" / name
+              if previous.exists() or previous.is_symlink():
+                  if not previous.is_file() or any(p.is_symlink() for p in (previous, *previous.parents)):
+                      raise SystemExit(f"Invalid previous output: {name}")
+                  shutil.copyfile(previous, output / name)
           manifest = {
               "input_filename": source.name,
               "input_sha256": hashlib.sha256(raw).hexdigest(),
@@ -232,7 +240,7 @@ jobs:
           print("Some source rows lack verified Steam App IDs; retaining those rows in the export.")
           PY
           fi
-          python src-py/enrich_boosteroid_csv.py -f --force
+          python src-py/enrich_boosteroid_csv.py -f -S --force
           BASH
           result=$?
           set -e
