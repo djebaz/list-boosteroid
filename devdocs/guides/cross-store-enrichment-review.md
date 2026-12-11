@@ -33,3 +33,18 @@ Then run the same command with a new --report-dir and --review path. It writes a
 - Offline tests cover matching, ambiguity, variant rejection, stale/denied approvals, invalid cache identity and image URLs, and storefront invariants. JS fixture tests check inventory parity and absence of raw data; physical Brave/Orion validation is still required.
 - Run the audit on the current matched snapshot and review a representative sample of both reviewable and rejected entries. Issue #8's 377 normalized-title candidates are a baseline, not a confirmed match count.
 - Approve public content/rights and source labels before enabling cache reuse in the production curator; actual native fields and controller semantics remain open until the logged-in test. No IGDB, SteamGridDB, RAWG, schema changes or public deployment changes in this PR.
+
+
+## Expanded discovery (multi-store groups and first significant word)
+
+Run the separate offline discovery stage with the original review CSV, including owner decisions:
+
+```powershell
+python src-py/discover_cross_store_groups.py --source data/input/boosteroid-catalogue.csv --curated-dir data/output --previous-review data/audits/cross-store/reviewed.csv --report-dir data/audits/cross-store-expanded
+```
+
+The previous review is optional. This creates a private expanded-review.csv and groups.json. It normalizes trademark symbols, punctuation and recognized storefront suffixes, retaining edition words and numbers. Proposed groups can have any number of members, including multiple Steam donors and groups without a Steam donor. For targets with no exact or retained previous candidate, first significant word (ignoring leading articles) generates all matching Steam candidates; title similarity and company corroboration rank them without auto-approval. A candidate is one target/donor pair; explicit decisions transfer only for the same IDs and fingerprint. A stale decision fails the run rather than disappearing silently.
+
+Confirmed groups are connected components of explicitly accepted pairs; conflicting negative decisions or multiple App IDs are flagged for resolution. Title groups alone are not verified identities. No enrichment is enabled, and artwork is excluded from new reuse proposals pending permission. The old audit and private preview remain separate; this report is not an approval file for that tool. Do not copy metadata solely on the basis of first-word matches or transitive membership.
+
+Full-catalogue exploratory review snapshot (run 48877220609): 686 targets, 378 existing pairs, 16 new normalized-exact pairs, 478 first-word pairs, 163 unmatched rows, 1,035 total review rows; 77 existing positive owner decisions. These counts describe the local experiment and are not an automatic accuracy claim. Raw review decisions and generated review HTML/CSV are private artifacts, not committed to code branches.

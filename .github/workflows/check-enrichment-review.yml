@@ -6,6 +6,7 @@ on:
       - 'src-js/**'
       - 'src-ext/**'
       - 'src-py/audit_cross_store_matches.py'
+      - 'src-py/discover_cross_store_groups.py'
       - 'tests/**'
       - '.github/workflows/check-enrichment-review.yml'
   workflow_dispatch:
