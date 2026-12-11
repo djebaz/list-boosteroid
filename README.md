@@ -49,6 +49,7 @@ old French caches and partial exports are excluded.
 ## Documentation
 
 - [Workflow and commands](devdocs/guides/workflow.md)
+- [GitHub Actions catalogue enrichment](devdocs/guides/github_actions_enrichment.md)
 - [Browser export](devdocs/guides/export_boosteroid_catalogue.md)
 - [Orion extension: package, install and export](devdocs/guides/orion_extension.md)
 - [Steam collector](devdocs/guides/fetch_steam_appdetails.md)
