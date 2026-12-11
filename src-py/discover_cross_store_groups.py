@@ -32,6 +32,47 @@ def first_word(title):
     return next((word for word in normalized(title).split() if word not in ARTICLES), '')
 
 
+# Limit Roman recognition to canonical standalone sequel numerals I–XXXIX.
+ROMANS = {
+    'X' * tens + units: tens * 10 + value
+    for tens in range(4)
+    for value, units in enumerate(('', 'I', 'II', 'III', 'IV', 'V',
+                                   'VI', 'VII', 'VIII', 'IX'))
+    if tens or value
+}
+NUMERIC_CONFLICT = 'numeric_conflict'
+
+
+def title_numbers(title):
+    """Extract explicit title years and sequel numbers; missing values are unknown."""
+    title = SUFFIX.sub('', title.translate(str.maketrans('', '', '™®©℠')).strip())
+    tokens = re.findall(r'[^\W_]+', unicodedata.normalize('NFKC', title), re.UNICODE)
+    years, numbers = [], []
+    for token in tokens:
+        if token.isascii() and token.isdecimal() and len(token) <= 8:
+            value = int(token)
+            if len(token) == 4 and 1900 <= value <= 2099:
+                years.append(value)
+            else:
+                numbers.append(value)
+        elif token.upper() in ROMANS and (len(token) > 1 or token.isupper()):
+            numbers.append(ROMANS[token.upper()])
+    return years, numbers
+
+
+def numeric_conflicts(left, right):
+    """Reject explicit differing aligned numbers only, never infer absent ones."""
+    a, b = title_numbers(left), title_numbers(right)
+    labels = ('conflicting_title_years', 'conflicting_title_numbers')
+    return [label for x, y, label in zip(a, b, labels)
+            if x and y and len(x) == len(y) and x != y]
+
+
+def effective_decision(row):
+    """Automatic rejection takes precedence without erasing owner evidence."""
+    return 'different_game' if row['audit_status'] == NUMERIC_CONFLICT else row['manual_decision']
+
+
 def pair_key(row):
     return row['target_id'], row['donor_id'], row['fingerprint']
 
@@ -97,6 +138,8 @@ def discover(source, full, steam, previous=()):
             prior = old.get((key, donor_id, fp))
             is_broad = broad or (donor_id not in exact and donor_id not in retained)
             agreed, flags = [], []
+            conflicts = numeric_conflicts(target['title'], donor['title'])
+            flags.extend(conflicts)
             for field in ('developer', 'publisher'):
                 a, b = companies(target[field]), companies(donor[field])
                 if a and b:
@@ -118,6 +161,8 @@ def discover(source, full, steam, previous=()):
                       else 'reviewable' if not flags else 'insufficient_evidence')
             confidence = ('low' if is_broad or flags or len(proposed) > 1
                           else 'high' if len(agreed) == 2 else 'medium')
+            if conflicts:
+                status, confidence = NUMERIC_CONFLICT, 'none'
             row = dict(base, donor_id=donor_id, donor_title=donor['title'],
                        donor_collection=donor['collection'], donor_boosteroid_url=donor.get('url', ''),
                        donor_steam_appid=appid,
@@ -167,13 +212,13 @@ def confirmed_groups(rows):
     """Group explicit positive edges; expose contradictory or multi-App-ID groups."""
     graph, appids = defaultdict(set), defaultdict(set)
     for row in rows:
-        if row['donor_id'] and row['manual_decision'] == 'same_game':
+        if row['donor_id'] and effective_decision(row) == 'same_game':
             a, b = row['target_id'], row['donor_id']
             graph[a].add(b)
             graph[b].add(a)
             if row['donor_steam_appid']:
                 appids[b].add(row['donor_steam_appid'])
-    rejected = [(r['target_id'], r['donor_id']) for r in rows if r['manual_decision'] == 'different_game']
+    rejected = [(r['target_id'], r['donor_id']) for r in rows if effective_decision(r) == 'different_game']
     seen, groups = set(), []
     for key in sorted(graph, key=int):
         if key in seen:
@@ -214,7 +259,10 @@ def main():
         print(json.dumps({'targets': len({r['target_id'] for r in rows}), 'rows': len(rows),
                           'strategies': dict(Counter(r['match_strategy'] for r in rows)),
                           'group_sizes': dict(Counter(map(len, groups.values()))),
-                          'preserved_decisions': sum(bool(r['manual_decision']) for r in rows)}, indent=2))
+                          'preserved_decisions': sum(bool(r['manual_decision']) for r in rows),
+                          'automatic_unmatches': sum(r['audit_status'] == NUMERIC_CONFLICT for r in rows),
+                          'manual_positive_conflicts': sum(r['audit_status'] == NUMERIC_CONFLICT and
+                                                           r['manual_decision'] == 'same_game' for r in rows)}, indent=2))
     except (OSError, ValueError, KeyError, csv.Error) as exc:
         parser.exit(1, f'Error: {exc}\n')
     return 0
