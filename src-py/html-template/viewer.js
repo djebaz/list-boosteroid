@@ -28,13 +28,13 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fields={controller:['Controller support','gamepad'],single:['Single-player','user'],multi:['Multiplayer','users'],coop:['Co-op','coop'],pvp:['PvP','pvp'],local:['Local multiplayer','local'],online:['Online multiplayer','online'],split:['Split screen','split']};
 const groups={type:'Content type',collection:'Collection',genres:'Boosteroid genres',steamGenres:'Steam genres',tags:'Steam tags',age:'Age rating',warnings:'Content warnings',availability:'Offer availability',free:'Free game',soon:'Coming soon',controller:'Controller support',single:'Single-player',multi:'Multiplayer',coop:'Co-op',pvp:'PvP',local:'Local multiplayer',online:'Online multiplayer',split:'Split screen'};
 const stateLabel=(v,k)=>v==='null'?'Unknown':v==='true'?(k==='free'?'Free':k==='soon'?'Coming soon':'Supported'):v==='false'?(k==='free'?'Not free':k==='soon'?'Not coming soon':'Not supported'):v==='unknown'?'Unknown':v==='full'?'Full support':v==='partial'?'Partial support':v;
-const state={mode:'cards',dataset:'all',query:'',sort:'name',dir:1,page:1,size:4,filters:{},desktopOpen:false,ranges:{}};
+const state={mode:'cards',dataset:'all',query:'',sort:'id',dir:-1,page:1,size:4,filters:{},desktopOpen:false,ranges:{}};
 const modes=[['cards','Cards','cards',24],['compact','Compact cards','compact',48],['table','Table','table',50],['dense','Compact table','dense',100]];
 const demoSizes=isPreview?{cards:4,compact:6,table:6,dense:10}:Object.fromEntries(modes.map(([k,,,size])=>[k,size]));state.size=demoSizes[state.mode];let manualSize=false;let currentDetail=null;let lastFocus=null;
 const preferenceKey='boosteroid-viewer-preferences-v1';
 const rangeFields={price:['Price (EUR)',0.01],year:['Release year',1],rating:['Metacritic score',1]};
 const pageSizes=[4,6,10,24,48,50,100],sortKeys=['name','id','year','rating','price','type','collection','recommendations','dlc'];
-function loadPreferences(){try{const p=JSON.parse(localStorage.getItem(preferenceKey)||'{}');if(modes.some(([k])=>k===p.mode))state.mode=p.mode;if(sortKeys.includes(p.sort))state.sort=p.sort;if(p.dir===1||p.dir===-1)state.dir=p.dir;if(state.sort==='id')state.dir=-1;if(pageSizes.includes(p.size)){state.size=p.size;manualSize=p.manualSize===true;}else state.size=demoSizes[state.mode];}catch{}}
+function loadPreferences(){try{const p=JSON.parse(localStorage.getItem(preferenceKey)||'{}');if(modes.some(([k])=>k===p.mode))state.mode=p.mode;if(sortKeys.includes(p.sort)){state.sort=p.sort;state.dir=state.sort==='id'?-1:(p.dir===1||p.dir===-1)?p.dir:['year','rating','recommendations','dlc'].includes(state.sort)?-1:1;}if(pageSizes.includes(p.size)){state.size=p.size;manualSize=p.manualSize===true;}else state.size=demoSizes[state.mode];}catch{}}
 function savePreferences(){try{localStorage.setItem(preferenceKey,JSON.stringify({mode:state.mode,sort:state.sort,dir:state.dir,size:state.size,manualSize}));}catch{}}
 loadPreferences();
 const facetOpen=new Set(['genres','tags','controller','free']),facetQuery={},facetMore=new Set();

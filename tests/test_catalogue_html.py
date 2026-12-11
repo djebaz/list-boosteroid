@@ -33,7 +33,8 @@ class CatalogueHtmlTests(unittest.TestCase):
 
     def test_new_first_sort_option_is_embedded(self):
         html, _ = viewer.build(self.fixture)
-        self.assertIn(b'<option value="id">New first</option>', html)
+        self.assertIn(b'<option value="id" selected>New first</option>', html)
+        self.assertIn(b"sort:'id',dir:-1", html)
         self.assertIn(b'New first orders games by descending Boosteroid ID', html)
 
     def test_script_safe_json(self):

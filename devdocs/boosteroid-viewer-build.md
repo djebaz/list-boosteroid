@@ -68,11 +68,12 @@ For a manual update or retry, dispatch the publisher on **main**. Leave **publis
 
 ## New first sorting
 
-Select **New first** in the existing Sort dropdown to order the selected dataset
+**New first** is the default in the existing Sort dropdown, ordering the selected dataset
 by descending numeric Boosteroid ID, across both collections and all four views.
 The sort respects search, filters and pagination, and is saved with the existing
 viewer preferences. Direction is fixed for this option; other sorts retain their
-direction toggle and default title-ascending order. Boosteroid IDs approximate
+direction toggle. Existing valid saved sort preferences override the default;
+select Title for alphabetical ascending order. Boosteroid IDs approximate
 addition order, not actual addition dates. Re-enabled entries may keep old IDs.
 No CSV schema, payload or enrichment changes are required.
 
