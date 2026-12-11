@@ -16,3 +16,6 @@
 - Do not run network collectors simply to validate changes.
 - Offline checks: python -m unittest discover -s tests -v
 - Clearly distinguish offline/static checks from live browser/API validation.
+
+- The standalone viewer is generated from both curated CSVs and src-py/html-template/; never hand-edit generated HTML. Keep only source and offline fixtures on code branches; publish the fixed-name production HTML on catalogue-data/data/output/.
+- Preserve the existing CSV schema, stable timestamps, time budget and cache persistence when changing either workflow. Keep enrichment and HTML-only validation separate; no network collection just to validate the viewer.

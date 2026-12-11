@@ -1,7 +1,7 @@
 # Boosteroid catalogue viewer — UX/UI and implementation guidelines
 
-**Status:** Working draft — owner-aligned decisions recorded on 11 December 2026; interactive prototype validation pending, before implementation of [issue #4](https://github.com/djebaz/list-boosteroid/issues/4).  
-**References reviewed:** `djebaz/hentscrap`, `djebaz/carrouf-promo`, `djebaz/FluxGymTrain` (Civitai explorer) and `djebaz/p0rnClassColab` (V16 HTML gallery and color gallery), main branches, 11 December 2026. Findings are based on source and documentation review, not visual or device testing. The agreed decisions below supersede earlier candidate directions in the reference findings. Prototype appearance and behavior remain subject to owner validation.
+**Status:** Implemented and owner-validated on 11 December 2026 for [issue #4](https://github.com/djebaz/list-boosteroid/issues/4). Reference findings below are retained as design history; sections 5–8 describe the final implementation and validation boundary.  
+**References reviewed:** `djebaz/hentscrap`, `djebaz/carrouf-promo`, `djebaz/FluxGymTrain` (Civitai explorer) and `djebaz/p0rnClassColab` (V16 HTML gallery and color gallery), main branches, 11 December 2026. Findings are based on source and documentation review, not visual or device testing. The agreed decisions below supersede earlier candidate directions in the reference findings. The revised viewer has since been accepted by the owner on desktop and a physical iPhone.
 
 ## 1. Agreed product direction
 
@@ -17,7 +17,7 @@
 | Area | Agreed direction |
 | --- | --- |
 | Theme | Dark only; no light theme or system-theme switching in the initial viewer. |
-| Visual identity | Prefer the p0rnClassColab V16-inspired near-black/charcoal palette with turquoise primary accent over the other three reference styles. Exact tokens and component styling remain subject to the HTML review. |
+| Visual identity | Prefer the p0rnClassColab V16-inspired near-black/charcoal palette with turquoise primary accent over the other three reference styles. Final tokens and component styling are defined in viewer.css. |
 | Capability flags | Use a compact, consistent SVG icon vocabulary across all four views, with colored icons for true, greyed-out icons for false, and a distinct unknown indicator (for example, a question mark). Do not restrict cards to an arbitrary three metadata items. |
 | Enums | Use compact rectangular badges with short labels or recognizable icons where appropriate. Use consistent semantic colors and explain abbreviations. |
 | Interaction | Capability icons, enum badges and tags are filter shortcuts. Activating a shortcut adds its represented value to the existing filters rather than replacing unrelated selections. Active filters are visible and individually removable; provide a clear-all action. |
@@ -26,13 +26,13 @@
 | Covers | Remote URLs with lazy loading and a graceful fallback. No cover downloads or Base64 embedding during normal generation; optional offline image support is deferred. |
 | Pagination | Client-side pagination for a catalogue of more than 3,000 entries. Load metadata once, search/filter/sort the full selected dataset, and render only the current page in the active mode. Avoid infinite scrolling initially. |
 
-The provisional page sizes are 24 (Cards), 48 (Compact cards), 50 (Table) and 100 (Compact table). Provide adjustable page sizes, numbered pages, previous/next and first/last navigation. These defaults are not frozen until desktop and physical iPhone validation. The prototype also offers smaller demonstration sizes to exercise pagination with ten records.
+Production default page sizes are 24 (Cards), 48 (Compact cards), 50 (Table) and 100 (Compact table), with adjustable sizes, numbered pages and first/last/previous/next navigation above and below results. Explicit fixture-preview mode offers smaller demonstration sizes for ten records.
 
-### 1.2 Interactive prototype and validation scope
+### 1.2 Prototype history and validation scope
 
-The [standalone HTML prototype](boosteroid-viewer-prototype.html) contains ten actual curated catalogue records (eight Steam and two non-Steam) from a fixed catalogue-data snapshot. It is a disposable UX review artifact, not a production generator output or proof of catalogue correctness. The owner will use it to validate the four display modes, visual density, icons, pills, buttons, dropdowns, hover/focus/pressed/selected/disabled states, click and tap behavior, filter accumulation, sorting, pagination, detail interactions and the mobile drawer. All meaningful controls should work rather than serve as static decoration. Desktop hover must not be the only way to access information; provide a touch-accessible equivalent. Review tooltip/filter interaction on mobile so that explaining an icon does not interfere with applying a filter.
+The historical [standalone prototype](https://github.com/djebaz/list-boosteroid/blob/preview/issue-4-catalogue-viewer/devdocs/boosteroid-viewer-prototype.html) used ten actual curated records (eight Steam and two non-Steam) for iterative UX review. The separate preview branch is retained; the temporary generated copy in the implementation branch is removed. Use the generator's explicit `--preview` mode for local fixture review, or the full published catalogue for acceptance.
 
-No production implementation or physical-device acceptance is claimed by this alignment.
+The owner confirmed the revised full-catalogue UX, fluid search and filtering on an older PC, and operation on a physical iPhone. Detailed automated evidence, exact tested commit and remaining workflow verification are recorded in [viewer build notes](boosteroid-viewer-build.md).
 
 ## 2. Reference findings: hentscrap
 
@@ -105,11 +105,11 @@ The fourth reference supplies the strongest precedent for display-mode switching
 
 Reference files: [V16 gallery generator](https://github.com/djebaz/p0rnClassColab/blob/main/notebooks/generate_html_gallery_descriptions_static_v16_header_zindex.py), [color gallery](https://github.com/djebaz/p0rnClassColab/blob/main/src/image_classifier/reporting/color_gallery.py), [HTML gallery generator](https://github.com/djebaz/p0rnClassColab/blob/main/generate_html_gallery.py).
 
-## 5. Proposed combined UX architecture
+## 5. Implemented UX architecture
 
 **Global toolbar:** scope selector, search with clear action, match count, view mode, sorting and filters. Keep essential controls reachable while scrolling; avoid a tall persistent header on mobile.
 
-**Result views (proposed information hierarchy):**
+**Result views (information hierarchy):**
 
 | Mode | Intended presentation |
 | --- | --- |
@@ -120,13 +120,13 @@ Reference files: [V16 gallery generator](https://github.com/djebaz/p0rnClassCola
 
 The field visibility matrix below records the current alignment baseline. Group related fields rather than displaying all 42 as separate columns. The eight technical metadata fields are internal-only and must never be exposed in any listing or detail view. Long descriptions belong in details. Keep Steam-specific fields visibly unknown/not applicable on non-Steam entries when unavailable.
 
-**Filters:** combine different dimensions with AND and values within a multiselect facet with OR, as agreed. Clicking icons, enum badges or tags accumulates filters; individual active chips can be removed. Treat Steam genres, Boosteroid genres and Steam tags as separate source dimensions unless an explicit mapping is agreed. Include numerical ranges for price and score where meaningful. Make unknown values distinguishable from false and zero. Reset should be predictable; decide separately whether it preserves display mode and scope.
+**Filters:** combine different dimensions with AND and values within a multiselect facet with OR, as agreed. Clicking icons, enum badges or tags accumulates filters; individual active chips can be removed. Treat Steam genres, Boosteroid genres and Steam tags as separate source dimensions unless an explicit mapping is agreed. Include numerical ranges for price and score where meaningful. Make unknown values distinguishable from false and zero. Reset clears search, selected categorical filters and numeric ranges; it preserves display mode, dataset, sort and page-size preferences.
 
-**Details:** use a single shared, richer detail view with cover, title, descriptions, developer/publisher, release month and year, pricing, genres, tags, categories, capabilities, content warnings, ratings and an external store-link icon. Do not display technical/provenance fields or add a technical metadata section. Keep the browsing position on dismissal. Desktop inspector or overlay; mobile full-screen or sheet. Use accessible SVG capability icons with names or tooltips; never rely on color or hover alone.
+**Details:** use a single shared, richer detail view with cover, title, descriptions, developer/publisher, release month and year, pricing, genres, tags, categories, capabilities, content warnings, ratings and an external store-link icon. Do not display technical/provenance fields or add a technical metadata section. Keep the browsing position on dismissal. A wide desktop dialog (up to 1,080px) and full-screen mobile dialog. Use accessible SVG capability icons with names or tooltips; never rely on color or hover alone.
 
 ### 5.1 Field visibility and display conventions (owner review, 11 December 2026)
 
-The following 42-field matrix is the current review baseline, including the owner's explicit corrections. It is based on the [curated CSV contract](guides/enrich_boosteroid_csv.md). A dash means the field is not displayed in that view. Table and Compact table share the same data fields; Compact table replaces inline cover thumbnails with an optional preview icon and uses spreadsheet-style row density. The common detail view is shared by all four modes. Other field placements retain the latest proposed baseline pending further review.
+The following 42-field matrix records the final display hierarchy, including the owner's explicit corrections. It is based on the [curated CSV contract](guides/enrich_boosteroid_csv.md). A dash means the field is not displayed in that view. Table and Compact table share the same data fields; Compact table replaces inline cover thumbnails with an optional preview icon and uses spreadsheet-style row density. The common detail view is shared by all four modes. Table fields listed here apply at sufficient width; narrower layouts prioritize title and current price, with secondary columns accessible in details. See the responsive refinements below.
 
 | CSV field | Cards | Compact cards | Table | Compact table | Shared detail |
 | --- | --- | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ The following 42-field matrix is the current review baseline, including the owne
 | `is_free` | Free label | Free label | Free label | Free label | Free status |
 | `availability` | Badge | Badge | Badge | Badge | Offer availability |
 | `coming_soon` | Badge | Badge | Badge | Badge | Release status |
-| `store_url` | Link icon | Link icon | Link icon | Link icon | Link icon |
+| `store_url` | Store icon/link | Store icon/link | Store icon/link | Store icon/link | Store icon/link |
 | **Capabilities** | | | | | |
 | `single_player` | Icon | Icon | Icon | Icon | Icon and label |
 | `multiplayer` | Icon | Icon | Icon | Icon | Icon and label |
@@ -164,7 +164,7 @@ The following 42-field matrix is the current review baseline, including the owne
 | `steam_tags` | Preview pills | Preview pills | Bounded shared preview | Bounded shared preview | Complete list |
 | `steam_categories` | — | — | — | — | Complete list |
 | `age_rating` | Badge | — | Badge | Badge | Rating |
-| `content_warnings` | Warning badges | Warning badges | Warning badges | Warning badges | Full warning wording |
+| `content_warnings` | Category badges | Category badges | Abbreviated badges | Abbreviated badges | Categories and original wording |
 | **Ratings and additional content** | | | | | |
 | `metacritic_score` | Score | Score | Score | Score | Score |
 | `recommendations_count` | Count | — | Count | Count | Count |
@@ -189,11 +189,11 @@ The following 42-field matrix is the current review baseline, including the owne
 - Price is important in all four listings. Show current price with its currency, original price and discount when applicable, a distinct Free label, and an unknown-price placeholder rather than zero.
 - Content warnings appear in all four listings, including both compact modes, as compact clickable warning badges that participate in the existing filter system. Show full warning wording in details. Distinguish missing metadata from an explicit absence of warnings where the source supports that distinction.
 - All eight technical fields listed above are hidden everywhere, including details; preserve them internally as needed. No technical metadata section.
-- The revised prototype uses ten actual curated records (eight Steam and two non-Steam), including free/paid and missing-value cases. Do not fabricate missing prices or ratings.
+- The explicit fixture preview uses ten actual curated records (eight Steam and two non-Steam), including free/paid and missing-value cases. Production includes every row of both curated CSVs by membership. Do not fabricate missing prices or ratings.
 - Compact table must not render inline artwork or let cover dimensions determine row height. Use a small preview icon on hover/focus and click/tap where a valid cover exists; dismiss the preview without changing row height. Regular Table retains thumbnails.
-- Controller support is an enum in the curated data (e.g. full, partial, unknown), unlike the other gameplay capability booleans. Preserve the source distinction; the prototype uses green for full, blue with P for partial, grey for explicit negative states, and amber with a question mark for unknown.
+- Controller support is an enum in the curated data (e.g. full, partial, unknown), unlike the other gameplay capability booleans. Preserve the source distinction; the viewer uses green for full, blue with P for partial, grey for explicit negative states, and amber with a question mark for unknown.
 
-The revised HTML prototype implements these field-level decisions for review. Validate the richer detail view, price presentation, warning badges, controller states and compact table cover preview in a real browser, including touch on a physical iPhone. No device acceptance or production integration is claimed.
+The revised viewer implements these field-level decisions. The owner accepted the full-catalogue viewer on desktop and physical iPhone; detailed device-specific timing and accessibility checks remain outside that reported smoke validation.
 
 ### 5.2 Approved independent review refinements
 
@@ -216,19 +216,15 @@ The revised HTML prototype implements these field-level decisions for review. Va
 - Maintain a single typed model and central state, with precomputed normalized search text and facet values where useful. Filter/sort data before rendering; use stable tie-breakers and explicit missing-value ordering.
 - Avoid eager creation of four complete layouts. Use client-side pagination, debounced search, scheduled rendering, event delegation, lazy image loading and fixed-aspect placeholders. Render only the current page; measure performance, especially on iPhone.
 - Keep generation free of network collection and deterministic according to issue #4. Stage all outputs before publication; preserve previous successful files on failure.
-- Validate generation time, HTML size, initial render and interaction responsiveness against the current full catalogue, with more than 3,000 entries as the agreed design target. Earlier observed counts (approximately 2,305 games and 1,619 Steam rows) are historical, not the current acceptance scale. A few seconds of generation is a target, not a measured result.
+- The current full catalogue contains 2,305 entries (1,619 Steam). Generation measured 0.2751–0.3675 seconds in recorded successful builds; HTML is 5,366,603 bytes. The owner reported fluid interactions on an older PC and confirmed physical iPhone operation. More than 3,000 entries remains a design target; the synthetic facet-count test is not a full browser benchmark. See the exact evidence in viewer build notes.
 
 ## 7. Responsive and accessibility validation
 
-None of the four references guarantees a good mobile experience for this viewer. Verify narrow phone portrait/landscape, tablet and desktop layouts. Test all four modes, touch targets, keyboard focus, accessible names, sorted-header state, long titles, empty results, missing metadata, slow/unavailable remote images and local file opening. Ensure no unintended page-wide horizontal overflow. Explicitly validate on the owner's physical iPhone/Orion or supported browser; the iOS file-preview environment may not execute JavaScript the same way as a browser.
+The owner accepted the revised UX and full-catalogue browsing on desktop and a physical iPhone. This is manual smoke validation, not an exhaustive browser, tablet, orientation, keyboard, contrast or assistive-technology audit. A new performance benchmark is appropriate if the catalogue grows substantially or behavior regresses. The iOS file-preview environment may differ from a browser and remote covers require connectivity.
 
-## 8. Remaining alignment decisions
+## 8. Maintenance boundaries
 
-- Exact palette tokens, typography, contrast, component spacing and interactive states within the selected dark V16-inspired direction.
-- Review the remaining proposed field placements in the matrix, densities, icon set, enum abbreviations and cover placement for each view; default view on desktop/mobile. The owner-confirmed refinements in section 5.1 are already decided.
-- Desktop filter placement, facet presentation/counts, repeated-click behavior, reset scope, default sort and missing-value ordering. The initial OR/AND semantics and mobile full-height drawer are already decided.
-- Detail inspector placement, tooltip/tap behavior, navigation and whether view preferences persist across openings.
-- Validate the provisional page sizes, page navigation and rendering performance with the full catalogue on desktop and physical iPhone. Client-side pagination itself is already decided.
-- A remote-image-disabled option or fully offline cover bundle may be evaluated later; neither is required initially.
-
-The original standalone prototype is preserved on the dedicated preview branch. Implementation sources are now under `src-py/html-template/`, with the Python generator under `src-py/` and the ten-record fixture under `tests/fixtures/`. See [viewer build notes](boosteroid-viewer-build.md). The generator now reads both complete curated CSVs by default, with explicit fixture-only review modes. Full-catalogue browser validation remains pending. The references were inspected at source level; rendered appearance and actual device performance have not been verified.
+- Preserve the current visual identity, four views, default title-ascending sort, missing-value ordering and shared filter state. Preferences for mode, sort and page size persist when browser storage is available.
+- Change `src-py/html-template/` and the Python generator, not generated HTML; use the ten-record fixture for offline tests.
+- A remote-image-disabled option, offline cover bundle, further accessibility audit and GitHub Releases distribution are outside the current issue.
+- Production HTML is published on catalogue-data and in Actions artifacts. The original prototype is preserved on the preview branch. See [viewer build notes](boosteroid-viewer-build.md) for generation commands, exact validation evidence and outstanding post-merge workflow checks.

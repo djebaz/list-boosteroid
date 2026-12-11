@@ -1,7 +1,8 @@
 # list-boosteroid
 
-A local pipeline to export Boosteroid games and build searchable, curated CSVs
-with English Steam descriptions, classification, community tags and French prices.
+A pipeline to export Boosteroid games and build curated CSVs and a searchable,
+standalone HTML catalogue with English Steam descriptions, classification,
+community tags and French prices.
 
 ## Features
 
@@ -31,7 +32,10 @@ Generate the standalone viewer from the existing curated CSVs (offline):
 python .\src-py\generate_catalogue_html.py
 ```
 
-Open `data/output/boosteroid-catalogue.html` in a browser.
+Open `data/output/boosteroid-catalogue.html` in a browser. The published full
+catalogue is also available on the [catalogue-data branch](https://github.com/djebaz/list-boosteroid/blob/catalogue-data/data/output/boosteroid-catalogue.html)
+and in successful GitHub Actions artifacts. The standalone HTML-only workflow
+rebuilds it without contacting Steam.
 
 For a fresh catalogue, run `src-js/export_boosteroid_catalogue.js` as a Brave
 DevTools snippet, not with Node. Save its export as `data/input/boosteroid-catalogue.csv`.
@@ -41,14 +45,15 @@ DevTools snippet, not with Node. Save its export as `data/input/boosteroid-catal
 ```text
 src-js/              Browser catalogue exporter
 src-ext/             Orion WebExtension (iOS proof of concept)
-src-py/              Python collectors, curator, tags module and availability audit
+src-py/              Python collectors, curator, HTML generator and availability audit
+src-py/html-template/ Viewer HTML, CSS and JavaScript sources
 tools/legacy/        Original standalone tags tool (superseded)
 tests/               Offline smoke tests
 devdocs/
    guides/            Commands, workflow and script details
    architecture/      Data flow and format contracts
    current_dev_status.md
-data/                Local input, caches, audit evidence and generated CSVs (ignored)
+data/                Local inputs, caches, audit evidence and generated outputs (ignored)
 ```
 
 No redundant launchers: run the Python CLI files directly from `src-py/`.

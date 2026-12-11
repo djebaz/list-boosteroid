@@ -73,8 +73,7 @@ The owner has since pushed the marked local cache to catalogue-data.
 Runs #10 and #11 validated incremental cache persistence, resumption and
 artifact generation. Runs #12 and #13 validated initial publication and
 fast-forward replacement from the feature branch; they revealed timestamp
-churn. The stable export mode requires a new manual validation on the
-updated feature branch; no such run is launched by this change.
+churn. Runs #15 and #16 verified stable CSV publication. Runs #17 and #18 verified the complete HTML integration: first publication added the HTML, and the repeat changed only provenance. See [full validation evidence](../boosteroid-viewer-build.md#full-catalogue-validation-11-december-2026).
 
 
 ## Standalone HTML catalogue
@@ -83,6 +82,6 @@ The new **Generate Boosteroid HTML catalogue** workflow builds the HTML from the
 two existing curated CSVs, without enrichment. Production builds can publish
 the fixed-name HTML to catalogue-data; feature builds are artifact-only.
 See [HTML generation](../boosteroid-viewer-build.md). Enrichment now generates
-HTML inline rather than relying on a recursive workflow trigger. The owner can
-manually dispatch the enrichment workflow from the trusted implementation
-branch to validate the four-file commit and ZIP before merging.
+HTML inline rather than relying on a recursive workflow trigger. The owner successfully dispatched runs #17 and #18 from the implementation
+branch. Standalone manual dispatch and its production publication guards still
+need verification after main registration.

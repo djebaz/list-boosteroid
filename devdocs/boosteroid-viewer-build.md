@@ -15,18 +15,19 @@ Run from the repository root (PowerShell, Python 3.11+):
 python .\src-py\generate_catalogue_html.py
 python .\src-py\generate_catalogue_html.py --check
 python .\src-py\generate_catalogue_html.py --preview
-python .\src-py\generate_catalogue_html.py --review
-python .\src-py\generate_catalogue_html.py --review --check
+python .\src-py\generate_catalogue_html.py --preview --check
 ```
 
 By default read both CSVs from `data/output/` and write
 `data/output/boosteroid-catalogue.html`. Use `--input-dir` to select another
 CSV directory, `--output` to select a destination, and `--metrics` to write
 a separate JSON file reporting size, row counts, hash and generation duration.
-Only explicit preview/review modes use the ten-record fixture. Do not publish
-fixture output. The temporary review artifact in devdocs is generated only;
-never hand-edit it. Remove the committed fixture HTML before final merge. The offline tests build
-fixtures directly; a stale temporary review artifact cannot block full builds.
+Only explicit `--preview` uses the ten-record fixture; it writes the ignored
+`data/output/boosteroid-viewer-preview.html` by default. Do not publish fixture
+output or manually edit any generated HTML. The temporary committed prototype
+has been removed from the implementation branch. The historical prototype is
+preserved on `preview/issue-4-catalogue-viewer`. Offline tests build fixtures
+directly without relying on a committed HTML artifact.
 
 The **Generate Boosteroid HTML catalogue** workflow builds the full catalogue
 on changes to viewer sources or its workflow, or manual dispatch once it is
@@ -55,6 +56,11 @@ Commits made with GITHUB_TOKEN do not recursively start push workflows;
 enrichment generates HTML inline for that reason. No additional dispatch is
 needed. Concurrent non-fast-forward pushes are rejected rather than forced.
 
-The owner still needs full-catalogue browser and physical iPhone validation.
+## Full-catalogue validation (11 December 2026)
 
-Initial full-catalogue verification: [run 48862966765](https://github.com/djebaz/list-boosteroid/actions/runs/48862966765), pipeline commit `535c3d24552375f7a3464086e894cff9955dab19`, data commit `64741545fe4ef171971a664d200bcd44ce3448c3`. All 2,305 entries, 1,619 Steam entries, five offline tests passed; JSON 7,175,968 → 5,294,446 bytes (26.22% smaller); HTML 5,366,603 bytes, generation 0.2751 seconds. The second build had identical SHA-256. These are runner measurements, not browser timings.
+- **Tested pipeline commit:** `ef0fba7deead11ab1d2a0450632f48a59eb24ded` (runs #17 and #18; preserve this exact reference).
+- **Automated generator validation:** [standalone run 48862966765](https://github.com/djebaz/list-boosteroid/actions/runs/48862966765) and [run 48863336405](https://github.com/djebaz/list-boosteroid/actions/runs/48863336405) passed the five offline generator tests and repeated full builds with identical hashes. The 2,305-entry catalogue includes 1,619 Steam entries. The compact JSON reduced the uncompressed payload from 7,175,968 to 5,294,446 bytes (26.22%); HTML is 5,366,603 bytes. The first generation took 0.2751 seconds on the runner.
+- **Enrichment integration:** [run #17](https://github.com/djebaz/list-boosteroid/actions/runs/48865439507) succeeded in 23 seconds; HTML generation took 0.3675 seconds. Data commit `debdceb51548ef83dc223ef98b3d3b2f3feb6ff6` added the HTML and updated provenance without changing either CSV or the cache. The existing ZIP uploaded successfully.
+- **Deterministic repeat:** [run #18](https://github.com/djebaz/list-boosteroid/actions/runs/48866379208) succeeded in 21 seconds; generation took 0.3352 seconds. Data commit `60f49b688953c9b03325739e656371416b859792` changed only `run-provenance.json` (two additions, two deletions). All 3,213 cache files were validated and zero were added. Both runs generated and independently checked the same SHA-256: `48ec99722b1b1a9cbbe719f499b8451bbf75b19f34557ef4bf3fa378140e35eb`.
+- **Owner validation, not automated:** the owner reported fluid search, filters and browsing with no noticeable latency on an older PC, and confirmed the full HTML catalogue works well on a physical iPhone. The owner accepted the revised UX. No formal per-interaction timing, device matrix or accessibility audit was performed.
+- **Remaining verification:** standalone manual dispatch and production publication/no-op/stale-revision guards require main registration; feature-branch build and pre-merge data-branch fallback were exercised and correctly skipped publication ([PR run](https://github.com/djebaz/list-boosteroid/actions/runs/48864119583), [data run](https://github.com/djebaz/list-boosteroid/actions/runs/48864141341)). A direct curated-CSV-change trigger has not been separately exercised. Failure/timeout protection is source-reviewed, not re-tested by deliberate failure. The synthetic 3,000-record facet logic test is not a real 3,000-entry browser benchmark.

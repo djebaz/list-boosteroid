@@ -17,7 +17,6 @@ FIXTURE = ROOT.parent / "tests" / "fixtures" / "catalogue.json"
 OUTPUT_DIR = ROOT.parent / "data" / "output"
 OUTPUT = OUTPUT_DIR / "boosteroid-catalogue.html"
 PREVIEW_OUTPUT = OUTPUT_DIR / "boosteroid-viewer-preview.html"
-REVIEW_OUTPUT = ROOT.parent / "devdocs" / "boosteroid-viewer-prototype.html"
 FULL_NAME = "boosteroid-curated.csv"
 STEAM_NAME = "boosteroid-only_steam_curated.csv"
 # Keep the stable Boosteroid identity and every user-facing field. Technical-only
@@ -182,16 +181,14 @@ def write_if_changed(path: Path, content: bytes) -> None:
 def main() -> int:
     """Generate full catalogue by default; require an explicit fixture flag."""
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--preview", action="store_true", help="Build the ten-record fixture locally")
-    mode.add_argument("--review", action="store_true", help="Build the temporary committed review fixture")
+    parser.add_argument("--preview", action="store_true", help="Build the ten-record fixture locally")
     parser.add_argument("--input-dir", type=Path, default=OUTPUT_DIR, help="Directory containing both curated CSVs")
     parser.add_argument("--output", type=Path, help="Override the standalone HTML destination")
     parser.add_argument("--check", action="store_true", help="Verify existing HTML without writing")
     parser.add_argument("--metrics", type=Path, help="Write separate JSON build metrics (not embedded in HTML)")
     args = parser.parse_args()
-    preview = args.preview or args.review
-    output = args.output or (REVIEW_OUTPUT if args.review else PREVIEW_OUTPUT if args.preview else OUTPUT)
+    preview = args.preview
+    output = args.output or (PREVIEW_OUTPUT if preview else OUTPUT)
     if args.metrics and args.metrics.resolve() == output.resolve():
         parser.error("Metrics and HTML must use different paths")
     started = time.perf_counter()

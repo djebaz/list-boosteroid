@@ -32,5 +32,6 @@ requests are required. The enrichment workflow generates and verifies HTML befor
 publishing all outputs; the separate HTML workflow can rebuild without enrichment.
 
 No runtime Python dependencies. No Node execution: the exporter JS runs in the authenticated
-browser tab and never saves credentials. No launcher wrappers, application package,
-build artifacts or release workflow are needed for this script-based project.
+browser tab and never saves credentials. No launcher wrappers or application package are needed. Generated HTML and ZIPs
+are distributed through catalogue-data and Actions artifacts; ZIPs are never
+committed. Release automation remains out of scope.
