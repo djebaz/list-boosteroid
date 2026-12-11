@@ -30,7 +30,7 @@ The provisional page sizes are 24 (Cards), 48 (Compact cards), 50 (Table) and 10
 
 ### 1.2 Interactive prototype and validation scope
 
-The [standalone HTML prototype](boosteroid-viewer-prototype.html) contains ten sample games with illustrative metadata. It is a disposable UX review artifact, not a production generator output or proof of catalogue correctness. The owner will use it to validate the four display modes, visual density, icons, pills, buttons, dropdowns, hover/focus/pressed/selected/disabled states, click and tap behavior, filter accumulation, sorting, pagination, detail interactions and the mobile drawer. All meaningful controls should work rather than serve as static decoration. Desktop hover must not be the only way to access information; provide a touch-accessible equivalent. Review tooltip/filter interaction on mobile so that explaining an icon does not interfere with applying a filter.
+The [standalone HTML prototype](boosteroid-viewer-prototype.html) contains ten actual curated catalogue records (eight Steam and two non-Steam) from a fixed catalogue-data snapshot. It is a disposable UX review artifact, not a production generator output or proof of catalogue correctness. The owner will use it to validate the four display modes, visual density, icons, pills, buttons, dropdowns, hover/focus/pressed/selected/disabled states, click and tap behavior, filter accumulation, sorting, pagination, detail interactions and the mobile drawer. All meaningful controls should work rather than serve as static decoration. Desktop hover must not be the only way to access information; provide a touch-accessible equivalent. Review tooltip/filter interaction on mobile so that explaining an icon does not interfere with applying a filter.
 
 No production implementation or physical-device acceptance is claimed by this alignment.
 
@@ -116,7 +116,7 @@ Reference files: [V16 gallery generator](https://github.com/djebaz/p0rnClassCola
 | Cards | Larger cover, title, current price, discount, genre/tags preview and capability icons. |
 | Compact cards | Smaller cover and denser metadata; optimized for scanning many games. |
 | Table | Thumbnail/title plus selected comparable fields such as price, release, score and capabilities; sortable headers. |
-| Compact table | Reduced row height and spacing, condensed metadata and minimal thumbnail treatment; same sorting behavior. |
+| Compact table | Spreadsheet-style single-line rows, no inline cover images, and a small cover-preview icon where artwork exists; same sortable data fields as Table. |
 
 The field visibility matrix below records the current alignment baseline. Group related fields rather than displaying all 42 as separate columns. The eight technical metadata fields are internal-only and must never be exposed in any listing or detail view. Long descriptions belong in details. Keep Steam-specific fields visibly unknown/not applicable on non-Steam entries when unavailable.
 
@@ -126,13 +126,13 @@ The field visibility matrix below records the current alignment baseline. Group 
 
 ### 5.1 Field visibility and display conventions (owner review, 11 December 2026)
 
-The following 42-field matrix is the current review baseline, including the owner's explicit corrections. It is based on the [curated CSV contract](guides/enrich_boosteroid_csv.md). A dash means the field is not displayed in that view. Table and Compact table share the same fields; only density differs. The common detail view is shared by all four modes. Other field placements retain the latest proposed baseline pending further review.
+The following 42-field matrix is the current review baseline, including the owner's explicit corrections. It is based on the [curated CSV contract](guides/enrich_boosteroid_csv.md). A dash means the field is not displayed in that view. Table and Compact table share the same data fields; Compact table replaces inline cover thumbnails with an optional preview icon and uses spreadsheet-style row density. The common detail view is shared by all four modes. Other field placements retain the latest proposed baseline pending further review.
 
 | CSV field | Cards | Compact cards | Table | Compact table | Shared detail |
 | --- | --- | --- | --- | --- | --- |
 | **Identity and presentation** | | | | | |
 | `title` | Title | Title | Title | Title | Game title |
-| `cover_image` | Cover | Cover | Thumbnail | Thumbnail | Cover |
+| `cover_image` | Cover | Cover | Thumbnail | Preview icon only | Cover |
 | `developer` | — | — | — | — | Developer |
 | `publisher` | — | — | — | — | Publisher |
 | `short_description` | Truncated | — | — | — | Full short description |
@@ -157,7 +157,7 @@ The following 42-field matrix is the current review baseline, including the owne
 | `local_multiplayer` | Icon | Icon | Icon | Icon | Icon and label |
 | `online_multiplayer` | Icon | Icon | Icon | Icon | Icon and label |
 | `split_screen` | Icon | Icon | Icon | Icon | Icon and label |
-| `controller_support` | Icon | Icon | Icon | Icon | Icon and label |
+| `controller_support` | Enum icon | Enum icon | Enum icon | Enum icon | Icon and label |
 | **Genres, tags and categories** | | | | | |
 | `boosteroid_genres` | Pills | Pills | Pills | Pills | Complete list |
 | `steam_genres` | Pills | — | Pills | Pills | Complete list |
@@ -187,9 +187,11 @@ The following 42-field matrix is the current review baseline, including the owne
 - Price is important in all four listings. Show current price with its currency, original price and discount when applicable, a distinct Free label, and an unknown-price placeholder rather than zero.
 - Content warnings appear in all four listings, including both compact modes, as compact clickable warning badges that participate in the existing filter system. Show full warning wording in details. Distinguish missing metadata from an explicit absence of warnings where the source supports that distinction.
 - All eight technical fields listed above are hidden everywhere, including details; preserve them internally as needed. No technical metadata section.
-- The next prototype iteration should use ten representative actual curated records rather than invented sample metadata, covering Steam/non-Steam, free/paid and missing values. This is a proposed review improvement, not yet implemented. Use the real curated field values rather than fabricating missing prices or ratings.
+- The revised prototype uses ten actual curated records (eight Steam and two non-Steam), including free/paid and missing-value cases. Do not fabricate missing prices or ratings.
+- Compact table must not render inline artwork or let cover dimensions determine row height. Use a small preview icon on hover/focus and click/tap where a valid cover exists; dismiss the preview without changing row height. Regular Table retains thumbnails.
+- Controller support is an enum in the curated data (e.g. full, partial, unknown), unlike the other gameplay capability booleans. Preserve the source distinction; the prototype uses green for full, blue with P for partial, grey for explicit negative states, and amber with a question mark for unknown.
 
-The existing HTML prototype predates these field-level decisions and has not been regenerated. Validate the richer detail view, price presentation and warning badges after the next iteration.
+The revised HTML prototype implements these field-level decisions for review. Validate the richer detail view, price presentation, warning badges, controller states and compact table cover preview in a real browser, including touch on a physical iPhone. No device acceptance or production integration is claimed.
 
 ## 6. Efficiency and implementation guidelines
 
