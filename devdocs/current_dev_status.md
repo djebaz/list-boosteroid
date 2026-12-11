@@ -20,3 +20,9 @@ Full local collector plan and curator dry-run also validate the imported snapsho
 No live API request or live browser export is part of the reorganization checks.
 The reconstructed JS scraper was previously syntax/mock checked, not freshly run
 end-to-end during this reorganization. Imported data is a snapshot, not current availability.
+
+## Orion WebExtension proof of concept
+
+- Added a separate src-ext/ package adapted from the existing browser exporter.
+- Page-context collection, progress, cancellation and a separate user-initiated CSV save.
+- Physical Orion installation, live authentication, catalogue retrieval and iOS download remain unvalidated. Python pipeline and Brave snippet unchanged.
