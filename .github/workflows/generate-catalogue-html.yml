@@ -1,0 +1,74 @@
+name: Generate Boosteroid HTML catalogue
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src-py/html-template/**'
+      - 'src-py/generate_catalogue_html.py'
+      - 'src-py/enrich_boosteroid_csv.py'
+      - 'tests/test_catalogue_html.py'
+      - '.github/workflows/generate-catalogue-html.yml'
+      - 'data/output/boosteroid-curated.csv'
+      - 'data/output/boosteroid-only_steam_curated.csv'
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out viewer code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name == 'catalogue-data' && 'main' || github.sha }}
+          persist-credentials: false
+
+      - name: Check out curated CSV snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name == 'catalogue-data' && github.sha || 'catalogue-data' }}
+          path: catalogue-snapshot
+          sparse-checkout: |
+            /data/output/boosteroid-curated.csv
+            /data/output/boosteroid-only_steam_curated.csv
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Offline generator tests
+        run: python -m unittest discover -s tests -p test_catalogue_html.py -v
+
+      - name: Build and verify full catalogue
+        run: |
+          python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --metrics data/output/html-build-metrics.json
+          python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --check
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+          import os
+          metrics = json.loads(Path("data/output/html-build-metrics.json").read_text())
+          metrics["data_commit"] = subprocess.check_output(["git", "-C", "catalogue-snapshot", "rev-parse", "HEAD"], text=True).strip()
+          metrics["pipeline_commit"] = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          Path("data/output/html-build-metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## Full catalogue HTML build\n\n")
+              for key, value in metrics.items():
+                  summary.write(f"- **{key}**: {value}\n")
+          PY
+
+      - name: Upload standalone HTML
+        uses: actions/upload-artifact@v4
+        with:
+          name: boosteroid-catalogue-html
+          path: |
+            data/output/boosteroid-catalogue.html
+            data/output/html-build-metrics.json
+          if-no-files-found: error
+          retention-days: 30

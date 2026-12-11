@@ -1,6 +1,19 @@
 
 'use strict';
-const $=id=>document.getElementById(id), raw=JSON.parse($('catalogue-data').textContent);
+const $=id=>document.getElementById(id);
+function decodeCatalogue(payload){
+  if(payload.version!==1||!Array.isArray(payload.fields)||!Array.isArray(payload.rows))throw Error('Unsupported catalogue format');
+  if(new Set(payload.fields).size!==payload.fields.length)throw Error('Duplicate catalogue fields');
+  return payload.rows.map(row=>{
+    if(!Array.isArray(row)||row.length!==payload.fields.length)throw Error('Invalid catalogue row');
+    return Object.fromEntries(payload.fields.map((field,i)=>[field,row[i]]));
+  });
+}
+const payload=JSON.parse($('catalogue-data').textContent);
+const isPreview=payload.preview===true,raw=decodeCatalogue(payload);
+$('catalogue-data').textContent=''; // Release the serialized DOM text after decoding.
+payload.rows=null; // Do not retain both positional rows and decoded objects.
+
 const split=v=>v?v.split('|').filter(Boolean):[];
 const bool=v=>v==='true'?true:v==='false'?false:null;
 const num=v=>v!==''&&Number.isFinite(Number(v))?Number(v):null;
@@ -17,7 +30,7 @@ const groups={type:'Content type',collection:'Collection',genres:'Boosteroid gen
 const stateLabel=(v,k)=>v==='null'?'Unknown':v==='true'?(k==='free'?'Free':k==='soon'?'Coming soon':'Supported'):v==='false'?(k==='free'?'Not free':k==='soon'?'Not coming soon':'Not supported'):v==='unknown'?'Unknown':v==='full'?'Full support':v==='partial'?'Partial support':v;
 const state={mode:'cards',dataset:'all',query:'',sort:'name',dir:1,page:1,size:4,filters:{},desktopOpen:false,ranges:{}};
 const modes=[['cards','Cards','cards',24],['compact','Compact cards','compact',48],['table','Table','table',50],['dense','Compact table','dense',100]];
-const demoSizes={cards:4,compact:6,table:6,dense:10};let manualSize=false;let currentDetail=null;let lastFocus=null;
+const demoSizes=isPreview?{cards:4,compact:6,table:6,dense:10}:Object.fromEntries(modes.map(([k,,,size])=>[k,size]));state.size=demoSizes[state.mode];let manualSize=false;let currentDetail=null;let lastFocus=null;
 const preferenceKey='boosteroid-viewer-preferences-v1';
 const rangeFields={price:['Price (EUR)',0.01],year:['Release year',1],rating:['Metacritic score',1]};
 const pageSizes=[4,6,10,24,48,50,100],sortKeys=['name','year','rating','price','type','collection','recommendations','dlc'];
@@ -141,7 +154,7 @@ function showDetail(id){const g=data.find(x=>x.id===Number(id));if(!g)return;if(
 function openDrawer(open){const mobile=matchMedia('(max-width:900px)').matches;if(mobile){$('layout').classList.toggle('drawer-open',open);$('shade').hidden=!open;$('filterToggle').setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':'';if(open)$('closeDrawer').focus();else $('filterToggle').focus()}else{state.desktopOpen=open;$('layout').classList.toggle('closed',!open);$('filterToggle').setAttribute('aria-expanded',String(open))}if(open)refreshFacets()}
 let toastTimer;function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,1700)}
 function debounce(fn,delay){let timer;return (...args)=>{clearTimeout(timer);timer=setTimeout(()=>fn(...args),delay)}}
-$('brandIcon').innerHTML=icon('gamepad');$('searchIcon').innerHTML=icon('search');$('filterToggle').innerHTML=icon('filter')+' Filters';$('views').innerHTML=modes.map(([k,label,ico])=>`<button data-mode="${k}" aria-label="${label}" data-tip="${label}" aria-pressed="${state.mode===k}">${icon(ico)}<span class="viewlabel">${label}</span></button>`).join('');
+$('catalogueNotice').textContent=(isPreview?'UX PROTOTYPE · ':'CURATED SNAPSHOT · ')+data.length.toLocaleString('en-US')+' entries';if(!isPreview){for(const option of $('pageSize').querySelectorAll('option'))if([4,6].includes(Number(option.value)))option.remove();if([4,6].includes(state.size)){state.size=demoSizes[state.mode];manualSize=false;}}$('brandIcon').innerHTML=icon('gamepad');$('searchIcon').innerHTML=icon('search');$('filterToggle').innerHTML=icon('filter')+' Filters';$('views').innerHTML=modes.map(([k,label,ico])=>`<button data-mode="${k}" aria-label="${label}" data-tip="${label}" aria-pressed="${state.mode===k}">${icon(ico)}<span class="viewlabel">${label}</span></button>`).join('');
 initRanges();
 $('ranges').addEventListener('change',e=>{if(e.target.matches('[data-range]'))changeRange(e.target)});
 $('facets').addEventListener('input',e=>{const k=e.target.dataset.facetSearch;if(k){facetQuery[k]=e.target.value;refreshFacets()}});

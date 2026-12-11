@@ -1,18 +1,69 @@
-"""Assemble the standalone catalogue UX preview from separate local assets."""
+"""Generate the standalone Boosteroid catalogue from curated CSVs, or a review fixture."""
 
 import argparse
+import csv
+import hashlib
 import json
 from pathlib import Path
 import re
+import tempfile
+import time
+
+from enrich_boosteroid_csv import FIELDS
 
 ROOT = Path(__file__).resolve().parent
 ASSET_ROOT = ROOT / "html-template"
 FIXTURE = ROOT.parent / "tests" / "fixtures" / "catalogue.json"
-OUTPUT = ROOT.parent / "data" / "output" / "boosteroid-viewer-preview.html"
+OUTPUT_DIR = ROOT.parent / "data" / "output"
+OUTPUT = OUTPUT_DIR / "boosteroid-catalogue.html"
+PREVIEW_OUTPUT = OUTPUT_DIR / "boosteroid-viewer-preview.html"
 REVIEW_OUTPUT = ROOT.parent / "devdocs" / "boosteroid-viewer-prototype.html"
+FULL_NAME = "boosteroid-curated.csv"
+STEAM_NAME = "boosteroid-only_steam_curated.csv"
+# Keep the stable Boosteroid identity and every user-facing field. Technical-only
+# CSV fields remain authoritative in the unchanged CSVs, not in the HTML payload.
+VIEWER_FIELDS = (
+    "boosteroid_id",
+    "boosteroid_collection",
+    "title",
+    "store_url",
+    "developer",
+    "publisher",
+    "short_description",
+    "long_description",
+    "boosteroid_genres",
+    "steam_genres",
+    "steam_categories",
+    "steam_tags",
+    "content_type",
+    "single_player",
+    "multiplayer",
+    "coop",
+    "pvp",
+    "local_multiplayer",
+    "online_multiplayer",
+    "split_screen",
+    "controller_support",
+    "age_rating",
+    "content_warnings",
+    "is_free",
+    "availability",
+    "price_original",
+    "price_current",
+    "currency",
+    "discount_percent",
+    "release_date",
+    "coming_soon",
+    "metacritic_score",
+    "recommendations_count",
+    "dlc_count",
+    "cover_image",
+    "steam_member",
+)
+assert len(VIEWER_FIELDS) == 36
 ASSETS = {
     "@@VIEWER_CSS@@": "viewer.css",
-    "@@CATALOGUE_JSON@@": "catalogue.json",
+    "@@CATALOGUE_JSON@@": None,
     "@@VIEWER_JS@@": "viewer.js",
 }
 
@@ -22,46 +73,141 @@ def read_text(path: Path) -> str:
     return path.read_bytes().decode("utf-8")
 
 
-def build() -> bytes:
-    """Return deterministic HTML bytes without fetching external resources."""
+def read_curated(path: Path) -> dict:
+    """Read and validate the authoritative curated schema and unique IDs."""
+    records = {}
+    if not path.is_file() or path.is_symlink():
+        raise ValueError(f"Expected a regular CSV: {path}")
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle, delimiter=";", strict=True)
+        if reader.fieldnames != FIELDS:
+            raise ValueError(f"Unexpected curated headers: {path}")
+        for row in reader:
+            if None in row or None in row.values():
+                raise ValueError(f"Malformed CSV row {reader.line_num}: {path}")
+            key = row["boosteroid_id"]
+            if not key.isascii() or not key.isdecimal() or int(key) <= 0 or str(int(key)) != key or not row["title"].strip():
+                raise ValueError(f"Invalid game identity at row {reader.line_num}: {path}")
+            if key in records:
+                raise ValueError(f"Duplicate Boosteroid ID {key}: {path}")
+            records[key] = row
+    if not records:
+        raise ValueError(f"Empty curated CSV: {path}")
+    return records
+
+
+def load_catalogue(directory: Path) -> list:
+    """Join the Steam subset by Boosteroid identity without duplicating metadata."""
+    full = read_curated(directory / FULL_NAME)
+    steam = read_curated(directory / STEAM_NAME)
+    for key, row in steam.items():
+        if key not in full or row != full[key]:
+            raise ValueError(f"Steam row {key} does not match the full catalogue")
+    return [dict(row, steam_member=key in steam) for key, row in full.items()]
+
+
+def load_fixture() -> list:
+    """Read the real-data fixture used only for explicit preview builds."""
+    records = json.loads(read_text(FIXTURE))
+    if not isinstance(records, list) or not records:
+        raise ValueError("Catalogue fixture must be a non-empty array")
+    return records
+
+
+def compact_json(value) -> str:
+    """Serialize compact UTF-8 JSON that cannot close its enclosing script."""
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
+
+
+def encode_catalogue(records: list, preview: bool = False) -> dict:
+    """Encode a shared schema and positional rows; preserve original field strings."""
+    rows = []
+    for row in records:
+        if not isinstance(row, dict) or any(k not in row for k in VIEWER_FIELDS):
+            raise ValueError("Missing viewer field")
+        if not isinstance(row["steam_member"], bool) or any(not isinstance(row[k], str) for k in VIEWER_FIELDS if k != "steam_member"):
+            raise ValueError("Unexpected viewer field type")
+        rows.append([row[k] for k in VIEWER_FIELDS])
+    return {"version": 1, "preview": preview, "fields": list(VIEWER_FIELDS), "rows": rows}
+
+
+def assemble(payload: str) -> bytes:
+    """Embed the payload and assets in the single deterministic HTML document."""
     template = read_text(ASSET_ROOT / "template.html")
-    values = {marker: read_text(FIXTURE if marker == "@@CATALOGUE_JSON@@" else ASSET_ROOT / name) for marker, name in ASSETS.items()}
+    values = {marker: payload if name is None else read_text(ASSET_ROOT / name) for marker, name in ASSETS.items()}
     for marker in ASSETS:
         if template.count(marker) != 1:
             raise ValueError(f"Expected exactly one occurrence of {marker}")
-
-    payload = values["@@CATALOGUE_JSON@@"]
-    records = json.loads(payload)
-    if not isinstance(records, list) or any(not isinstance(record, dict) for record in records):
-        raise ValueError("Catalogue fixture must be an array of objects")
-    # Preserve the fixture formatting, but prevent embedded JSON from closing its script.
-    values["@@CATALOGUE_JSON@@"] = payload.replace("<", r"\u003c")
     for marker, tag in (("@@VIEWER_CSS@@", "style"), ("@@VIEWER_JS@@", "script")):
         if re.search(r"</" + tag + r"(?=[\s/>])", values[marker], re.IGNORECASE):
             raise ValueError(f"Unsafe closing tag in {ASSETS[marker]}")
-
     pattern = "|".join(re.escape(marker) for marker in ASSETS)
     return re.sub(pattern, lambda match: values[match.group()], template).encode("utf-8")
 
 
+def build(records: list, preview: bool = False) -> tuple:
+    """Return HTML bytes and reproducible payload-size measurements."""
+    payload = compact_json(encode_catalogue(records, preview))
+    legacy_bytes = len(compact_json(records).encode("utf-8"))
+    payload_bytes = len(payload.encode("utf-8"))
+    html = assemble(payload)
+    metrics = {
+        "rows": len(records),
+        "steam_rows": sum(row["steam_member"] for row in records),
+        "legacy_json_bytes": legacy_bytes,
+        "compact_json_bytes": payload_bytes,
+        "json_reduction_percent": round(100 * (1 - payload_bytes / legacy_bytes), 2),
+        "html_bytes": len(html),
+        "sha256": hashlib.sha256(html).hexdigest(),
+    }
+    return html, metrics
+
+
+def write_if_changed(path: Path, content: bytes) -> None:
+    """Replace output atomically only after a successful complete build."""
+    if path.is_file() and path.read_bytes() == content:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+            temporary = Path(handle.name)
+            handle.write(content)
+        temporary.replace(path)
+    finally:
+        if temporary is not None and temporary.exists():
+            temporary.unlink()
+
+
 def main() -> int:
-    """Build the preview, or check the existing output without writing."""
+    """Generate full catalogue by default; require an explicit fixture flag."""
     parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--preview", action="store_true", help="Build the ten-record fixture locally")
+    mode.add_argument("--review", action="store_true", help="Build the temporary committed review fixture")
+    parser.add_argument("--input-dir", type=Path, default=OUTPUT_DIR, help="Directory containing both curated CSVs")
+    parser.add_argument("--output", type=Path, help="Override the standalone HTML destination")
     parser.add_argument("--check", action="store_true", help="Verify existing HTML without writing")
-    parser.add_argument("--review", action="store_true", help="Target the temporary PR review artifact")
+    parser.add_argument("--metrics", type=Path, help="Write separate JSON build metrics (not embedded in HTML)")
     args = parser.parse_args()
-    output = REVIEW_OUTPUT if args.review else OUTPUT
-    result = build()
+    preview = args.preview or args.review
+    output = args.output or (REVIEW_OUTPUT if args.review else PREVIEW_OUTPUT if args.preview else OUTPUT)
+    if args.metrics and args.metrics.resolve() == output.resolve():
+        parser.error("Metrics and HTML must use different paths")
+    started = time.perf_counter()
+    records = load_fixture() if preview else load_catalogue(args.input_dir)
+    result, metrics = build(records, preview)
+    metrics["generation_seconds"] = round(time.perf_counter() - started, 4)
     if args.check:
         if not output.is_file() or output.read_bytes() != result:
-            print(f"Preview differs: {output}")
+            print(f"Output differs: {output}")
             return 1
-        print(f"Preview matches: {output}")
-        return 0
-    if not output.is_file() or output.read_bytes() != result:
-        output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_bytes(result)
-    print(f"Preview ready: {output}")
+    else:
+        write_if_changed(output, result)
+    if args.metrics:
+        write_if_changed(args.metrics, (json.dumps(metrics, indent=2) + "\n").encode("utf-8"))
+    print(json.dumps(metrics))
+    print(f"Catalogue ready: {output}")
     return 0
 
 

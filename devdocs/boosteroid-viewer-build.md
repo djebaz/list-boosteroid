@@ -1,30 +1,43 @@
-# Catalogue viewer UX preview sources
+# Catalogue HTML generation
 
-These assets are a mechanical extraction of the standalone [preview HTML](https://github.com/djebaz/list-boosteroid/blob/preview/issue-4-catalogue-viewer/devdocs/boosteroid-viewer-prototype.html), for issue #4 design review. They do not implement the production CSV-to-HTML pipeline.
-
-| File | Responsibility |
-| --- | --- |
-| `src-py/html-template/template.html` | Document structure and three explicit insertion markers |
-| `src-py/html-template/viewer.css` | Theme, responsive layout and component styling |
-| `src-py/html-template/viewer.js` | Data projection, state, filtering, sorting, pagination, rendering and interactions |
-| `tests/fixtures/catalogue.json` | Ten real curated records used in the preview |
-| `src-py/generate_catalogue_html.py` | Offline standard-library-only bundler |
-
-The JSON is an array of objects preserving the 42 curated CSV fields as strings (blank means unavailable), plus the boolean `steam_member` derived from the Steam-only curated output. This is the current preview's data contract, not a frozen production serialization design. No new catalogue data is fetched by the builder. Remote covers are optional at viewing time.
+The authoritative data is the two unchanged curated CSVs (42 columns each).
+The generator reads the complete full catalogue and validates Steam subset rows by
+Boosteroid ID and exact CSV values. It embeds each game once. The version-1 JSON
+payload contains one shared field array, positional records and a preview flag.
+The viewer retains all user-visible fields plus Boosteroid identity and Steam
+membership; the seven unused technical fields remain in the CSVs. Descriptions
+and source strings are preserved. No network calls, cover downloads, external
+runtime scripts or third-party Python packages are needed.
 
 Run from the repository root (PowerShell, Python 3.11+):
 
 ```powershell
 python .\src-py\generate_catalogue_html.py
 python .\src-py\generate_catalogue_html.py --check
+python .\src-py\generate_catalogue_html.py --preview
+python .\src-py\generate_catalogue_html.py --review
+python .\src-py\generate_catalogue_html.py --review --check
 ```
 
-The first command generates a fixture-only standalone preview at `data/output/boosteroid-viewer-preview.html` (ignored on the implementation branch). The second verifies that output without modifying it. Do not publish this fixture-only output to the catalogue-data branch. Edit the separate source files and regenerate the local HTML for subsequent preview changes. During draft PR #5 review, run `python .\src-py\generate_catalogue_html.py --review` to generate [boosteroid-viewer-prototype.html](boosteroid-viewer-prototype.html) directly; use `--review --check` to verify it so the owner can download it directly from the implementation branch. This committed review artifact is temporary and must be removed before merging; the final production output belongs on `catalogue-data`. No runtime CSS, JS or JSON sidecar files are required when opening the generated HTML.
+By default read both CSVs from `data/output/` and write
+`data/output/boosteroid-catalogue.html`. Use `--input-dir` to select another
+CSV directory, `--output` to select a destination, and `--metrics` to write
+a separate JSON file reporting size, row counts, hash and generation duration.
+Only explicit preview/review modes use the ten-record fixture. Do not publish
+fixture output. The temporary review artifact in devdocs is generated only;
+never hand-edit it. Remove it and its consistency test before final merge or
+adjust the test to check a temporary generated fixture instead.
 
-The split preserves the current prototype, including its existing behavior and limitations. Production integration, full-catalogue performance, and physical-device validation remain outside this mechanical extraction.
+The **Generate Boosteroid HTML catalogue** workflow builds the full catalogue
+on changes to viewer sources or its workflow, or manual dispatch once it is
+present on the default branch. It reads a pinned checkout of the latest
+published CSV pair from catalogue-data, verifies reproducibility, and uploads
+HTML plus metrics as an artifact. It does not collect metadata or mutate
+catalogue-data. The existing enrichment workflow also generates HTML before
+publication, in the same budget and atomic output commit as its CSV pair.
+Changes directly to the curated data branch require the HTML workflow definition
+on that branch (GitHub push events use the receiving branch's workflow).
+Commits made with GITHUB_TOKEN do not recursively start push workflows; the
+existing enrichment workflow generates HTML inline for that reason.
 
-During review, change only the template, CSS, JavaScript, fixture or Python generator; regenerate the standalone preview from those sources. Never hand-edit generated HTML.
-
-The review prototype now includes searchable bounded facets, numerical ranges, categorized warnings, optional local preferences and duplicate synchronized pagination. The fixture data remains unchanged.
-
-The visual review refinement also aligns card sections, uses storefront-specific link symbols, improves width-constrained table priorities and widens the desktop detail dialog. Actual browser and physical-device validation remain pending.
+The owner still needs full-catalogue browser and physical iPhone validation.

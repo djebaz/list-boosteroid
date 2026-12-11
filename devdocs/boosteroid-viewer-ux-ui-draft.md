@@ -9,7 +9,7 @@
 - Four interchangeable views: Cards, Compact cards, Table, Compact table. Search, filtering and sort state remain consistent across all views. Click sortable headers to change sort direction.
 - Responsive, pleasant, information-dense presentation for desktop and mobile, with access to complete game details from every view.
 - Boolean and categorical information should use compact, meaningful visual representations where appropriate, without conflating false and unknown.
-- Generate a single standalone HTML document in the existing enrichment workflow after successful CSV generation. No second workflow or additional collection requests. Publish with the existing fixed-name curated outputs and include in the existing ZIP.
+- Generate a single standalone HTML document in the existing enrichment workflow after successful CSV generation. A separate HTML-only build workflow is additionally owner-approved for manual and template/data-change builds; no additional collection requests. Publish with the existing fixed-name curated outputs and include in the existing ZIP.
 - GitHub Releases automation is a possible separate improvement, not part of this issue.
 
 ### 1.1 Owner-aligned UX/UI decisions (11 December 2026)
@@ -210,7 +210,7 @@ The revised HTML prototype implements these field-level decisions for review. Va
 ## 6. Efficiency and implementation guidelines
 
 - Use the existing Python standard-library project conventions; read semicolon-delimited UTF-8-BOM CSV via `csv.DictReader` or equivalent. Normalize data types explicitly, preserve source values, avoid merging distinct games by title.
-- Embed the full catalogue once and identify the Steam subset using the existing authoritative CSV membership (validate equivalence before simplifying). Do not duplicate the full metadata payload in both scopes.
+- Embed the full catalogue once using a versioned shared-field-list and positional row payload, retaining all user-visible fields and stable Boosteroid identity. Validate Steam subset membership against the authoritative CSV pair and do not duplicate metadata. Preserve all 42 fields in the unchanged CSV outputs; omit seven unused technical fields from HTML. Report measured JSON/HTML size and build time outside the deterministic HTML.
 - Keep HTML/CSS/JS as reviewable source files, bundled into one static document at generation time. No runtime framework, server, external script or font dependency is required.
 - Serialize data safely for HTML embedding; handle script-closing sequences, escape untrusted descriptions and titles, validate allowed URL schemes, use DOM text APIs for text. External links must not take over the catalogue tab.
 - Maintain a single typed model and central state, with precomputed normalized search text and facet values where useful. Filter/sort data before rendering; use stable tie-breakers and explicit missing-value ordering.
@@ -231,4 +231,4 @@ None of the four references guarantees a good mobile experience for this viewer.
 - Validate the provisional page sizes, page navigation and rendering performance with the full catalogue on desktop and physical iPhone. Client-side pagination itself is already decided.
 - A remote-image-disabled option or fully offline cover bundle may be evaluated later; neither is required initially.
 
-The original standalone prototype is preserved on the dedicated preview branch. Implementation sources are now under `src-py/html-template/`, with the Python generator under `src-py/` and the ten-record fixture under `tests/fixtures/`. See [viewer build notes](boosteroid-viewer-build.md). The current generator is still fixture-only; the curated CSV pipeline and workflow integration remain pending. The references were inspected at source level; rendered appearance and actual device performance have not been verified.
+The original standalone prototype is preserved on the dedicated preview branch. Implementation sources are now under `src-py/html-template/`, with the Python generator under `src-py/` and the ten-record fixture under `tests/fixtures/`. See [viewer build notes](boosteroid-viewer-build.md). The generator now reads both complete curated CSVs by default, with explicit fixture-only review modes. Full-catalogue browser validation remains pending. The references were inspected at source level; rendered appearance and actual device performance have not been verified.
