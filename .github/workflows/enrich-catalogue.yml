@@ -5,7 +5,7 @@ on:
   push:
     branches: [catalogue-data]
     paths:
-      - 'boosteroid-catalogue.csv'
+      - 'data/boosteroid-catalogue-????-??-??.csv'
   pull_request:
     branches: [main]
     paths:
@@ -49,7 +49,7 @@ jobs:
         with:
           ref: ${{ github.event_name == 'push' && github.sha || 'catalogue-data' }}
           path: catalogue-snapshot
-          sparse-checkout: boosteroid-catalogue.csv
+          sparse-checkout: data/boosteroid-catalogue-*.csv
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
@@ -61,15 +61,31 @@ jobs:
         run: |
           python - <<'PY'
           import csv
+          import datetime
+          import re
           import hashlib
           import json
           from pathlib import Path
           import subprocess
 
-          source = Path("catalogue-snapshot/boosteroid-catalogue.csv")
+          directory = Path("catalogue-snapshot/data")
+          candidates = []
+          for candidate in directory.glob("boosteroid-catalogue-*.csv"):
+              match = re.fullmatch(r"boosteroid-catalogue-(\d{4}-\d{2}-\d{2})\.csv", candidate.name)
+              if not match or candidate.is_symlink() or not candidate.is_file():
+                  continue
+              try:
+                  snapshot_date = datetime.date.fromisoformat(match.group(1))
+              except ValueError:
+                  continue
+              candidates.append((snapshot_date, candidate))
+          if not candidates:
+              raise SystemExit("No dated catalogue CSV found in catalogue-data:data/.")
+          source = max(candidates)[1]
+          print(f"Selected snapshot: {source.name}")
           expected = "id,title,is_free,price_status,collection,developer,publisher,genres,genre_ids,unavailable,store_urls,maintenance,controller_support,platforms,price_type,url".split(",")
           if source.is_symlink() or not source.is_file():
-              raise SystemExit("Expected a regular boosteroid-catalogue.csv on catalogue-data.")
+              raise SystemExit("Expected a regular dated catalogue CSV on catalogue-data.")
           raw = source.read_bytes()
           with source.open(encoding="utf-8-sig", newline="") as handle:
               reader = csv.DictReader(handle, delimiter=";", strict=True)
@@ -84,6 +100,7 @@ jobs:
           output = Path("data/output")
           output.mkdir(parents=True, exist_ok=True)
           manifest = {
+              "input_filename": source.name,
               "input_sha256": hashlib.sha256(raw).hexdigest(),
               "data_commit": subprocess.check_output(["git", "-C", "catalogue-snapshot", "rev-parse", "HEAD"], text=True).strip(),
               "pipeline_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
