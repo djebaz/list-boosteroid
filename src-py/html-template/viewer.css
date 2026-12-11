@@ -61,3 +61,19 @@
  .tablebox .table-game .cover{width:26px}
  .tablebox .discount{display:none}
 }
+
+/* Searchable, bounded facet lists and numeric ranges. */
+.facet-heading{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:transparent;border:0;padding:5px 3px;color:var(--text);font-size:12px;font-weight:700;min-height:32px;gap:8px}
+.facet-heading:hover{color:var(--cyan)}
+.facet-search{width:100%;font-size:12px;min-height:32px;margin:5px 0}
+.facet-more{width:100%;min-height:30px;font-size:11px;color:var(--cyan);margin-top:5px}
+.facet-hint{font-size:11px;padding:4px 2px;white-space:normal}
+.range-group{min-width:0;margin:6px 0;padding:6px 0;border:0;border-top:1px solid var(--line)}
+.range-group legend{font-size:12px;font-weight:700;padding-right:6px}
+.range-inputs{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.range-inputs label{min-width:0;color:var(--muted);font-size:10px}
+.range-inputs input{width:100%;min-width:0;min-height:32px;padding:4px;font-size:12px}
+.range-inputs input[aria-invalid=true]{border-color:var(--red)}
+.range-error{color:var(--red);font-size:11px}
+.pagination-top{margin:0 0 12px;scroll-margin-top:160px}
+@media(max-width:900px){.facet-heading,.facet-search,.facet-more,.range-inputs input{min-height:40px}}

@@ -195,6 +195,14 @@ The following 42-field matrix is the current review baseline, including the owne
 
 The revised HTML prototype implements these field-level decisions for review. Validate the richer detail view, price presentation, warning badges, controller states and compact table cover preview in a real browser, including touch on a physical iPhone. No device acceptance or production integration is claimed.
 
+### 5.2 Approved independent review refinements
+
+- Keep the existing dark visual identity and four views. Filters remain closed on initial load; facet groups are collapsible, searchable for larger sets, ranked by contextual frequency, and initially bounded to 12 values (selected values remain accessible). Expand to a bounded list and refine via search.
+- Add inclusive minimum/maximum filters for EUR current price, release year and Metacritic score. Free games count as zero; unknown or incomparable values are excluded only when the corresponding range is active. Invalid ranges do not apply. Show removable range chips and reset all ranges with filters.
+- Group content-warning source wording into a small vocabulary of text-derived categories, preserve unclassified warnings and original wording in details, and do not infer missing warnings or interpret undocumented descriptor IDs. Use readable categories in cards and short labelled badges in tables.
+- Save display mode, sorting direction/key and page size in local storage when available; the viewer remains usable without storage. Provide synchronized pagination above and below results.
+- Compute contextual facet counts in one pass over the catalogue, ignoring each facet's own selection and respecting other active filters. Only calculate counts for open groups when the filter panel is visible; cache the result for unchanged filter state. Precompute unique facet values once.
+
 ## 6. Efficiency and implementation guidelines
 
 - Use the existing Python standard-library project conventions; read semicolon-delimited UTF-8-BOM CSV via `csv.DictReader` or equivalent. Normalize data types explicitly, preserve source values, avoid merging distinct games by title.
