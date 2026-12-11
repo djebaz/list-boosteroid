@@ -170,3 +170,13 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 
 /* Grouped game results: store links stay together and wrap at narrow widths. */
 .store-links{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap;flex:0 0 auto;max-width:100%}.store-links .store-link{flex:none}.heading:has(.store-links){flex-wrap:wrap}.heading .name{flex:1 1 8rem;min-width:0}.table-game-info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.table-game-info .name{max-width:100%;text-align:left}.table-game-info .store-links{justify-content:flex-start}.offer-source{display:block;color:var(--muted);font-size:10px;overflow-wrap:anywhere;line-height:1.2}.related-entry[aria-current=true],.related-entry .name[aria-current=true]{font-weight:700}.related-entry .name[aria-current=true]{color:var(--text);text-decoration:underline}
+
+/* Compact table: one visual line per game, including multi-store offers. */
+.tablebox.dense .table-game-info{flex-direction:row;align-items:center;gap:4px;min-width:0}
+.tablebox.dense .table-game-info .name{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tablebox.dense .table-game-info .store-links{flex:0 0 auto;flex-wrap:nowrap;max-width:65%;overflow-x:auto;scrollbar-width:none;gap:2px;align-items:center}
+.tablebox.dense .table-game-info .store-links::-webkit-scrollbar{display:none}
+.tablebox.dense .table-game-info .store-link:focus-visible{outline-offset:-2px}
+.tablebox.dense .compact-offer-price{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;min-width:0;white-space:nowrap}
+.tablebox.dense .compact-offer-price .price-row{flex:0 0 auto}
+.tablebox.dense .compact-offer-price .offer-source{display:inline-block;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

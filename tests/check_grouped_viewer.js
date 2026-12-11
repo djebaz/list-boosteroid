@@ -34,6 +34,14 @@ assert.match(icons,/store-steam/);assert.match(icons,/store-epic/);assert.match(
 assert.match(icons,/<button[^>]+store-xbox[^>]+data-game="9"/);
 assert.equal((icons.match(/class="external store-link/g)||[]).length,3);
 assert.match(v.displayPrice(g),/Steam/);
+assert.match(v.displayPrice(g,true),/class="compact-offer-price"[^>]+aria-label="Price and offer metadata for Steam only"/);
+assert.match(v.displayPrice(g,true),/<small class="offer-source"[^>]*>Steam<\/small>/);
+assert.doesNotMatch(v.displayPrice(g),/compact-offer-price/);
+const css=fs.readFileSync(path.join(__dirname,'../src-py/html-template/viewer.css'),'utf8');
+assert.match(css,/\.tablebox\.dense \.table-game-info\{[^}]*flex-direction:row/);
+assert.match(css,/\.tablebox\.dense \.table-game-info \.store-links\{[^}]*flex-wrap:nowrap/);
+assert.match(css,/\.tablebox\.dense \.compact-offer-price\{[^}]*flex-wrap:nowrap/);
+assert.match(css,/\.tablebox\.dense \.compact-offer-price \.offer-source\{[^}]*white-space:nowrap/);
 assert.match(v.relatedEntries(g),/Xbox/);assert.match(v.relatedEntries(g),/Epic/);
 for(const mode of ['cards','compact','table','dense']){
  v.state.mode=mode;
@@ -41,6 +49,8 @@ for(const mode of ['cards','compact','table','dense']){
  assert.equal((markup.match(mode==='cards'||mode==='compact'?/<article class="game">/g:/<tbody>|<tr>/g)||[]).length,mode==='cards'||mode==='compact'?3:5);
  assert.equal((markup.match(/class="store-links"/g)||[]).length,3);
  assert.match(markup,/store-xbox/);
+ if(mode==='dense')assert.match(markup,/<td class="col-price"><div class="compact-offer-price"/);
+ else assert.doesNotMatch(markup,/class="compact-offer-price"/);
 }
 let counts=v.computeFacetCounts(v.data,['genres']);
 assert.equal(counts.genres.get('Action'),2); // duplicate storefront counts once
