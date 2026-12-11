@@ -159,9 +159,9 @@ The following 42-field matrix is the current review baseline, including the owne
 | `split_screen` | Icon | Icon | Icon | Icon | Icon and label |
 | `controller_support` | Enum icon | Enum icon | Enum icon | Enum icon | Icon and label |
 | **Genres, tags and categories** | | | | | |
-| `boosteroid_genres` | Pills | Pills | Pills | Pills | Complete list |
-| `steam_genres` | Pills | — | Pills | Pills | Complete list |
-| `steam_tags` | Preview pills | Preview pills | Preview pills | Preview pills | Complete list |
+| `boosteroid_genres` | Pills | Pills | Bounded shared preview | Bounded shared preview | Complete list |
+| `steam_genres` | Pills | — | Bounded shared preview | Bounded shared preview | Complete list |
+| `steam_tags` | Preview pills | Preview pills | Bounded shared preview | Bounded shared preview | Complete list |
 | `steam_categories` | — | — | — | — | Complete list |
 | `age_rating` | Badge | — | Badge | Badge | Rating |
 | `content_warnings` | Warning badges | Warning badges | Warning badges | Warning badges | Full warning wording |
@@ -181,6 +181,8 @@ The following 42-field matrix is the current review baseline, including the owne
 
 **Owner-confirmed refinements**
 
+- Filters are collapsed by default on desktop and mobile; the user explicitly opens the panel.
+- Both tables fit the available container width without horizontal scrolling. Keep genres and tags on one line: regular Table previews at most two values and Compact table at most one, with a +N link to complete details. On narrow containers, secondary columns move to the shared detail view; keep title, price, metadata and warning access visible. Do not mask an oversized table with an overflow-hidden wrapper.
 - Developer is detail-only; never show it in the listings.
 - Release date: display only the year in all four listings; month and year in details if the source supplies them. Do not invent a missing month or year.
 - Store URL: render a small accessible external-link icon, not raw URL text, in all views. Use a validated link with `target="_blank"` and `rel="noopener noreferrer"`; omit or disable the action when no usable URL exists.
