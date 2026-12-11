@@ -2,6 +2,17 @@ name: Enrich Boosteroid catalogue
 
 on:
   workflow_dispatch:
+    inputs:
+      max_minutes:
+        description: 'Maximum job duration (minutes)'
+        type: choice
+        required: true
+        default: '5'
+        options:
+          - '5'
+          - '10'
+          - '15'
+          - '30'
 
 permissions:
   contents: read
@@ -10,11 +21,16 @@ jobs:
   enrich:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: ${{ fromJSON(inputs.max_minutes) }}
+    permissions:
+      contents: write
     concurrency:
       group: catalogue-enrichment
       cancel-in-progress: false
     steps:
+      - name: Record budget start
+        run: echo "BUDGET_START=$(date +%s)" >> "$GITHUB_ENV"
+
       - name: Check out trusted pipeline
         uses: actions/checkout@v4
         with:
@@ -26,9 +42,12 @@ jobs:
         with:
           ref: catalogue-data
           path: catalogue-snapshot
-          sparse-checkout: data/boosteroid-catalogue-*.csv
+          sparse-checkout: |
+            /data/boosteroid-catalogue-*.csv
+            /data/cache/steam-appdetails/
+            /data/cache/steam-tags/
           sparse-checkout-cone-mode: false
-          persist-credentials: false
+          persist-credentials: true
 
       - uses: actions/setup-python@v5
         with:
@@ -88,19 +107,106 @@ jobs:
           print(json.dumps(manifest))
           PY
 
-      - name: Restore English/France Steam caches
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            data/cache/steam-appdetails
-            data/cache/steam-tags
-          key: steam-en-fr-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            steam-en-fr-v1-
-
-      - name: Plan and collect Steam appdetails
-        id: collect
+      - name: Validate and seed persistent Steam cache
+        id: seed
         run: |
+          cat > "$RUNNER_TEMP/steam-cache-sync.py" <<'PY'
+          """Copy validated reusable Steam cache entries without replacing existing data."""
+          import json
+          import re
+          import shutil
+          import subprocess
+          import sys
+          from pathlib import Path
+          
+          DETAILS = Path("steam-appdetails")
+          TAGS = Path("steam-tags")
+          MARKERS = {
+              DETAILS / "cache-locale.json": {"language": "english", "country": "fr"},
+              TAGS / "context.json": {"language": "english", "country": "FR", "top": 20, "version": 1},
+          }
+          
+          def read_json(path):
+              if not path.is_file() or any(p.is_symlink() for p in (path, *path.parents)):
+                  raise ValueError(f"Expected a regular cache file: {path}")
+              return json.loads(path.read_text(encoding="utf-8-sig"))
+          
+          def entries(root):
+              for relative, expected in MARKERS.items():
+                  if read_json(root / relative) != expected:
+                      raise ValueError(f"Incompatible cache marker: {relative}")
+                  yield relative
+              for directory in (DETAILS / "raw", TAGS):
+                  for path in sorted((root / directory).glob("*.json")):
+                      if not re.fullmatch(r"[0-9]+\.json", path.name):
+                          continue
+                      if int(path.stem) <= 0:
+                          raise ValueError(f"Invalid App ID: {path}")
+                      value = read_json(path)
+                      if directory == DETAILS / "raw":
+                          valid = isinstance(value, dict) and isinstance(value.get(path.stem), dict) and isinstance(value[path.stem].get("success"), bool)
+                      else:
+                          valid = isinstance(value, dict) and value.get("appid") == path.stem and isinstance(value.get("pairs"), list) and all(
+                              isinstance(pair, list) and len(pair) == 2 and isinstance(pair[0], str) and isinstance(pair[1], int) and pair[1] >= 0
+                              for pair in value["pairs"]
+                          )
+                      if not valid:
+                          raise ValueError(f"Invalid cache entry: {path}")
+                      yield directory / path.name
+              names = TAGS / "tag_names.json"
+              if (root / names).exists():
+                  value = read_json(root / names)
+                  if not isinstance(value, dict) or not all(isinstance(v, str) for v in value.values()):
+                      raise ValueError("Invalid tag dictionary")
+                  yield names
+          
+          def sync(source, destination, persist=False):
+              selected = list(entries(source))
+              if persist:
+                  list(entries(destination))
+              added = []
+              for relative in selected:
+                  target = destination / relative
+                  if target.exists():
+                      continue
+                  if any(p.is_symlink() for p in (target, *target.parents)):
+                      raise ValueError(f"Unsafe cache destination: {target}")
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copyfile(source / relative, target)
+                  added.append(relative)
+              if persist:
+                  for offset in range(0, len(added), 200):
+                      paths = [str(Path("data/cache") / p) for p in added[offset:offset+200]]
+                      subprocess.run(["git", "-C", "catalogue-snapshot", "add", "--", *paths], check=True)
+              print(json.dumps({"event": "cache_sync", "mode": "persist" if persist else "seed", "validated_files": len(selected), "added_files": len(added),
+                                "appdetails": sum(p.parent == DETAILS / "raw" for p in selected),
+                                "tags": sum(p.parent == TAGS and p.stem.isdigit() for p in selected)}))
+          
+          if __name__ == "__main__":
+              snapshot = Path("catalogue-snapshot/data/cache")
+              workspace = Path("data/cache")
+              if sys.argv[1] == "seed":
+                  sync(snapshot, workspace)
+              elif sys.argv[1] == "persist":
+                  sync(workspace, snapshot, persist=True)
+              else:
+                  raise SystemExit("Expected seed or persist")
+          PY
+          python "$RUNNER_TEMP/steam-cache-sync.py" seed
+
+      - name: Collect missing metadata and generate curated CSVs
+        id: collect
+        env:
+          MAX_MINUTES: ${{ inputs.max_minutes }}
+        run: |
+          remaining=$(( MAX_MINUTES * 60 - ($(date +%s) - BUDGET_START) - 90 ))
+          if [ "$remaining" -le 0 ]; then
+            echo "::error::Not enough time remaining for collection; increase the manual budget."
+            exit 1
+          fi
+          echo "Collection and curation budget: ${remaining}s (90s reserved for persistence and upload)"
+          set +e
+          timeout --kill-after=5s "${remaining}s" bash -e -s <<'BASH'
           python src-py/fetch_steam_appdetails.py --plan
           rm -f data/cache/steam-appdetails/summary.json
           set +e
@@ -120,18 +226,27 @@ jobs:
           print("Some source rows lack verified Steam App IDs; retaining those rows in the export.")
           PY
           fi
+          python src-py/enrich_boosteroid_csv.py -f --force
+          BASH
+          result=$?
+          set -e
+          if [ "$result" -eq 124 ] || [ "$result" -eq 137 ]; then
+            echo "::error::Collection budget exhausted; completed cache entries will be committed where possible. Dispatch again to resume."
+          fi
+          exit "$result"
 
-      - name: Generate both curated CSVs and fetch community tags
-        run: python src-py/enrich_boosteroid_csv.py -f --force
-
-      - name: Save resumable cache
-        if: always() && steps.collect.outcome != 'skipped'
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            data/cache/steam-appdetails
-            data/cache/steam-tags
-          key: steam-en-fr-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Commit new cache entries to catalogue-data
+        if: ${{ !cancelled() && steps.seed.outcome == 'success' }}
+        run: |
+          python "$RUNNER_TEMP/steam-cache-sync.py" persist
+          if git -C catalogue-snapshot diff --cached --quiet; then
+            echo "No new cache entries."
+            exit 0
+          fi
+          git -C catalogue-snapshot config user.name "github-actions[bot]"
+          git -C catalogue-snapshot config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C catalogue-snapshot commit -m "Extend Steam cache (run $GITHUB_RUN_ID)"
+          git -C catalogue-snapshot push origin HEAD:refs/heads/catalogue-data
 
       - name: Publish enriched CSVs
         uses: actions/upload-artifact@v4
