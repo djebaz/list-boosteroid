@@ -8,6 +8,21 @@ to the extension background worker. The original snippet and Python pipeline rem
 
 ## Package and install
 
+### GitHub Actions (recommended for iPhone)
+
+Open the [repository Actions tab](https://github.com/djebaz/list-boosteroid/actions),
+select **Build Orion extension** and open a successful run. Download
+`orion-boosteroid.zip` under Artifacts directly to Files. The workflow publishes the
+ZIP as-is (no outer ZIP) and verifies that `manifest.json` and the three runtime
+JavaScript files are at its root. No credentials are needed. Artifacts are retained
+for 30 days, subject to repository settings.
+
+The build runs automatically on extension/workflow changes in pull requests to
+`main` and pushes to `main`. Once the workflow exists on `main`, use **Run workflow**
+to build a selected branch manually. Before merging, use the PR's automatic build.
+
+### Local fallback
+
 From the repository root, package the four runtime files with Python 3.11+:
 
 ```powershell
