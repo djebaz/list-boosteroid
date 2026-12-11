@@ -32,17 +32,25 @@ The **Generate Boosteroid HTML catalogue** workflow builds the full catalogue
 on changes to viewer sources or its workflow, or manual dispatch once it is
 present on the default branch. It reads a pinned checkout of the latest
 published CSV pair from catalogue-data, verifies reproducibility, and uploads
-HTML plus metrics as an artifact. It does not collect metadata or mutate
-catalogue-data. The existing enrichment workflow also generates HTML before
-publication, in the same budget and atomic output commit as its CSV pair.
+HTML plus metrics as an artifact. It does not collect metadata. A separate
+publication job with contents-write permission runs only for main or
+catalogue-data builds using main's viewer code. It verifies the artifact hash,
+requires the exact source data and pipeline revisions to still be current,
+and commits only the fixed-name `data/output/boosteroid-catalogue.html` to
+catalogue-data via a normal fast-forward push. If bytes are unchanged, no
+commit is made. Feature branches and the pre-merge fallback are artifact-only.
+No ZIP or build metrics are committed. The existing enrichment workflow is
+unchanged pending owner validation of this standalone publication path.
 The same workflow definition is installed on catalogue-data to trigger on direct
 changes to either curated CSV. It checks out main for viewer code (the trusted
 implementation branch is a temporary fallback until main contains the generator).
 Raw dated exports and cache-only commits do not trigger HTML generation because
 the HTML's inputs are the curated CSV pair, not raw exports. A mismatched CSV
 pair fails validation instead of publishing inconsistent data.
-Commits made with GITHUB_TOKEN do not recursively start push workflows; the
-existing enrichment workflow generates HTML inline for that reason.
+Commits made with GITHUB_TOKEN do not recursively start push workflows. After
+owner validation, integrate HTML generation into enrichment so that its CSV
+publication also refreshes the HTML. Until then, run the HTML workflow manually
+after enrichment.
 
 The owner still needs full-catalogue browser and physical iPhone validation.
 

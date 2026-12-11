@@ -9,7 +9,7 @@
 - Four interchangeable views: Cards, Compact cards, Table, Compact table. Search, filtering and sort state remain consistent across all views. Click sortable headers to change sort direction.
 - Responsive, pleasant, information-dense presentation for desktop and mobile, with access to complete game details from every view.
 - Boolean and categorical information should use compact, meaningful visual representations where appropriate, without conflating false and unknown.
-- Generate a single standalone HTML document in the existing enrichment workflow after successful CSV generation. A separate HTML-only build workflow is additionally owner-approved for manual and template/data-change builds; no additional collection requests. Publish with the existing fixed-name curated outputs and include in the existing ZIP.
+- Generate a standalone HTML document in the separate HTML-only workflow for manual and template/data-change builds; publish fixed-name HTML to catalogue-data from production builds. Integrating HTML into the enrichment workflow and its ZIP is deferred until standalone publication is validated. No additional collection requests.
 - GitHub Releases automation is a possible separate improvement, not part of this issue.
 
 ### 1.1 Owner-aligned UX/UI decisions (11 December 2026)

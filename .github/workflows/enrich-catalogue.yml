@@ -241,7 +241,6 @@ jobs:
           PY
           fi
           python src-py/enrich_boosteroid_csv.py -f -S --force
-          python src-py/generate_catalogue_html.py --metrics "$RUNNER_TEMP/catalogue-html-metrics.json"
           BASH
           result=$?
           set -e
@@ -272,7 +271,7 @@ jobs:
 
           source = Path("data/output")
           target = Path("catalogue-snapshot/data/output")
-          names = ("boosteroid-curated.csv", "boosteroid-only_steam_curated.csv", "boosteroid-catalogue.html", "run-provenance.json")
+          names = ("boosteroid-curated.csv", "boosteroid-only_steam_curated.csv", "run-provenance.json")
           for name in names:
               path = source / name
               if not path.is_file() or path.is_symlink() or not path.stat().st_size:
@@ -284,7 +283,7 @@ jobs:
           for name in names:
               shutil.copyfile(source / name, target / name)
           PY
-          git -C catalogue-snapshot add -f -- data/output/boosteroid-curated.csv data/output/boosteroid-only_steam_curated.csv data/output/boosteroid-catalogue.html data/output/run-provenance.json
+          git -C catalogue-snapshot add -f -- data/output/boosteroid-curated.csv data/output/boosteroid-only_steam_curated.csv data/output/run-provenance.json
           if git -C catalogue-snapshot diff --cached --quiet; then
             echo "No output changes."
             exit 0
@@ -294,14 +293,13 @@ jobs:
           git -C catalogue-snapshot commit -m "Publish curated catalogue (run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT)"
           git -C catalogue-snapshot push origin HEAD:refs/heads/catalogue-data
 
-      - name: Publish enriched catalogue
+      - name: Publish enriched CSVs
         uses: actions/upload-artifact@v4
         with:
           name: boosteroid-curated-${{ github.run_id }}
           path: |
             data/output/boosteroid-curated.csv
             data/output/boosteroid-only_steam_curated.csv
-            data/output/boosteroid-catalogue.html
             data/output/run-provenance.json
           if-no-files-found: error
           retention-days: 30
