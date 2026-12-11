@@ -39,7 +39,7 @@ assert.match(v.displayPrice(g,true),/<small class="offer-source"[^>]*>Steam<\/sm
 assert.doesNotMatch(v.displayPrice(g),/compact-offer-price/);
 const css=fs.readFileSync(path.join(__dirname,'../src-py/html-template/viewer.css'),'utf8');
 assert.match(css,/\.tablebox\.dense \.table-game-info\{[^}]*flex-direction:row/);
-assert.match(css,/\.tablebox\.dense \.table-game-info \.store-links\{[^}]*flex-wrap:nowrap/);
+assert.match(css,/\.tablebox \.col-stores \.store-links\{[^}]*flex-wrap:nowrap/);
 assert.match(css,/\.tablebox\.dense \.compact-offer-price\{[^}]*flex-wrap:nowrap/);
 assert.match(css,/\.tablebox\.dense \.compact-offer-price \.offer-source\{[^}]*white-space:nowrap/);
 assert.match(v.relatedEntries(g),/Xbox/);assert.match(v.relatedEntries(g),/Epic/);
@@ -49,6 +49,11 @@ for(const mode of ['cards','compact','table','dense']){
  assert.equal((markup.match(mode==='cards'||mode==='compact'?/<article class="game">/g:/<tbody>|<tr>/g)||[]).length,mode==='cards'||mode==='compact'?3:5);
  assert.equal((markup.match(/class="store-links"/g)||[]).length,3);
  assert.match(markup,/store-xbox/);
+ if(mode==='table'||mode==='dense'){
+  assert.match(markup,/<th class="col-price"[^>]*>.*?<\/th><th class="col-stores" scope="col">Stores<\/th><th class="col-year"/);
+  assert.match(markup,/<\/td><td class="col-stores"><span class="store-links"/);
+  assert.doesNotMatch(markup,/<div class="table-game-info">[^<]*<button[^>]*>[^<]*<\/button><span class="store-links"/);
+ }else assert.doesNotMatch(markup,/class="col-stores"/);
  if(mode==='dense')assert.match(markup,/<td class="col-price"><div class="compact-offer-price"/);
  else assert.doesNotMatch(markup,/class="compact-offer-price"/);
 }

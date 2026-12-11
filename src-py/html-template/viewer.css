@@ -174,9 +174,19 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 /* Compact table: one visual line per game, including multi-store offers. */
 .tablebox.dense .table-game-info{flex-direction:row;align-items:center;gap:4px;min-width:0}
 .tablebox.dense .table-game-info .name{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tablebox.dense .table-game-info .store-links{flex:0 0 auto;flex-wrap:nowrap;max-width:65%;overflow-x:auto;scrollbar-width:none;gap:2px;align-items:center}
-.tablebox.dense .table-game-info .store-links::-webkit-scrollbar{display:none}
-.tablebox.dense .table-game-info .store-link:focus-visible{outline-offset:-2px}
 .tablebox.dense .compact-offer-price{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;min-width:0;white-space:nowrap}
 .tablebox.dense .compact-offer-price .price-row{flex:0 0 auto}
 .tablebox.dense .compact-offer-price .offer-source{display:inline-block;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Dedicated Stores column, kept visible at every table width. */
+.tablebox .col-stores{width:9%;text-align:left}
+.tablebox th.col-stores{padding-inline:4px;font-size:12px;color:#c6d4e2}
+.tablebox .col-stores .store-links{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;align-items:center;padding:2px 0}
+.tablebox .col-stores .store-links::-webkit-scrollbar{display:none}
+.tablebox .col-stores .store-link:focus-visible{outline-offset:-2px}
+.tablebox .col-name{width:19%}.tablebox .col-price{width:11%}.tablebox .col-metadata{width:9%}.tablebox .col-capabilities{width:14%}
+@container(max-width:1249px){.tablebox .col-stores{width:12%}.tablebox .col-name{width:23%}.tablebox .col-price{width:11%}.tablebox .col-metadata{width:12%}.tablebox .col-capabilities{width:15%}}
+@container(max-width:949px){.tablebox .col-stores{width:14%}.tablebox .col-name{width:24%}.tablebox .col-price{width:12%}.tablebox .col-metadata{width:11%}.tablebox .col-capabilities{width:18%}}
+@container(max-width:759px){.tablebox .col-stores{width:16%}.tablebox .col-name{width:27%}.tablebox .col-price{width:16%}.tablebox .col-metadata{width:13%}.tablebox .col-capabilities{width:18%}}
+@container(max-width:599px){.tablebox .col-stores{width:22%}.tablebox .col-name{width:34%}.tablebox .col-price{width:21%}.tablebox .col-metadata{width:12%}}
+@container(max-width:479px){.tablebox .col-stores{width:26%}.tablebox .col-name{width:40%}.tablebox .col-price{width:22%}}
