@@ -16,7 +16,8 @@ exhaustion fails the run rather than publishing incomplete CSVs. Dispatch
 again to resume from committed entries. Hard cancellation, insufficient time
 to push, or runner failure can still prevent persistence.
 
-The job checks out the trusted Python pipeline from main and the latest data
+The job checks out the Python pipeline at the dispatched commit (main by
+default, or a trusted feature branch selected for testing) and the latest data
 branch snapshot. It validates the source CSV and copies it byte-for-byte to
 the normal local input path. It validates both locale markers and reusable
 JSON entries before seeding the workspace:
@@ -41,15 +42,19 @@ upload. No Actions cache or personal access token is needed. Never commit
 credentials, browser logs or temporary files to the data branch. The main
 branch continues to ignore local data.
 
-After successful collection and cache persistence, the job commits exactly
+After successful collection and cache persistence, the job stages exactly
 three files to `catalogue-data:data/output/` with stable names:
 
 - `boosteroid-curated.csv`
 - `boosteroid-only_steam_curated.csv`
 - `run-provenance.json`
 
-Each successful run replaces the previous versions in one normal commit;
-Git retains the history. The commit message and provenance record the workflow
+The workflow enables `-S` / `--stable-timestamps` and seeds the previous
+published CSVs into the workspace. Unchanged rows retain their previous
+`collected_at` values; new or changed rows use the normal timestamp behavior.
+Rows are ordered by collection and descending numeric Boosteroid ID. When
+catalogue data is unchanged, the CSVs are byte-identical and only provenance
+changes. Git retains the history in normal commits. The commit message and provenance record the workflow
 run ID and attempt. If collection fails or exhausts its budget, the previous
 published outputs remain unchanged, while new validated cache entries can
 still be saved. A rejected push fails the run without force-pushing.
@@ -66,5 +71,7 @@ is configured by this workflow. The first trial (run #9) validated the CSV
 and started Steam requests, then the owner cancelled to preserve quota.
 The owner has since pushed the marked local cache to catalogue-data.
 Runs #10 and #11 validated incremental cache persistence, resumption and
-artifact generation. The new output publication step still requires a manual
-end-to-end run after merge; no such run is launched by this change.
+artifact generation. Runs #12 and #13 validated initial publication and
+fast-forward replacement from the feature branch; they revealed timestamp
+churn. The stable export mode requires a new manual validation on the
+updated feature branch; no such run is launched by this change.
