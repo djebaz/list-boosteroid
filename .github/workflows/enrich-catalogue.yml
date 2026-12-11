@@ -1,0 +1,149 @@
+name: Enrich Boosteroid catalogue
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [catalogue-data]
+    paths:
+      - 'boosteroid-catalogue.csv'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/enrich-catalogue.yml'
+      - 'src-py/**'
+      - 'tests/**'
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -v
+
+  enrich:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    concurrency:
+      group: catalogue-enrichment
+      cancel-in-progress: false
+    steps:
+      - name: Check out trusted pipeline
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Read catalogue snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'catalogue-data' }}
+          path: catalogue-snapshot
+          sparse-checkout: boosteroid-catalogue.csv
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate source
+        run: |
+          python - <<'PY'
+          import csv
+          import hashlib
+          import json
+          from pathlib import Path
+          import subprocess
+
+          source = Path("catalogue-snapshot/boosteroid-catalogue.csv")
+          expected = "id,title,is_free,price_status,collection,developer,publisher,genres,genre_ids,unavailable,store_urls,maintenance,controller_support,platforms,price_type,url".split(",")
+          if source.is_symlink() or not source.is_file():
+              raise SystemExit("Expected a regular boosteroid-catalogue.csv on catalogue-data.")
+          raw = source.read_bytes()
+          with source.open(encoding="utf-8-sig", newline="") as handle:
+              reader = csv.DictReader(handle, delimiter=";", strict=True)
+              if reader.fieldnames != expected:
+                  raise SystemExit("Unexpected catalogue headers.")
+              rows = list(reader)
+          if not rows or any(None in row or None in row.values() or not row["id"] or not row["title"] for row in rows):
+              raise SystemExit("Empty or malformed catalogue.")
+          target = Path("data/input/boosteroid-catalogue.csv")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_bytes(raw)
+          output = Path("data/output")
+          output.mkdir(parents=True, exist_ok=True)
+          manifest = {
+              "input_sha256": hashlib.sha256(raw).hexdigest(),
+              "data_commit": subprocess.check_output(["git", "-C", "catalogue-snapshot", "rev-parse", "HEAD"], text=True).strip(),
+              "pipeline_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "rows": len(rows),
+              "unique_ids": len({row["id"] for row in rows}),
+          }
+          (output / "run-provenance.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+          print(json.dumps(manifest))
+          PY
+
+      - name: Restore English/France Steam caches
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/cache/steam-appdetails
+            data/cache/steam-tags
+          key: steam-en-fr-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            steam-en-fr-v1-
+
+      - name: Plan and collect Steam appdetails
+        id: collect
+        run: |
+          python src-py/fetch_steam_appdetails.py --plan
+          set +e
+          python src-py/fetch_steam_appdetails.py -r 30
+          result=$?
+          set -e
+          if [ "$result" -ne 0 ]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path("data/cache/steam-appdetails/summary.json").read_text())
+          if summary["request_errors"]:
+              raise SystemExit("Steam request failures; cache retained for retry.")
+          if not summary["missing_appids"]:
+              raise SystemExit("Unexpected collector failure.")
+          print("Some source rows lack verified Steam App IDs; retaining those rows in the export.")
+          PY
+          fi
+
+      - name: Generate both curated CSVs and fetch community tags
+        run: python src-py/enrich_boosteroid_csv.py -f --force
+
+      - name: Save resumable cache
+        if: always() && steps.collect.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/cache/steam-appdetails
+            data/cache/steam-tags
+          key: steam-en-fr-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Publish enriched CSVs
+        uses: actions/upload-artifact@v4
+        with:
+          name: boosteroid-curated-${{ github.run_id }}
+          path: |
+            data/output/boosteroid-curated.csv
+            data/output/boosteroid-only_steam_curated.csv
+            data/output/run-provenance.json
+          if-no-files-found: error
+          retention-days: 30
