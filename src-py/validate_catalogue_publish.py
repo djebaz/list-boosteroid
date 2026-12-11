@@ -1,0 +1,115 @@
+"""Check the exact production HTML before copying it to the public Pages repo."""
+
+import argparse
+import hashlib
+import html
+import json
+from pathlib import Path
+import re
+import time
+from urllib.parse import unquote
+from urllib.request import Request, urlopen
+
+from generate_catalogue_html import VIEWER_FIELDS, assemble, compact_json
+
+
+SITE = "https://djebaz.github.io/boosteroid-catalogue/"
+MAX_BYTES = 32 * 1024 * 1024
+PAYLOAD = re.compile(r'<script id="catalogue-data" type="application/json">(.*?)</script>', re.S)
+PRIVATE_MARKERS = {
+    "email address": r"(?<![\w.+-])[\w.+-]{1,64}@[\w.-]{1,253}\.[a-z]{2,24}",
+    "local user path": r"(?:[a-z]:)?[\\/]+users[\\/]+[\w.-]+|/home/[\w.-]+|file://",
+    "private source repository": r"github\.com[/:]djebaz/list-boosteroid\b",
+    "local endpoint": r"https?://(?:localhost|127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b",
+    "credentials in a URL": r"https?://[^/\s@:]+:[^/\s@]+@",
+    "sensitive URL parameter": r"[?&](?:access_token|auth_token|api_key|password|sessionid|signature)=",
+    "recognizable credential": r"gh[pousr]_[a-z0-9]{30,}|github_pat_[a-z0-9_]{35,}|(?:AKIA|ASIA)[A-Z0-9]{16}|-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----|xox[baprs]-[a-z0-9-]{15,}|sk-(?:proj-)?[a-z0-9_-]{20,}|eyJ[a-z0-9_-]{8,}\.eyJ[a-z0-9_-]{8,}\.[a-z0-9_-]{8,}",
+}
+CHECKS = [(name, re.compile(pattern, re.I | re.ASCII)) for name, pattern in PRIVATE_MARKERS.items()]
+
+
+def scan(text):
+    normalized = unquote(html.unescape(text))
+    for label, pattern in CHECKS:
+        if pattern.search(normalized):
+            raise ValueError(f"Possible private data: {label}. Review the HTML privately.")
+
+
+def validate(raw):
+    if not 0 < len(raw) <= MAX_BYTES:
+        raise ValueError("Unexpected HTML size.")
+    text = raw.decode("utf-8")
+    matches = PAYLOAD.findall(text)
+    if len(matches) != 1:
+        raise ValueError("Expected one embedded catalogue payload.")
+    payload = json.loads(matches[0])
+    if (
+        not isinstance(payload, dict)
+        or set(payload) != {"version", "preview", "fields", "rows"}
+        or type(payload["version"]) is not int
+        or payload["version"] != 1
+        or payload["preview"] is not False
+        or payload["fields"] != list(VIEWER_FIELDS)
+        or not isinstance(payload["rows"], list)
+        or not payload["rows"]
+    ):
+        raise ValueError("Expected the production catalogue schema and nonempty rows.")
+
+    steam_index = VIEWER_FIELDS.index("steam_member")
+    for row in payload["rows"]:
+        if not isinstance(row, list) or len(row) != len(VIEWER_FIELDS):
+            raise ValueError("Unexpected catalogue row structure.")
+        for index, value in enumerate(row):
+            if index == steam_index:
+                if not isinstance(value, bool):
+                    raise ValueError("Unexpected Steam membership field.")
+            elif isinstance(value, str):
+                scan(value)
+            else:
+                raise ValueError("Unexpected catalogue field type.")
+
+    if assemble(compact_json(payload)) != raw:
+        raise ValueError("HTML does not match the current trusted viewer template.")
+    scan(PAYLOAD.sub("", text))
+
+
+def verify_live(expected, *, attempts=26, interval=15):
+    digest = hashlib.sha256(expected).hexdigest()
+    request = Request(f"{SITE}?verify={digest}", headers={"Cache-Control": "no-cache"})
+    for attempt in range(attempts):
+        try:
+            with urlopen(request, timeout=5) as response:
+                if response.status == 200 and response.geturl().split("?", 1)[0] == SITE:
+                    if response.read(len(expected) + 1) == expected:
+                        return digest
+        except OSError:
+            pass
+        if attempt + 1 < attempts:
+            time.sleep(interval)
+    raise ValueError("Pages did not serve the expected HTML within the verification window.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("html", type=Path)
+    parser.add_argument("--verify-live", action="store_true")
+    args = parser.parse_args()
+    try:
+        if not args.html.is_file() or args.html.is_symlink() or args.html.stat().st_size > MAX_BYTES:
+            raise ValueError("Expected a bounded, regular HTML file.")
+        raw = args.html.read_bytes()
+        if args.verify_live:
+            print(f"Verified deployed HTML (SHA-256 {verify_live(raw)}).")
+        else:
+            validate(raw)
+            print(f"Validated production HTML (SHA-256 {hashlib.sha256(raw).hexdigest()}).")
+    except (UnicodeError, json.JSONDecodeError):
+        parser.exit(1, "Invalid HTML encoding or embedded JSON.\n")
+    except ValueError as exc:
+        parser.exit(1, f"{exc}\n")
+    except OSError:
+        parser.exit(1, "Could not read the HTML or viewer template.\n")
+
+
+if __name__ == "__main__":
+    main()
