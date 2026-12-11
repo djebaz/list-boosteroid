@@ -1,11 +1,14 @@
 # GitHub Actions catalogue enrichment
 
-The `catalogue-data` branch receives raw catalogue snapshots. Upload or replace
-`boosteroid-catalogue.csv` at its root, using the unmodified Orion export. Do not
+The `catalogue-data` branch receives raw catalogue snapshots. Upload the unmodified
+Orion export to `data/`, retaining its `boosteroid-catalogue-YYYY-MM-DD.csv` filename.
+For example, `data/boosteroid-catalogue-2026-12-11.csv`. The workflow selects the
+latest valid date from the filenames at the selected data commit. Replace the same
+file for another export on the same day. No manual renaming is needed. Do not
 upload browser logs, credentials, caches, or generated outputs. Do not merge the
 data branch into main.
 
-The **Enrich Boosteroid catalogue** workflow runs on pushes changing that CSV
+The **Enrich Boosteroid catalogue** workflow runs on pushes changing a matching dated CSV
 and can be launched manually after its definition exists on main. Select the
 catalogue-data branch when launching manually to reuse the same branch-scoped
 Steam caches as automatic runs. It reads the triggering data commit on push
@@ -25,7 +28,7 @@ Cache retention and eviction depend on GitHub; the initial collection may be len
 No extra token or Boosteroid credentials are required.
 
 Download the `boosteroid-curated-<run ID>` artifact from a successful run. It
-contains both 42-column CSVs and run-provenance.json (input hash, data commit,
+contains both 42-column CSVs and run-provenance.json (input filename, hash, data commit,
 pipeline commit, row and unique-ID counts). Artifacts are retained for 30 days
 subject to repository settings. PR runs execute the existing offline tests only.
 
