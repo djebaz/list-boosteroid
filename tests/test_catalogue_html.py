@@ -58,8 +58,17 @@ class CatalogueHtmlTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 viewer.read_curated(directory / viewer.FULL_NAME)
 
-    def test_review_artifact_consistent(self):
-        self.assertEqual(viewer.REVIEW_OUTPUT.read_bytes(), viewer.build(self.fixture, True)[0])
+    def test_output_is_atomic_and_unchanged_on_repeat(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "preview.html"
+            html, _ = viewer.build(self.fixture, True)
+            viewer.write_if_changed(output, html)
+            timestamp = output.stat().st_mtime_ns
+            viewer.write_if_changed(output, html)
+            self.assertEqual(output.read_bytes(), html)
+            self.assertEqual(output.stat().st_mtime_ns, timestamp)
+            viewer.write_if_changed(output, html + b"\n")
+            self.assertEqual(output.read_bytes(), html + b"\n")
 
 
 if __name__ == "__main__":

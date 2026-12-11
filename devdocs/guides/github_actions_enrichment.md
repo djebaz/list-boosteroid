@@ -43,25 +43,25 @@ credentials, browser logs or temporary files to the data branch. The main
 branch continues to ignore local data.
 
 After successful collection and cache persistence, the job stages exactly
-three files to `catalogue-data:data/output/` with stable names:
+four files to `catalogue-data:data/output/` with stable names:
 
 - `boosteroid-curated.csv`
 - `boosteroid-only_steam_curated.csv`
+- `boosteroid-catalogue.html`
 - `run-provenance.json`
 
 The workflow enables `-S` / `--stable-timestamps` and seeds the previous
 published CSVs into the workspace. Unchanged rows retain their previous
 `collected_at` values; new or changed rows use the normal timestamp behavior.
 Rows are ordered by collection and descending numeric Boosteroid ID. When
-catalogue data is unchanged, the CSVs are byte-identical and only provenance
-changes. Git retains the history in normal commits. The commit message and provenance record the workflow
+catalogue data and viewer sources are unchanged, the CSVs and HTML are byte-identical and only provenance changes. The HTML generator runs after successful curation inside the existing budget, and its failure prevents publication of the entire output set. Git retains the history in normal commits. The commit message and provenance record the workflow
 run ID and attempt. If collection fails or exhausts its budget, the previous
 published outputs remain unchanged, while new validated cache entries can
 still be saved. A rejected push fails the run without force-pushing.
 The ZIP remains an Actions artifact only; it is not committed to the branch.
 
 Download `boosteroid-curated-<run ID>` from a successful run. It includes both
-42-column curated CSVs and run-provenance.json (input filename and hash,
+42-column curated CSVs, the standalone HTML and run-provenance.json (input filename and hash,
 original data commit, pipeline commit, workflow run ID and attempt,
 row and unique-ID counts). Artifacts
 are retained for 30 days subject to repository settings.
@@ -75,3 +75,5 @@ artifact generation. Runs #12 and #13 validated initial publication and
 fast-forward replacement from the feature branch; they revealed timestamp
 churn. The stable export mode requires a new manual validation on the
 updated feature branch; no such run is launched by this change.
+
+For template-only iterations or changes to the already-curated CSV pair, use the separate read-only **Generate Boosteroid HTML catalogue** workflow. It runs without enrichment and publishes an HTML/metrics artifact. See [HTML generation](../boosteroid-viewer-build.md). The enrichment workflow remains manual-only; its GITHUB_TOKEN pushes do not recursively trigger the HTML-only workflow, since it generates HTML inline.

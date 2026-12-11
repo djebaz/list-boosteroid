@@ -25,8 +25,8 @@ CSV directory, `--output` to select a destination, and `--metrics` to write
 a separate JSON file reporting size, row counts, hash and generation duration.
 Only explicit preview/review modes use the ten-record fixture. Do not publish
 fixture output. The temporary review artifact in devdocs is generated only;
-never hand-edit it. Remove it and its consistency test before final merge or
-adjust the test to check a temporary generated fixture instead.
+never hand-edit it. Remove the committed fixture HTML before final merge. The offline tests build
+fixtures directly; a stale temporary review artifact cannot block full builds.
 
 The **Generate Boosteroid HTML catalogue** workflow builds the full catalogue
 on changes to viewer sources or its workflow, or manual dispatch once it is
@@ -35,9 +35,15 @@ published CSV pair from catalogue-data, verifies reproducibility, and uploads
 HTML plus metrics as an artifact. It does not collect metadata or mutate
 catalogue-data. The existing enrichment workflow also generates HTML before
 publication, in the same budget and atomic output commit as its CSV pair.
-Changes directly to the curated data branch require the HTML workflow definition
-on that branch (GitHub push events use the receiving branch's workflow).
+The same workflow definition is installed on catalogue-data to trigger on direct
+changes to either curated CSV. It checks out main for viewer code (the trusted
+implementation branch is a temporary fallback until main contains the generator).
+Raw dated exports and cache-only commits do not trigger HTML generation because
+the HTML's inputs are the curated CSV pair, not raw exports. A mismatched CSV
+pair fails validation instead of publishing inconsistent data.
 Commits made with GITHUB_TOKEN do not recursively start push workflows; the
 existing enrichment workflow generates HTML inline for that reason.
 
 The owner still needs full-catalogue browser and physical iPhone validation.
+
+Initial full-catalogue verification: [run 48862966765](https://github.com/djebaz/list-boosteroid/actions/runs/48862966765), pipeline commit `535c3d24552375f7a3464086e894cff9955dab19`, data commit `64741545fe4ef171971a664d200bcd44ce3448c3`. All 2,305 entries, 1,619 Steam entries, five offline tests passed; JSON 7,175,968 → 5,294,446 bytes (26.22% smaller); HTML 5,366,603 bytes, generation 0.2751 seconds. The second build had identical SHA-256. These are runner measurements, not browser timings.
