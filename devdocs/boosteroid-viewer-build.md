@@ -39,18 +39,21 @@ requires the exact source data and pipeline revisions to still be current,
 and commits only the fixed-name `data/output/boosteroid-catalogue.html` to
 catalogue-data via a normal fast-forward push. If bytes are unchanged, no
 commit is made. Feature branches and the pre-merge fallback are artifact-only.
-No ZIP or build metrics are committed. The existing enrichment workflow is
-unchanged pending owner validation of this standalone publication path.
+No ZIP or build metrics are committed. The existing enrichment workflow also
+builds and verifies HTML inline after successful curation, within the same time
+budget, before publishing both CSVs, HTML and provenance in a single output
+commit. The existing ZIP includes all four files. A generation failure or
+budget exhaustion prevents output publication; completed cache entries can
+still be persisted.
 The same workflow definition is installed on catalogue-data to trigger on direct
 changes to either curated CSV. It checks out main for viewer code (the trusted
 implementation branch is a temporary fallback until main contains the generator).
 Raw dated exports and cache-only commits do not trigger HTML generation because
 the HTML's inputs are the curated CSV pair, not raw exports. A mismatched CSV
 pair fails validation instead of publishing inconsistent data.
-Commits made with GITHUB_TOKEN do not recursively start push workflows. After
-owner validation, integrate HTML generation into enrichment so that its CSV
-publication also refreshes the HTML. Until then, run the HTML workflow manually
-after enrichment.
+Commits made with GITHUB_TOKEN do not recursively start push workflows;
+enrichment generates HTML inline for that reason. No additional dispatch is
+needed. Concurrent non-fast-forward pushes are rejected rather than forced.
 
 The owner still needs full-catalogue browser and physical iPhone validation.
 

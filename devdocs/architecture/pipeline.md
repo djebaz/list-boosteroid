@@ -3,6 +3,7 @@
 src-js/export_boosteroid_catalogue.js -> data/input/boosteroid-catalogue.csv
  -> src-py/fetch_steam_appdetails.py -> data/cache/steam-appdetails/raw/
  -> src-py/enrich_boosteroid_csv.py -> data/output/ (two curated CSVs)
+ -> src-py/generate_catalogue_html.py -> data/output/boosteroid-catalogue.html
 
 The curator optionally calls src-py/fetch_steam_tags.py and caches results in
  data/cache/steam-tags/. The tags module is imported, not a separate CLI.
@@ -25,6 +26,11 @@ The reviewed audit CSV is a separate input, not automatically generated evidence
 - Availability is a reason-coded heuristic or reviewed evidence, not guaranteed checkout.
 - English cache locale marker is mandatory for collector cache reuse.
 
-No runtime Python dependencies. No Node execution: JS runs in the authenticated
+The HTML generator reads both curated CSVs, validates the Steam subset by ID,
+and embeds one compact dataset with the template, CSS and JavaScript. No network
+requests are required. The enrichment workflow generates and verifies HTML before
+publishing all outputs; the separate HTML workflow can rebuild without enrichment.
+
+No runtime Python dependencies. No Node execution: the exporter JS runs in the authenticated
 browser tab and never saves credentials. No launcher wrappers, application package,
 build artifacts or release workflow are needed for this script-based project.
