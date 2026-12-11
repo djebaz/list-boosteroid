@@ -108,11 +108,13 @@ jobs:
         id: collect
         run: |
           python src-py/fetch_steam_appdetails.py --plan
+          rm -f data/cache/steam-appdetails/summary.json
           set +e
           python src-py/fetch_steam_appdetails.py -r 30
           result=$?
           set -e
-          if [ "$result" -ne 0 ]; then
+          if [ "$result" -gt 1 ]; then exit "$result"; fi
+          if [ "$result" -eq 1 ]; then
             python - <<'PY'
           import json
           from pathlib import Path
