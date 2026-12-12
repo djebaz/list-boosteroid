@@ -167,7 +167,7 @@ function warningCategories(parts){
  return [...labels];
 }
 
-const data=raw.map((r,i)=>({raw:r,index:i,metadata:metadata[i],id:Number(r.boosteroid_id),name:r.title,store:r.steam_member?'Steam':'Non-Steam',year:r.release_date.match(/\b(?:19|20)\d{2}\b/)?.[0]||'',rating:num(effective(i,'metacritic_score')),price:bool(r.is_free)===true?0:num(r.price_current),original:num(r.price_original),discount:num(r.discount_percent),recommendations:num(effective(i,'recommendations_count')),dlc:num(r.dlc_count),type:r.content_type||'Unknown',collection:r.boosteroid_collection||'Unknown',genres:split(r.boosteroid_genres),steamGenres:split(effective(i,'steam_genres')),tags:split(effective(i,'steam_tags')),categories:split(r.steam_categories),warningText:warningData(effective(i,'content_warnings')).parts,warnings:warningCategories(split(r.content_warnings)),age:r.age_rating||'Unknown',availability:r.availability==='true'?'Offer available':r.availability||'Unknown',free:bool(r.is_free),soon:bool(r.coming_soon),controller:r.controller_support||'unknown',single:bool(r.single_player),multi:bool(r.multiplayer),coop:bool(r.coop),pvp:bool(r.pvp),local:bool(r.local_multiplayer),online:bool(r.online_multiplayer),split:bool(r.split_screen)}));
+const data=raw.map((r,i)=>({raw:r,index:i,metadata:metadata[i],id:Number(r.boosteroid_id),name:r.title,store:r.steam_member?'Steam':'Non-Steam',year:r.release_date.match(/\b(?:19|20)\d{2}\b/)?.[0]||'',rating:num(effective(i,'metacritic_score')),price:bool(r.is_free)===true?0:num(r.price_current),original:num(r.price_original),discount:num(r.discount_percent),recommendations:num(effective(i,'recommendations_count')),dlc:num(r.dlc_count),type:r.content_type||'Unknown',collection:r.boosteroid_collection||'Unknown',genres:split(r.boosteroid_genres),steamGenres:split(effective(i,'steam_genres')),tags:split(effective(i,'steam_tags')),categories:split(r.steam_categories),warningText:warningData(effective(i,'content_warnings')).parts,warnings:warningData(effective(i,'content_warnings')).categories,age:r.age_rating||'Unknown',availability:r.availability==='true'?'Offer available':r.availability||'Unknown',free:bool(r.is_free),soon:bool(r.coming_soon),controller:r.controller_support||'unknown',single:bool(r.single_player),multi:bool(r.multiplayer),coop:bool(r.coop),pvp:bool(r.pvp),local:bool(r.local_multiplayer),online:bool(r.online_multiplayer),split:bool(r.split_screen)}));
 const dataById=new Map(data.map(g=>[g.id,g]));
 const games=gameRecords.map(([members,representative])=>({members:members.map(i=>data[i]),representative:data[representative]}));
 for(const game of games)for(const g of game.members)g.game=game;
@@ -217,7 +217,18 @@ function savePreferences(){try{localStorage.setItem(preferenceKey,JSON.stringify
 loadPreferences();
 const facetOpen=new Set(['genres','tags','controller','free']),facetQuery={},facetMore=new Set();
 
-for(const g of data)g.search=[g.name,g.type,g.collection,g.year,value(g,'developer'),value(g,'publisher'),value(g,'short_description'),value(g,'long_description'),...g.genres,...g.steamGenres,...g.tags,...g.warnings,...g.warningText].join(' ').toLowerCase();
+// Cache normalized shared search segments by actual source entry and field.
+// Entries retain their own title/collection/genres and can use independent fallback fields.
+const searchSegments=new Map();
+function searchable(g,field){
+ const source=g.metadata[field]??g.index,key=source+':'+field;
+ if(!searchSegments.has(key))searchSegments.set(key,raw[source][field].replaceAll('|',' ').toLowerCase());
+ return searchSegments.get(key);
+}
+for(const g of data)g.search=[
+ [g.name,g.type,g.collection,g.year,...g.genres,...g.warnings].join(' ').toLowerCase(),
+ ...['developer','publisher','short_description','long_description','steam_genres','steam_tags','content_warnings'].map(field=>searchable(g,field))
+];
 const groupKeys=Object.keys(groups);
 // An editorial sorting weight, not a change to the original age classification.
 const warningAgeWeight=6;
@@ -268,7 +279,7 @@ const isActive=(k,v)=>!!state.filters[k]?.has(String(v));
 const facetOptions=Object.fromEntries(groupKeys.map(k=>[k,[...new Set([...(k==='controller'?['full','partial','unknown']:k in fields||k==='free'||k==='soon'?['true','false','null']:[]),...data.flatMap(g=>vals(g,k))])]]));
 function rangeValue(g,k){if(k==='price'&&g.free!==true&&g.raw.currency!=='EUR')return null;const v=g[k];return v===null||v===''||!Number.isFinite(Number(v))?null:Number(v);}
 function storeMatches(g){return !state.stores.size||g.storeKeys.some(k=>state.stores.has(k));}
-function baseMatch(g,terms,ignoreStores=false){return (ignoreStores||storeMatches(g))&&terms.every(x=>g.search.includes(x))&&Object.entries(state.ranges).every(([k,r])=>{const v=rangeValue(g,k);return v!==null&&(r.min===null||v>=r.min)&&(r.max===null||v<=r.max)});}
+function baseMatch(g,terms,ignoreStores=false){return (ignoreStores||storeMatches(g))&&terms.every(x=>g.search.some(part=>part.includes(x)))&&Object.entries(state.ranges).every(([k,r])=>{const v=rangeValue(g,k);return v!==null&&(r.min===null||v>=r.min)&&(r.max===null||v<=r.max)});}
 function activeFacets(){return Object.entries(state.filters).filter(([,s])=>s.size);}
 function searchTerms(){return state.query.toLowerCase().trim().split(/\s+/).filter(Boolean);}
 function matches(g,skip){return baseMatch(g,searchTerms())&&activeFacets().every(([k,s])=>k===skip||facetMatches(g,k,s));}
