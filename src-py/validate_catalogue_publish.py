@@ -11,6 +11,7 @@ from urllib.parse import unquote
 from urllib.request import Request, urlopen
 
 from generate_catalogue_html import VIEWER_FIELDS, assemble, compact_json
+from catalogue_model import SHARED_FIELDS, validate_games
 
 
 SITE = "https://djebaz.github.io/boosteroid-catalogue/"
@@ -43,20 +44,21 @@ def validate(raw):
     if len(matches) != 1:
         raise ValueError("Expected one embedded catalogue payload.")
     payload = json.loads(matches[0])
-    if (
-        not isinstance(payload, dict)
-        or set(payload) != {"version", "preview", "fields", "rows"}
-        or type(payload["version"]) is not int
-        or payload["version"] != 2
-        or payload["preview"] is not False
-        or payload["fields"] != list(VIEWER_FIELDS)
-        or not isinstance(payload["rows"], list)
-        or not payload["rows"]
-    ):
+    if not isinstance(payload, dict) or type(payload.get("version")) is not int:
+        raise ValueError("Invalid catalogue schema.")
+    version = payload["version"]
+    expected = ({"version", "preview", "fields", "rows"} if version == 2 else
+                {"version", "preview", "fields", "entries", "shared_fields", "games"})
+    rows = payload.get("rows" if version == 2 else "entries")
+    if (version not in (2, 3) or set(payload) != expected
+            or payload["preview"] is not False
+            or payload["fields"] != list(VIEWER_FIELDS)
+            or not isinstance(rows, list) or not rows
+            or (version == 3 and payload["shared_fields"] != list(SHARED_FIELDS))):
         raise ValueError("Expected the production catalogue schema and nonempty rows.")
 
     steam_index = VIEWER_FIELDS.index("steam_member")
-    for row in payload["rows"]:
+    for row in rows:
         if not isinstance(row, list) or len(row) != len(VIEWER_FIELDS):
             raise ValueError("Unexpected catalogue row structure.")
         for index, value in enumerate(row):
@@ -67,6 +69,14 @@ def validate(raw):
                 scan(value)
             else:
                 raise ValueError("Unexpected catalogue field type.")
+
+    if version == 3:
+        records = [dict(zip(VIEWER_FIELDS, row)) for row in rows]
+        ids = [row["boosteroid_id"] for row in records]
+        if (any(not key.isascii() or not key.isdecimal() or int(key) <= 0
+                or str(int(key)) != key for key in ids) or len(set(ids)) != len(ids)):
+            raise ValueError("Invalid entry identities.")
+        validate_games(records, payload["games"])
 
     if assemble(compact_json(payload)) != raw:
         raise ValueError("HTML does not match the current trusted viewer template.")

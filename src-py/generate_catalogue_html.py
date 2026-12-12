@@ -11,6 +11,7 @@ import time
 
 from enrich_boosteroid_csv import FIELDS, LEGACY_FIELDS
 from game_identity import assign_groups, group_ids
+from catalogue_model import SHARED_FIELDS, resolve_games
 
 ROOT = Path(__file__).resolve().parent
 ASSET_ROOT = ROOT / "html-template"
@@ -131,8 +132,8 @@ def compact_json(value) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
 
 
-def encode_catalogue(records: list, preview: bool = False) -> dict:
-    """Encode a shared schema and positional rows; preserve original field strings."""
+def encode_catalogue(records: list, preview: bool = False, *, with_metrics=False):
+    """Encode v3 positional entries and precomputed game references."""
     rows = []
     for row in records:
         if not isinstance(row, dict) or any(k not in row for k in VIEWER_FIELDS):
@@ -140,7 +141,10 @@ def encode_catalogue(records: list, preview: bool = False) -> dict:
         if not isinstance(row["steam_member"], bool) or any(not isinstance(row[k], str) for k in VIEWER_FIELDS if k != "steam_member"):
             raise ValueError("Unexpected viewer field type")
         rows.append([row[k] for k in VIEWER_FIELDS])
-    return {"version": 2, "preview": preview, "fields": list(VIEWER_FIELDS), "rows": rows}
+    games, metrics = resolve_games(records)
+    payload = {"version": 3, "preview": preview, "fields": list(VIEWER_FIELDS),
+               "entries": rows, "shared_fields": list(SHARED_FIELDS), "games": games}
+    return (payload, metrics) if with_metrics else payload
 
 
 def assemble(payload: str) -> bytes:
@@ -157,9 +161,12 @@ def assemble(payload: str) -> bytes:
     return re.sub(pattern, lambda match: values[match.group()], template).encode("utf-8")
 
 
-def build(records: list, preview: bool = False) -> tuple:
+def build(records: list, preview: bool = False, *, include_payload=False) -> tuple:
     """Return HTML bytes and reproducible payload-size measurements."""
-    payload = compact_json(encode_catalogue(records, preview))
+    encoded, coverage = encode_catalogue(records, preview, with_metrics=True)
+    payload = compact_json(encoded)
+    v2_bytes = len(compact_json({"version": 2, "preview": preview,
+                                "fields": encoded["fields"], "rows": encoded["entries"]}).encode("utf-8"))
     legacy_bytes = len(compact_json(records).encode("utf-8"))
     payload_bytes = len(payload.encode("utf-8"))
     html = assemble(payload)
@@ -170,11 +177,14 @@ def build(records: list, preview: bool = False) -> tuple:
         "grouped_rows": sum(bool(r["game_group_id"]) for r in records),
         "legacy_json_bytes": legacy_bytes,
         "compact_json_bytes": payload_bytes,
+        "v2_json_bytes": v2_bytes,
+        "v3_index_overhead_bytes": payload_bytes - v2_bytes,
+        **coverage,
         "json_reduction_percent": round(100 * (1 - payload_bytes / legacy_bytes), 2),
         "html_bytes": len(html),
         "sha256": hashlib.sha256(html).hexdigest(),
     }
-    return html, metrics
+    return (html, metrics, payload.encode("utf-8")) if include_payload else (html, metrics)
 
 
 def write_if_changed(path: Path, content: bytes) -> None:
@@ -211,8 +221,7 @@ def main() -> int:
         parser.error("HTML, JSON and metrics must use different paths")
     started = time.perf_counter()
     records = load_fixture() if preview else load_catalogue(args.input_dir)
-    result, metrics = build(records, preview)
-    json_bytes = compact_json(encode_catalogue(records, preview)).encode("utf-8")
+    result, metrics, json_bytes = build(records, preview, include_payload=True)
     metrics["json_sha256"] = hashlib.sha256(json_bytes).hexdigest()
     metrics["generation_seconds"] = round(time.perf_counter() - started, 4)
     if args.check:

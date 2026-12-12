@@ -23,8 +23,8 @@ class CatalogueHtmlTests(unittest.TestCase):
 
     def test_roundtrip_and_compact_size(self):
         payload = viewer.encode_catalogue(self.fixture, True)
-        self.assertEqual(len(payload["rows"]), len(self.fixture))
-        for source, row in zip(self.fixture, payload["rows"]):
+        self.assertEqual(len(payload["entries"]), len(self.fixture))
+        for source, row in zip(self.fixture, payload["entries"]):
             self.assertEqual(dict(zip(payload["fields"], row)), {key: source[key] for key in viewer.VIEWER_FIELDS})
         html, metrics = viewer.build(self.fixture, True)
         self.assertGreater(metrics["json_reduction_percent"], 0)
@@ -42,7 +42,7 @@ class CatalogueHtmlTests(unittest.TestCase):
         payload = viewer.compact_json(viewer.encode_catalogue(records))
         self.assertNotIn("<", payload)
         decoded = json.loads(payload)
-        self.assertEqual(decoded["rows"][0][decoded["fields"].index("title")], records[0]["title"])
+        self.assertEqual(decoded["entries"][0][decoded["fields"].index("title")], records[0]["title"])
 
     def test_join_and_reject_mismatch(self):
         with tempfile.TemporaryDirectory() as temporary:

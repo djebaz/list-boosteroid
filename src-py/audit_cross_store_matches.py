@@ -12,13 +12,11 @@ from urllib.parse import urlsplit
 from enrich_boosteroid_csv import FIELDS, has_steam
 from generate_catalogue_html import FULL_NAME, STEAM_NAME, read_curated
 from game_identity import normalized as normalize_title
+from catalogue_model import safe_cover
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIANT = re.compile(r'\b(?:demo|beta|alpha|playtest|test|preview|trial|dlc|soundtrack|edition|remaster(?:ed)?|remake|bundle|pack|upgrade|expansion|prologue|chapter)\b', re.I)
 STEAM_PATH = re.compile(r'^/(?:agecheck/)?app/([1-9][0-9]*)(?:/|$)')
-SAFE_COVER_HOSTS = {'shared.akamai.steamstatic.com', 'shared.fastly.steamstatic.com',
-                    'cdn.akamai.steamstatic.com', 'cdn.cloudflare.steamstatic.com',
-                    'cdn.fastly.steamstatic.com', 'steamcdn-a.akamaihd.net'}
 COPY_FIELDS = ('short_description', 'long_description', 'cover_image')
 IDENTITY_FIELDS = ('id', 'title', 'platforms', 'store_urls', 'developer', 'publisher', 'collection')
 REQUIRED = set(IDENTITY_FIELDS)
@@ -71,20 +69,6 @@ def steam_appids(row):
         except ValueError:
             continue
     return ids
-
-
-def safe_cover(url, appid):
-    """Accept only known HTTPS Steam header URLs for the exact donor app."""
-    try:
-        p = urlsplit(url)
-        return (p.scheme == 'https' and p.hostname in SAFE_COVER_HOSTS and
-                p.username is None and p.password is None and p.port is None and
-                not p.fragment and
-                bool(re.fullmatch(r'/(?:store_item_assets/)?steam/apps/' +
-                                  re.escape(appid) + r'/(?:[a-fA-F0-9]+/)?header\.(?:jpg|jpeg|png)', p.path)) and
-                bool(re.fullmatch(r'(?:t=[0-9]+)?', p.query)))
-    except ValueError:
-        return False
 
 
 def check_snapshot(source, full, steam):

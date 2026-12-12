@@ -39,4 +39,4 @@ end-to-end during this reorganization. Imported data is a snapshot, not current 
 
 - Owner approved the reviewed production grouping as the authoritative game identity; no additional company, raw-source or per-pair identity gate for existing groups.
 - Approved direction: Python-resolved game membership and metadata references, compact JSON v3, game-first filtering and unchanged storefront entries and CSV contracts. See [pipeline architecture](architecture/pipeline.md#game-first-catalogue-model-approved-direction-issue-8).
-- This is a guidance update, not completed runtime implementation or new validation evidence.
+- Runtime v3 encoder, game-first viewer, shared field sources, metrics and publication validator implemented on PR #10. Validation is through existing GitHub Actions only; no local tests or new test cases. Browser performance and physical-device behavior remain unmeasured.
