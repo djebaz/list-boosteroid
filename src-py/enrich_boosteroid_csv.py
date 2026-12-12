@@ -10,7 +10,7 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
-from catalogue_model import safe_cover
+from catalogue_model import missing, safe_cover
 from game_identity import assign_groups
 from steam_playtests import PLAYTEST_SUFFIX, playtest_name, read_playtest_ids
 
@@ -364,36 +364,86 @@ def apply_user_tags(record, tags):
         record['steam_tags'], record['steam_tag_weights'] = tags.get(record['steam_appid'], ('', ''))
 
 
-def fill_playtest_display_fallback(record, playtest, folder, cache):
-    """Fill missing playtest presentation from its verified Steam parent."""
+PLAYTEST_CONTEXT_FIELDS = (
+    ('developer', 'Developer'), ('publisher', 'Publisher'),
+    ('boosteroid_genres', 'Boosteroid genres'), ('steam_genres', 'Steam genres'),
+    ('steam_categories', 'Steam categories'), ('steam_tags', 'Steam tags'),
+    ('single_player', 'Single-player'), ('multiplayer', 'Multiplayer'),
+    ('coop', 'Co-op'), ('pvp', 'PvP'), ('local_multiplayer', 'Local multiplayer'),
+    ('online_multiplayer', 'Online multiplayer'), ('split_screen', 'Split screen'),
+    ('controller_support', 'Controller support'), ('age_rating', 'Age rating'),
+    ('content_warnings', 'Content warnings'), ('is_free', 'Free game'),
+    ('availability', 'Offer availability'), ('price_current', 'Current price'),
+    ('price_original', 'Original price'), ('currency', 'Currency'),
+    ('discount_percent', 'Discount (%)'), ('release_date', 'Release date'),
+    ('coming_soon', 'Coming soon'), ('metacritic_score', 'Steam-sourced Metacritic'),
+    ('recommendations_count', 'Steam recommendations'), ('dlc_count', 'DLC count'),
+)
+
+
+def playtest_parent_id(playtest):
+    appid = str(playtest.get('parent_appid') or playtest.get('source_appid', ''))
+    return appid if appid.isascii() and appid.isdecimal() and appid != playtest.get('appid') else ''
+
+
+def fill_playtest_display_fallback(record, playtest, parents, folder, cache, audit, tags):
+    """Show missing fields from the verified base game without changing facet inputs."""
     if record['content_type'] != 'beta' or record['steam_appid'] != playtest.get('appid'):
         return
-    parent_appid = str(playtest.get('parent_appid') or playtest.get('source_appid', ''))
-    if (parent_appid == record['steam_appid'] or not parent_appid.isascii()
-            or not parent_appid.isdecimal()):
+    parent_appid = playtest_parent_id(playtest)
+    if not parent_appid:
         return
-    if all(record[field] for field in ('cover_image', 'short_description', 'long_description')):
-        return
-    status, parent, _ = load_response(folder, parent_appid, cache)
-    if status != 'ok' or parent.get('type') != 'game':
-        return
-    cover = parent.get('header_image') or ''
-    if not record['cover_image'] and isinstance(cover, str) and safe_cover(cover, parent_appid):
+    parent = parents.get(parent_appid)
+    if parent is None:
+        parent = enrich({'platforms': 'steam',
+                         'store_urls': f'https://store.steampowered.com/app/{parent_appid}/'},
+                        folder, cache, audit)
+        if parent['api_status'] != 'ok' or parent['content_type'] != 'game':
+            return
+        apply_user_tags(parent, tags)
+        parents[parent_appid] = parent
+
+    cover = parent['cover_image']
+    if missing(record['cover_image']) and safe_cover(cover, parent_appid):
         record['cover_image'] = cover
-    if not record['short_description']:
-        short = text(parent.get('short_description'))
-        if short:
-            record['short_description'] = 'Base game · ' + short
-    if not record['long_description']:
-        long = description_text(parent.get('about_the_game')) or description_text(
-            parent.get('detailed_description'))
-        if long:
-            label = 'Base game description\n\n'
-            if long.startswith(DESCRIPTION_FORMAT):
-                long = DESCRIPTION_FORMAT + label + long[len(DESCRIPTION_FORMAT):]
+    if missing(record['short_description']) and not missing(parent['short_description']):
+        record['short_description'] = 'Base game · ' + parent['short_description']
+
+    description = record['long_description']
+    if missing(description):
+        description = ''
+        if not missing(parent['long_description']):
+            description = parent['long_description']
+            if description.startswith(DESCRIPTION_FORMAT):
+                description = DESCRIPTION_FORMAT + '<major>Base game description</major>\n\n' + (
+                    description[len(DESCRIPTION_FORMAT):])
             else:
-                long = label + long
-            record['long_description'] = long
+                description = 'Base game description\n\n' + description
+
+    context = []
+    for field, label in PLAYTEST_CONTEXT_FIELDS:
+        current, fallback = record[field], parent[field]
+        if not (missing(current) or current.startswith('unknown_')):
+            continue
+        if missing(fallback) or fallback.startswith('unknown_'):
+            continue
+        if field == 'availability':
+            fallback = 'Offer available' if fallback == 'true' else fallback.replace('_', ' ')
+        elif fallback in ('true', 'false'):
+            fallback = 'Yes' if fallback == 'true' else 'No'
+        else:
+            fallback = fallback.replace('|', ' · ')
+        context.append(f'{escape(label)} · {escape(fallback)}')
+
+    if context:
+        if description.startswith(DESCRIPTION_FORMAT):
+            description = description[len(DESCRIPTION_FORMAT):]
+        else:
+            description = escape(description)
+        context_section = '<major>Base game metadata</major>\n' + '\n'.join(context)
+        description = DESCRIPTION_FORMAT + (
+            description + '\n\n' + context_section if description else context_section)
+    record['long_description'] = description
 
 
 def enrich(row, folder, cache, audit=None, playtest_ids=None):
@@ -603,10 +653,6 @@ def main():
         tags = load_user_tags(args.tags_csv)
         playtest_ids = read_playtest_ids(folder, args.input)
         enriched = [enrich(row, folder, cache, audit, playtest_ids) for row in rows]
-        for record in enriched:
-            playtest = playtest_ids.get(record['boosteroid_id'])
-            if playtest:
-                fill_playtest_display_fallback(record, playtest, folder, cache)
         assign_groups(enriched)
         if args.steam_only:
             pairs = [(row, record) for row, record in zip(rows, enriched) if has_steam(row['platforms'])]
@@ -615,12 +661,21 @@ def main():
         if args.fetch_tags and not args.dry_run:
             from fetch_steam_tags import collect_user_tags
             ids = [r['steam_appid'] for r in enriched if r['steam_appid'] and can_use_steam_tags(r)]
+            ids.extend(parent_appid for playtest in playtest_ids.values()
+                       if (parent_appid := playtest_parent_id(playtest)))
             tags = collect_user_tags(ids, args.tags_cache or Path(__file__).resolve().parents[1] / 'data/cache/steam-tags', args.tags_batch)
         # Normalize source lists too, but never prose such as descriptions/warnings.
         for record in enriched:
             apply_user_tags(record, tags)
             for column in ('developer', 'publisher', 'store_url', 'boosteroid_genres', 'boosteroid_genre_ids'):
                 record[column] = '|'.join(part.strip() for part in record[column].split('|'))
+        parents = {record['steam_appid']: record for record in enriched
+                   if record['steam_appid'] and record['content_type'] == 'game'
+                   and record['api_status'] == 'ok'}
+        for record in enriched:
+            playtest = playtest_ids.get(record['boosteroid_id'])
+            if playtest:
+                fill_playtest_display_fallback(record, playtest, parents, folder, cache, audit, tags)
         steam_enriched = [record for row, record in zip(rows, enriched) if has_steam(row['platforms'])]
         if args.stable_timestamps:
             stable_catalogue_rows(enriched, args.output)

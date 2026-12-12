@@ -67,8 +67,11 @@ dlc_count, cover_image, api_status, collected_at.
   curator can fill that field from the verified parent game's cached Steam
   response for display in the viewer. Fallback descriptions begin with a
   base-game label, and the details panel identifies a fallback cover. The
-  playtest's own content always takes precedence. Pricing, availability,
-  ratings, tags and capabilities remain scoped to their original app.
+  playtest's own content always takes precedence. Other missing display
+  fields are listed under Base game metadata in the detail view when the
+  parent supplies them. The labelled context does not replace the
+  playtest's own price, availability, ratings, tags, or capability fields
+  used for filters and sorting.
 - api_status distinguishes ok, not_steam, missing_appid, api_success_false,
   variant_appid, appid_redirect and other cache/error conditions.
 - availability is true or a short reason, not a universal checkout guarantee.
