@@ -49,7 +49,14 @@ dlc_count, cover_image, api_status, collected_at.
 - Prices use France context and numeric major units; unknown values remain blank.
 - Compact | lists preserve aligned labels/IDs and tag weights.
 - Join by App ID, never guessed title similarity.
-- Demo variants and redirect mismatches do not inherit incorrect full-game metadata.
+- A Steam storefront link can be the parent game's landing page for a demo,
+  trial, beta or playtest. Explicit demo titles, names ending in “Free Trial”
+  or a source-free “Trial,” and explicit beta/playtest suffixes require
+  compatible Steam metadata before enrichment. Steam can classify a correctly
+  named beta as a demo. On a type mismatch, keep the source title, flags and
+  landing link, record `variant_appid`, and leave parent offer and metadata
+  fields blank. Variant rows without a verified Steam response also skip
+  Steam tags. Cache response IDs are independently checked for redirects.
 - api_status distinguishes ok, not_steam, missing_appid, api_success_false,
   variant_appid, appid_redirect and other cache/error conditions.
 - availability is true or a short reason, not a universal checkout guarantee.

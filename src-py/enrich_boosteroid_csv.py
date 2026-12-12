@@ -28,6 +28,9 @@ LEGACY_FIELDS = FIELDS.copy()
 FIELDS = LEGACY_FIELDS + ['game_group_id']
 assert len(FIELDS) == 43
 APP_URL = re.compile(r'https?://store\.steampowered\.com/(?:agecheck/)?app/(\d+)', re.I)
+PLAYTEST_SUFFIX = re.compile(
+    r'\b(?:playtest|beta\s+test|(?:open|closed)\s+beta)\s*[)\]]*\s*$', re.I)
+TRIAL_SUFFIX = re.compile(r'\b(?:(free)\s+)?trial\s*[)\]]*\s*$', re.I)
 
 
 class PlainText(HTMLParser):
@@ -340,10 +343,26 @@ def load_user_tags(path):
     return result
 
 
+def steam_variant(title, source_free):
+    if PLAYTEST_SUFFIX.search(title):
+        return 'beta'
+    trial = TRIAL_SUFFIX.search(title)
+    if re.search(r'\bdemo\b', title, re.I) or (trial and (trial.group(1) or source_free == 'true')):
+        return 'demo'
+    return ''
+
+
+def can_use_steam_tags(record):
+    status = record['api_status']
+    if status in {'not_steam', 'missing_appid', 'variant_appid', 'appid_redirect'}:
+        return False
+    return status == 'ok' or record['content_type'] not in {'beta', 'demo'}
+
+
 def apply_user_tags(record, tags):
-    # Do not assign the full game's tags to a mismatched demo or redirected app.
-    if record['api_status'] not in {'not_steam', 'missing_appid', 'variant_appid', 'appid_redirect'}:
+    if can_use_steam_tags(record):
         record['steam_tags'], record['steam_tag_weights'] = tags.get(record['steam_appid'], ('', ''))
+
 
 def enrich(row, folder, cache, audit=None):
     result = dict.fromkeys(FIELDS, '')
@@ -362,6 +381,8 @@ def enrich(row, folder, cache, audit=None):
     if not has_steam(row.get('platforms', '')):
         result['api_status'] = 'not_steam'
         return result
+    variant = steam_variant(result['title'], result['is_free'])
+    result['content_type'] = variant
     match = APP_URL.search(row.get('store_urls', ''))
     if not match:
         result['api_status'] = 'missing_appid'
@@ -371,15 +392,17 @@ def enrich(row, folder, cache, audit=None):
     result['steam_appid'] = appid
     result['store_url'] = f'https://store.steampowered.com/app/{appid}/'
     status, data, stamp = load_response(folder, appid, cache)
+    kind = data.get('type', '')
+    # Steam can list a named beta as either a playtest or a demo.
+    if variant == 'beta' and (kind == 'playtest' or (
+            kind == 'demo' and PLAYTEST_SUFFIX.search(text(data.get('name'))))):
+        kind = 'beta'
+    if status == 'ok' and variant and kind != variant:
+        # A parent app can be the right landing page for a different product.
+        status = 'variant_appid'
     result.update(api_status=status, collected_at=stamp)
     result['availability'] = availability(data, status, (audit or {}).get(appid))
     if status != 'ok':
-        return result
-    if re.search(r'\bdemo\b', row.get('title', ''), re.I) and data.get('type') != 'demo':
-        # The store link identifies the parent game, not this demo variant.
-        result['api_status'] = 'variant_appid'
-        result['availability'] = 'unknown_variant_appid'
-        result['content_type'] = 'demo'
         return result
     result.update({
         'developer': joined(data.get('developers')) or result['developer'],
@@ -541,7 +564,7 @@ def main():
             enriched = [record for _, record in pairs]
         if args.fetch_tags and not args.dry_run:
             from fetch_steam_tags import collect_user_tags
-            ids = [r['steam_appid'] for r in enriched if r['steam_appid'] and r['api_status'] not in {'not_steam', 'missing_appid', 'variant_appid', 'appid_redirect'}]
+            ids = [r['steam_appid'] for r in enriched if r['steam_appid'] and can_use_steam_tags(r)]
             tags = collect_user_tags(ids, args.tags_cache or Path(__file__).resolve().parents[1] / 'data/cache/steam-tags', args.tags_batch)
         # Normalize source lists too, but never prose such as descriptions/warnings.
         for record in enriched:
