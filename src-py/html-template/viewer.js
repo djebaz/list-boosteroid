@@ -108,14 +108,16 @@ const warningTones={
 };
 // Display priority only, not a clinical or official age/severity classification.
 const warningPriorityLevels={
- 20:['Photosensitivity','Sexual violence / assault','Torture',steamDescriptors[3].label],
+ 20:['Photosensitivity','Sexual violence / assault',steamDescriptors[3].label],
+ 19:['Torture'],
  18:['Child / domestic abuse'],
  17:[steamDescriptors[4].label],
- 15:['Self-harm','Animal cruelty','Sexual content',steamDescriptors[2].label],
+ 16:['Self-harm'],
+ 15:['Animal cruelty','Sexual content',steamDescriptors[2].label],
  14:['Extreme violence'],
- 12:['Psychological / body horror'],
+ 12:['Blood / gore','Psychological / body horror'],
  11:['Violence'],
- 10:['Blood / gore','Fear / horror','Nudity',steamDescriptors[1].label],
+ 10:['Fear / horror','Nudity',steamDescriptors[1].label],
  7:['Drugs'],
  6:['Gambling','Randomized purchases'],
  5:['Alcohol / tobacco'],
