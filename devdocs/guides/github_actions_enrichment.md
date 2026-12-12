@@ -6,19 +6,19 @@ the `boosteroid-catalogue-YYYY-MM-DD.csv` filename. The workflow selects the
 latest valid filename date. Replace the same file for another export on the
 same day. Do not merge the data branch into main.
 
-The **Enrich Boosteroid catalogue** workflow is manual-only. Uploads, pushes,
-pull requests and cache commits do not start enrichment. Once merged into
-main, use Actions > Run workflow and choose the maximum job duration:
-3, 5 (default), 10, 15 or 30 minutes. The job uses a standard Linux runner.
-The collection/curation/HTML subprocess stops before the hard job timeout,
-reserving 90 seconds for cache persistence, output publication and artifact upload. A budget
-exhaustion fails the run rather than publishing an incomplete output set. Dispatch
-again to resume from committed entries. Hard cancellation, insufficient time
-to push, or runner failure can still prevent persistence.
+The **Enrich Boosteroid catalogue** workflow runs automatically for relevant
+main pushes and same-repository pull requests. Triggers include dated raw CSVs,
+the curator, the HTML template and workflow code. Manual dispatch remains available
+with a maximum duration of 3, 5 (default), 10, 15 or 30 minutes.
 
-The job checks out the Python pipeline at the dispatched commit (main by
-default, or a trusted feature branch selected for testing) and the latest data
-branch snapshot. It validates the source CSV and copies it byte-for-byte to
+PR runs and manual feature-branch runs produce private Actions artifacts with
+read-only repository permissions. Main runs can persist cache and curated output
+to catalogue-data. The public Pages publisher consumes the exact artifact of
+a successful Enrich run triggered by a push to main.
+
+The job checks out the selected pipeline commit and the latest catalogue-data
+snapshot. It chooses the newest dated CSV from the pipeline checkout or
+catalogue-data, using the pipeline copy for equal dates. It validates the source CSV and copies it byte-for-byte to
 the normal local input path. It validates both locale markers and reusable
 JSON entries before seeding the workspace:
 
@@ -32,7 +32,7 @@ prices are not refreshed. No historical availability audit or App ID map is
 supplied. Missing verified IDs remain in the output; collector request
 failures stop export.
 
-On success or ordinary collection failure, the job attempts to append
+On success or ordinary collection failure, a run with write access attempts to append
 validated new cache JSON files to catalogue-data using the built-in
 GITHUB_TOKEN with contents write permission. Existing entries are not
 overwritten or deleted. No commit is made if nothing is new. A non-fast-forward
@@ -42,8 +42,8 @@ upload. No Actions cache or personal access token is needed. Never commit
 credentials, browser logs or temporary files to the data branch. The main
 branch continues to ignore local data.
 
-After successful collection and cache persistence, the job stages exactly
-four files to `catalogue-data:data/output/` with stable names:
+After successful collection and cache persistence, a run with write access stages
+five files to `catalogue-data:data/output/` with stable names:
 
 - `boosteroid-curated.csv`
 - `boosteroid-only_steam_curated.csv`
@@ -67,8 +67,7 @@ original data commit, pipeline commit, workflow run ID and attempt,
 row and unique-ID counts). Artifacts
 are retained for 30 days subject to repository settings.
 
-Offline tests: `python -m unittest discover -s tests -v`. No automatic PR run
-is configured by this workflow. The first trial (run #9) validated the CSV
+Offline checks run separately from enrichment. The first manual trial (run #9) validated the CSV
 and started Steam requests, then the owner cancelled to preserve quota.
 The owner has since pushed the marked local cache to catalogue-data.
 Runs #10 and #11 validated incremental cache persistence, resumption and
@@ -79,10 +78,8 @@ churn. Runs #15 and #16 verified stable CSV publication. Runs #17 and #18 verifi
 
 ## Standalone HTML catalogue
 
-The new **Generate Boosteroid HTML catalogue** workflow builds the HTML from the
-two existing curated CSVs, without enrichment. Production builds can publish
-the fixed-name HTML and JSON to catalogue-data; feature builds are artifact-only.
-See [HTML generation](../boosteroid-viewer-build.md). Enrichment now generates
-HTML inline rather than relying on a recursive workflow trigger. The owner successfully dispatched runs #17 and #18 from the implementation
-branch. Standalone manual dispatch and its production publication guards still
-need verification after main registration.
+The manual **Generate Boosteroid HTML catalogue** workflow rebuilds HTML from
+the two existing curated CSVs without enrichment. Use it for an explicit
+HTML-only build. Automatic changes use Enrich, which builds HTML inline, so
+the two workflows no longer start automatically for the same template change.
+See [HTML generation](../boosteroid-viewer-build.md).
