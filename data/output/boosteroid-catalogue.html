@@ -225,27 +225,55 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 /* Show several warning categories without adding lines to the compact table. */
 .tablebox .table-warnings{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;align-items:center}.tablebox .table-warnings::-webkit-scrollbar{display:none}.tablebox .table-warnings .pill{flex:none}.tablebox .table-warnings .pill:focus-visible{outline-offset:-2px}
 
-/* Restrained warning palette: low-chroma fills, readable text, no color-only meanings. */
-.pill.warning{background:var(--warning-bg,#222932);border-color:var(--warning-border,#526070);color:var(--warning-fg,#c3ccd7)}
-.warning-violence{--warning-bg:#4c1d24;--warning-border:#b74a56;--warning-fg:#fec0c5}
-.warning-blood{--warning-bg:#50152e;--warning-border:#b84b78;--warning-fg:#fbc0d9}
-.warning-fear{--warning-bg:#292735;--warning-border:#605875;--warning-fg:#c7bddc}
-.warning-intimate{--warning-bg:#34145e;--warning-border:#8b45d2;--warning-fg:#e9d5ff}
-.warning-substance{--warning-bg:#2c3225;--warning-border:#626d50;--warning-fg:#cbd5ae}
-.warning-social{--warning-bg:#243440;--warning-border:#526e83;--warning-fg:#c4d9e8}
-.warning-commerce{--warning-bg:#382e1d;--warning-border:#806437;--warning-fg:#e9d29b}
-.warning-neutral{--warning-bg:#252b33;--warning-border:#526070;--warning-fg:#c3ccd7}
-.warning-medical{--warning-bg:#292d34;--warning-border:#78828f;--warning-fg:#f0f3f6}
+/* Semantic hue stays fixed; 0–20 importance increases chroma and brightness.
+   Plain HSL/calc keeps this usable in standalone HTML and older mobile WebKit. */
+.pill.warning{
+ --warning-strength:0;--warning-hue:215;--warning-chroma:12%;
+ --warning-bg:hsl(var(--warning-hue),calc(12% + var(--warning-chroma) * var(--warning-strength)),calc(11% + 10% * var(--warning-strength)));
+ --warning-border:hsl(var(--warning-hue),calc(18% + var(--warning-chroma) * var(--warning-strength)),calc(30% + 20% * var(--warning-strength)));
+ --warning-fg:hsl(var(--warning-hue),calc(20% + var(--warning-chroma) * var(--warning-strength)),calc(77% + 12% * var(--warning-strength)));
+ background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-fg)
+}
+.pill.warning-violence{--warning-hue:352;--warning-chroma:66%}
+.pill.warning-blood{--warning-hue:331;--warning-chroma:67%}
+.pill.warning-fear{--warning-hue:258;--warning-chroma:43%}
+.pill.warning-intimate{--warning-hue:274;--warning-chroma:78%}
+.pill.warning-substance{--warning-hue:82;--warning-chroma:42%}
+.pill.warning-social{--warning-hue:205;--warning-chroma:42%}
+.pill.warning-commerce{--warning-hue:40;--warning-chroma:71%}
+.pill.warning-neutral{--warning-hue:215;--warning-chroma:12%}
+.pill.warning-medical{--warning-hue:215;--warning-chroma:3%}
+.pill.warning-level-0{--warning-strength:0.00}
+.pill.warning-level-1{--warning-strength:0.05}
+.pill.warning-level-2{--warning-strength:0.10}
+.pill.warning-level-3{--warning-strength:0.15}
+.pill.warning-level-4{--warning-strength:0.20}
+.pill.warning-level-5{--warning-strength:0.25}
+.pill.warning-level-6{--warning-strength:0.30}
+.pill.warning-level-7{--warning-strength:0.35}
+.pill.warning-level-8{--warning-strength:0.40}
+.pill.warning-level-9{--warning-strength:0.45}
+.pill.warning-level-10{--warning-strength:0.50}
+.pill.warning-level-11{--warning-strength:0.55}
+.pill.warning-level-12{--warning-strength:0.60}
+.pill.warning-level-13{--warning-strength:0.65}
+.pill.warning-level-14{--warning-strength:0.70}
+.pill.warning-level-15{--warning-strength:0.75}
+.pill.warning-level-16{--warning-strength:0.80}
+.pill.warning-level-17{--warning-strength:0.85}
+.pill.warning-level-18{--warning-strength:0.90}
+.pill.warning-level-19{--warning-strength:0.95}
+.pill.warning-level-20{--warning-strength:1.00}
 .pill .warning-symbol{width:13px;height:13px;vertical-align:middle;stroke:currentColor;fill:none}
 .pill.warning[aria-pressed=true]{background:var(--warning-bg);color:var(--warning-fg);border-color:var(--warning-border);outline:2px solid var(--cyan);outline-offset:1px}
 .warning-guide{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.warning-guide .pill{display:inline-flex;align-items:center;white-space:normal;overflow:visible}
 
-/* Steam descriptor icons: related hues, distinct monochrome shapes. */
-.warning-steam-intimate{--warning-bg:#321950;--warning-border:#8e58bd;--warning-fg:#e9d5ff}
-.warning-steam-violent{--warning-bg:#551b24;--warning-border:#cc5864;--warning-fg:#ffd0d5}
-.warning-steam-adult{--warning-bg:#4a1458;--warning-border:#c261cf;--warning-fg:#f9d1ff}
-.warning-steam-frequent{--warning-bg:#42176c;--warning-border:#a86aeb;--warning-fg:#e8c5ff}
-.warning-steam-mature{--warning-bg:#263848;--warning-border:#61839c;--warning-fg:#d0e4f2}
+/* Steam descriptors: saturated source-specific tones, related hues and monochrome symbols. */
+.pill.warning-steam-intimate{--warning-bg:#481779;--warning-border:#b77aee;--warning-fg:#f3e5ff}
+.pill.warning-steam-violent{--warning-bg:#821828;--warning-border:#ef7585;--warning-fg:#ffe0e4}
+.pill.warning-steam-adult{--warning-bg:#811278;--warning-border:#f071de;--warning-fg:#ffe4fa}
+.pill.warning-steam-frequent{--warning-bg:#6518a0;--warning-border:#c68aff;--warning-fg:#f5e5ff}
+.pill.warning-steam-mature{--warning-bg:#164d78;--warning-border:#68b3ee;--warning-fg:#e0f2ff}
 </style></head><body>
 <div class="shell"><header class="masthead"><div class="brand"><div class="brandmark" id="brandIcon"></div><div><div class="eyebrow">Catalogue explorer</div><h1>Boosteroid</h1></div></div><div class="notice" id="catalogueNotice">Curated snapshot</div></header>
 <div class="toolbar"><div class="tools"><div class="search"><span id="searchIcon"></span><input id="search" type="search" placeholder="Search games, genres, tags…" aria-label="Search games"></div><button id="filterToggle" aria-controls="sidebar" aria-expanded="false">Filters</button><div class="store-dropdown" id="storeDropdown"><button id="storeToggle" aria-expanded="false" aria-controls="storeOptions" type="button">Stores: All ▾</button><div class="store-options" id="storeOptions" role="group" aria-label="Filter by storefront" hidden><div class="store-options-head"><strong>Storefronts</strong><button type="button" id="clearStores">All stores</button></div><p class="muted">Select any stores · no selection means all.</p><div id="storeChoices"></div></div></div><div class="views" role="group" aria-label="Display mode" id="views"></div></div><div class="tools2"><span id="resultCount" role="status" aria-live="polite" class="filtercount"></span><span class="spacer"></span><label>Sort <select id="sort" aria-label="Sort games"><option value="id" selected>New first</option><option value="name">Title</option><option value="year">Release year</option><option value="rating">Metacritic</option><option value="warningScore">Warning score</option><option value="price">Current price</option><option value="type">Content type</option><option value="collection">Collection</option><option value="recommendations">Recommendations</option><option value="dlc">DLC count</option></select></label><button id="direction" aria-label="Toggle sort direction" title="New first always uses descending Boosteroid IDs" disabled>↓</button><label>Per page <select id="pageSize" aria-label="Items per page"><option value="4">4 (demo)</option><option value="6">6 (demo)</option><option value="10">10</option><option value="24">24</option><option value="48">48</option><option value="50">50</option><option value="100">100</option><option value="200">200</option><option value="400">400</option></select></label></div><div id="activeFilters" class="active-filters" aria-label="Active filters"></div></div>
@@ -309,7 +337,7 @@ const warningRules=[
  ...steamDescriptorList.map(d=>[d.label,d.short,/(?!)/]),
 ];
 const warningShort=Object.fromEntries(warningRules.map(([label,short])=>[label,short]));
-// A small semantic palette, not a severity scale. Labels remain authoritative.
+// Semantic hue families; intensity follows editorial display importance, not an official severity scale.
 const warningTones={
  'Photosensitivity':'medical','Sexual violence / assault':'intimate','Child / domestic abuse':'violence','Torture':'blood','Animal cruelty':'violence','Extreme violence':'violence','Psychological / body horror':'fear',
  'Violence':'violence','Blood / gore':'blood','Self-harm':'blood',
@@ -347,6 +375,10 @@ const warningPriorityLevels={
 const warningOrder=Array.from({length:21},(_,i)=>20-i).flatMap(level=>warningPriorityLevels[level]||[]);
 const warningRank=new Map(warningOrder.map((label,i)=>[label,i]));
 const warningImportance=Object.fromEntries(Object.entries(warningPriorityLevels).flatMap(([level,labels])=>labels.map(label=>[label,Number(level)])));
+// Share the same semantic family and intensity across listing, detail and guide badges.
+function warningClass(label){
+ return 'warning warning-'+(warningTones[label]||'neutral')+' warning-level-'+(warningImportance[label]??0);
+}
 // Exclude clear negative descriptor lists, but keep affirmative clauses after
 // punctuation or contrasts. This is intentionally a bounded text heuristic.
 function affirmativeWarningText(part){
@@ -505,7 +537,7 @@ function warningSymbol(label){
  if(steam)return '<svg class="warning-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor">'+steam.path+'</svg>';
  return label==='Photosensitivity'?'<svg class="warning-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"><path d="M13 2 4 14h7l-1 8 10-12h-8l1-8Z"/></svg>':esc(warningShort[label]||'!');
 }
-function pill(k,v,label=v){return filterButton(k,v,k==='warnings'&&(v==='Photosensitivity'||steamDescriptorByLabel.has(v))&&label===warningShort[v]?warningSymbol(v):k==='warnings'&&steamDescriptorByLabel.has(v)?warningSymbol(v)+' '+esc(label):esc(label),`pill ${k==='genres'||k==='steamGenres'?'genre':k==='type'||k==='collection'?'tier':k==='warnings'?'warning warning-'+(warningTones[v]||'neutral'):''}`,`${groups[k]}: ${stateLabel(String(v),k)} · Click to filter`)}
+function pill(k,v,label=v){return filterButton(k,v,k==='warnings'&&(v==='Photosensitivity'||steamDescriptorByLabel.has(v))&&label===warningShort[v]?warningSymbol(v):k==='warnings'&&steamDescriptorByLabel.has(v)?warningSymbol(v)+' '+esc(label):esc(label),`pill ${k==='genres'||k==='steamGenres'?'genre':k==='type'||k==='collection'?'tier':k==='warnings'?warningClass(v):''}`,`${groups[k]}: ${stateLabel(String(v),k)} · Click to filter`)}
 const tableCapabilityKeys=['controller','single','multi','coop','pvp'];
 function flags(g,detail=false,tableMode=false){const entries=tableMode?tableCapabilityKeys.map(k=>[k,fields[k]]):Object.entries(fields);return `<div class="${detail?'detail-flags':'features'}">${entries.map(([k,[label,ico]])=>{let v=String(g[k]);if(!detail&&missing(v))return '';let style=v==='true'||v==='full'?'yes':v==='partial'?'partial':v==='null'||v==='unknown'?'unknown':'no';let suffix=v==='partial'?'<sup>P</sup>':style==='unknown'?'<sup>?</sup>':'';return filterButton(k,v,icon(ico)+suffix+(detail?`<span>${esc(label)} · ${esc(stateLabel(v,k))}</span>`:''),`feature ${style}`,`${label}: ${stateLabel(v,k)} · Click to filter`) }).join('')}</div>`}
 function safeUrl(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
@@ -723,7 +755,7 @@ document.addEventListener('click',e=>{if(!$('storeOptions').hidden&&!$('storeDro
 document.addEventListener('focusin',e=>{if(!$('storeOptions').hidden&&!$('storeDropdown').contains(e.target))setStoreDropdown(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('storeOptions').hidden){e.preventDefault();setStoreDropdown(false,true)}});
 $('sort').addEventListener('change',e=>setSort(e.target.value));$('direction').addEventListener('click',()=>{if(state.sort==='id')return;state.dir*=-1;state.page=1;schedule()});$('pageSize').addEventListener('change',e=>{manualSize=true;state.size=Number(e.target.value);state.page=1;schedule()});$('clear').addEventListener('click',reset);$('filterToggle').addEventListener('click',()=>openDrawer(matchMedia('(max-width:900px)').matches?!$('layout').classList.contains('drawer-open'):!state.desktopOpen));$('shade').addEventListener('click',()=>openDrawer(false));$('closeDrawer').addEventListener('click',()=>openDrawer(false));$('applyDrawer').addEventListener('click',()=>openDrawer(false));
-$('help').addEventListener('click',()=>{$('guideBody').innerHTML=Object.entries(fields).map(([k,[label,ico]])=>`<p style="margin-bottom:10px">${icon(ico)} &nbsp; ${label}</p>`).join('')+'<div class="warning-guide" aria-label="Warning badge meanings">'+warningOrder.map(label=>'<span class="pill warning warning-'+(warningTones[label]||'neutral')+'">'+warningSymbol(label)+' · '+esc(label)+' · '+warningImportance[label]+'/20</span>').join('')+'</div><p class="muted">Warning colors group related meanings. Importance 20 to 0 is the viewer’s display priority (0 means details and filters only), not an official rating or an objective severity assessment. Cards show the highest-priority five warnings (compact cards four); both tables show up to ten. Warning score combines distinct detected warning priorities, including those outside the preview, plus six times the source PEGI or explicit required age. Steam descriptor IDs 1–5 have distinct icons and set a minimum for overlapping text warning points, without charging for the same theme twice. Unknown IDs remain uninterpreted. Missing components add no points and remain unknown; scores with neither component sort last. This is a sorting heuristic, not a safety or official age rating. Open details for all descriptors. Missing values are omitted from cards and tables; blank does not mean unrestricted or unsupported. One game is shown per matched group. Store symbols open the actual store, or entry details when no link exists. Prices and other offer fields describe the selected matching entry; open details to compare stores. The header Stores selector combines selected storefronts with OR; no selection shows all. Selected content warnings use AND (all must match); other facets use OR within the same dimension. Filters must be satisfied by a single entry; counts represent distinct games.</p><p class="muted">New first orders games by descending Boosteroid ID, an approximation of catalogue addition order, not a confirmed addition date. Re-enabled older entries may retain their original ID.</p><p class="muted">Language and discrimination remain in filters and details but are omitted from listing badges. Offer icon: check = offer available; cross = no offer/delisted/unlisted; clock = coming soon; package or lock = special acquisition conditions. Green = supported or full controller support. Blue P = partial controller support. Grey = not supported. Amber with ? = unknown in details. Click any visible state to toggle its filter. Tags and badges also toggle filters; active filters can be removed at the top. On touch devices, use this guide for icon meanings. Use Tab and Enter to operate controls with a keyboard.</p>';$('guide').showModal()});
+$('help').addEventListener('click',()=>{$('guideBody').innerHTML=Object.entries(fields).map(([k,[label,ico]])=>`<p style="margin-bottom:10px">${icon(ico)} &nbsp; ${label}</p>`).join('')+'<div class="warning-guide" aria-label="Warning badge meanings">'+warningOrder.map(label=>'<span class="pill '+warningClass(label)+'">'+warningSymbol(label)+' · '+esc(label)+' · '+warningImportance[label]+'/20</span>').join('')+'</div><p class="muted">Warning hue identifies the semantic family; text-derived badges increase in color intensity with their individual importance. Steam-specific badges use stronger saturation and distinct icons. Importance 20 to 0 is the viewer’s display priority (0 means details and filters only), not an official rating or an objective severity assessment. Cards show the highest-priority five warnings (compact cards four); both tables show up to ten. Warning score combines distinct detected warning priorities, including those outside the preview, plus six times the source PEGI or explicit required age. Steam descriptor IDs 1–5 have distinct icons and set a minimum for overlapping text warning points, without charging for the same theme twice. Unknown IDs remain uninterpreted. Missing components add no points and remain unknown; scores with neither component sort last. This is a sorting heuristic, not a safety or official age rating. Open details for all descriptors. Missing values are omitted from cards and tables; blank does not mean unrestricted or unsupported. One game is shown per matched group. Store symbols open the actual store, or entry details when no link exists. Prices and other offer fields describe the selected matching entry; open details to compare stores. The header Stores selector combines selected storefronts with OR; no selection shows all. Selected content warnings use AND (all must match); other facets use OR within the same dimension. Filters must be satisfied by a single entry; counts represent distinct games.</p><p class="muted">New first orders games by descending Boosteroid ID, an approximation of catalogue addition order, not a confirmed addition date. Re-enabled older entries may retain their original ID.</p><p class="muted">Language and discrimination remain in filters and details but are omitted from listing badges. Offer icon: check = offer available; cross = no offer/delisted/unlisted; clock = coming soon; package or lock = special acquisition conditions. Green = supported or full controller support. Blue P = partial controller support. Grey = not supported. Amber with ? = unknown in details. Click any visible state to toggle its filter. Tags and badges also toggle filters; active filters can be removed at the top. On touch devices, use this guide for icon meanings. Use Tab and Enter to operate controls with a keyboard.</p>';$('guide').showModal()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.facetToggle){const k=d.facetToggle;facetOpen.has(k)?facetOpen.delete(k):facetOpen.add(k);refreshFacets();return}if(d.facetMore){const k=d.facetMore;facetMore.has(k)?facetMore.delete(k):facetMore.add(k);refreshFacets();return}if(d.removeStore){setStoreSelected(d.removeStore,false);schedule();return}if(d.removeRange){delete state.ranges[d.removeRange];syncRanges();state.page=1;schedule();return}if(d.preview){togglePreview(b);return}if(d.filter){toggleFilter(d.filter,d.value);return}if(d.game){showDetail(d.game);return}if(d.mode){if(changeViewMode(d.mode))schedule();return}if(d.sort){setSort(d.sort);return}if(d.page){state.page=Number(d.page);schedule();$('paginationTop').scrollIntoView({block:'start'});return}if('reset'in d){reset();return}if(d.close)$(d.close).close()});
 for(const dialog of [$('detail'),$('guide')]){dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});} $('detail').addEventListener('close',()=>{const id=currentDetail?.id;currentDetail=null;if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else{const next=[...$('results').querySelectorAll('button[data-game]')].find(el=>Number(el.dataset.game)===id)||$('search');next.focus({preventScroll:true});}});
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)e.target.hidden=true},true);
