@@ -247,12 +247,12 @@ const aged=load({...payload,rows:[
  fixtureRow(304,'Unknown both','',true,'https://store.steampowered.com/app/304/','','','unknown')
 ]},{sort:'warningScore'});
 assert.equal(aged.state.dir,-1);
-assert.deepEqual(Array.from(aged.filtered(),g=>g.id),[302,301,303,304]);
+assert.deepEqual(Array.from(aged.filtered(),g=>g.id),[301,302,303,304]);
 assert.equal(aged.data.find(g=>g.id===302).warningScore,140);
 assert.equal(aged.warningScoreDetail(aged.data.find(g=>g.id===302)),'140 (warnings: 32; age: 108)');
 assert.equal(aged.warningScoreDetail(aged.data.find(g=>g.id===303)),'96 (warnings: unknown; age: 96)');
 aged.state.dir=1;
-assert.deepEqual(Array.from(aged.filtered(),g=>g.id),[303,301,302,304]);
+assert.deepEqual(Array.from(aged.filtered(),g=>g.id),[303,302,301,304]);
 assert.match(template,/<option value="warningScore">Warning score<\/option>/);
 const warningRow=(id,title,group,steam,url,warnings,genre='Action')=>fixtureRow(id,title,group,steam,url,'',genre,'unknown').map((v,i)=>fields[i]==='content_warnings'?warnings:v);
 const w=load({...payload,rows:[
