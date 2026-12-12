@@ -23,7 +23,7 @@ const payload={version:2,preview:false,fields,rows:[
 function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
  const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn};',context);
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings};',context);
  return context.viewer;
 }
 const defaults={cards:50,compact:100,table:200,dense:400};
@@ -104,9 +104,36 @@ const specific=load({...payload,rows:[fixtureRow(102,'Specific warning fixture',
 const sg=specific.data[0];
 for(const label of ['Violence','Blood / gore','Fear / horror','Online interaction','In-game purchases','Randomized purchases','Mature content','Language','Drugs'])assert.ok(sg.warnings.includes(label),label);
 for(const mode of ['table','dense']){specific.state.mode=mode;const marks=specific.tableWarnings(sg);assert.match(marks,/>V<\/button>/);assert.match(marks,/>BG<\/button>/);assert.match(marks,/>H<\/button>/);assert.match(marks,/more-pill/);}
-assert.match(specific.cardWarnings(sg,6),/Randomized purchases/);
+assert.match(specific.cardWarnings(sg,16),/Randomized purchases/);
 const css=fs.readFileSync(path.join(__dirname,'../src-py/html-template/viewer.css'),'utf8');
 const colored=specific.cardWarnings(sg,16);
+assert.equal(specific.warningOrder.length,specific.warningRules.length);
+assert.equal(new Set(specific.warningOrder).size,specific.warningRules.length);
+for(const [label] of specific.warningRules)assert.ok(specific.warningImportance[label]>=1&&specific.warningImportance[label]<=5,label);
+const sensitive=specific.warningCategories(['In-Game Purchases, Intense Violence, mention of suicide, sexual assault, child abuse, torture, animal cruelty, flashing lights and psychological horror']);
+for(const label of ['Photosensitivity','Sexual violence / assault','Child / domestic abuse','Torture','Self-harm','Animal cruelty','Extreme violence','Psychological / body horror'])assert.ok(sensitive.includes(label),label);
+const negated=specific.warningCategories(['There are no depictions of sexual abuse, drug use, or self-harm in the game. It contains graphic violence and references to suicide.']);
+assert.ok(!negated.includes('Sexual violence / assault'));
+assert.ok(!negated.includes('Drugs'));
+assert.ok(negated.includes('Self-harm'));
+assert.ok(negated.includes('Extreme violence'));
+assert.ok(!specific.warningCategories(['No depictions of suicide or torture.']).includes('Self-harm'));
+assert.ok(!specific.warningCategories(['No depictions of suicide or torture.']).includes('Torture'));
+assert.ok(specific.warningCategories(['No excessive gore, but violence is depicted. The story references suicide.']).includes('Self-harm'));
+assert.ok(specific.warningCategories(['This game may contain content not appropriate for all ages: Blood, Intense Violence.']).includes('Extreme violence'));
+const priorityGame={...sg,warnings:['In-game purchases','Language','Discrimination','Online interaction','Violence','Blood / gore','Extreme violence','Self-harm','Sexual violence / assault','Photosensitivity']};
+assert.deepEqual(Array.from(specific.listingWarnings(priorityGame)).slice(0,5),['Photosensitivity','Sexual violence / assault','Self-harm','Extreme violence','Blood / gore']);
+for(const mode of ['cards','compact','table','dense']){
+ specific.state.mode=mode;
+ const markup=mode==='cards'||mode==='compact'?specific.card(priorityGame):specific.table([priorityGame]);
+ const warnings=Array.from(markup.matchAll(/data-filter="warnings" data-value="([^"]+)"/g),m=>m[1]);
+ assert.equal(warnings.length,mode==='compact'||mode==='dense'?4:5);
+ assert.equal(warnings[0],'Photosensitivity');
+ assert.equal(warnings[1],'Sexual violence / assault');
+ assert.ok(!warnings.includes('In-game purchases'));
+ assert.match(markup,/more-pill/);
+}
+assert.match(specific.warn(priorityGame,true),/data-value="In-game purchases"/);
 specific.state.mode='table';
 const purchaseGame={...sg,warnings:['In-game purchases','Randomized purchases','Gambling','Drugs']};
 const purchaseMarks=specific.tableWarnings(purchaseGame);
@@ -120,7 +147,7 @@ for(const mode of ['table','dense']){
  assert.equal((markup.match(/class="feature /g)||[]).length,5);
  assert.match(markup,/data-value="PEGI 13"[^>]*>13<\/button>/);
  const marks=specific.tableWarnings(sg);
- assert.equal((marks.match(/data-filter="warnings"/g)||[]).length,mode==='dense'?4:6);
+ assert.equal((marks.match(/data-filter="warnings"/g)||[]).length,mode==='dense'?4:5);
 }
 assert.match(specific.tableAge({...capGame,age:'Required age 18+'}),/data-value="Required age 18\+"[^>]*>18<\/button>/);
 assert.equal(specific.tableAge({...capGame,age:'Unknown'}),'');

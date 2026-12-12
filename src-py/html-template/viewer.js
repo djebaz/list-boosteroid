@@ -19,6 +19,13 @@ const bool=v=>v==='true'?true:v==='false'?false:null;
 const num=v=>v!==''&&Number.isFinite(Number(v))?Number(v):null;
 // Categories are text-derived, not official content ratings; raw warnings are retained.
 const warningRules=[
+ ["Photosensitivity","⚡",/\b(photosensitiv\w*|flashing (?:lights|images)|strobe lights?|epilep\w*)\b/i],
+ ["Sexual violence / assault","SV",/\b(rape|sexual (?:assault|violence|abuse)|non.consensual sex(?:ual (?:acts|activity|contact))?)\b/i],
+ ["Child / domestic abuse","AB",/\b(child abuse|domestic (?:abuse|violence)|violence against children|abuse of children)\b/i],
+ ["Torture","T",/\b(torture|tortured|torturing)\b/i],
+ ["Animal cruelty","AC",/\b(animal (?:abuse|cruelty)|violence against (?:children and )?animals|cruelty to animals)\b/i],
+ ["Extreme violence","V!",/\b(?:(?:extreme|graphic|intense) (?:violence|combat|gore)|violent dismemberment)\b/i],
+ ["Psychological / body horror","PH",/\b(?:psychological|body) horror\b/i],
  ["Violence","V",/\b(violence|violent|combat|brutal(?:ity)?|shooting|killing|killings)\b/i],
  ["Blood / gore","BG",/\b(blood(?:y)?|gore|gory|dismemberment|mutilation)\b/i],
  ["Language","L",/\b(?:(?:bad|strong|offensive|coarse|explicit|foul|mild) language|profanity|swearing|cursing)\b/i],
@@ -39,6 +46,7 @@ const warningRules=[
 const warningShort=Object.fromEntries(warningRules.map(([label,short])=>[label,short]));
 // A small semantic palette, not a severity scale. Labels remain authoritative.
 const warningTones={
+ 'Photosensitivity':'commerce','Sexual violence / assault':'intimate','Child / domestic abuse':'violence','Torture':'blood','Animal cruelty':'violence','Extreme violence':'violence','Psychological / body horror':'fear',
  'Violence':'violence','Blood / gore':'blood','Self-harm':'blood',
  'Fear / horror':'fear','Sexual content':'intimate','Nudity':'intimate',
  'Drugs':'substance','Alcohol / tobacco':'substance',
@@ -46,13 +54,31 @@ const warningTones={
  'Gambling':'commerce','In-game purchases':'commerce','Randomized purchases':'commerce',
  'Online interaction':'neutral','Other warning':'neutral'
 };
+// Display priority only, not a clinical or official age/severity classification.
+const warningPriorityLevels={
+ 5:['Photosensitivity','Sexual violence / assault','Child / domestic abuse','Torture','Self-harm','Animal cruelty'],
+ 4:['Extreme violence','Blood / gore','Psychological / body horror'],
+ 3:['Violence','Fear / horror','Sexual content','Nudity','Drugs'],
+ 2:['Gambling','Randomized purchases','Alcohol / tobacco','Mature content','Other warning'],
+ 1:['In-game purchases','Online interaction','Language','Discrimination']
+};
+const warningOrder=[5,4,3,2,1].flatMap(level=>warningPriorityLevels[level]);
+const warningRank=new Map(warningOrder.map((label,i)=>[label,i]));
+const warningImportance=Object.fromEntries(Object.entries(warningPriorityLevels).flatMap(([level,labels])=>labels.map(label=>[label,Number(level)])));
+// Exclude clear negative descriptor lists, but keep affirmative clauses after
+// punctuation or contrasts. This is intentionally a bounded text heuristic.
+function affirmativeWarningText(part){
+ return part.replace(/\b(?:no\s+(?:(?:explicit\s+)?(?:depictions?|references?|mentions?|scenes?|instances?|content)\s+(?:of|to)\s+)?|(?:does|do|did)\s+not\s+(?:contain|include|depict|feature|show|portray)\s+|(?:contains?|includes?|features?)\s+no\s+)(?!t appropriate\b|n[- ]human\b)[^.!?;\n]*?(?=\s+\b(?:but|however|although|yet|except|whereas)\b|[.!?;\n]|$)/gi,' ')
+ .replace(/\bnon[- ]sexual\s+(?=nudity\b)/gi,'');
+}
 // Do not infer descriptor meanings from opaque IDs; keep original text in details.
 function warningCategories(parts){
  const labels=new Set();
  for(const part of parts){
-  const hits=warningRules.filter(([, ,re])=>re.test(part)).map(([label])=>label);
+  const affirmative=affirmativeWarningText(part);
+  const hits=warningRules.filter(([, ,re])=>re.test(affirmative)).map(([label])=>label);
   // Treat the terse standalone source label "Language" as a language warning.
-  if(/\b(?:violence|fear|sex|nudity)\s+language\b/i.test(part)||/^language$/i.test(part.trim()))hits.push('Language');
+  if(/\b(?:violence|fear|sex|nudity)\s+language\b/i.test(affirmative)||/^language$/i.test(affirmative.trim()))hits.push('Language');
   for(const label of hits)labels.add(label);
   if(!hits.length&&!/^(?:Steam content descriptor IDs:\s*)?\d+(?:\s*[, ]\s*\d+)*$/i.test(part.trim()))labels.add('Other warning');
  }
@@ -280,9 +306,9 @@ function rating(g){return g.rating===null?'':`<span class="rating" data-tip="Met
 function release(g){const t=g.raw.release_date;const m=t.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b/i);const names=['January','February','March','April','May','June','July','August','September','October','November','December'];const full=m?names.find(n=>n.toLowerCase().startsWith(m[0].slice(0,3).toLowerCase())):'';return [full,g.year].filter(Boolean).join(' ')||'—'}
 function name(g){return `<button class="name" data-game="${g.id}" aria-label="${esc('Open '+g.name+' details')}" data-tip="${esc(g.name+' · Open details')}" title="${esc(g.name)}">${esc(g.name)}</button>`}
 // Keep lower-priority descriptors in details and facets, not result badges.
-const listingWarnings=g=>g.warnings.filter(v=>v!=='Language'&&v!=='Discrimination');
+const listingWarnings=g=>g.warnings.filter(v=>v!=='Language'&&v!=='Discrimination').sort((a,b)=>(warningRank.get(a)??Infinity)-(warningRank.get(b)??Infinity));
 function cardWarnings(g,limit){const visible=listingWarnings(g);if(!visible.length)return '';return visible.slice(0,limit).map(v=>pill('warnings',v)).join('')+(visible.length>limit?`<button class="pill more-pill" data-game="${g.id}" aria-label="View all content warnings" data-tip="Open all content warnings">+${visible.length-limit}</button>`:'');}
-function card(g){const compact=state.mode==='compact';return `<article class="game">${cover(g)}<div class="body"><div class="heading">${name(g)}${groupStoreLinks(g)}</div>${displayPrice(g)}<div class="meta">${g.year?`<span>${esc(g.year)}</span>`:''}${rating(g)}${compact?'':`${g.recommendations===null?'':`<span data-tip="Recommendations">${g.recommendations} rec.</span>`}${resultPill('age',g.age)}`}</div><div class="card-status">${status(g)}</div><div class="pills card-genres">${listPills(g,'genres',compact?2:3)}${compact?'':listPills(g,'steamGenres',2)}${listPills(g,'tags',compact?1:3)}</div><div class="pills card-warnings">${cardWarnings(g,compact?4:6)}</div>${!compact&&g.raw.short_description?`<p class="description-preview">${esc(g.raw.short_description)}</p>`:''}${flags(g)}</div></article>`;}
+function card(g){const compact=state.mode==='compact';return `<article class="game">${cover(g)}<div class="body"><div class="heading">${name(g)}${groupStoreLinks(g)}</div>${displayPrice(g)}<div class="meta">${g.year?`<span>${esc(g.year)}</span>`:''}${rating(g)}${compact?'':`${g.recommendations===null?'':`<span data-tip="Recommendations">${g.recommendations} rec.</span>`}${resultPill('age',g.age)}`}</div><div class="card-status">${status(g)}</div><div class="pills card-genres">${listPills(g,'genres',compact?2:3)}${compact?'':listPills(g,'steamGenres',2)}${listPills(g,'tags',compact?1:3)}</div><div class="pills card-warnings">${cardWarnings(g,compact?4:5)}</div>${!compact&&g.raw.short_description?`<p class="description-preview">${esc(g.raw.short_description)}</p>`:''}${flags(g)}</div></article>`;}
 function tableMetadata(g,dense){
   const entries=[...g.genres.map(v=>['genres',v]),...g.steamGenres.map(v=>['steamGenres',v]),...g.tags.map(v=>['tags',v])];
   if(!entries.length)return '';
@@ -295,7 +321,7 @@ function tableMetadata(g,dense){
   const remaining=entries.length-selected.length;
   return selected.map(([k,v])=>pill(k,v)).join('')+(remaining>0?`<button class="pill more-pill" data-game="${g.id}" aria-label="View ${remaining} more genres and tags" data-tip="Open all genres and tags">+${remaining}</button>`:'');
 }
-function tableWarnings(g){const limit=state.mode==='dense'?4:6;const visible=listingWarnings(g);if(!visible.length)return '';return visible.slice(0,limit).map(v=>pill('warnings',v,warningShort[v]||'!')).join('')+(visible.length>limit?`<button class="pill more-pill" data-game="${g.id}" aria-label="View all content warnings" data-tip="Open all content warnings">+${visible.length-limit}</button>`:'');}
+function tableWarnings(g){const limit=state.mode==='dense'?4:5;const visible=listingWarnings(g);if(!visible.length)return '';return visible.slice(0,limit).map(v=>pill('warnings',v,warningShort[v]||'!')).join('')+(visible.length>limit?`<button class="pill more-pill" data-game="${g.id}" aria-label="View all content warnings" data-tip="Open all content warnings">+${visible.length-limit}</button>`:'');}
 // Keep the full source rating in the filter value and tooltip, not the cell label.
 function tableAge(g){
  if(missing(g.age))return '';
@@ -363,7 +389,7 @@ document.addEventListener('click',e=>{if(!$('storeOptions').hidden&&!$('storeDro
 document.addEventListener('focusin',e=>{if(!$('storeOptions').hidden&&!$('storeDropdown').contains(e.target))setStoreDropdown(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('storeOptions').hidden){e.preventDefault();setStoreDropdown(false,true)}});
 $('sort').addEventListener('change',e=>setSort(e.target.value));$('direction').addEventListener('click',()=>{if(state.sort==='id')return;state.dir*=-1;state.page=1;schedule()});$('pageSize').addEventListener('change',e=>{manualSize=true;state.size=Number(e.target.value);state.page=1;schedule()});$('clear').addEventListener('click',reset);$('filterToggle').addEventListener('click',()=>openDrawer(matchMedia('(max-width:900px)').matches?!$('layout').classList.contains('drawer-open'):!state.desktopOpen));$('shade').addEventListener('click',()=>openDrawer(false));$('closeDrawer').addEventListener('click',()=>openDrawer(false));$('applyDrawer').addEventListener('click',()=>openDrawer(false));
-$('help').addEventListener('click',()=>{$('guideBody').innerHTML=Object.entries(fields).map(([k,[label,ico]])=>`<p style="margin-bottom:10px">${icon(ico)} &nbsp; ${label}</p>`).join('')+'<div class="warning-guide" aria-label="Warning badge meanings">'+warningRules.map(([label,short])=>'<span class="pill warning warning-'+(warningTones[label]||'neutral')+'">'+esc(short)+' · '+esc(label)+'</span>').join('')+'</div><p class="muted">Warning colors group related meanings, not age ratings or severity. Missing values are omitted from cards and tables; blank does not mean unrestricted or unsupported. One game is shown per matched group. Store symbols open the actual store, or entry details when no link exists. Prices and other offer fields describe the selected matching entry; open details to compare stores. The header Stores selector combines selected storefronts with OR; no selection shows all. Filters must be satisfied by a single entry; counts represent distinct games.</p><p class="muted">New first orders games by descending Boosteroid ID, an approximation of catalogue addition order, not a confirmed addition date. Re-enabled older entries may retain their original ID.</p><p class="muted">Language and discrimination remain in filters and details but are omitted from listing badges. Offer icon: check = offer available; cross = no offer/delisted/unlisted; clock = coming soon; package or lock = special acquisition conditions. Green = supported or full controller support. Blue P = partial controller support. Grey = not supported. Amber with ? = unknown in details. Click any visible state to toggle its filter. Tags and badges also toggle filters; active filters can be removed at the top. On touch devices, use this guide for icon meanings. Use Tab and Enter to operate controls with a keyboard.</p>';$('guide').showModal()});
+$('help').addEventListener('click',()=>{$('guideBody').innerHTML=Object.entries(fields).map(([k,[label,ico]])=>`<p style="margin-bottom:10px">${icon(ico)} &nbsp; ${label}</p>`).join('')+'<div class="warning-guide" aria-label="Warning badge meanings">'+warningOrder.map(label=>'<span class="pill warning warning-'+(warningTones[label]||'neutral')+'">'+esc(warningShort[label])+' · '+esc(label)+' · '+warningImportance[label]+'/5</span>').join('')+'</div><p class="muted">Warning colors group related meanings. Importance 5 to 1 is the viewer’s display priority, not an official rating or an objective severity assessment. The highest-priority four or five warnings appear first in listings; open details for all descriptors. Missing values are omitted from cards and tables; blank does not mean unrestricted or unsupported. One game is shown per matched group. Store symbols open the actual store, or entry details when no link exists. Prices and other offer fields describe the selected matching entry; open details to compare stores. The header Stores selector combines selected storefronts with OR; no selection shows all. Filters must be satisfied by a single entry; counts represent distinct games.</p><p class="muted">New first orders games by descending Boosteroid ID, an approximation of catalogue addition order, not a confirmed addition date. Re-enabled older entries may retain their original ID.</p><p class="muted">Language and discrimination remain in filters and details but are omitted from listing badges. Offer icon: check = offer available; cross = no offer/delisted/unlisted; clock = coming soon; package or lock = special acquisition conditions. Green = supported or full controller support. Blue P = partial controller support. Grey = not supported. Amber with ? = unknown in details. Click any visible state to toggle its filter. Tags and badges also toggle filters; active filters can be removed at the top. On touch devices, use this guide for icon meanings. Use Tab and Enter to operate controls with a keyboard.</p>';$('guide').showModal()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.facetToggle){const k=d.facetToggle;facetOpen.has(k)?facetOpen.delete(k):facetOpen.add(k);refreshFacets();return}if(d.facetMore){const k=d.facetMore;facetMore.has(k)?facetMore.delete(k):facetMore.add(k);refreshFacets();return}if(d.removeStore){setStoreSelected(d.removeStore,false);schedule();return}if(d.removeRange){delete state.ranges[d.removeRange];syncRanges();state.page=1;schedule();return}if(d.preview){togglePreview(b);return}if(d.filter){toggleFilter(d.filter,d.value);return}if(d.game){showDetail(d.game);return}if(d.mode){if(changeViewMode(d.mode))schedule();return}if(d.sort){setSort(d.sort);return}if(d.page){state.page=Number(d.page);schedule();$('paginationTop').scrollIntoView({block:'start'});return}if('reset'in d){reset();return}if(d.close)$(d.close).close()});
 for(const dialog of [$('detail'),$('guide')]){dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});} $('detail').addEventListener('close',()=>{const id=currentDetail?.id;currentDetail=null;if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else{const next=[...$('results').querySelectorAll('button[data-game]')].find(el=>Number(el.dataset.game)===id)||$('search');next.focus({preventScroll:true});}});
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)e.target.hidden=true},true);
