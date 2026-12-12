@@ -1,7 +1,7 @@
 # Boosteroid catalogue viewer — UX/UI and implementation guidelines
 
 **Status:** Implemented and owner-validated on 11 December 2026 for [issue #4](https://github.com/djebaz/list-boosteroid/issues/4). Reference findings below are retained as design history; sections 5–8 describe the final implementation and validation boundary.  
-**References reviewed:** `djebaz/hentscrap`, `djebaz/carrouf-promo`, `djebaz/FluxGymTrain` (Civitai explorer) and `djebaz/p0rnClassColab` (V16 HTML gallery and color gallery), main branches, 11 December 2026. Findings are based on source and documentation review, not visual or device testing. The agreed decisions below supersede earlier candidate directions in the reference findings. The revised viewer has since been accepted by the owner on desktop and a physical iPhone.
+**References reviewed:** `djebaz/hentscrap`, `djebaz/carrouf-promo`, `djebaz/FluxGymTrain` (Civitai explorer) and `djebaz/p0rnClassColab` (V16 HTML gallery and color gallery), main branches, 11 December 2026. Findings are based on source and documentation review, not visual or device testing. The agreed decisions below supersede earlier candidate directions in the reference findings. The earlier revised viewer was accepted on desktop and a physical iPhone; the latest grouped/refined viewer has desktop owner visual acceptance, with current-head physical iPhone smoke still outstanding.
 
 ## 1. Agreed product direction
 
@@ -18,15 +18,15 @@
 | --- | --- |
 | Theme | Dark only; no light theme or system-theme switching in the initial viewer. |
 | Visual identity | Prefer the p0rnClassColab V16-inspired near-black/charcoal palette with turquoise primary accent over the other three reference styles. Final tokens and component styling are defined in viewer.css. |
-| Capability flags | Use a compact, consistent SVG icon vocabulary across all four views, with colored icons for true, greyed-out icons for false, and a distinct unknown indicator (for example, a question mark). Do not restrict cards to an arbitrary three metadata items. |
+| Capability flags | Use a compact, consistent SVG icon vocabulary in regular cards, both tables and details, with colored icons for true, greyed-out icons for false, and a distinct unknown indicator (for example, a question mark). Do not restrict cards to an arbitrary three metadata items. |
 | Enums | Use compact rectangular badges with short labels or recognizable icons where appropriate. Use consistent semantic colors and explain abbreviations. |
 | Interaction | Capability icons, enum badges and tags are filter shortcuts. Activating a shortcut adds its represented value to the existing filters rather than replacing unrelated selections. Active filters are visible and individually removable; provide a clear-all action. |
-| Filter semantics | OR within one multi-select facet; AND between independent facets. For example, RPG OR Strategy, AND controller support, AND online co-op. No configurable per-facet AND/OR operator in the first version. |
+| Filter semantics | OR within one multi-select facet except content warnings, which use AND; AND between independent facets. For example, RPG OR Strategy, AND controller support, AND online co-op. No configurable per-facet AND/OR operator in the first version. |
 | Mobile filters | Full-height drawer instead of separate bottom pop-ins; preserve the browsing context and provide an explicit close action. |
 | Covers | Remote URLs with lazy loading and a graceful fallback. No cover downloads or Base64 embedding during normal generation; optional offline image support is deferred. |
 | Pagination | Client-side pagination for a catalogue of more than 3,000 entries. Load metadata once, search/filter/sort the full selected dataset, and render only the current page in the active mode. Avoid infinite scrolling initially. |
 
-Production default page sizes are 24 (Cards), 48 (Compact cards), 50 (Table) and 100 (Compact table), with adjustable sizes, numbered pages and first/last/previous/next navigation above and below results. Explicit fixture-preview mode offers smaller demonstration sizes for ten records.
+Production default page sizes are 50 (Cards), 100 (Compact cards), 200 (Table) and 400 (Compact table), with adjustable sizes, numbered pages and first/last/previous/next navigation above and below results. Explicit fixture-preview mode offers smaller demonstration sizes for ten records.
 
 ### 1.2 Prototype history and validation scope
 
@@ -113,14 +113,14 @@ Reference files: [V16 gallery generator](https://github.com/djebaz/p0rnClassCola
 
 | Mode | Intended presentation |
 | --- | --- |
-| Cards | Larger cover, title, current price, discount, genre/tags preview and capability icons. |
-| Compact cards | Smaller cover and denser metadata; optimized for scanning many games. |
+| Cards | Up to five columns; larger cover with top-right storefront icons, single-line title, price/availability, year/score/recommendations/age, aligned genre/tag rows (five distinct values each), nine abbreviated warnings, three-line description and capability icons. |
+| Compact cards | Cover with top-right storefront icons, single-line title, price and three fixed-height rows for distinct genres, tags and abbreviated warnings. No year, Metacritic score, availability, separate price-source label or capability footer. Optimized for aligned scanning. |
 | Table | Thumbnail/title plus selected comparable fields such as price, release, score and capabilities; sortable headers. |
 | Compact table | Spreadsheet-style single-line rows, no inline cover images, and a small cover-preview icon where artwork exists; same sortable data fields as Table. |
 
 The field visibility matrix below records the current alignment baseline. Group related fields rather than displaying all 42 as separate columns. The eight technical metadata fields are internal-only and must never be exposed in any listing or detail view. Long descriptions belong in details. Keep Steam-specific fields visibly unknown/not applicable on non-Steam entries when unavailable.
 
-**Filters:** combine different dimensions with AND and values within a multiselect facet with OR, as agreed. Clicking icons, enum badges or tags accumulates filters; individual active chips can be removed. Treat Steam genres, Boosteroid genres and Steam tags as separate source dimensions unless an explicit mapping is agreed. Include numerical ranges for price and score where meaningful. Make unknown values distinguishable from false and zero. Reset clears search, selected categorical filters and numeric ranges; it preserves display mode, dataset, sort and page-size preferences.
+**Filters:** combine different dimensions with AND and values within a multiselect facet with OR, except content warnings which require all selected values (AND). Clicking icons, enum badges or tags accumulates filters; individual active chips can be removed. Treat Steam genres, Boosteroid genres and Steam tags as separate source dimensions unless an explicit mapping is agreed. Include numerical ranges for price and score where meaningful. Make unknown values distinguishable from false and zero. Reset clears search, selected categorical filters and numeric ranges; it preserves display mode, dataset, sort and page-size preferences.
 
 **Details:** use a single shared, richer detail view with cover, title, descriptions, developer/publisher, release month and year, pricing, genres, tags, categories, capabilities, content warnings, ratings and an external store-link icon. Do not display technical/provenance fields or add a technical metadata section. Keep the browsing position on dismissal. A wide desktop dialog (up to 1,080px) and full-screen mobile dialog. Use accessible SVG capability icons with names or tooltips; never rely on color or hover alone.
 
@@ -137,7 +137,7 @@ The following 42-field matrix records the final display hierarchy, including the
 | `publisher` | — | — | — | — | Publisher |
 | `short_description` | Truncated | — | — | — | Full short description |
 | `long_description` | — | — | — | — | Full long description |
-| `release_date` | Year | Year | Year | Year | Month and year |
+| `release_date` | Year | — | Year | Year | Month and year |
 | `content_type` | Badge | Badge | Badge | Badge | Badge and label |
 | `boosteroid_collection` | Badge | Badge | Badge | Badge | Badge and label |
 | **Pricing and availability** | | | | | |
@@ -146,27 +146,27 @@ The following 42-field matrix records the final display hierarchy, including the
 | `discount_percent` | Badge | Badge | Badge | Badge | Discount |
 | `currency` | In price | In price | In price | In price | In price |
 | `is_free` | Free label | Free label | Free label | Free label | Free status |
-| `availability` | Badge | Badge | Badge | Badge | Offer availability |
-| `coming_soon` | Badge | Badge | Badge | Badge | Release status |
+| `availability` | Badge | — | Badge | Badge | Offer availability |
+| `coming_soon` | Badge | — | Badge | Badge | Release status |
 | `store_url` | Store icon/link | Store icon/link | Store icon/link | Store icon/link | Store icon/link |
 | **Capabilities** | | | | | |
-| `single_player` | Icon | Icon | Icon | Icon | Icon and label |
-| `multiplayer` | Icon | Icon | Icon | Icon | Icon and label |
-| `coop` | Icon | Icon | Icon | Icon | Icon and label |
-| `pvp` | Icon | Icon | Icon | Icon | Icon and label |
-| `local_multiplayer` | Icon | Icon | Icon | Icon | Icon and label |
-| `online_multiplayer` | Icon | Icon | Icon | Icon | Icon and label |
-| `split_screen` | Icon | Icon | Icon | Icon | Icon and label |
-| `controller_support` | Enum icon | Enum icon | Enum icon | Enum icon | Icon and label |
+| `single_player` | Icon | — | Icon | Icon | Icon and label |
+| `multiplayer` | Icon | — | Icon | Icon | Icon and label |
+| `coop` | Icon | — | Icon | Icon | Icon and label |
+| `pvp` | Icon | — | Icon | Icon | Icon and label |
+| `local_multiplayer` | Icon | — | Icon | Icon | Icon and label |
+| `online_multiplayer` | Icon | — | Icon | Icon | Icon and label |
+| `split_screen` | Icon | — | Icon | Icon | Icon and label |
+| `controller_support` | Enum icon | — | Enum icon | Enum icon | Icon and label |
 | **Genres, tags and categories** | | | | | |
 | `boosteroid_genres` | Pills | Pills | Bounded shared preview | Bounded shared preview | Complete list |
-| `steam_genres` | Pills | — | Bounded shared preview | Bounded shared preview | Complete list |
+| `steam_genres` | Pills | Deduplicated shared genre row | Bounded shared preview | Bounded shared preview | Complete list |
 | `steam_tags` | Preview pills | Preview pills | Bounded shared preview | Bounded shared preview | Complete list |
 | `steam_categories` | — | — | — | — | Complete list |
 | `age_rating` | Badge | — | Badge | Badge | Rating |
-| `content_warnings` | Category badges | Category badges | Abbreviated badges | Abbreviated badges | Categories and original wording |
+| `content_warnings` | Abbreviated badges | Abbreviated badges | Abbreviated badges | Abbreviated badges | Categories and original wording |
 | **Ratings and additional content** | | | | | |
-| `metacritic_score` | Score | Score | Score | Score | Score |
+| `metacritic_score` | Score | — | Score | Score | Score |
 | `recommendations_count` | Count | — | Count | Count | Count |
 | `dlc_count` | — | — | Count | Count | Count |
 | **Technical metadata (internal only)** | | | | | |
@@ -193,7 +193,7 @@ The following 42-field matrix records the final display hierarchy, including the
 - Compact table must not render inline artwork or let cover dimensions determine row height. Use a small preview icon on hover/focus and click/tap where a valid cover exists; dismiss the preview without changing row height. Regular Table retains thumbnails.
 - Controller support is an enum in the curated data (e.g. full, partial, unknown), unlike the other gameplay capability booleans. Preserve the source distinction; the viewer uses green for full, blue with P for partial, grey for explicit negative states, and amber with a question mark for unknown.
 
-The revised viewer implements these field-level decisions. The owner accepted the full-catalogue viewer on desktop and physical iPhone; detailed device-specific timing and accessibility checks remain outside that reported smoke validation.
+The current card and table refinements supersede earlier field-level display decisions where they differ. Earlier physical iPhone acceptance and latest desktop visual acceptance are distinct validation records; current-head physical iPhone smoke, detailed timing and accessibility checks remain outstanding.
 
 ### 5.2 Approved independent review refinements
 
@@ -220,7 +220,7 @@ The revised viewer implements these field-level decisions. The owner accepted th
 
 ## 7. Responsive and accessibility validation
 
-The owner accepted the revised UX and full-catalogue browsing on desktop and a physical iPhone. This is manual smoke validation, not an exhaustive browser, tablet, orientation, keyboard, contrast or assistive-technology audit. A new performance benchmark is appropriate if the catalogue grows substantially or behavior regresses. The iOS file-preview environment may differ from a browser and remote covers require connectivity.
+The owner accepted the earlier revised UX and full-catalogue browsing on desktop and a physical iPhone, and the latest refinements on desktop. Current-head physical iPhone smoke remains outstanding. This is manual validation, not an exhaustive browser, tablet, orientation, keyboard, contrast or assistive-technology audit. A new performance benchmark is appropriate if the catalogue grows substantially or behavior regresses. The iOS file-preview environment may differ from a browser and remote covers require connectivity.
 
 ## 8. Maintenance boundaries
 
@@ -228,3 +228,11 @@ The owner accepted the revised UX and full-catalogue browsing on desktop and a p
 - Change `src-py/html-template/` and the Python generator, not generated HTML; use the ten-record fixture for offline tests.
 - A remote-image-disabled option, offline cover bundle, further accessibility audit and GitHub Releases distribution are outside the current issue.
 - Production HTML is published on catalogue-data and in Actions artifacts. The original prototype is preserved on the preview branch. See [viewer build notes](boosteroid-viewer-build.md) for generation commands, exact validation evidence and outstanding post-merge workflow checks.
+
+The header Stores dropdown replaces the former single dataset selector. Multi-checkbox selections use OR, with distinct game counts under other filters and one visible result per group. No selection means all storefronts. Store selections combine with other filters on an individual matching entry; group icons continue showing all known storefronts.
+
+Both table previews show up to ten highest-importance warning categories on one line, scrollable within the cell if necessary; regular cards show nine abbreviated warnings (compact four). Warning score combines distinct detected warning priorities on the matching representative, reconciling overlap with the five source-specific Steam descriptors, plus six times the explicitly supplied PEGI or required age, sortable descending by default. Missing components contribute no points but remain unknown; scores missing both components sort last. The full score and breakdown are available in details.
+
+Warning badge styling: keep semantic hues; text-derived categories increase in chroma and brightness with their individual 0–20 importance. Steam-specific descriptors retain related hues but use stronger saturated tones and distinct icons. The same palette is applied to both table views, both card views, details and the icon guide; scoring, warning filters, ordering and preview caps are unchanged.
+
+Final styling and validation are recorded in [viewer build notes](boosteroid-viewer-build.md#final-pr-9-validation-and-styling-baseline-2026-12-12). The latest implemented listing layout and field visibility take precedence over historical reference proposals and early validation snapshots.

@@ -2,7 +2,7 @@
 
 Run src-py/enrich_boosteroid_csv.py directly. See workflow.md for full commands.
 Defaults use data/input/boosteroid-catalogue.csv, data/cache/steam-appdetails/raw/
-and data/output/boosteroid-curated.csv. Both curated outputs have 42 fields.
+and data/output/boosteroid-curated.csv. Both curated outputs have 43 fields; the appended game_group_id is shared across matching entries.
 
 -i input, -j raw JSON folder (or parent containing raw/), -o output path,
 -a reviewed availability audit CSV, --steam-only single output, --force replace,
@@ -14,7 +14,7 @@ a baseline. Compare all 41 non-timestamp fields by unique Boosteroid ID;
 keep the previous `collected_at` for unchanged rows. New or changed rows keep
 the normally generated value. Sort by collection and descending numeric ID;
 both exports share the same row values. The default mode is unchanged.
-UTF-8 BOM, delimiter, column order and CSV line endings are unchanged.
+UTF-8 BOM, delimiter, existing column order and CSV line endings are unchanged. The appended group field is derived from the full catalogue, including for --steam-only.
 
 -f enables integrated English user tags via fetch_steam_tags.py. --tags-cache
 (default data/cache/steam-tags) and --tags-batch (1..100, default 100) control it.
@@ -27,7 +27,7 @@ All tag/weight pairs are retained and sorted descending with stable ties. Weight
 are the API's scores, not asserted literal vote counts. Noise is not discarded.
 Without -f or -t, tags are blank. Outputs may not overwrite any input CSV.
 
-## Fields (42)
+## Fields (43)
 
 boosteroid_id, boosteroid_collection, title, steam_appid, store_url,
 developer, publisher, short_description, long_description,
@@ -57,3 +57,5 @@ dlc_count, cover_image, api_status, collected_at.
   unknown_<status>. Reviewed audit classifications override matching IDs.
 - Empty prices are not conclusive evidence of delisting. Reviewed audit evidence
   is dated; refresh it explicitly rather than presenting it as current availability.
+
+- `game_group_id`: shared deterministic identifier for matching game/edition entries; blank for singletons or ambiguous Steam App IDs. No manual match decisions are used.

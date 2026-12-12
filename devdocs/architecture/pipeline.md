@@ -3,7 +3,7 @@
 src-js/export_boosteroid_catalogue.js -> data/input/boosteroid-catalogue.csv
  -> src-py/fetch_steam_appdetails.py -> data/cache/steam-appdetails/raw/
  -> src-py/enrich_boosteroid_csv.py -> data/output/ (two curated CSVs)
- -> src-py/generate_catalogue_html.py -> data/output/boosteroid-catalogue.html
+ -> src-py/generate_catalogue_html.py -> data/output/boosteroid-catalogue.html + boosteroid-catalogue.json
 
 The curator optionally calls src-py/fetch_steam_tags.py and caches results in
  data/cache/steam-tags/. The tags module is imported, not a separate CLI.
@@ -20,7 +20,7 @@ The reviewed audit CSV is a separate input, not automatically generated evidence
 - English descriptions, localized genres/categories and community tags; cc=fr prices.
 - Preserve original game titles, names, URLs and numeric IDs.
 - Genre/category pairs and tag/weight pairs remain aligned; classification is important.
-- Curated output has 42 fields. All-platform export preserves source order and rows;
+- Curated output has 43 fields; game_group_id is derived from shared generic identity rules. All-platform export preserves source order and rows;
   Steam-only export retains Steam rows even when metadata or IDs are missing.
 - Demo variants and redirect mismatches must not silently receive a parent game's data.
 - Availability is a reason-coded heuristic or reviewed evidence, not guaranteed checkout.

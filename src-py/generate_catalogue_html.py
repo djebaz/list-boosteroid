@@ -9,7 +9,8 @@ import re
 import tempfile
 import time
 
-from enrich_boosteroid_csv import FIELDS
+from enrich_boosteroid_csv import FIELDS, LEGACY_FIELDS
+from game_identity import assign_groups, group_ids
 
 ROOT = Path(__file__).resolve().parent
 ASSET_ROOT = ROOT / "html-template"
@@ -58,8 +59,9 @@ VIEWER_FIELDS = (
     "dlc_count",
     "cover_image",
     "steam_member",
+    "game_group_id",
 )
-assert len(VIEWER_FIELDS) == 36
+assert len(VIEWER_FIELDS) == 37
 ASSETS = {
     "@@VIEWER_CSS@@": "viewer.css",
     "@@CATALOGUE_JSON@@": None,
@@ -72,15 +74,16 @@ def read_text(path: Path) -> str:
     return path.read_bytes().decode("utf-8")
 
 
-def read_curated(path: Path) -> dict:
+def read_curated(path: Path, *, include_schema=False):
     """Read and validate the authoritative curated schema and unique IDs."""
     records = {}
     if not path.is_file() or path.is_symlink():
         raise ValueError(f"Expected a regular CSV: {path}")
     with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle, delimiter=";", strict=True)
-        if reader.fieldnames != FIELDS:
+        if reader.fieldnames not in (FIELDS, LEGACY_FIELDS):
             raise ValueError(f"Unexpected curated headers: {path}")
+        legacy = reader.fieldnames == LEGACY_FIELDS
         for row in reader:
             if None in row or None in row.values():
                 raise ValueError(f"Malformed CSV row {reader.line_num}: {path}")
@@ -89,20 +92,29 @@ def read_curated(path: Path) -> dict:
                 raise ValueError(f"Invalid game identity at row {reader.line_num}: {path}")
             if key in records:
                 raise ValueError(f"Duplicate Boosteroid ID {key}: {path}")
+            row.setdefault('game_group_id', '')
             records[key] = row
     if not records:
         raise ValueError(f"Empty curated CSV: {path}")
-    return records
+    return (records, legacy) if include_schema else records
 
 
 def load_catalogue(directory: Path) -> list:
     """Join the Steam subset by Boosteroid identity without duplicating metadata."""
-    full = read_curated(directory / FULL_NAME)
-    steam = read_curated(directory / STEAM_NAME)
+    full, full_legacy = read_curated(directory / FULL_NAME, include_schema=True)
+    steam, steam_legacy = read_curated(directory / STEAM_NAME, include_schema=True)
+    if full_legacy != steam_legacy:
+        raise ValueError('Curated CSV schema versions differ')
     for key, row in steam.items():
         if key not in full or row != full[key]:
             raise ValueError(f"Steam row {key} does not match the full catalogue")
-    return [dict(row, steam_member=key in steam) for key, row in full.items()]
+    expected = group_ids(full.values())
+    if not full_legacy and any(row['game_group_id'] != expected.get(key, '')
+                               for key, row in full.items()):
+        raise ValueError('Curated group identifier does not match the current identity rules')
+    records = [dict(row, steam_member=key in steam) for key, row in full.items()]
+    assign_groups(records)  # Legacy 42-column snapshots can build immediately.
+    return records
 
 
 def load_fixture() -> list:
@@ -110,6 +122,7 @@ def load_fixture() -> list:
     records = json.loads(read_text(FIXTURE))
     if not isinstance(records, list) or not records:
         raise ValueError("Catalogue fixture must be a non-empty array")
+    assign_groups(records)
     return records
 
 
@@ -127,7 +140,7 @@ def encode_catalogue(records: list, preview: bool = False) -> dict:
         if not isinstance(row["steam_member"], bool) or any(not isinstance(row[k], str) for k in VIEWER_FIELDS if k != "steam_member"):
             raise ValueError("Unexpected viewer field type")
         rows.append([row[k] for k in VIEWER_FIELDS])
-    return {"version": 1, "preview": preview, "fields": list(VIEWER_FIELDS), "rows": rows}
+    return {"version": 2, "preview": preview, "fields": list(VIEWER_FIELDS), "rows": rows}
 
 
 def assemble(payload: str) -> bytes:
@@ -153,6 +166,8 @@ def build(records: list, preview: bool = False) -> tuple:
     metrics = {
         "rows": len(records),
         "steam_rows": sum(row["steam_member"] for row in records),
+        "multi_store_groups": len({r["game_group_id"] for r in records if r["game_group_id"]}),
+        "grouped_rows": sum(bool(r["game_group_id"]) for r in records),
         "legacy_json_bytes": legacy_bytes,
         "compact_json_bytes": payload_bytes,
         "json_reduction_percent": round(100 * (1 - payload_bytes / legacy_bytes), 2),
@@ -184,23 +199,30 @@ def main() -> int:
     parser.add_argument("--preview", action="store_true", help="Build the ten-record fixture locally")
     parser.add_argument("--input-dir", type=Path, default=OUTPUT_DIR, help="Directory containing both curated CSVs")
     parser.add_argument("--output", type=Path, help="Override the standalone HTML destination")
-    parser.add_argument("--check", action="store_true", help="Verify existing HTML without writing")
+    parser.add_argument("--json-output", type=Path, help="Override the standalone compact JSON destination (default: HTML sibling)")
+    parser.add_argument("--check", action="store_true", help="Verify existing HTML and JSON without writing")
     parser.add_argument("--metrics", type=Path, help="Write separate JSON build metrics (not embedded in HTML)")
     args = parser.parse_args()
     preview = args.preview
     output = args.output or (PREVIEW_OUTPUT if preview else OUTPUT)
-    if args.metrics and args.metrics.resolve() == output.resolve():
-        parser.error("Metrics and HTML must use different paths")
+    json_output = args.json_output or output.with_suffix(".json")
+    destinations = [output, json_output] + ([args.metrics] if args.metrics else [])
+    if len({path.resolve() for path in destinations}) != len(destinations):
+        parser.error("HTML, JSON and metrics must use different paths")
     started = time.perf_counter()
     records = load_fixture() if preview else load_catalogue(args.input_dir)
     result, metrics = build(records, preview)
+    json_bytes = compact_json(encode_catalogue(records, preview)).encode("utf-8")
+    metrics["json_sha256"] = hashlib.sha256(json_bytes).hexdigest()
     metrics["generation_seconds"] = round(time.perf_counter() - started, 4)
     if args.check:
-        if not output.is_file() or output.read_bytes() != result:
-            print(f"Output differs: {output}")
-            return 1
+        for path, content in ((output, result), (json_output, json_bytes)):
+            if not path.is_file() or path.read_bytes() != content:
+                print(f"Output differs: {path}")
+                return 1
     else:
         write_if_changed(output, result)
+        write_if_changed(json_output, json_bytes)
     if args.metrics:
         write_if_changed(args.metrics, (json.dumps(metrics, indent=2) + "\n").encode("utf-8"))
     print(json.dumps(metrics))

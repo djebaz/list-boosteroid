@@ -8,7 +8,7 @@ community tags and French prices.
 
 - Full Catalogue + Install export from a logged-in Brave tab.
 - Resumable Steam metadata and batched user-tag collection.
-- Two curated CSVs: all platforms and Steam only, with 42 fields each.
+- Two curated CSVs: all platforms and Steam only, with 43 fields each, including a shared game group identifier.
 - Standalone responsive HTML catalogue with four views, search, filters and both datasets.
 - Compact multi-value lists, aligned tag weights, and availability reasons.
 - Python standard library only; no Node.js runtime or API key required.
@@ -26,7 +26,7 @@ python .\src-py\enrich_boosteroid_csv.py -a .\data\audits\steam-availability\ste
 The second command writes both curated CSVs. It reuses cached metadata and tags;
 `-f` can make network requests for missing tags. Use `--dry-run` for offline validation.
 
-Generate the standalone viewer from the existing curated CSVs (offline):
+Generate the standalone viewer and its compact JSON from the existing curated CSVs (offline):
 
 ```powershell
 python .\src-py\generate_catalogue_html.py

@@ -79,6 +79,23 @@
     return '\uFEFF' + [columns, ...rows.map(row => columns.map(key => row[key]))]
       .map(row => row.map(cell).join(';')).join('\r\n');
   }
+  // Diagnostic output contains field names from a metadata allowlist and type counts only.
+  // Never serialize raw game objects, headers, arbitrary strings or URLs.
+  function inspectFields(games) {
+    const allowed = /^(?:id|name|title|developer|publisher|genre[s]?|stores?|platform[s]?|controller(?:Support)?|maintenance|unavailable|monetizeType|(?:image|cover|poster|banner|thumbnail|artwork|screenshot|picture|description|summary|release|added|created|updated|published|available|date|time)(?:s|Url|Urls|URL|Id|At|Date|Time|Timestamp|_url|_urls|_id|_at|_date|_time|_timestamp)?|(?:short|long|header|background|portrait|landscape)[_-]?(?:image|cover|description|artwork|banner)(?:Url|_url|s)?)$/i;
+    const counts = Object.create(null);
+    const typeOf = value => value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
+    for (const game of games) {
+      if (!game || typeof game !== 'object' || Array.isArray(game)) continue;
+      for (const [key, value] of Object.entries(game)) {
+        if (!allowed.test(key)) continue;
+        const entry = counts[key] ||= Object.create(null);
+        const type = typeOf(value);
+        entry[type] = (entry[type] || 0) + 1;
+      }
+    }
+    return Object.fromEntries(Object.keys(counts).sort().map(key => [key, counts[key]]));
+  }
   async function getJson(path, headers) {
     for (let attempt = 0; attempt < 3; attempt++) {
       if (cancelled) throw new Error('Export cancelled.');
@@ -93,7 +110,7 @@
       await sleep(wait);
     }
   }
-  window.exportBoosteroidCatalogue = async () => {
+  async function runExport(inspect = false) {
     if (running) throw new Error('An export is already running.');
     if (cancelled) throw new Error('Snippet cancelled. Reinstall it first.');
     running = true;
@@ -104,6 +121,18 @@
         timer = setTimeout(() => reject(new Error('No catalogue request captured. Reinstall snippet and change a filter, without reloading.')), 120000);
       })]);
       clearTimeout(timer);
+      if (inspect) {
+        const samples = [];
+        for (const [collection, label] of [[1, 'Catalogue'], [5, 'Install']]) {
+          const payload = await getJson('/api/v1/boostore/applications?collection=' + collection + '&page=1&orderBy=new&paginate=50', headers);
+          if (!Array.isArray(payload.data)) throw new Error('Unexpected applications response.');
+          const games = payload.data.slice(0, 50);
+          samples.push({collection: label, rows: games.length, fields: inspectFields(games)});
+        }
+        const report = {version: 1, scope: 'first page of each collection', samples};
+        console.info('Sanitized Boosteroid field inventory (no values):', JSON.stringify(report));
+        return report;
+      }
       const genrePayload = await getJson('/api/v1/boostore/applications/genres', headers);
       if (!Array.isArray(genrePayload.data)) throw new Error('Unexpected genres response. No CSV exported.');
       const genreNames = new Map(genrePayload.data.map(g => [String(g.id), g.name]));
@@ -159,6 +188,8 @@
       restore();
       running = false;
     }
-  };
-  console.info('Installed. Change a catalogue filter WITHOUT reloading, then run: await exportBoosteroidCatalogue()');
+  }
+  window.exportBoosteroidCatalogue = () => runExport(false);
+  window.inspectBoosteroidFields = () => runExport(true);
+  console.info('Installed. Change a catalogue filter WITHOUT reloading, then run: await exportBoosteroidCatalogue() or await inspectBoosteroidFields()');
 })();

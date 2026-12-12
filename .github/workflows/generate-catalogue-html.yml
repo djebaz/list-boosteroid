@@ -7,7 +7,9 @@ on:
       - 'src-py/html-template/**'
       - 'src-py/generate_catalogue_html.py'
       - 'src-py/enrich_boosteroid_csv.py'
+      - 'src-py/game_identity.py'
       - 'tests/test_catalogue_html.py'
+      - 'tests/check_grouped_viewer.js'
       - 'tests/fixtures/catalogue.json'
       - '.github/workflows/generate-catalogue-html.yml'
       - 'data/output/boosteroid-curated.csv'
@@ -24,6 +26,7 @@ jobs:
       data_commit: ${{ steps.build.outputs.data_commit }}
       pipeline_commit: ${{ steps.build.outputs.pipeline_commit }}
       html_sha256: ${{ steps.build.outputs.html_sha256 }}
+      json_sha256: ${{ steps.build.outputs.json_sha256 }}
       production_code: ${{ steps.build.outputs.production_code }}
     steps:
       - name: Check out viewer code
@@ -77,6 +80,7 @@ jobs:
         run: |
           python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --metrics data/output/html-build-metrics.json
           python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --check
+          node tests/check_grouped_viewer.js data/output/boosteroid-catalogue.json
           python - <<'PY'
           import json
           import subprocess
@@ -90,6 +94,7 @@ jobs:
               output.write(f"data_commit={metrics['data_commit']}\n")
               output.write(f"pipeline_commit={metrics['pipeline_commit']}\n")
               output.write(f"html_sha256={metrics['sha256']}\n")
+              output.write(f"json_sha256={metrics['json_sha256']}\n")
               production = os.environ["SOURCE_BRANCH"] == "main" or (os.environ["SOURCE_BRANCH"] == "catalogue-data" and os.environ["MAIN_AVAILABLE"] == "true")
               output.write(f"production_code={str(production).lower()}\n")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
@@ -104,6 +109,7 @@ jobs:
           name: boosteroid-catalogue-html
           path: |
             data/output/boosteroid-catalogue.html
+            data/output/boosteroid-catalogue.json
             data/output/html-build-metrics.json
           if-no-files-found: error
           retention-days: 30
@@ -129,6 +135,7 @@ jobs:
             /data/output/boosteroid-curated.csv
             /data/output/boosteroid-only_steam_curated.csv
             /data/output/boosteroid-catalogue.html
+            /data/output/boosteroid-catalogue.json
           sparse-checkout-cone-mode: false
           persist-credentials: true
 
@@ -138,16 +145,23 @@ jobs:
           name: boosteroid-catalogue-html
           path: generated
 
-      - name: Verify snapshot and publish only HTML
+      - name: Verify snapshot and publish HTML and JSON
         shell: bash
         env:
           DATA_COMMIT: ${{ needs.generate.outputs.data_commit }}
           PIPELINE_COMMIT: ${{ needs.generate.outputs.pipeline_commit }}
           HTML_SHA256: ${{ needs.generate.outputs.html_sha256 }}
+          JSON_SHA256: ${{ needs.generate.outputs.json_sha256 }}
         run: |
           set -euo pipefail
           source=generated/boosteroid-catalogue.html
           target=catalogue-snapshot/data/output/boosteroid-catalogue.html
+          json_source=generated/boosteroid-catalogue.json
+          json_target=catalogue-snapshot/data/output/boosteroid-catalogue.json
+          test -s "$json_source"
+          test ! -L "$json_source"
+          test ! -L "$json_target"
+          printf '%s  %s\n' "$JSON_SHA256" "$json_source" | sha256sum --check
           test -s "$source"
           test ! -L "$source"
           test ! -L "$target"
@@ -162,14 +176,15 @@ jobs:
             echo "::error::Pipeline or catalogue-data advanced during generation; run again against the latest snapshot."
             exit 1
           fi
-          if [ -f "$target" ] && cmp -s "$source" "$target"; then
-            echo "HTML unchanged; no commit needed." | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -f "$target" ] && cmp -s "$source" "$target" && [ -f "$json_target" ] && cmp -s "$json_source" "$json_target"; then
+            echo "HTML and JSON unchanged; no commit needed." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           cp -- "$source" "$target"
-          git -C catalogue-snapshot add -f -- data/output/boosteroid-catalogue.html
+          cp -- "$json_source" "$json_target"
+          git -C catalogue-snapshot add -f -- data/output/boosteroid-catalogue.html data/output/boosteroid-catalogue.json
           git -C catalogue-snapshot config user.name "github-actions[bot]"
           git -C catalogue-snapshot config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C catalogue-snapshot commit -m "Publish HTML catalogue (run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT)"
           git -C catalogue-snapshot push origin HEAD:refs/heads/catalogue-data
-          echo "Published data/output/boosteroid-catalogue.html to catalogue-data." >> "$GITHUB_STEP_SUMMARY"
+          echo "Published HTML and JSON to catalogue-data." >> "$GITHUB_STEP_SUMMARY"

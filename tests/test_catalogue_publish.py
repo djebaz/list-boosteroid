@@ -14,7 +14,7 @@ def catalogue(value="", *, preview=False):
     row = [False if name == "steam_member" else "" for name in VIEWER_FIELDS]
     row[VIEWER_FIELDS.index("long_description")] = value
     return {
-        "version": 1,
+        "version": 2,
         "preview": preview,
         "fields": list(VIEWER_FIELDS),
         "rows": [row],

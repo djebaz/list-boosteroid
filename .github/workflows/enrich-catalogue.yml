@@ -273,7 +273,7 @@ jobs:
 
           source = Path("data/output")
           target = Path("catalogue-snapshot/data/output")
-          names = ("boosteroid-curated.csv", "boosteroid-only_steam_curated.csv", "boosteroid-catalogue.html", "run-provenance.json")
+          names = ("boosteroid-curated.csv", "boosteroid-only_steam_curated.csv", "boosteroid-catalogue.html", "boosteroid-catalogue.json", "run-provenance.json")
           for name in names:
               path = source / name
               if not path.is_file() or path.is_symlink() or not path.stat().st_size:
@@ -285,7 +285,7 @@ jobs:
           for name in names:
               shutil.copyfile(source / name, target / name)
           PY
-          git -C catalogue-snapshot add -f -- data/output/boosteroid-curated.csv data/output/boosteroid-only_steam_curated.csv data/output/boosteroid-catalogue.html data/output/run-provenance.json
+          git -C catalogue-snapshot add -f -- data/output/boosteroid-curated.csv data/output/boosteroid-only_steam_curated.csv data/output/boosteroid-catalogue.html data/output/boosteroid-catalogue.json data/output/run-provenance.json
           if git -C catalogue-snapshot diff --cached --quiet; then
             echo "No output changes."
             exit 0
@@ -303,6 +303,7 @@ jobs:
             data/output/boosteroid-curated.csv
             data/output/boosteroid-only_steam_curated.csv
             data/output/boosteroid-catalogue.html
+            data/output/boosteroid-catalogue.json
             data/output/run-provenance.json
           if-no-files-found: error
           retention-days: 30

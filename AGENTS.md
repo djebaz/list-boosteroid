@@ -17,6 +17,8 @@
 - Offline checks: python -m unittest discover -s tests -v
 - Clearly distinguish offline/static checks from live browser/API validation.
 
-- The standalone viewer is generated from both curated CSVs and src-py/html-template/; never hand-edit generated HTML. Keep only source and offline fixtures on code branches; publish the fixed-name production HTML on catalogue-data/data/output/.
-- Preserve the existing CSV schema, stable timestamps, time budget and cache persistence when changing either workflow. Keep enrichment and HTML-only validation separate; no network collection just to validate the viewer.
+- The standalone viewer is generated from both curated CSVs and src-py/html-template/; never hand-edit generated HTML. Keep only source and offline fixtures on code branches; publish the fixed-name production HTML and compact JSON on catalogue-data/data/output/.
+- Preserve the raw CSV schema and the existing curated fields; append only explicitly approved fields. Curated exports include game_group_id (43 columns); the 42-column predecessor is read-compatible. Preserve stable timestamps, time budget and cache persistence when changing either workflow. Keep enrichment and HTML-only validation separate; no network collection just to validate the viewer.
 - The Pages publisher copies only validated production HTML to the public repository's index.html. Keep the public credential in a private Actions secret and keep Pages publication independent of collection.
+
+- Display grouping is not permission or sufficient identity evidence for cross-store metadata reuse. Keep private candidate/approval evidence separate from production data. Native Boosteroid artwork is excluded; do not infer addition time from createdAt or controller compatibility from native flags. New provider or sibling reuse requires explicit field-level verification, permission and provenance.

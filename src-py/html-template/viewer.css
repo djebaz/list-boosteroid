@@ -1,5 +1,5 @@
 
-:root{color-scheme:dark;--bg:#0b0c10;--panel:#12151a;--panel2:#171b22;--line:#253041;--text:#eaf0f1;--muted:#aeb7c2;--cyan:#66fcf1;--green:#4ade80;--red:#fb7185;--yellow:#facc15;--blue:#93c5fd;--purple:#c084fc;--shadow:0 14px 40px #0005;--radius:12px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button,a,input,select{ -webkit-tap-highlight-color:transparent}button,select,input{border:1px solid var(--line);background:#0f1319;border-radius:8px;min-height:38px;padding:7px 11px}button:hover,select:hover{border-color:#48677d;background:#1d2630}button:active{transform:translateY(1px)}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:disabled{cursor:default;opacity:.37;transform:none}button[aria-pressed=true],button.active{background:#123338;border-color:#409a9b;color:var(--cyan)}a{color:var(--cyan)}svg{width:18px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,3vw,29px);letter-spacing:-.035em}h2{font-size:18px}h3{font-size:15px;line-height:1.3}small,.muted{color:var(--muted)}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan)}.shell{max-width:1580px;margin:auto;padding:0 22px 30px}.masthead{padding:25px 0 17px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px}.brandmark{display:grid;place-items:center;width:43px;height:43px;background:#11282c;color:var(--cyan);border:1px solid #285658;border-radius:12px}.brandmark svg{width:26px;height:26px}.notice{font-size:11px;color:var(--muted);text-align:right;max-width:230px}.toolbar{position:sticky;top:0;z-index:20;background:#0b0c10f5;backdrop-filter:blur(14px);padding:10px 0;border-bottom:1px solid var(--line);display:grid;gap:10px}.tools,.tools2,.inline,.pills,.features,.pagination{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.search{position:relative;flex:1 1 210px}.search svg{position:absolute;top:11px;left:10px;color:var(--muted);pointer-events:none}.search input{width:100%;padding-left:36px}.views{display:flex;gap:3px;border:1px solid var(--line);border-radius:10px;padding:3px;background:#0f1319}.views button{min-height:32px;padding:5px 8px;border-color:transparent;background:transparent;color:var(--muted);white-space:nowrap}.views button:hover{background:#202a36;color:var(--text)}.views button[aria-pressed=true]{background:#18363c;color:var(--cyan);border-color:#2b646b}.views button svg{margin-right:4px}.spacer{flex:1}.tools2{justify-content:space-between}.filtercount{font-weight:700;color:var(--cyan)}.active-filters{min-height:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.active-filters:empty{display:none}.active-filters button{background:#103138;border-color:#28636c;color:#b4f8f2;border-radius:7px;font-size:12px;min-height:28px;padding:3px 7px}.active-filters button:hover{background:#254b50}.layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:18px;padding-top:18px;align-items:start}.layout.closed{grid-template-columns:minmax(0,1fr)}.layout.closed aside{display:none}.sidebar{position:sticky;top:124px;max-height:calc(100dvh - 140px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;scrollbar-width:thin}.sidehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.sidehead button{min-height:30px;font-size:12px;padding:4px 8px}.group{padding:13px 0;border-top:1px solid var(--line)}.group-title{font-weight:750;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-bottom:7px}.facet{width:100%;display:flex;align-items:center;gap:8px;min-height:31px;padding:5px 7px;text-align:left;border-color:transparent;background:transparent;font-size:12px}.facet .check{border:1px solid #506075;border-radius:4px;width:15px;height:15px;display:grid;place-items:center;flex:none}.facet[aria-pressed=true] .check{background:var(--cyan);border-color:var(--cyan);color:#07332f}.facet .count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}.facet[aria-pressed=true] .count{color:var(--cyan)}.facet:disabled{opacity:.36}.group select{width:100%}.mobile-only{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:13px}.grid.compact{grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:10px}.game{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .15s,box-shadow .15s;min-width:0}.game:hover{border-color:#456177;box-shadow:var(--shadow)}.cover{position:relative;width:100%;aspect-ratio:460/215;display:block;padding:0;overflow:hidden;border:0;border-radius:0;min-height:0;background:linear-gradient(135deg,#162e3a,#25213a)}.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.cover .placeholder{position:absolute;inset:0;display:grid;place-content:center;color:#a4b6ca;text-align:center;font-size:12px;padding:10px}.cover:hover{background:#172b3b}.cover:hover img{filter:brightness(1.1)}.body{padding:12px}.heading{display:flex;align-items:start;justify-content:space-between;gap:8px}.name{font-weight:760;font-size:15px;padding:0;min-height:0;border:none;background:none;text-align:left;border-radius:3px;line-height:1.35}.name:hover{color:var(--cyan);border:none;background:none}.rating{font-weight:750;font-size:12px;color:var(--yellow);white-space:nowrap}.meta{margin:6px 0 8px;font-size:12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted)}.pill{font-size:11px;border-radius:6px;min-height:25px;padding:3px 7px;line-height:1.2;white-space:nowrap;background:#082f49;border-color:#0369a1;color:#bae6fd;transition:background .15s,border .15s}.pill.genre{background:#2e1065;border-color:#7e22ce;color:#e9d5ff}.pill.store{background:#172554;border-color:#375ca6;color:#bfdbfe}.pill.tier{background:#3b2f0b;border-color:#8a6f1a;color:#fde68a}.pill:hover{filter:brightness(1.3);border-color:currentColor}.pill[aria-pressed=true]{outline:1px solid var(--cyan);outline-offset:1px;background:#17464b;color:var(--cyan)}.features{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);gap:5px}.feature{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:33px;min-height:31px;padding:5px 6px;background:#1f2937;color:#8e9aaa;border-color:#475569;border-radius:7px}.feature.yes{color:var(--green);background:#052e16;border-color:#286340}.feature.unknown{color:var(--yellow);background:#33290e;border-color:#7a621c}.feature:hover{border-color:currentColor;filter:brightness(1.25)}.feature[aria-pressed=true]{outline:1px solid var(--cyan);outline-offset:1px}.feature sup{font-size:10px;line-height:1}.compact .body{padding:9px}.compact .name{font-size:13px}.compact .meta{margin:4px 0 6px}.compact .features{margin-top:7px;padding-top:7px}.compact .pill{font-size:10px;min-height:23px;padding:3px 5px}.compact .feature{min-height:27px;min-width:28px;padding:3px}.compact .feature svg{width:15px;height:15px}.tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}table{border-collapse:collapse;width:100%;min-width:730px;text-align:left}th{background:#171f2a;white-space:nowrap;padding:0}th button{display:flex;gap:7px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;background:none;color:#c6d4e2;font-size:12px;font-weight:750;padding:11px}th button:hover{color:var(--cyan);background:#223342}th button.sorted{color:var(--cyan)}td{padding:9px 11px;border-top:1px solid var(--line);vertical-align:middle}tr:hover td{background:#1b222c}.table-game{display:flex;gap:9px;align-items:center;min-width:155px}.table-game .cover{width:95px;flex:none;border-radius:5px}.table-game .name{font-size:13px}.tablebox .features{border:none;margin:0;padding:0;flex-wrap:nowrap}.tablebox .pills{min-width:120px}.tablebox.dense td{padding:4px 8px}.tablebox.dense .table-game .cover{width:54px}.tablebox.dense .feature{min-height:25px;min-width:27px;padding:3px}.tablebox.dense .feature svg{width:15px;height:15px}.tablebox.dense .pill{font-size:10px;min-height:22px;padding:3px 5px}.pagination{justify-content:center;margin:18px 0 0}.pagination button{min-width:36px}.pagination .pageinfo{font-size:12px;color:var(--muted);padding:0 4px}.empty{padding:45px 20px;text-align:center;background:var(--panel);border:1px dashed var(--line);border-radius:12px}.empty button{margin-top:12px}.legend{margin-top:20px;padding:12px 0;color:var(--muted);font-size:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.legend span{display:inline-flex;align-items:center;gap:5px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.legend .green{background:var(--green)}.legend .gray{background:#8e9aaa}.legend .amber{background:var(--yellow)}dialog{color:var(--text);background:var(--panel);border:1px solid #36485d;border-radius:16px;padding:0;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 24px 90px #000a}dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}.dialoghead{position:sticky;top:0;z-index:2;background:var(--panel);padding:13px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:10px}.dialogbody{padding:16px}.dialogbody .cover{border-radius:9px;margin-bottom:14px}.dialogbody .features{margin-bottom:13px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.fact{background:var(--panel2);padding:10px;border-radius:8px;border:1px solid var(--line)}.fact small{display:block}.detailtags{margin:10px 0}.detail-note{font-size:12px;color:var(--muted);margin-top:12px}.tooltip{position:fixed;z-index:1000;max-width:240px;pointer-events:none;background:#222c39;border:1px solid #52657c;color:var(--text);border-radius:7px;padding:6px 9px;box-shadow:var(--shadow);font-size:12px;display:none}.tooltip.show{display:block}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:1001;padding:8px 13px;background:#142e32;border:1px solid #39777c;color:#c6fffa;border-radius:9px;box-shadow:var(--shadow);max-width:90vw;text-align:center;font-size:12px}.toast[hidden]{display:none}.drawer-shade{display:none}.drawer-footer{display:none}
+:root{color-scheme:dark;--bg:#0b0c10;--panel:#12151a;--panel2:#171b22;--line:#253041;--text:#eaf0f1;--muted:#aeb7c2;--cyan:#66fcf1;--green:#4ade80;--red:#fb7185;--yellow:#facc15;--blue:#93c5fd;--purple:#c084fc;--shadow:0 14px 40px #0005;--radius:12px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button,a,input,select{ -webkit-tap-highlight-color:transparent}button,select,input{border:1px solid var(--line);background:#0f1319;border-radius:8px;min-height:38px;padding:7px 11px}button:hover:where(:not(.pill,.feature)),select:hover{border-color:#48677d;background:#1d2630}button:active{transform:translateY(1px)}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:disabled{cursor:default;opacity:.37;transform:none}button[aria-pressed=true]:where(:not(.pill,.feature)),button.active{background:#123338;border-color:#409a9b;color:var(--cyan)}a{color:var(--cyan)}svg{width:18px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,3vw,29px);letter-spacing:-.035em}h2{font-size:18px}h3{font-size:15px;line-height:1.3}small,.muted{color:var(--muted)}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan)}.shell{max-width:1580px;margin:auto;padding:0 22px 30px}.masthead{padding:25px 0 17px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px}.brandmark{display:grid;place-items:center;width:43px;height:43px;background:#11282c;color:var(--cyan);border:1px solid #285658;border-radius:12px}.brandmark svg{width:26px;height:26px}.notice{font-size:11px;color:var(--muted);text-align:right;max-width:230px}.toolbar{position:sticky;top:0;z-index:20;background:#0b0c10f5;backdrop-filter:blur(14px);padding:10px 0;border-bottom:1px solid var(--line);display:grid;gap:10px}.tools,.tools2,.inline,.pills,.features,.pagination{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.search{position:relative;flex:1 1 210px}.search svg{position:absolute;top:11px;left:10px;color:var(--muted);pointer-events:none}.search input{width:100%;padding-left:36px}.views{display:flex;gap:3px;border:1px solid var(--line);border-radius:10px;padding:3px;background:#0f1319}.views button{min-height:32px;padding:5px 8px;border-color:transparent;background:transparent;color:var(--muted);white-space:nowrap}.views button:hover{background:#202a36;color:var(--text)}.views button[aria-pressed=true]{background:#18363c;color:var(--cyan);border-color:#2b646b}.views button svg{margin-right:4px}.spacer{flex:1}.tools2{justify-content:space-between}.filtercount{font-weight:700;color:var(--cyan)}.active-filters{min-height:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.active-filters:empty{display:none}.active-filters button:not(.active-filter-chip){background:#103138;border-color:#28636c;color:#b4f8f2;border-radius:7px;font-size:12px;min-height:28px;padding:3px 7px}.active-filters button:not(.active-filter-chip):hover{background:#254b50}.layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:18px;padding-top:18px;align-items:start}.layout.closed{grid-template-columns:minmax(0,1fr)}.layout.closed aside{display:none}.sidebar{position:sticky;top:124px;max-height:calc(100dvh - 140px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;scrollbar-width:thin}.sidehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.sidehead button{min-height:30px;font-size:12px;padding:4px 8px}.group{padding:13px 0;border-top:1px solid var(--line)}.group-title{font-weight:750;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-bottom:7px}.facet{width:100%;display:flex;align-items:center;gap:8px;min-height:31px;padding:5px 7px;text-align:left;border-color:transparent;background:transparent;font-size:12px}.facet .check{border:1px solid #506075;border-radius:4px;width:15px;height:15px;display:grid;place-items:center;flex:none}.facet[aria-pressed=true] .check{background:var(--cyan);border-color:var(--cyan);color:#07332f}.facet .count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}.facet[aria-pressed=true] .count{color:var(--cyan)}.facet:disabled{opacity:.36}.group select{width:100%}.mobile-only{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:13px}.grid.compact{grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:10px}.game{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .15s,box-shadow .15s;min-width:0}.game:hover{border-color:#456177;box-shadow:var(--shadow)}.cover{position:relative;width:100%;aspect-ratio:460/215;display:block;padding:0;overflow:hidden;border:0;border-radius:0;min-height:0;background:linear-gradient(135deg,#162e3a,#25213a)}.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.cover .placeholder{position:absolute;inset:0;display:grid;place-content:center;color:#a4b6ca;text-align:center;font-size:12px;padding:10px}.cover:hover{background:#172b3b}.cover:hover img{filter:brightness(1.1)}.body{padding:12px}.heading{display:flex;align-items:start;justify-content:space-between;gap:8px}.name{font-weight:760;font-size:15px;padding:0;min-height:0;border:none;background:none;text-align:left;border-radius:3px;line-height:1.35}.name:hover{color:var(--cyan);border:none;background:none}.rating{font-weight:750;font-size:12px;color:var(--yellow);white-space:nowrap}.meta{margin:6px 0 8px;font-size:12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted)}.pill{font-size:11px;border-radius:6px;min-height:25px;padding:3px 7px;line-height:1.2;white-space:nowrap;background:#082f49;border-color:#0369a1;color:#bae6fd;transition:background .15s,border .15s}.pill.genre{background:#2e1065;border-color:#7e22ce;color:#e9d5ff}.pill.store{background:#172554;border-color:#375ca6;color:#bfdbfe}.pill.tier{background:#3b2f0b;border-color:#8a6f1a;color:#fde68a}.pill:hover{filter:brightness(1.3);border-color:currentColor}.features{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);gap:5px}.feature{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:33px;min-height:31px;padding:5px 6px;background:#1f2937;color:#8e9aaa;border-color:#475569;border-radius:7px}.feature.yes{color:var(--green);background:#052e16;border-color:#286340}.feature.unknown{color:var(--yellow);background:#33290e;border-color:#7a621c}.feature:hover{border-color:currentColor;filter:brightness(1.25)}.feature sup{font-size:10px;line-height:1}.compact .body{padding:9px}.compact .name{font-size:13px}.compact .meta{margin:4px 0 6px}.compact .features{margin-top:7px;padding-top:7px}.compact .pill{font-size:10px;min-height:23px;padding:3px 5px}.compact .feature{min-height:27px;min-width:28px;padding:3px}.compact .feature svg{width:15px;height:15px}.tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}table{border-collapse:collapse;width:100%;min-width:730px;text-align:left}th{background:#171f2a;white-space:nowrap;padding:0}th button{display:flex;gap:7px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;background:none;color:#c6d4e2;font-size:12px;font-weight:750;padding:11px}th button:hover{color:var(--cyan);background:#223342}th button.sorted{color:var(--cyan)}td{padding:9px 11px;border-top:1px solid var(--line);vertical-align:middle}tr:hover td{background:#1b222c}.table-game{display:flex;gap:9px;align-items:center;min-width:155px}.table-game .cover{width:95px;flex:none;border-radius:5px}.table-game .name{font-size:13px}.tablebox .features{border:none;margin:0;padding:0;flex-wrap:nowrap}.tablebox .pills{min-width:120px}.tablebox.dense td{padding:4px 8px}.tablebox.dense .table-game .cover{width:54px}.tablebox.dense .feature{min-height:25px;min-width:27px;padding:3px}.tablebox.dense .feature svg{width:15px;height:15px}.tablebox.dense .pill{font-size:10px;min-height:22px;padding:3px 5px}.pagination{justify-content:center;margin:18px 0 0}.pagination button{min-width:36px}.pagination .pageinfo{font-size:12px;color:var(--muted);padding:0 4px}.empty{padding:45px 20px;text-align:center;background:var(--panel);border:1px dashed var(--line);border-radius:12px}.empty button{margin-top:12px}.legend{margin-top:20px;padding:12px 0;color:var(--muted);font-size:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.legend span{display:inline-flex;align-items:center;gap:5px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.legend .green{background:var(--green)}.legend .gray{background:#8e9aaa}.legend .amber{background:var(--yellow)}dialog{color:var(--text);background:var(--panel);border:1px solid #36485d;border-radius:16px;padding:0;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 24px 90px #000a}dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}.dialoghead{position:sticky;top:0;z-index:2;background:var(--panel);padding:13px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:10px}.dialogbody{padding:16px}.dialogbody .cover{border-radius:9px;margin-bottom:14px}.dialogbody .features{margin-bottom:13px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.fact{background:var(--panel2);padding:10px;border-radius:8px;border:1px solid var(--line)}.fact small{display:block}.detailtags{margin:10px 0}.detail-note{font-size:12px;color:var(--muted);margin-top:12px}.tooltip{position:fixed;z-index:1000;max-width:240px;pointer-events:none;background:#222c39;border:1px solid #52657c;color:var(--text);border-radius:7px;padding:6px 9px;box-shadow:var(--shadow);font-size:12px;display:none}.tooltip.show{display:block}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:1001;padding:8px 13px;background:#142e32;border:1px solid #39777c;color:#c6fffa;border-radius:9px;box-shadow:var(--shadow);max-width:90vw;text-align:center;font-size:12px}.toast[hidden]{display:none}.drawer-shade{display:none}.drawer-footer{display:none}
 @media(max-width:900px){.shell{padding:0 14px 24px}.layout{grid-template-columns:minmax(0,1fr)}.sidebar,.layout.closed aside{display:none}.layout.drawer-open aside{display:block;position:fixed;inset:0 auto 0 0;z-index:51;width:min(100vw,380px);max-height:none;border-radius:0;padding:16px 16px 80px;overflow:auto}.drawer-shade{display:block;position:fixed;inset:0;background:#0009;z-index:50}.drawer-shade[hidden]{display:none}.mobile-only,.drawer-footer{display:block}.drawer-footer{position:fixed;bottom:0;left:0;width:min(100vw,380px);padding:12px;background:var(--panel);border-top:1px solid var(--line);z-index:52}.drawer-footer button{width:100%;background:#15383d;color:var(--cyan);border-color:#3d777c}.sidebar .facet{min-height:40px}.views{margin-left:auto}.views button svg{margin:0}.views .viewlabel{display:none}.notice{max-width:155px}.masthead{padding-top:17px}.toolbar{gap:8px}.tools2{justify-content:flex-start}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr))}.grid.compact{grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr))}.tablebox{scrollbar-width:thin}.feature{min-height:35px}.compact .feature{min-height:32px}.pill{min-height:28px}}
 @media(max-width:520px){.shell{padding:0 10px 20px}.masthead{align-items:flex-start}.brandmark{width:36px;height:36px}.brandmark svg{width:22px;height:22px}.notice{max-width:100px;font-size:10px}.tools{gap:6px}.search{flex-basis:100%}.tools>select{max-width:140px}.tools2 label{font-size:12px}.tools2 select{padding:6px;min-height:35px}.tools2 .spacer{display:none}.grid{grid-template-columns:1fr}.grid.compact{grid-template-columns:repeat(2,minmax(0,1fr))}.compact .features{gap:4px}.compact .feature{min-width:24px;padding:3px}.compact .rating{font-size:10px}.compact .name{font-size:13px}.compact .meta{font-size:11px}.compact .pill{white-space:normal}.pagination{gap:4px}.pagination button{min-width:32px;padding:5px 7px}.dialogbody{padding:12px}dialog#detail{width:100vw;height:100dvh;max-height:100dvh;max-width:100vw;border:0;border-radius:0;margin:0}.facts{grid-template-columns:1fr 1fr}.legend{gap:8px}.toolbar{position:sticky}.active-filters{max-height:85px;overflow:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -164,3 +164,461 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 #detailTitle{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){.detail-hero,.detail-secondary{grid-template-columns:1fr;gap:12px}.detail-summary .facts{margin-top:0}.detail-secondary{gap:6px}#detail .dialogbody{padding:14px}}
 @media(max-width:520px){dialog#detail{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}#detail .dialogbody{padding:12px}.grid .game .features{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Shared identity indicators and related storefront navigation. */
+.group-badge{white-space:nowrap;flex-shrink:0}.related-entries{display:grid;gap:.45rem}.related-entry{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.45rem 0}.related-entry .name{flex:1;min-width:9rem;text-align:left}
+
+/* Grouped game results: store links stay together and wrap at narrow widths. */
+.store-links{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap;flex:0 0 auto;max-width:100%}.store-links .store-link{flex:none}.heading:has(.store-links){flex-wrap:wrap}.heading .name{flex:1 1 8rem;min-width:0}.table-game-info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.table-game-info .name{max-width:100%;text-align:left}.table-game-info .store-links{justify-content:flex-start}.offer-source{display:block;color:var(--muted);font-size:10px;overflow-wrap:anywhere;line-height:1.2}.related-entry[aria-current=true],.related-entry .name[aria-current=true]{font-weight:700}.related-entry .name[aria-current=true]{color:var(--text);text-decoration:underline}
+
+/* Compact table: one visual line per game, including multi-store offers. */
+.tablebox.dense .table-game-info{flex-direction:row;align-items:center;gap:4px;min-width:0}
+.tablebox.dense .table-game-info .name{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tablebox.dense .compact-offer-price{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;min-width:0;white-space:nowrap}
+.tablebox.dense .compact-offer-price .price-row{flex:0 0 auto}
+.tablebox.dense .compact-offer-price .offer-source{display:inline-block;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Dedicated Stores column, kept visible at every table width. */
+.tablebox .col-stores{text-align:left}
+.tablebox th.col-stores{padding-inline:4px;font-size:12px;color:#c6d4e2}
+.tablebox .col-stores .store-links{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;align-items:center;padding:2px 0}
+.tablebox .col-stores .store-links::-webkit-scrollbar{display:none}
+.tablebox .col-stores .store-link:focus-visible{outline-offset:-2px}
+.tablebox .col-stores .store-links{padding:1px 0;gap:2px}
+.tablebox .col-stores .store-link,.tablebox.dense .col-stores .store-link{width:20px;min-width:20px;height:23px}
+.tablebox .col-capabilities .feature,.tablebox.dense .col-capabilities .feature{flex:0 1 21px;min-width:0}
+.tablebox .col-capabilities .features{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+.tablebox .col-capabilities .features::-webkit-scrollbar{display:none}
+.tablebox .col-capabilities .feature:focus-visible{outline-offset:-2px}
+.tablebox .col-warnings .table-age{display:inline-flex;flex:none;overflow:visible}
+.tablebox .col-warnings .table-age .pill{min-width:20px;text-align:center}
+.tablebox .col-warnings .table-warnings .more-pill{display:inline-flex;align-items:center}
+
+/* Fixed icon budgets: three 20px stores + two 2px gaps + 6px cell padding.
+   Five 25px capabilities + four 4px gaps + 9px cell padding.
+   Let the title take remaining space; warnings receive the released width. */
+.tablebox .col-name{width:auto}.tablebox .col-price{width:10%}.tablebox .col-stores{width:70px}.tablebox .col-year{width:4%}.tablebox .col-rating{width:5%}.tablebox .col-recommendations{width:4%}.tablebox .col-dlc{width:3%}.tablebox .col-availability{width:36px;text-align:center}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:25%}.tablebox .col-capabilities{width:150px}
+.tablebox .col-stores .store-links{width:64px;max-width:100%}
+.tablebox .col-capabilities .feature,.tablebox.dense .col-capabilities .feature{flex:0 0 21px}
+.tablebox th.col-availability{font-size:10px;padding-inline:2px;white-space:nowrap}
+.pill.availability-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:23px;height:23px;min-height:23px;padding:2px}
+.pill.availability-icon svg{width:15px;height:15px}
+.pill.availability-yes{background:#163426;color:#9ad5ac;border-color:#416b50}
+.pill.availability-no{background:#30262b;color:#d4a9af;border-color:#78505a}
+.pill.availability-pending{background:#332c20;color:#e3c88e;border-color:#806437}
+
+@container(max-width:1249px){.tablebox .col-price{width:11%}.tablebox .col-year{width:5%}.tablebox .col-rating{width:6%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:25%}}
+@container(max-width:949px){.tablebox .col-price{width:12%}.tablebox .col-year{width:6%}.tablebox .col-rating{width:7%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:24%}}
+@container(max-width:759px){.tablebox .col-price{width:15%}.tablebox .col-metadata{width:13%}.tablebox .col-warnings{width:25%}}
+@container(max-width:599px){.tablebox .col-price{width:20%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:29%}}
+@container(max-width:479px){.tablebox .col-price{width:20%}.tablebox .col-warnings{width:30%}}
+
+/* Header storefront multiselect: native checkboxes, anchored overlay, no layout shift. */
+.store-dropdown{position:relative;flex:0 0 auto;min-width:0}.store-dropdown>button{max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.store-dropdown>button[aria-expanded=true]{border-color:#409a9b;color:var(--cyan)}.store-options{position:absolute;z-index:25;top:calc(100% + 6px);left:0;width:min(290px,calc(100vw - 28px));max-height:min(65vh,420px);overflow:auto;background:var(--panel2);border:1px solid #48677d;border-radius:10px;padding:10px;box-shadow:var(--shadow)}.store-options[hidden]{display:none}.store-options-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.store-options-head button{min-height:28px;padding:3px 7px;font-size:12px}.store-options p{font-size:11px;margin:6px 0}.store-choice{display:flex;align-items:center;gap:8px;padding:6px 4px;min-height:34px;cursor:pointer;border-radius:5px;font-size:13px}.store-choice:hover{background:#202a36}.store-choice input{appearance:auto;accent-color:var(--cyan);width:17px;height:17px;min-height:0;padding:0;flex:none;margin:0}.store-count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}.store-choice span:nth-child(2){min-width:0;overflow-wrap:anywhere}@media(max-width:520px){.store-dropdown>button{max-width:135px}.store-options{left:50%;transform:translateX(-35%);width:min(252px,calc(100vw - 24px))}.store-choice{min-height:40px}}
+
+/* Omit empty result sections without changing unknown-value filters or details. */
+.grid .game .body .meta:empty,.grid .game .body .features:empty,.grid .game .body .pills:empty,.grid .game .body .card-status:has(.pills:empty){display:none}
+.tablebox .features:empty,.tablebox .pills:empty{display:none}
+
+/* Show several warning categories without adding lines to the compact table. */
+.tablebox .table-warnings{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;align-items:center}.tablebox .table-warnings::-webkit-scrollbar{display:none}.tablebox .table-warnings .pill{flex:none}.tablebox .table-warnings .pill:focus-visible{outline-offset:-2px}
+
+/* Semantic hue stays fixed; 0–20 importance increases chroma and brightness.
+   Plain HSL/calc keeps this usable in standalone HTML and older mobile WebKit. */
+.pill.warning{
+ --warning-strength:0;--warning-hue:215;--warning-chroma:12%;
+ --warning-bg:hsl(var(--warning-hue),calc(12% + var(--warning-chroma) * var(--warning-strength)),calc(11% + 10% * var(--warning-strength)));
+ --warning-border:hsl(var(--warning-hue),calc(18% + var(--warning-chroma) * var(--warning-strength)),calc(30% + 20% * var(--warning-strength)));
+ --warning-fg:hsl(var(--warning-hue),calc(20% + var(--warning-chroma) * var(--warning-strength)),calc(77% + 12% * var(--warning-strength)));
+ background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-fg)
+}
+.pill.warning-violence{--warning-hue:352;--warning-chroma:66%}
+.pill.warning-blood{--warning-hue:331;--warning-chroma:67%}
+.pill.warning-fear{--warning-hue:258;--warning-chroma:43%}
+.pill.warning-intimate{--warning-hue:274;--warning-chroma:78%}
+.pill.warning-substance{--warning-hue:82;--warning-chroma:42%}
+.pill.warning-social{--warning-hue:205;--warning-chroma:42%}
+.pill.warning-commerce{--warning-hue:40;--warning-chroma:71%}
+.pill.warning-neutral{--warning-hue:215;--warning-chroma:12%}
+.pill.warning-medical{--warning-hue:215;--warning-chroma:3%}
+.pill.warning-level-0{--warning-strength:0.00}
+.pill.warning-level-1{--warning-strength:0.05}
+.pill.warning-level-2{--warning-strength:0.10}
+.pill.warning-level-3{--warning-strength:0.15}
+.pill.warning-level-4{--warning-strength:0.20}
+.pill.warning-level-5{--warning-strength:0.25}
+.pill.warning-level-6{--warning-strength:0.30}
+.pill.warning-level-7{--warning-strength:0.35}
+.pill.warning-level-8{--warning-strength:0.40}
+.pill.warning-level-9{--warning-strength:0.45}
+.pill.warning-level-10{--warning-strength:0.50}
+.pill.warning-level-11{--warning-strength:0.55}
+.pill.warning-level-12{--warning-strength:0.60}
+.pill.warning-level-13{--warning-strength:0.65}
+.pill.warning-level-14{--warning-strength:0.70}
+.pill.warning-level-15{--warning-strength:0.75}
+.pill.warning-level-16{--warning-strength:0.80}
+.pill.warning-level-17{--warning-strength:0.85}
+.pill.warning-level-18{--warning-strength:0.90}
+.pill.warning-level-19{--warning-strength:0.95}
+.pill.warning-level-20{--warning-strength:1.00}
+.pill .warning-symbol{width:13px;height:13px;vertical-align:middle;stroke:currentColor;fill:none}
+
+.warning-guide{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.warning-guide .pill{display:inline-flex;align-items:center;white-space:normal;overflow:visible}
+
+/* Steam descriptors: saturated source-specific tones, related hues and monochrome symbols. */
+.pill.warning-steam-intimate{--warning-bg:#481779;--warning-border:#b77aee;--warning-fg:#f3e5ff}
+.pill.warning-steam-violent{--warning-bg:#821828;--warning-border:#ef7585;--warning-fg:#ffe0e4}
+.pill.warning-steam-adult{--warning-bg:#811278;--warning-border:#f071de;--warning-fg:#ffe4fa}
+.pill.warning-steam-frequent{--warning-bg:#6518a0;--warning-border:#c68aff;--warning-fg:#f5e5ff}
+.pill.warning-steam-mature{--warning-bg:#164d78;--warning-border:#68b3ee;--warning-fg:#e0f2ff}
+
+/* Visual refinement pass 1: shared spacing and typography, without changing
+   warning semantics, palette, listing density contracts or viewer behavior. */
+:root{
+ --pill-gap:5px;--pill-size:12px;--pill-x:7px;--pill-y:3px;
+ --compact-pill-gap:4px;--compact-pill-size:11px;
+}
+.shell{max-width:1920px;padding-inline:20px}
+.masthead{padding-block:18px 12px}
+.toolbar{padding-block:8px;gap:7px}
+.tools,.tools2{gap:6px}
+.tools2 label{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.tools2 select,.tools2 #direction{min-height:34px;padding-block:5px;color:var(--text)}
+.filtercount{font-variant-numeric:tabular-nums}
+.active-filters{gap:5px}
+.layout{padding-top:12px;gap:14px}
+.pagination-top{margin-bottom:9px}
+.pagination button{min-height:34px;padding-block:5px}
+
+/* Keep the original warning colors, glyphs, labels and selected-state styling. */
+.pills{gap:var(--pill-gap)}
+.pill{
+ font-size:var(--pill-size);font-weight:500;line-height:1.25;
+ min-height:25px;padding:var(--pill-y) var(--pill-x);
+ border-style:solid;border-width:1px;border-radius:5px;
+}
+.pill.warning{font-weight:600}
+.warning-guide{gap:var(--pill-gap)}
+.warning-guide .pill{gap:4px}
+.compact .pills{gap:var(--compact-pill-gap)}
+.compact .pill{
+ font-size:var(--compact-pill-size);min-height:23px;padding:2px 5px;
+}
+
+/* Preserve the four existing layouts; reduce unnecessary card whitespace. */
+.grid .game .body{gap:7px}
+.grid .game .heading{gap:6px;min-height:2.55em}
+.grid .game .meta{min-height:21px;gap:6px}
+.grid .game .card-warnings:not(:empty){margin-top:2px;row-gap:5px}
+.grid .game .card-warnings .pill{white-space:normal;text-align:left;overflow-wrap:anywhere}
+.grid .game .features{padding-top:8px;gap:4px}
+.grid .game .description-preview{line-height:1.45}
+.grid.compact .game .body{gap:5px}
+.grid.compact .game .heading{min-height:2.5em}
+.grid.compact .game .price-row{min-height:23px}
+.grid.compact .game .meta{min-height:19px}
+.grid.compact .game .card-warnings:not(:empty){row-gap:4px}
+.grid.compact .game .features{padding-top:6px;gap:3px}
+.grid.compact .game .store-link{width:26px;height:26px;min-width:26px;padding:3px}
+.grid.compact .game .store-link svg{width:16px;height:16px}
+.price-now,.price-original,.discount,.rating,.tablebox .col-year,.tablebox .col-recommendations,.tablebox .col-dlc{
+ font-variant-numeric:tabular-nums
+}
+.offer-source{font-size:11px}
+.grid .game .price-now{font-size:16px}
+.grid.compact .game .price-now{font-size:14px}
+
+/* Give regular tables a little more breathing room while keeping the dense
+   table single-line and maintaining the existing fixed column budgets. */
+.tablebox:not(.dense) td{padding-block:6px}
+.tablebox th button{font-size:11px;padding-block:5px;gap:3px}
+.tablebox .col-stores,.tablebox .col-availability,.tablebox .col-metadata,.tablebox .col-warnings,.tablebox .col-capabilities{font-size:11px}
+.tablebox:not(.dense) .table-game .name{font-size:13px}
+.tablebox:not(.dense) .pill{font-size:11px;min-height:25px;padding:3px 4px}
+.tablebox.dense .pill{font-size:10px;min-height:23px;padding:2px 4px}
+.tablebox .table-warnings,.tablebox.dense .table-warnings{gap:4px;padding-block:2px}
+.tablebox .table-warnings .warning{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-width:23px;font-weight:650;line-height:1.15;text-align:center;
+}
+.tablebox:not(.dense) .table-warnings .warning{min-width:25px}
+.tablebox .table-warnings .warning-symbol{width:14px;height:14px}
+.tablebox.dense .table-warnings .warning-symbol{width:13px;height:13px}
+.tablebox .col-warnings .table-age{margin-inline-end:3px}
+.tablebox .col-warnings .table-age .pill{min-width:23px}
+.tablebox .table-warnings .pill:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.tablebox .table-metadata{gap:3px}
+.tablebox.dense .offer-source{font-size:10px}
+.tablebox .pill.availability-icon{width:23px;height:23px;min-height:23px;padding:2px}
+
+/* Compact the existing detail layout without moving or hiding any fields. */
+#detail .dialogbody{padding:18px}
+.detail-hero{gap:16px}
+.detail-summary .facts{gap:6px}
+.detail-summary .fact{padding:7px 9px;line-height:1.4}
+.detail-summary .fact small{font-size:11px}
+.detail-summary .detail-section{margin-top:10px}
+.detail-summary .detail-flags{gap:5px}
+.detail-secondary{margin-top:12px;gap:8px 16px}
+.detail-section h3{margin-bottom:6px}
+
+@media(max-width:900px){
+ .shell{padding-inline:14px}
+ .masthead{padding-block:17px 12px}
+ .pill{min-height:28px}
+ .compact .pill{min-height:25px}
+ .tablebox:not(.dense) .pill{min-height:25px}
+ .tablebox.dense .pill{min-height:23px}
+ .tools2 label{gap:4px}
+}
+@media(max-width:760px){#detail .dialogbody{padding:14px}.detail-hero{gap:12px}.detail-secondary{gap:6px}}
+@media(max-width:520px){
+ .shell{padding-inline:10px}
+ .tools2{gap:5px}
+ #detail .dialogbody{padding:12px}
+ .tablebox .table-warnings,.tablebox.dense .table-warnings{gap:3px}
+ .tablebox .table-warnings .warning{min-width:22px}
+}
+
+/* Visual refinement pass 2: readable type and hue-preserving selection.
+   Use the existing 1px border as the near-white selection indicator; no
+   layout shift, extra outline or replacement background. Keyboard focus
+   remains independent, including in horizontally scrolling warning cells. */
+:root{--pill-size:13px;--compact-pill-size:12px}
+.pill[aria-pressed=true],.pill[aria-pressed=true]:hover{
+ filter:brightness(1.8) saturate(1.45);
+ border-color:#fafafa;
+}
+.pill[aria-pressed=true]:focus-visible{
+ outline:2px solid var(--cyan);outline-offset:2px;
+}
+.tablebox .pill[aria-pressed=true]:focus-visible{outline-offset:-2px}
+.pill.warning{font-weight:600}
+.grid .game .name{font-size:16px;font-weight:650}
+.grid.compact .game .name{font-size:14px}
+.grid .game .meta{font-size:13px}
+.grid.compact .game .meta{font-size:12px}
+.grid .game .description-preview{font-size:13px}
+.tools2 label,.active-filters button:not(.active-filter-chip){font-size:13px}
+.tablebox th button,.tablebox .col-stores,.tablebox .col-availability,
+.tablebox .col-metadata,.tablebox .col-warnings,.tablebox .col-capabilities{font-size:12px}
+.tablebox:not(.dense) .table-game .name{font-size:14px;font-weight:650}
+.tablebox.dense .table-game .name{font-size:13px;font-weight:650}
+.tablebox:not(.dense) .pill{font-size:12px}
+.tablebox.dense .pill{font-size:11px}
+.tablebox .price-now{font-size:13px}
+.tablebox .price-original,.tablebox .discount,.tablebox.dense .offer-source{font-size:11px}
+.tablebox .rating,.tablebox.dense .rating{font-size:12px}
+.detail-summary .fact small,.detail-flags .feature span{font-size:12px}
+
+/* Active-filter chips use the same semantic class as the listing badge.
+   They are removal controls, not additional pressed-state buttons. */
+.active-filters .active-filter-chip{
+ display:inline-flex;align-items:center;gap:5px;
+ width:auto;height:auto;min-width:0;min-height:28px;
+ padding:3px 8px;font-size:13px;font-weight:500;
+ white-space:normal;text-align:left;overflow-wrap:anywhere;
+ border-radius:5px;line-height:1.25;
+}
+.active-filters .active-filter-chip:hover{filter:brightness(1.25)}
+.active-filters .active-filter-chip .warning-symbol{width:14px;height:14px}
+.active-filters .active-filter-chip:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:520px){
+ .tablebox th button,.tablebox .col-stores,.tablebox .col-availability,
+ .tablebox .col-metadata,.tablebox .col-warnings,.tablebox .col-capabilities{font-size:10px}
+ .tablebox .price-now{font-size:12px}
+ .tablebox.dense .offer-source{font-size:10px}
+ .active-filters .active-filter-chip{font-size:12px}
+}
+
+/* Capability polish: the same hue-preserving selection as warning pills.
+   Use the existing border, and keep the keyboard focus indicator separate. */
+.feature[aria-pressed=true],.feature[aria-pressed=true]:hover{
+ filter:brightness(1.8) saturate(1.45);
+ border-color:#fafafa;
+}
+.feature[aria-pressed=true]:focus-visible{
+ outline:2px solid var(--cyan);outline-offset:2px;
+}
+.tablebox .col-capabilities .feature:focus-visible{outline-offset:-2px}
+.feature{border-radius:5px}
+.grid .game .features,.grid.compact .game .features{gap:4px}
+.grid .game .feature{gap:1px}
+.grid .game .feature.partial svg{width:14px;height:14px}
+.grid .game .feature sup{font-size:8px}
+
+/* Explicit budgets prevent a fifth icon from being clipped by the gap
+   inherited from dense mode. Match warning badge heights and spacing. */
+.tablebox.dense .col-capabilities{width:140px}
+.tablebox .col-capabilities,.tablebox.dense .col-capabilities{padding-inline:3px 6px}
+.tablebox .col-capabilities .features,.tablebox.dense .col-capabilities .features{
+ gap:4px;align-items:center;padding:2px 0;
+}
+.tablebox .col-capabilities .feature,.tablebox.dense .col-capabilities .feature{
+ flex:0 0 25px;width:25px;height:25px;min-height:25px;
+ min-width:0;padding:1px;gap:1px;border-radius:5px;
+}
+.tablebox.dense .col-capabilities .feature{
+ flex-basis:23px;width:23px;height:23px;min-height:23px;
+}
+.tablebox .col-capabilities .feature svg,.tablebox.dense .col-capabilities .feature svg{
+ width:15px;height:15px;
+}
+.tablebox .col-capabilities .feature.partial svg,.tablebox.dense .col-capabilities .feature.partial svg{
+ width:13px;height:13px;
+}
+.tablebox .col-capabilities .feature sup{font-size:7px;line-height:1}
+@container(max-width:759px){
+ .tablebox .col-capabilities,.tablebox.dense .col-capabilities{width:132px}
+ .tablebox .col-capabilities .features,.tablebox.dense .col-capabilities .features{gap:3px}
+ .tablebox .col-capabilities .feature,.tablebox.dense .col-capabilities .feature{
+  flex-basis:22px;width:22px;
+ }
+}
+
+/* Compact cards are a scanning view, not a smaller copy of the full card.
+   Four abbreviated warning pills and overflow fit one row at normal widths;
+   very narrow cards retain access through cell-local horizontal scrolling. */
+.grid.compact .game .body{padding:8px;gap:4px}
+.grid.compact .game .heading{min-height:0}
+.grid.compact .game .card-warnings:not(:empty){
+ margin-top:1px;gap:4px;flex-wrap:nowrap;overflow-x:auto;
+ scrollbar-width:none;padding:1px 0 2px;
+}
+.grid.compact .game .card-warnings::-webkit-scrollbar{display:none}
+.grid.compact .game .card-warnings .pill{
+ display:inline-flex;align-items:center;justify-content:center;
+ flex:0 0 auto;min-width:23px;min-height:23px;
+ padding:2px 4px;white-space:nowrap;line-height:1.15;text-align:center;
+}
+.grid.compact .game .card-warnings .warning-symbol{width:13px;height:13px}
+.grid.compact .game .card-warnings .pill:focus-visible{outline-offset:-2px}
+
+/* Compact cards share a fixed sequence of aligned slots. Empty rows occupy
+   the same height as populated rows; store links sit beside, not inside,
+   the cover button so every control remains independently operable. */
+.grid .game .card-cover{position:relative;min-width:0}
+.grid .game .card-store-overlay{
+ position:absolute;top:5px;right:5px;max-width:calc(100% - 10px);
+ display:flex;justify-content:flex-end;pointer-events:none;
+}
+.grid .game .card-store-overlay .store-links{
+ pointer-events:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+ padding:3px;gap:3px;border-radius:6px;background:#0b0c10d9;
+}
+.grid .game .card-store-overlay .store-links::-webkit-scrollbar{display:none}
+.grid .game .card-store-overlay .store-link{flex:0 0 29px;width:29px;min-width:29px;height:29px}
+.grid.compact .game .card-store-overlay .store-link{flex:0 0 24px;width:24px;min-width:24px;height:24px}
+.grid .game .card-store-overlay .store-link:focus-visible{outline-offset:-2px}
+.grid.compact .game .body{
+ display:grid;grid-template-rows:20px 25px repeat(3,25px);
+ align-content:start;gap:4px;padding:8px;
+}
+.grid.compact .game .heading{height:20px;min-height:0;display:block}
+.grid.compact .game .heading .name{
+ display:block;width:100%;max-width:100%;white-space:nowrap;overflow:hidden;
+ text-overflow:ellipsis;line-height:20px;
+}
+.grid.compact .game .compact-price-slot{min-width:0;overflow:hidden}
+.grid.compact .game .compact-price-slot .price-row{
+ margin:0;min-height:25px;height:25px;flex-wrap:nowrap;gap:4px;
+ overflow-x:auto;scrollbar-width:none;white-space:nowrap;
+}
+.grid.compact .game .compact-price-slot .price-row::-webkit-scrollbar{display:none}
+.grid.compact .game .body .compact-metadata-row,
+.grid.compact .game .body .compact-metadata-row:empty,
+.grid.compact .game .body .card-warnings.compact-metadata-row:not(:empty){
+ display:flex;align-items:center;min-width:0;height:25px;
+ margin:0;padding:1px 0;gap:4px;flex-wrap:nowrap;
+ overflow-x:auto;scrollbar-width:none;
+}
+.grid.compact .game .compact-metadata-row::-webkit-scrollbar{display:none}
+.grid.compact .game .compact-metadata-row .pill{
+ flex:0 1 auto;min-width:0;min-height:23px;height:23px;max-width:100%;
+ padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ line-height:17px;
+}
+.grid.compact .game .compact-metadata-row .more-pill{flex:0 0 auto;min-width:23px}
+.grid.compact .game .card-warnings.compact-metadata-row .pill{flex:0 0 auto;min-width:23px}
+.grid.compact .game .compact-metadata-row .pill:focus-visible{outline-offset:-2px}
+
+/* Regular cards follow the compact-card alignment while retaining richer
+   metadata. One row per facet, two lines for the description, and a
+   capability footer. Missing metadata leaves its slot in place. */
+.grid:not(.compact) .game .body{
+ display:grid;grid-template-rows:23px 29px 29px repeat(3,29px) 57px auto;
+ align-content:start;gap:6px;padding:10px;
+}
+.grid:not(.compact) .game .heading{display:block;min-height:0;height:23px}
+.grid:not(.compact) .game .heading .name{
+ display:block;width:100%;max-width:100%;white-space:nowrap;overflow:hidden;
+ text-overflow:ellipsis;line-height:23px;
+}
+.grid:not(.compact) .game .regular-price-slot{
+ display:flex;align-items:center;gap:5px;min-width:0;height:29px;
+}
+.grid:not(.compact) .game .card-price{flex:1;min-width:0;overflow:hidden}
+.grid:not(.compact) .game .card-price .price-row,
+.grid:not(.compact) .game .body .meta,
+.grid:not(.compact) .game .body .meta:empty,
+.grid:not(.compact) .game .body .regular-metadata-row,
+.grid:not(.compact) .game .body .regular-metadata-row:empty,
+.grid:not(.compact) .game .body .card-warnings.regular-metadata-row:not(:empty){
+ display:flex;align-items:center;min-width:0;height:29px;
+ margin:0;padding:1px 0;gap:5px;flex-wrap:nowrap;
+ overflow-x:auto;scrollbar-width:none;white-space:nowrap;
+}
+.grid:not(.compact) .game .card-price .price-row>*,
+.grid:not(.compact) .game .meta>*{flex:0 0 auto}
+.grid:not(.compact) .game .card-price .price-row::-webkit-scrollbar,
+.grid:not(.compact) .game .meta::-webkit-scrollbar,
+.grid:not(.compact) .game .regular-metadata-row::-webkit-scrollbar{display:none}
+.grid:not(.compact) .game .regular-price-slot>.availability-icon{flex:0 0 auto}
+.grid:not(.compact) .game .regular-metadata-row .pill{
+ flex:0 1 auto;min-width:36px;max-width:100%;height:26px;min-height:26px;
+ padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ line-height:18px;text-align:center;
+}
+.grid:not(.compact) .game .regular-metadata-row .more-pill{flex:0 0 auto;min-width:26px}
+.grid:not(.compact) .game .card-warnings.regular-metadata-row .pill{
+ flex:0 0 auto;min-width:26px;padding:3px 5px;
+ display:inline-flex;align-items:center;justify-content:center;
+}
+.grid:not(.compact) .game .card-warnings.regular-metadata-row .warning-symbol{width:14px;height:14px}
+.grid:not(.compact) .game .regular-metadata-row .pill:focus-visible,
+.grid:not(.compact) .game .meta .pill:focus-visible,
+.grid:not(.compact) .game .card-price .pill:focus-visible{outline-offset:-2px}
+.grid:not(.compact) .game .description-preview{
+ min-height:0;height:57px;line-height:19px;margin:0;-webkit-line-clamp:3;
+}
+.grid:not(.compact) .game .body .features,
+.grid:not(.compact) .game .body .features:empty{display:grid;margin:0;padding-top:0;min-height:29px}
+
+/* Limit regular cards to five columns without shrinking typography.
+   Calculate the width against the actual results container, including gaps;
+   smaller containers retain their existing responsive minimum widths. */
+.grid:not(.compact){
+ grid-template-columns:repeat(auto-fill,minmax(min(100%,max(260px,calc((100% - 52px) / 5))),1fr));
+}
+@media(max-width:900px){
+ .grid:not(.compact){grid-template-columns:repeat(auto-fill,minmax(min(100%,max(235px,calc((100% - 52px) / 5))),1fr))}
+}
+@media(max-width:520px){
+ .grid:not(.compact){grid-template-columns:1fr}
+}
+
+/* A wider, consistent vector dollar instead of the narrow system-font glyph.
+   The randomized-purchase icon keeps its question mark and existing palette. */
+.pill .warning-symbol.warning-money{
+ width:15px;height:15px;flex-shrink:0;
+}
+.pill .warning-symbol.warning-money-random{width:20px}
+.tablebox.dense .table-warnings .warning-symbol.warning-money,
+.grid.compact .game .card-warnings .warning-symbol.warning-money{
+ width:14px;height:14px;
+}
+.tablebox.dense .table-warnings .warning-symbol.warning-money-random,
+.grid.compact .game .card-warnings .warning-symbol.warning-money-random{
+ width:19px;
+}

@@ -9,6 +9,8 @@ from decimal import Decimal, InvalidOperation
 from html.parser import HTMLParser
 from pathlib import Path
 
+from game_identity import assign_groups
+
 FIELDS = [
     'boosteroid_id', 'boosteroid_collection', 'title', 'steam_appid', 'store_url',
     'developer', 'publisher', 'short_description', 'long_description',
@@ -21,7 +23,9 @@ FIELDS = [
     'release_date', 'coming_soon', 'metacritic_score', 'recommendations_count',
     'dlc_count', 'cover_image', 'api_status', 'collected_at',
 ]
-assert len(FIELDS) == 42
+LEGACY_FIELDS = FIELDS.copy()
+FIELDS = LEGACY_FIELDS + ['game_group_id']
+assert len(FIELDS) == 43
 APP_URL = re.compile(r'https?://store\.steampowered\.com/(?:agecheck/)?app/(\d+)', re.I)
 
 
@@ -329,11 +333,14 @@ def enrich(row, folder, cache, audit=None):
 def stable_catalogue_rows(records, previous_path):
     """Preserve timestamps for unchanged rows and order by collection and ID."""
     previous = {}
+    comparison_fields = FIELDS
     if previous_path.exists():
         with previous_path.open(encoding='utf-8-sig', newline='') as handle:
             reader = csv.DictReader(handle, delimiter=';', strict=True)
-            if reader.fieldnames != FIELDS:
+            if reader.fieldnames not in (FIELDS, LEGACY_FIELDS):
                 raise ValueError(f'Unexpected previous CSV columns: {previous_path}')
+            if reader.fieldnames == LEGACY_FIELDS:
+                comparison_fields = LEGACY_FIELDS
             for row in reader:
                 identifier = row['boosteroid_id']
                 if not identifier or identifier in previous or None in row or None in row.values():
@@ -349,7 +356,7 @@ def stable_catalogue_rows(records, previous_path):
         old = previous.get(identifier)
         if old is not None and all(
             old[field] == ('' if record[field] is None else str(record[field]))
-            for field in FIELDS if field != 'collected_at'
+            for field in comparison_fields if field != 'collected_at'
         ):
             record['collected_at'] = old['collected_at']
 
@@ -363,7 +370,7 @@ def stable_catalogue_rows(records, previous_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Build the curated 42-column CSV from cached appdetails. Exports all source rows plus boosteroid-only_steam_curated.csv; enriches Steam rows only. Optional batched tag fetching with -f.')
+    parser = argparse.ArgumentParser(description='Build the curated 43-column CSV from cached appdetails. Exports all source rows plus boosteroid-only_steam_curated.csv; enriches Steam rows only. Optional batched tag fetching with -f.')
     parser.add_argument('-i', '--input', type=Path, default=Path(__file__).resolve().parents[1] / 'data/input/boosteroid-catalogue.csv', help='Original Boosteroid CSV, semicolon-delimited UTF-8.')
     parser.add_argument('-j', '--json-folder', type=Path, default=Path(__file__).resolve().parents[1] / 'data/cache/steam-appdetails/raw', help='Folder of <appid>.json files, or parent containing raw/.')
     parser.add_argument('-o', '--output', type=Path, default=Path(__file__).resolve().parents[1] / 'data/output/boosteroid-curated.csv', help='Destination CSV (UTF-8 BOM, semicolon-delimited).')
@@ -399,12 +406,15 @@ def main():
             if not required <= set(reader.fieldnames or []):
                 raise ValueError('Missing required source columns: ' + ', '.join(sorted(required - set(reader.fieldnames or []))))
             rows = list(reader)
-        if args.steam_only:
-            rows = [r for r in rows if has_steam(r['platforms'])]
         cache = {}
         audit = load_availability_audit(args.availability_audit)
         tags = load_user_tags(args.tags_csv)
         enriched = [enrich(row, folder, cache, audit) for row in rows]
+        assign_groups(enriched)
+        if args.steam_only:
+            pairs = [(row, record) for row, record in zip(rows, enriched) if has_steam(row['platforms'])]
+            rows = [row for row, _ in pairs]
+            enriched = [record for _, record in pairs]
         if args.fetch_tags and not args.dry_run:
             from fetch_steam_tags import collect_user_tags
             ids = [r['steam_appid'] for r in enriched if r['steam_appid'] and r['api_status'] not in {'not_steam', 'missing_appid', 'variant_appid', 'appid_redirect'}]
