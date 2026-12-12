@@ -1,9 +1,9 @@
 {
   "input_filename": "boosteroid-catalogue-2026-12-11.csv",
   "input_sha256": "5c28af3ad4cc12d54a92146810f78451deae2ec60e5d6a458dab78c82aeab47a",
-  "data_commit": "5c98a38b3b89b28d8a4570820ea88270d8e09c16",
-  "pipeline_commit": "e42643b0804da38c87ba224644719e18168c726b",
-  "workflow_run_id": "48915471228",
+  "data_commit": "b2e00e86d3faf949e98f38d9e05e4eaf7c269e66",
+  "pipeline_commit": "df65a319bf24a7c5e54f092d848aef0a9cb641f9",
+  "workflow_run_id": "48915957851",
   "workflow_run_attempt": 1,
   "rows": 2306,
   "unique_ids": 2306
