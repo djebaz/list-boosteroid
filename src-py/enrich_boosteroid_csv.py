@@ -6,6 +6,7 @@ import re
 from collections import Counter
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -61,33 +62,59 @@ def text(value):
     return ' '.join(''.join(parser.parts).split())
 
 
-class DescriptionText(HTMLParser):
-    """Preserve readable block structure without retaining source HTML."""
+DESCRIPTION_FORMAT = '@boosteroid-description-v1\n'
 
-    BLOCKS = {'p', 'div', 'section', 'article', 'blockquote', 'ul', 'ol',
-              'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr'}
+
+class DescriptionText(HTMLParser):
+    """Convert source markup to normalized text runs with catalogue-owned styles."""
+
+    HEADINGS = {'h1', 'h2', 'h3', 'h4', 'h5', 'h6'}
+    BLOCKS = HEADINGS | {'p', 'div', 'section', 'article', 'blockquote', 'ul', 'ol', 'hr'}
+    EMPHASIS = {'b', 'strong', 'i', 'em'}
     HIDDEN = {'script', 'style'}
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.parts = []
         self.pending = 0
+        self.space = False
         self.hidden = 0
-        self.item_pending = False
+        self.styles = []
+        self.lists = []
+        self.items = []
 
     def boundary(self, count, *, additive=False):
         self.pending = min(2, self.pending + count) if additive else max(self.pending, count)
+        self.space = False
+
+    def append(self, value, style=''):
+        if self.parts and self.parts[-1][0] == style:
+            self.parts[-1] = (style, self.parts[-1][1] + value)
+        else:
+            self.parts.append((style, value))
+
+    def style(self):
+        heading = next((tag for tag in reversed(self.styles) if tag in self.HEADINGS), '')
+        if heading:
+            return 'major' if heading in ('h1', 'h2') else 'minor'
+        bold = any(tag in ('b', 'strong') for tag in self.styles)
+        italic = any(tag in ('i', 'em') for tag in self.styles)
+        return 'bold-italic' if bold and italic else 'bold' if bold else 'italic' if italic else ''
 
     def handle_starttag(self, tag, attrs):
         if tag in self.HIDDEN:
             self.hidden += 1
         if self.hidden:
             return
+        if tag in self.HEADINGS or tag in self.EMPHASIS:
+            self.styles.append(tag)
+        if tag in ('ul', 'ol'):
+            self.lists.append(0 if tag == 'ol' else None)
         if tag == 'li':
             self.boundary(1)
-            # Delay the marker until actual item text, including <li><p>...</p>.
-            self.item_pending = True
-        elif not self.item_pending:
+            # Delay markers until actual text, including <li><p>...</p>.
+            self.items.append(True)
+        elif not (self.items and self.items[-1]):
             if tag == 'br':
                 self.boundary(1, additive=True)
             elif tag in self.BLOCKS:
@@ -99,38 +126,61 @@ class DescriptionText(HTMLParser):
             return
         if self.hidden:
             return
-        if tag == 'li':
-            if not self.item_pending:
-                self.pending = 1
-            self.item_pending = False
-        elif tag in self.BLOCKS and not self.item_pending:
+        if tag in self.styles:
+            index = len(self.styles) - 1 - self.styles[::-1].index(tag)
+            del self.styles[index:]
+        if tag == 'li' and self.items:
+            if not self.items.pop():
+                self.boundary(1)
+        elif tag in self.BLOCKS and not (self.items and self.items[-1]):
             self.boundary(2)
+        if tag in ('ul', 'ol') and self.lists:
+            self.lists.pop()
 
     def handle_data(self, data):
         if self.hidden:
             return
-        if self.pending or self.item_pending:
-            if not data.strip():
-                return
-            if self.parts and self.pending:
-                self.parts.append('\n' * self.pending)
+        value = ' '.join(data.split())
+        if not value:
+            if not self.pending and not (self.items and self.items[-1]):
+                self.space = self.space or bool(data)
+            return
+        if self.pending:
+            if self.parts:
+                self.append('\n' * self.pending)
             self.pending = 0
-            data = data.lstrip()
-        if self.item_pending:
-            self.parts.append('• ')
-            self.item_pending = False
-        self.parts.append(data)
+            self.space = False
+        elif self.parts and (self.space or data[0].isspace()):
+            self.append(' ', self.style())
+        if self.items and self.items[-1]:
+            marker = '• '
+            if self.lists and self.lists[-1] is not None:
+                self.lists[-1] += 1
+                marker = f'{self.lists[-1]}. '
+            self.append(marker)
+            self.items[-1] = False
+        self.append(value, self.style())
+        self.space = data[-1].isspace()
+
+    def formatted(self):
+        plain = ''.join(value for _, value in self.parts)
+        if not any(style for style, _ in self.parts) and not plain.startswith(DESCRIPTION_FORMAT):
+            return plain
+        # The format is a versioned string of text and fixed style runs, not source HTML.
+        return DESCRIPTION_FORMAT + ''.join(
+            f'<{style}>{escape(value, quote=False)}</{style}>' if style else escape(value, quote=False)
+            for style, value in self.parts
+        )
 
 
 def description_text(value):
-    """Return safe plain text with line breaks, paragraphs and list bullets."""
+    """Return readable text with optional versioned heading and emphasis runs."""
     if not value:
         return ''
     parser = DescriptionText()
     parser.feed(str(value))
     parser.close()
-    lines = [' '.join(line.split()) for line in ''.join(parser.parts).splitlines()]
-    return re.sub(r'\n{3,}', '\n\n', '\n'.join(lines)).strip()
+    return parser.formatted()
 
 
 def joined(values):

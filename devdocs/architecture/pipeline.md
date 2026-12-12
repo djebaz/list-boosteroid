@@ -17,7 +17,7 @@ The reviewed audit CSV is a separate input, not automatically generated evidence
 - UTF-8 BOM; semicolon-delimited CSV; quoted cells; compact | multi-value lists.
 - Steam detection: platforms contains steam, case-insensitive.
 - Join by Steam App ID from store URLs; never infer IDs from title similarity.
-- English descriptions, localized genres/categories and community tags; cc=fr prices. Long descriptions are safe plain text with meaningful paragraph and line breaks and list bullets; short descriptions remain compact. Quoted CSV and JSON retain newlines.
+- English descriptions, localized genres/categories and community tags; cc=fr prices. Long descriptions retain paragraph and line breaks and unordered/ordered list markers; recognized heading and emphasis runs use the versioned string format documented in the viewer build notes. Unformatted descriptions remain plain text and short descriptions remain compact. Quoted CSV and JSON retain newlines.
 - Preserve original game titles, names, URLs and numeric IDs.
 - Genre/category pairs and tag/weight pairs remain aligned; classification is important.
 - Curated output has 43 fields; game_group_id is derived from shared generic identity rules. All-platform export preserves source order and rows;

@@ -202,6 +202,31 @@ const paths={gamepad:'<path d="M6 8h12a4 4 0 0 1 3.8 3l1 4.4a3 3 0 0 1-4.8 3l-3-
 Object.assign(paths,{pvp:'<path d="m3 3 15 15M21 3 6 18M3 3v5l5-5M21 3v5l-5-5M3 21l6-6m6 0 6 6"/>',local:'<path d="M3 5h18v13H3zM7 21h10M9 18v3m6-3v3"/><path d="M12 5v13"/>',online:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a16 16 0 0 1 0 18M12 3a16 16 0 0 0 0 18"/>',split:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/>',external:'<path d="M13 5h6v6m0-6-9 9M19 13v6H5V5h6"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/>'});
 const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${paths[n]||''}</svg>`;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// The versioned format contains escaped text and fixed style runs, never source HTML.
+const descriptionFormat='@boosteroid-description-v1\n';
+const descriptionStyles={
+ bold:['<strong>','</strong>'],italic:['<em>','</em>'],
+ 'bold-italic':['<strong><em>','</em></strong>'],
+ major:['<span class="description-heading description-heading-major" role="heading" aria-level="4">','</span>'],
+ minor:['<span class="description-heading description-heading-minor" role="heading" aria-level="5">','</span>']
+};
+const decodeDescriptionText=text=>text.replace(/&(?:amp|lt|gt);/g,entity=>({'&amp;':'&','&lt;':'<','&gt;':'>'}[entity]));
+function descriptionRuns(value,render=false){
+ const text=String(value??'');
+ if(!text.startsWith(descriptionFormat))return render?esc(text):text;
+ const body=text.slice(descriptionFormat.length);
+ const pattern=/<(bold|italic|bold-italic|major|minor)>([^<]*)<\/\1>/g;
+ const literal=part=>render?esc(decodeDescriptionText(part)):decodeDescriptionText(part);
+ let output='',offset=0;
+ for(const match of body.matchAll(pattern)){
+  output+=literal(body.slice(offset,match.index));
+  const content=literal(match[2]);
+  output+=render?descriptionStyles[match[1]][0]+content+descriptionStyles[match[1]][1]:content;
+  offset=match.index+match[0].length;
+ }
+ return output+literal(body.slice(offset));
+}
 const fields={controller:['Controller support','gamepad'],single:['Single-player','user'],multi:['Multiplayer','users'],coop:['Co-op','coop'],pvp:['PvP','pvp'],local:['Local multiplayer','local'],online:['Online multiplayer','online'],split:['Split screen','split']};
 const groups={type:'Content type',collection:'Collection',genres:'Boosteroid genres',steamGenres:'Steam genres',tags:'Steam tags',age:'Age rating',warnings:'Content warnings',availability:'Offer availability',free:'Free game',soon:'Coming soon',controller:'Controller support',single:'Single-player',multi:'Multiplayer',coop:'Co-op',pvp:'PvP',local:'Local multiplayer',online:'Online multiplayer',split:'Split screen'};
 const stateLabel=(v,k)=>v==='null'?'Unknown':v==='true'?(k==='free'?'Free':k==='soon'?'Coming soon':'Supported'):v==='false'?(k==='free'?'Not free':k==='soon'?'Not coming soon':'Not supported'):v==='unknown'?'Unknown':v==='full'?'Full support':v==='partial'?'Partial support':v;
@@ -222,7 +247,10 @@ const facetOpen=new Set(['genres','tags','controller','free']),facetQuery={},fac
 const searchSegments=new Map();
 function searchable(g,field){
  const source=g.metadata[field]??g.index,key=source+':'+field;
- if(!searchSegments.has(key))searchSegments.set(key,raw[source][field].replaceAll('|',' ').toLowerCase());
+ if(!searchSegments.has(key)){
+  const text=raw[source][field];
+  searchSegments.set(key,(field==='long_description'?descriptionRuns(text):text).replaceAll('|',' ').toLowerCase());
+ }
  return searchSegments.get(key);
 }
 for(const g of data)g.search=[
@@ -594,7 +622,7 @@ function renderDetail(g){
  const coverHtml=u?`<div class="detail-art"><span class="detail-cover-fallback">Cover unavailable</span><img class="detail-cover" src="${esc(u)}" alt="${esc(g.name)} cover" decoding="async"></div>`:'<div class="detail-art"><span class="detail-cover-fallback">Cover unavailable</span></div>';
  const short=value(g,'short_description')?`<p class="detail-description detail-intro">${esc(value(g,'short_description'))}</p>`:'';
  const summary=fact('Release',release(g))+fact('Steam-sourced Metacritic',g.rating===null?'—':g.rating+'/100')+fact('Age rating',r.age_rating||'Unknown')+fact('Warning score',warningScoreDetail(g))+fact('Steam recommendations',g.recommendations)+fact('DLC count',g.dlc)+fact('Coming soon',g.soon===null?'Unknown':g.soon?'Yes':'No')+fact('Developer',value(g,'developer'))+fact('Publisher',value(g,'publisher'))+fact('Free game',g.free===null?'Unknown':g.free?'Yes':'No')+fact('Currency',r.currency);
- $('detailBody').innerHTML=`<div class="detail-hero"><div class="detail-primary">${coverHtml}<div class="heading detail-price">${price(g,true)}${storeLink(g)}</div>${siblings(g).length?'<p class="muted offer-source">Details for '+esc(entryStoreLabel(g))+'</p>':''}${status(g,true)}${short}</div><div class="detail-summary"><div class="facts">${summary}</div>${section('Capabilities',flags(g,true))}</div></div><div class="detail-secondary">${section('Boosteroid genres',pillList('genres'))}${section('Steam genres',pillList('steamGenres'))}${section('Steam tags',pillList('tags'))}${section('Steam categories',`<div class="pills">${g.categories.length?g.categories.map(v=>`<span class="pill">${esc(v)}</span>`).join(''):'—'}</div>`)}${section('Content warnings',warn(g,true))}</div>${siblings(g).length?section('Other storefront entries',relatedEntries(g)):''}${section('Description',`<p class="detail-description">${esc(value(g,'long_description')||value(g,'short_description')||'—')}</p>`)}${sharedNote(g)?`<p class="detail-note">${esc(sharedNote(g))}</p>`:''}<p class="detail-note">Curated snapshot; shared metadata is sourced from the same game group. Missing values without a source remain unknown. Warning categories are derived from supplied wording, not official ratings. Offer availability is not a live service or checkout guarantee.</p>`;
+ $('detailBody').innerHTML=`<div class="detail-hero"><div class="detail-primary">${coverHtml}<div class="heading detail-price">${price(g,true)}${storeLink(g)}</div>${siblings(g).length?'<p class="muted offer-source">Details for '+esc(entryStoreLabel(g))+'</p>':''}${status(g,true)}${short}</div><div class="detail-summary"><div class="facts">${summary}</div>${section('Capabilities',flags(g,true))}</div></div><div class="detail-secondary">${section('Boosteroid genres',pillList('genres'))}${section('Steam genres',pillList('steamGenres'))}${section('Steam tags',pillList('tags'))}${section('Steam categories',`<div class="pills">${g.categories.length?g.categories.map(v=>`<span class="pill">${esc(v)}</span>`).join(''):'—'}</div>`)}${section('Content warnings',warn(g,true))}</div>${siblings(g).length?section('Other storefront entries',relatedEntries(g)):''}${section('Description',`<p class="detail-description">${value(g,'long_description')?descriptionRuns(value(g,'long_description'),true):esc(value(g,'short_description')||'—')}</p>`)}${sharedNote(g)?`<p class="detail-note">${esc(sharedNote(g))}</p>`:''}<p class="detail-note">Curated snapshot; shared metadata is sourced from the same game group. Missing values without a source remain unknown. Warning categories are derived from supplied wording, not official ratings. Offer availability is not a live service or checkout guarantee.</p>`;
 }
 function showDetail(id){const g=dataById.get(Number(id));if(!g)return;if(!$('detail').open){lastFocus=document.activeElement;currentDetail=g;renderDetail(g);$('detail').showModal();$('detail').scrollTop=0;}else if(currentDetail?.id!==g.id){currentDetail=g;renderDetail(g);$('detail').scrollTop=0;$('detailTitle').setAttribute('tabindex','-1');$('detailTitle').focus({preventScroll:true});} }
 function openDrawer(open){if(open)setStoreDropdown(false);const mobile=matchMedia('(max-width:900px)').matches;if(mobile){$('layout').classList.toggle('drawer-open',open);$('shade').hidden=!open;$('filterToggle').setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':'';if(open)$('closeDrawer').focus();else $('filterToggle').focus()}else{state.desktopOpen=open;$('layout').classList.toggle('closed',!open);$('filterToggle').setAttribute('aria-expanded',String(open))}if(open)refreshFacets()}
