@@ -496,6 +496,53 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 }
 .grid.compact .game .card-warnings .warning-symbol{width:13px;height:13px}
 .grid.compact .game .card-warnings .pill:focus-visible{outline-offset:-2px}
+
+/* Compact cards share a fixed sequence of aligned slots. Empty rows occupy
+   the same height as populated rows; store links sit beside, not inside,
+   the cover button so every control remains independently operable. */
+.grid.compact .game .compact-cover{position:relative;min-width:0}
+.grid.compact .game .compact-store-overlay{
+ position:absolute;top:5px;right:5px;max-width:calc(100% - 10px);
+ display:flex;justify-content:flex-end;pointer-events:none;
+}
+.grid.compact .game .compact-store-overlay .store-links{
+ pointer-events:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+ padding:3px;gap:3px;border-radius:6px;background:#0b0c10d9;
+}
+.grid.compact .game .compact-store-overlay .store-links::-webkit-scrollbar{display:none}
+.grid.compact .game .compact-store-overlay .store-link{flex:0 0 24px;width:24px;min-width:24px;height:24px}
+.grid.compact .game .compact-store-overlay .store-link:focus-visible{outline-offset:-2px}
+.grid.compact .game .body{
+ display:grid;grid-template-rows:20px 25px repeat(3,25px);
+ align-content:start;gap:4px;padding:8px;
+}
+.grid.compact .game .heading{height:20px;min-height:0;display:block}
+.grid.compact .game .heading .name{
+ display:block;width:100%;max-width:100%;white-space:nowrap;overflow:hidden;
+ text-overflow:ellipsis;line-height:20px;
+}
+.grid.compact .game .compact-price-slot{min-width:0;overflow:hidden}
+.grid.compact .game .compact-price-slot .price-row{
+ margin:0;min-height:25px;height:25px;flex-wrap:nowrap;gap:4px;
+ overflow-x:auto;scrollbar-width:none;white-space:nowrap;
+}
+.grid.compact .game .compact-price-slot .price-row::-webkit-scrollbar{display:none}
+.grid.compact .game .body .compact-metadata-row,
+.grid.compact .game .body .compact-metadata-row:empty,
+.grid.compact .game .body .card-warnings.compact-metadata-row:not(:empty){
+ display:flex;align-items:center;min-width:0;height:25px;
+ margin:0;padding:1px 0;gap:4px;flex-wrap:nowrap;
+ overflow-x:auto;scrollbar-width:none;
+}
+.grid.compact .game .compact-metadata-row::-webkit-scrollbar{display:none}
+.grid.compact .game .compact-metadata-row .pill{
+ flex:0 1 auto;min-width:0;min-height:23px;height:23px;max-width:100%;
+ padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ line-height:17px;
+}
+.grid.compact .game .compact-metadata-row .more-pill{flex:0 0 auto;min-width:23px}
+.grid.compact .game .card-warnings.compact-metadata-row .pill{flex:0 0 auto;min-width:23px}
+.grid.compact .game .compact-metadata-row .pill:focus-visible{outline-offset:-2px}
 </style></head><body>
 <div class="shell"><header class="masthead"><div class="brand"><div class="brandmark" id="brandIcon"></div><div><div class="eyebrow">Catalogue explorer</div><h1>Boosteroid</h1></div></div><div class="notice" id="catalogueNotice">Curated snapshot</div></header>
 <div class="toolbar"><div class="tools"><div class="search"><span id="searchIcon"></span><input id="search" type="search" placeholder="Search games, genres, tags…" aria-label="Search games"></div><button id="filterToggle" aria-controls="sidebar" aria-expanded="false">Filters</button><div class="store-dropdown" id="storeDropdown"><button id="storeToggle" aria-expanded="false" aria-controls="storeOptions" type="button">Stores: All ▾</button><div class="store-options" id="storeOptions" role="group" aria-label="Filter by storefront" hidden><div class="store-options-head"><strong>Storefronts</strong><button type="button" id="clearStores">All stores</button></div><p class="muted">Select any stores · no selection means all.</p><div id="storeChoices"></div></div></div><div class="views" role="group" aria-label="Display mode" id="views"></div></div><div class="tools2"><span id="resultCount" role="status" aria-live="polite" class="filtercount"></span><span class="spacer"></span><label>Sort <select id="sort" aria-label="Sort games"><option value="id" selected>New first</option><option value="name">Title</option><option value="year">Release year</option><option value="rating">Metacritic</option><option value="warningScore">Warning score</option><option value="price">Current price</option><option value="type">Content type</option><option value="collection">Collection</option><option value="recommendations">Recommendations</option><option value="dlc">DLC count</option></select></label><button id="direction" aria-label="Toggle sort direction" title="New first always uses descending Boosteroid IDs" disabled>↓</button><label>Per page <select id="pageSize" aria-label="Items per page"><option value="4">4 (demo)</option><option value="6">6 (demo)</option><option value="10">10</option><option value="24">24</option><option value="48">48</option><option value="50">50</option><option value="100">100</option><option value="200">200</option><option value="400">400</option></select></label></div><div id="activeFilters" class="active-filters" aria-label="Active filters"></div></div>
@@ -899,7 +946,34 @@ function name(g){return `<button class="name" data-game="${g.id}" aria-label="${
 // Keep lower-priority descriptors in details and facets, not result badges.
 const listingWarnings=g=>g.warnings.filter(v=>(warningImportance[v]??0)>0).sort((a,b)=>(warningRank.get(a)??Infinity)-(warningRank.get(b)??Infinity));
 function cardWarnings(g,limit,short=false){const visible=listingWarnings(g);if(!visible.length)return '';return visible.slice(0,limit).map(v=>pill('warnings',v,short?(warningShort[v]||'!'):v)).join('')+(visible.length>limit?`<button class="pill more-pill" data-game="${g.id}" aria-label="View all content warnings" data-tip="Open all content warnings">+${visible.length-limit}</button>`:'');}
-function card(g){const compact=state.mode==='compact';return `<article class="game">${cover(g)}<div class="body"><div class="heading">${name(g)}${groupStoreLinks(g)}</div>${displayPrice(g,false,compact)}${compact?'':`<div class="meta">${g.year?`<span>${esc(g.year)}</span>`:''}${rating(g)}${g.recommendations===null?'':`<span data-tip="Recommendations">${g.recommendations} rec.</span>`}${resultPill('age',g.age)}</div><div class="card-status">${status(g)}</div>`}<div class="pills card-genres">${listPills(g,'genres',compact?2:3)}${compact?'':listPills(g,'steamGenres',2)}${listPills(g,'tags',compact?1:3)}</div><div class="pills card-warnings">${cardWarnings(g,compact?4:5,compact)}</div>${!compact&&g.raw.short_description?`<p class="description-preview">${esc(g.raw.short_description)}</p>`:''}${compact?'':flags(g)}</div></article>`;}
+// Deduplicate presentation only. Keep the chosen pill's original facet/value;
+// all source values, including duplicate labels, remain in filters and details.
+function compactMetadata(g){
+ const key=v=>String(v).trim().toLowerCase();
+ const genres=new Map(),tags=new Map();
+ for(const k of ['genres','steamGenres']){
+  for(const v of g[k]){
+   if(missing(v))continue;
+   const id=key(v),previous=genres.get(id);
+   if(!previous||(!isActive(previous[0],previous[1])&&isActive(k,v)))genres.set(id,[k,v]);
+  }
+ }
+ for(const v of g.tags){
+  if(missing(v))continue;
+  const id=key(v),previous=tags.get(id);
+  if(!genres.has(id)&&(!previous||(!isActive(previous[0],previous[1])&&isActive('tags',v))))tags.set(id,['tags',v]);
+ }
+ const row=(entries,label)=>{
+  const all=[...entries.values()],shown=all.slice(0,2);
+  return shown.map(([k,v])=>pill(k,v)).join('')+(all.length>shown.length?`<button class="pill more-pill" data-game="${g.id}" aria-label="View all ${label}" data-tip="Open all ${label}">+${all.length-shown.length}</button>`:'');
+ };
+ return {genres:row(genres,'genres'),tags:row(tags,'tags')};
+}
+function compactCard(g){
+ const metadata=compactMetadata(g);
+ return `<article class="game"><div class="compact-cover">${cover(g)}<div class="compact-store-overlay">${groupStoreLinks(g)}</div></div><div class="body"><div class="heading">${name(g)}</div><div class="compact-price-slot">${displayPrice(g,false,true)}</div><div class="pills card-genres compact-metadata-row" aria-label="Genres">${metadata.genres}</div><div class="pills card-tags compact-metadata-row" aria-label="Tags">${metadata.tags}</div><div class="pills card-warnings compact-metadata-row" aria-label="Content warnings">${cardWarnings(g,4,true)}</div></div></article>`;
+}
+function card(g){if(state.mode==='compact')return compactCard(g);return `<article class="game">${cover(g)}<div class="body"><div class="heading">${name(g)}${groupStoreLinks(g)}</div>${displayPrice(g)}<div class="meta">${g.year?`<span>${esc(g.year)}</span>`:''}${rating(g)}${g.recommendations===null?'':`<span data-tip="Recommendations">${g.recommendations} rec.</span>`}${resultPill('age',g.age)}</div><div class="card-status">${status(g)}</div><div class="pills card-genres">${listPills(g,'genres',3)}${listPills(g,'steamGenres',2)}${listPills(g,'tags',3)}</div><div class="pills card-warnings">${cardWarnings(g,5)}</div>${g.raw.short_description?`<p class="description-preview">${esc(g.raw.short_description)}</p>`:''}${flags(g)}</div></article>`;}
 function tableMetadata(g,dense){
   const entries=[...g.genres.map(v=>['genres',v]),...g.steamGenres.map(v=>['steamGenres',v]),...g.tags.map(v=>['tags',v])];
   if(!entries.length)return '';
