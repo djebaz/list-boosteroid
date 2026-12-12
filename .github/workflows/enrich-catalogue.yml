@@ -57,12 +57,14 @@ jobs:
        github.event.pull_request.head.repo.full_name == github.repository) ||
       (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
     uses: ./.github/workflows/enrich-catalogue-job.yml
+    # Same-repository PRs reuse the normal private enrichment output path.
+    # Public Pages publication is gated independently on a main push.
     permissions:
-      contents: read
+      contents: write
     with:
       pipeline_ref: ${{ github.event.pull_request.head.sha || github.sha }}
       max_minutes: ${{ fromJSON(inputs.max_minutes || '5') }}
-      publish_data: false
+      publish_data: true
 
   enrich:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

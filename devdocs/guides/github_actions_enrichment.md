@@ -11,10 +11,15 @@ main pushes and same-repository pull requests. Triggers include dated raw CSVs,
 the curator, the HTML template and workflow code. Manual dispatch remains available
 with a maximum duration of 3, 5 (default), 10, 15 or 30 minutes.
 
-PR runs and manual feature-branch runs produce private Actions artifacts with
-read-only repository permissions. Main runs can persist cache and curated output
-to catalogue-data. The public Pages publisher consumes the exact artifact of
-a successful Enrich run triggered by a push to main.
+Same-repository PR runs automatically perform the same private enrichment and
+output persistence as manual feature-branch dispatches and main runs. They can
+append cache entries and update the fixed-name curated CSVs, HTML, JSON and
+provenance on catalogue-data; no manual dispatch is needed after a relevant PR
+push. These runs share the existing write-enabled concurrency group and never
+force-push. The private output may reflect a PR pipeline commit; consult
+run-provenance.json for its identity. Fork PRs remain excluded. The public
+Pages publisher still consumes only the exact artifact of a successful Enrich
+run triggered by a push to main.
 
 The job checks out the selected pipeline commit and the latest catalogue-data
 snapshot. It chooses the newest dated CSV from the pipeline checkout or
