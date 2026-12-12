@@ -23,7 +23,7 @@ const payload={version:2,preview:false,fields,rows:[
 function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
  const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail,steamDescriptors,warningSymbol,warningClass};',context);
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail,steamDescriptors,warningSymbol,warningClass,pillClass,activeFilterChip,activeStoreChip};',context);
  return context.viewer;
 }
 const defaults={cards:50,compact:100,table:200,dense:400};
@@ -186,6 +186,19 @@ for(const descriptor of Object.values(sd)){
  assert.match(specific.warningClass(descriptor.label),/warning-steam-/);
 }
 assert.match(source,/warningOrder\.map\(label=>'<span class="pill '\+warningClass\(label\)/);
+// Active filter chips must reuse the exact listing palette, not a second taxonomy.
+for(const label of specific.warningOrder){
+ const markup=specific.activeFilterChip('warnings',label);
+ assert.ok(markup.includes('class="pill '+specific.warningClass(label)+' active-filter-chip"'),label);
+ assert.match(markup,/aria-label="Remove Content warnings:/);
+ assert.doesNotMatch(markup,/aria-pressed=/);
+}
+assert.match(specific.activeFilterChip('age','PEGI 18'),/class="pill active-filter-chip"/);
+assert.match(specific.activeFilterChip('genres','Action'),/class="pill genre active-filter-chip"/);
+assert.match(specific.activeFilterChip('controller','full'),/class="feature yes active-filter-chip"/);
+assert.match(specific.activeFilterChip('availability','Offer available'),/class="pill availability-yes active-filter-chip"/);
+assert.match(specific.activeStoreChip('steam'),/store-steam active-filter-chip/);
+assert.match(css,/\.pill\[aria-pressed=true\],\.pill\[aria-pressed=true\]:hover\{\s*filter:brightness\(1\.8\) saturate\(1\.45\);\s*border-color:#fafafa;/);
 const toneGame={...sg,warnings:['Violence','Extreme violence','Sexual violence / assault','Nudity',sd[2].label]};
 for(const mode of ['cards','compact','table','dense']){
  specific.state.mode=mode;
