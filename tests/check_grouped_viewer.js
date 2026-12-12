@@ -135,11 +135,16 @@ for(const mode of ['cards','compact','table','dense']){
  const warnings=Array.from(markup.matchAll(/data-filter="warnings" data-value="([^"]+)"/g),m=>m[1]);
  assert.equal(warnings.length,mode==='compact'||mode==='dense'?4:5);
  assert.equal(warnings[0],'Photosensitivity');
+ assert.doesNotMatch(markup,/⚡/u);
+ if(mode==='table'||mode==='dense')assert.match(markup,/warning-medical[^>]*data-filter="warnings" data-value="Photosensitivity"[^>]*><svg class="warning-symbol"[^>]*stroke="currentColor"/);
+ else assert.match(markup,/warning-medical[^>]*data-filter="warnings" data-value="Photosensitivity"[^>]*>Photosensitivity<\/button>/);
  assert.equal(warnings[1],'Sexual violence / assault');
  assert.ok(!warnings.includes('In-game purchases'));
  assert.match(markup,/more-pill/);
 }
 assert.match(specific.warn(priorityGame,true),/data-value="In-game purchases"/);
+assert.match(source,/warningSymbol\(label\)\+' · '\+esc\(label\)/);
+assert.doesNotMatch(source,/⚡/u);
 specific.state.mode='table';
 const purchaseGame={...sg,warnings:['In-game purchases','Randomized purchases','Gambling','Drugs']};
 const purchaseMarks=specific.tableWarnings(purchaseGame);

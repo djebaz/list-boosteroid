@@ -233,5 +233,7 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .warning-social{--warning-bg:#243440;--warning-border:#526e83;--warning-fg:#c4d9e8}
 .warning-commerce{--warning-bg:#382e1d;--warning-border:#806437;--warning-fg:#e9d29b}
 .warning-neutral{--warning-bg:#252b33;--warning-border:#526070;--warning-fg:#c3ccd7}
+.warning-medical{--warning-bg:#292d34;--warning-border:#78828f;--warning-fg:#f0f3f6}
+.pill .warning-symbol{width:13px;height:13px;vertical-align:middle;stroke:currentColor;fill:none}
 .pill.warning[aria-pressed=true]{background:var(--warning-bg);color:var(--warning-fg);border-color:var(--warning-border);outline:2px solid var(--cyan);outline-offset:1px}
 .warning-guide{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.warning-guide .pill{display:inline-flex;align-items:center;white-space:normal;overflow:visible}
