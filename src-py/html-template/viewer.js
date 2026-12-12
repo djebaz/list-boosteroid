@@ -353,10 +353,11 @@ function groupStoreLinks(g){
  return sorted.length?'<span class="store-links" aria-label="Available storefront entries">'+sorted.map(offerIcon).join('')+'</span>':'';
 }
 function entryStoreLabel(g){return [...new Set(g.offers.map(offer=>offer.label))].join(' / ');}
-function displayPrice(g,dense=false){
+function displayPrice(g,dense=false,compactCard=false){
  if(g.price===null&&g.free!==true)return '';
  if(!siblings(g).length||g.offers.every(offer=>offer.label==='Store unknown'))return price(g);
  const label=esc(entryStoreLabel(g)),tip='Price and offer metadata for '+label+' only';
+ if(compactCard)return price(g).replace('<div class="price-row">','<div class="price-row" role="group" aria-label="'+tip+'" data-tip="'+tip+'" title="'+tip+'">');
  const source='<small class="offer-source" title="'+tip+'">'+label+'</small>';
  return dense?'<div class="compact-offer-price" role="group" aria-label="'+tip+'" data-tip="'+tip+'" title="'+tip+'">'+price(g)+source+'</div>':price(g)+source;
 }
@@ -395,7 +396,7 @@ function name(g){return `<button class="name" data-game="${g.id}" aria-label="${
 // Keep lower-priority descriptors in details and facets, not result badges.
 const listingWarnings=g=>g.warnings.filter(v=>(warningImportance[v]??0)>0).sort((a,b)=>(warningRank.get(a)??Infinity)-(warningRank.get(b)??Infinity));
 function cardWarnings(g,limit,short=false){const visible=listingWarnings(g);if(!visible.length)return '';return visible.slice(0,limit).map(v=>pill('warnings',v,short?(warningShort[v]||'!'):v)).join('')+(visible.length>limit?`<button class="pill more-pill" data-game="${g.id}" aria-label="View all content warnings" data-tip="Open all content warnings">+${visible.length-limit}</button>`:'');}
-function card(g){const compact=state.mode==='compact';return `<article class="game">${cover(g)}<div class="body"><div class="heading">${name(g)}${groupStoreLinks(g)}</div>${displayPrice(g)}<div class="meta">${g.year?`<span>${esc(g.year)}</span>`:''}${rating(g)}${compact?'':`${g.recommendations===null?'':`<span data-tip="Recommendations">${g.recommendations} rec.</span>`}${resultPill('age',g.age)}`}</div><div class="card-status">${status(g)}</div><div class="pills card-genres">${listPills(g,'genres',compact?2:3)}${compact?'':listPills(g,'steamGenres',2)}${listPills(g,'tags',compact?1:3)}</div><div class="pills card-warnings">${cardWarnings(g,compact?4:5,compact)}</div>${!compact&&g.raw.short_description?`<p class="description-preview">${esc(g.raw.short_description)}</p>`:''}${compact?'':flags(g)}</div></article>`;}
+function card(g){const compact=state.mode==='compact';return `<article class="game">${cover(g)}<div class="body"><div class="heading">${name(g)}${groupStoreLinks(g)}</div>${displayPrice(g,false,compact)}${compact?'':`<div class="meta">${g.year?`<span>${esc(g.year)}</span>`:''}${rating(g)}${g.recommendations===null?'':`<span data-tip="Recommendations">${g.recommendations} rec.</span>`}${resultPill('age',g.age)}</div><div class="card-status">${status(g)}</div>`}<div class="pills card-genres">${listPills(g,'genres',compact?2:3)}${compact?'':listPills(g,'steamGenres',2)}${listPills(g,'tags',compact?1:3)}</div><div class="pills card-warnings">${cardWarnings(g,compact?4:5,compact)}</div>${!compact&&g.raw.short_description?`<p class="description-preview">${esc(g.raw.short_description)}</p>`:''}${compact?'':flags(g)}</div></article>`;}
 function tableMetadata(g,dense){
   const entries=[...g.genres.map(v=>['genres',v]),...g.steamGenres.map(v=>['steamGenres',v]),...g.tags.map(v=>['tags',v])];
   if(!entries.length)return '';

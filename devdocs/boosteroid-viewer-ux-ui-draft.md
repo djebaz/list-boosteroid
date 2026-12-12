@@ -114,7 +114,7 @@ Reference files: [V16 gallery generator](https://github.com/djebaz/p0rnClassCola
 | Mode | Intended presentation |
 | --- | --- |
 | Cards | Larger cover, title, current price, discount, genre/tags preview and capability icons. |
-| Compact cards | Smaller cover and denser metadata, abbreviated warning badges and no capability footer; optimized for scanning many games. |
+| Compact cards | Smaller cover, title, price, storefront icons, genre/tag preview and abbreviated warnings; no year, Metacritic score, availability, separate price-source label or capability footer. Optimized for scanning many games. |
 | Table | Thumbnail/title plus selected comparable fields such as price, release, score and capabilities; sortable headers. |
 | Compact table | Spreadsheet-style single-line rows, no inline cover images, and a small cover-preview icon where artwork exists; same sortable data fields as Table. |
 
@@ -137,7 +137,7 @@ The following 42-field matrix records the final display hierarchy, including the
 | `publisher` | — | — | — | — | Publisher |
 | `short_description` | Truncated | — | — | — | Full short description |
 | `long_description` | — | — | — | — | Full long description |
-| `release_date` | Year | Year | Year | Year | Month and year |
+| `release_date` | Year | — | Year | Year | Month and year |
 | `content_type` | Badge | Badge | Badge | Badge | Badge and label |
 | `boosteroid_collection` | Badge | Badge | Badge | Badge | Badge and label |
 | **Pricing and availability** | | | | | |
@@ -146,8 +146,8 @@ The following 42-field matrix records the final display hierarchy, including the
 | `discount_percent` | Badge | Badge | Badge | Badge | Discount |
 | `currency` | In price | In price | In price | In price | In price |
 | `is_free` | Free label | Free label | Free label | Free label | Free status |
-| `availability` | Badge | Badge | Badge | Badge | Offer availability |
-| `coming_soon` | Badge | Badge | Badge | Badge | Release status |
+| `availability` | Badge | — | Badge | Badge | Offer availability |
+| `coming_soon` | Badge | — | Badge | Badge | Release status |
 | `store_url` | Store icon/link | Store icon/link | Store icon/link | Store icon/link | Store icon/link |
 | **Capabilities** | | | | | |
 | `single_player` | Icon | — | Icon | Icon | Icon and label |
@@ -166,7 +166,7 @@ The following 42-field matrix records the final display hierarchy, including the
 | `age_rating` | Badge | — | Badge | Badge | Rating |
 | `content_warnings` | Category badges | Abbreviated badges | Abbreviated badges | Abbreviated badges | Categories and original wording |
 | **Ratings and additional content** | | | | | |
-| `metacritic_score` | Score | Score | Score | Score | Score |
+| `metacritic_score` | Score | — | Score | Score | Score |
 | `recommendations_count` | Count | — | Count | Count | Count |
 | `dlc_count` | — | — | Count | Count | Count |
 | **Technical metadata (internal only)** | | | | | |
