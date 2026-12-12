@@ -23,7 +23,7 @@ const payload={version:2,preview:false,fields,rows:[
 function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
  const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore};',context);
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail};',context);
  return context.viewer;
 }
 const defaults={cards:50,compact:100,table:200,dense:400};
@@ -146,6 +146,29 @@ assert.match(specific.warn(priorityGame,true),/data-value="In-game purchases"/);
 assert.equal(specific.warningScore(['Violence','Violence','Blood / gore','Language']),24);
 assert.equal(specific.warningScore(['Language']),0);
 assert.equal(specific.warningScore([]),null);
+assert.equal(specific.warningAgePoints('PEGI 18'),108);
+assert.equal(specific.warningAgePoints('PEGI 12'),72);
+assert.equal(specific.warningAgePoints('Required age 16+'),96);
+assert.equal(specific.warningAgePoints('Unknown'),null);
+assert.equal(specific.warningAgePoints('Other 18'),null);
+assert.equal(specific.warningScore(['Violence','Violence','Blood / gore','Language'],'PEGI 18'),132);
+assert.equal(specific.warningScore([],'PEGI 18'),108);
+assert.equal(specific.warningScore(['Violence'],'Unknown'),11);
+assert.equal(specific.warningScore([],'Unknown'),null);
+assert.equal(specific.warningScore(['Language'],'Unknown'),0);
+const aged=load({...payload,rows:[
+ fixtureRow(301,'Younger many warnings','',true,'https://store.steampowered.com/app/301/','','','unknown').map((v,i)=>fields[i]==='content_warnings'?'Extreme violence|Blood|Drugs|Nudity':fields[i]==='age_rating'?'PEGI 12':v),
+ fixtureRow(302,'Older fewer warnings','',true,'https://store.steampowered.com/app/302/','','','unknown').map((v,i)=>fields[i]==='content_warnings'?'Violence|Blood':fields[i]==='age_rating'?'PEGI 18':v),
+ fixtureRow(303,'Age only','',true,'https://store.steampowered.com/app/303/','','','unknown').map((v,i)=>fields[i]==='age_rating'?'PEGI 16':v),
+ fixtureRow(304,'Unknown both','',true,'https://store.steampowered.com/app/304/','','','unknown')
+]},{sort:'warningScore'});
+assert.equal(aged.state.dir,-1);
+assert.deepEqual(Array.from(aged.filtered(),g=>g.id),[302,301,303,304]);
+assert.equal(aged.data.find(g=>g.id===302).warningScore,132);
+assert.equal(aged.warningScoreDetail(aged.data.find(g=>g.id===302)),'132 (warnings: 24; age: 108)');
+assert.equal(aged.warningScoreDetail(aged.data.find(g=>g.id===303)),'96 (warnings: unknown; age: 96)');
+aged.state.dir=1;
+assert.deepEqual(Array.from(aged.filtered(),g=>g.id),[303,301,302,304]);
 assert.match(template,/<option value="warningScore">Warning score<\/option>/);
 const warningRow=(id,title,group,steam,url,warnings,genre='Action')=>fixtureRow(id,title,group,steam,url,'',genre,'unknown').map((v,i)=>fields[i]==='content_warnings'?warnings:v);
 const w=load({...payload,rows:[
