@@ -34,3 +34,9 @@ end-to-end during this reorganization. Imported data is a snapshot, not current 
 - Enrichment runs #17 and #18 at `ef0fba7deead11ab1d2a0450632f48a59eb24ded` succeeded. First publication added HTML; repeat changed only provenance. Owner confirmed fluid full-catalogue desktop operation and physical iPhone usability.
 - Fixture HTML is not tracked on the implementation branch. Source assets and offline fixtures remain tracked; the historical prototype remains on the preview branch.
 - [Validation evidence and remaining workflow checks](boosteroid-viewer-build.md#full-catalogue-validation-11-december-2026). Standalone production publication and manual dispatch require main registration; failure-path integration is source-reviewed.
+
+## 2026-12-12 game-first viewer (issue #8)
+
+- Owner approved the reviewed production grouping as the authoritative game identity; no additional company, raw-source or per-pair identity gate for existing groups.
+- Approved direction: Python-resolved game membership and metadata references, compact JSON v3, game-first filtering and unchanged storefront entries and CSV contracts. See [pipeline architecture](architecture/pipeline.md#game-first-catalogue-model-approved-direction-issue-8).
+- This is a guidance update, not completed runtime implementation or new validation evidence.
