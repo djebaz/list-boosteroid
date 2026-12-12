@@ -23,7 +23,7 @@ const payload={version:2,preview:false,fields,rows:[
 function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
  const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail};',context);
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail,steamDescriptors,warningSymbol};',context);
  return context.viewer;
 }
 const defaults={cards:50,compact:100,table:200,dense:400};
@@ -156,6 +156,31 @@ assert.equal(specific.warningScore([],'PEGI 18'),108);
 assert.equal(specific.warningScore(['Violence'],'Unknown'),11);
 assert.equal(specific.warningScore([],'Unknown'),null);
 assert.equal(specific.warningScore(['Language'],'Unknown'),0);
+const sd=specific.steamDescriptors;
+const decoded=Array.from(specific.warningCategories(['Steam content descriptor IDs: 1','2','5']));
+assert.deepEqual(decoded,[sd[1].label,sd[2].label,sd[5].label]);
+assert.deepEqual(Array.from(specific.warningCategories(['Steam content descriptor IDs: 3, 4','99'])),[sd[3].label,sd[4].label]);
+assert.deepEqual(Array.from(specific.warningCategories(['Steam content descriptor IDs: 99'])),[]);
+assert.deepEqual(Array.from(specific.warningCategories(['1','2'])),[]);
+assert.equal(specific.warningScore(decoded),29);
+assert.equal(specific.warningScore([sd[1].label,sd[3].label,sd[4].label]),20);
+assert.equal(specific.warningScore([sd[2].label,'Violence']),15);
+assert.equal(specific.warningScore([sd[2].label,'Violence','Blood / gore']),24);
+assert.equal(specific.warningScore([sd[1].label,'Nudity','Sexual content']),17);
+assert.equal(specific.warningScore([sd[5].label,'Mature content']),4);
+assert.equal(specific.warningScore([sd[2].label,'Self-harm'],'PEGI 18'),139);
+assert.equal(new Set(Object.values(sd).map(d=>specific.warningSymbol(d.label))).size,5);
+const descriptorGame={...sg,warnings:Object.values(sd).map(d=>d.label),warningText:['Steam content descriptor IDs: 1','2','3','4','5']};
+for(const mode of ['cards','compact','table','dense']){
+ specific.state.mode=mode;
+ const markup=mode==='cards'||mode==='compact'?specific.card(descriptorGame):specific.table([descriptorGame]);
+ assert.match(markup,/warning-steam-adult/);
+ assert.match(markup,/warning-steam-violent/);
+ assert.match(markup,/class="warning-symbol"/);
+ assert.equal((markup.match(/class="warning-symbol"/g)||[]).length,mode==='compact'?4:5);
+}
+assert.match(specific.warn({...descriptorGame,warnings:[],warningText:['Steam content descriptor IDs: 99']},true),/Steam content descriptor IDs: 99/);
+
 const aged=load({...payload,rows:[
  fixtureRow(301,'Younger many warnings','',true,'https://store.steampowered.com/app/301/','','','unknown').map((v,i)=>fields[i]==='content_warnings'?'Extreme violence|Blood|Drugs|Nudity':fields[i]==='age_rating'?'PEGI 12':v),
  fixtureRow(302,'Older fewer warnings','',true,'https://store.steampowered.com/app/302/','','','unknown').map((v,i)=>fields[i]==='content_warnings'?'Violence|Blood':fields[i]==='age_rating'?'PEGI 18':v),

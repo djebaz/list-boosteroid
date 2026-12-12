@@ -18,6 +18,17 @@ const split=v=>v?v.split('|').filter(Boolean):[];
 const bool=v=>v==='true'?true:v==='false'?false:null;
 const num=v=>v!==''&&Number.isFinite(Number(v))?Number(v):null;
 // Categories are text-derived, not official content ratings; raw warnings are retained.
+// Steamworks documents these IDs for UGC; store usage is corroborated by
+// cached store descriptions and community Store API analysis.
+const steamDescriptors={
+ 1:{label:'Steam: Some nudity or sexual content',short:'SN',tone:'steam-intimate',path:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/>'},
+ 2:{label:'Steam: Frequent violence or gore',short:'FV',tone:'steam-violent',path:'<path d="m3 3 6 2 11 11-4 4L5 9 3 3ZM14 14l6 6M13 18l5-5M21 3l-6 2-4 4M3 21l5-5"/>'},
+ 3:{label:'Steam: Adult-only sexual content',short:'AO',tone:'steam-adult',path:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/>'},
+ 4:{label:'Steam: Frequent nudity or sexual content',short:'FN',tone:'steam-frequent',path:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><path d="M12 9v6m-3-3h6"/>'},
+ 5:{label:'Steam: General mature content',short:'SM',tone:'steam-mature',path:'<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z M12 8v5m0 3h.01"/>'}
+};
+const steamDescriptorList=Object.values(steamDescriptors);
+const steamDescriptorByLabel=new Map(steamDescriptorList.map(d=>[d.label,d]));
 const warningRules=[
  ["Photosensitivity","PS",/\b(photosensitiv\w*|flashing (?:lights|images)|strobe lights?|epilep\w*)\b/i],
  ["Sexual violence / assault","SV",/\b(rape|sexual (?:assault|violence|abuse)|non.consensual sex(?:ual (?:acts|activity|contact))?)\b/i],
@@ -42,6 +53,7 @@ const warningRules=[
  ["Mature content","M",/\b(?:general mature content|mature themes|adult themes|mature content)\b/i],
  ["Online interaction","ON",/\b(?:online gameplay|online interaction(?:s)?|users interact|user.generated content|unmoderated chat)\b/i],
  ["Other warning","!",/(?!)/],
+ ...steamDescriptorList.map(d=>[d.label,d.short,/(?!)/]),
 ];
 const warningShort=Object.fromEntries(warningRules.map(([label,short])=>[label,short]));
 // A small semantic palette, not a severity scale. Labels remain authoritative.
@@ -52,27 +64,28 @@ const warningTones={
  'Drugs':'substance','Alcohol / tobacco':'substance',
  'Language':'social','Discrimination':'social','Mature content':'social',
  'Gambling':'commerce','In-game purchases':'commerce','Randomized purchases':'commerce',
- 'Online interaction':'neutral','Other warning':'neutral'
+ 'Online interaction':'neutral','Other warning':'neutral',
+ ...Object.fromEntries(steamDescriptorList.map(d=>[d.label,d.tone]))
 };
 // Display priority only, not a clinical or official age/severity classification.
 const warningPriorityLevels={
- 20:['Photosensitivity'],
+ 20:['Photosensitivity',steamDescriptors[3].label],
  19:['Sexual violence / assault'],
  18:['Child / domestic abuse'],
- 17:['Torture'],
+ 17:['Torture',steamDescriptors[4].label],
  16:['Self-harm'],
- 15:['Animal cruelty'],
+ 15:['Animal cruelty',steamDescriptors[2].label],
  14:['Extreme violence'],
  13:['Blood / gore'],
  12:['Psychological / body horror'],
  11:['Violence'],
- 10:['Fear / horror'],
+ 10:['Fear / horror',steamDescriptors[1].label],
  9:['Sexual content'],
  8:['Nudity'],
  7:['Drugs'],
  6:['Gambling','Randomized purchases'],
  5:['Alcohol / tobacco'],
- 4:['Mature content'],
+ 4:[steamDescriptors[5].label,'Mature content'],
  3:['Other warning'],
  2:['In-game purchases'],
  1:['Online interaction'],
@@ -87,18 +100,27 @@ function affirmativeWarningText(part){
  return part.replace(/\b(?:no\s+(?:(?:explicit\s+)?(?:depictions?|references?|mentions?|scenes?|instances?|content)\s+(?:of|to)\s+)?|(?:does|do|did)\s+not\s+(?:contain|include|depict|feature|show|portray)\s+|(?:contains?|includes?|features?)\s+no\s+)(?!t appropriate\b|n[- ]human\b)[^.!?;\n]*?(?=\s+\b(?:but|however|although|yet|except|whereas)\b|[.!?;\n]|$)/gi,' ')
  .replace(/\bnon[- ]sexual\s+(?=nudity\b)/gi,'');
 }
-// Do not infer descriptor meanings from opaque IDs; keep original text in details.
+// Consume only numeric continuations of the explicitly labelled ID field.
 function warningCategories(parts){
  const labels=new Set();
+ let descriptorTail=false;
  for(const part of parts){
+  const marker=part.trim().match(/^Steam content descriptor IDs:\s*(\d+(?:\s*[, ]\s*\d+)*)\s*$/i);
+  if(marker||(descriptorTail&&/^\d+(?:\s*[, ]\s*\d+)*$/.test(part.trim()))){
+   descriptorTail=true;
+   for(const id of (marker?marker[1]:part).match(/\d+/g)||[]){
+    if(Object.hasOwn(steamDescriptors,id))labels.add(steamDescriptors[id].label);
+   }
+   continue;
+  }
+  descriptorTail=false;
+  if(/^Steam content descriptor IDs:/i.test(part.trim()))continue;
   const affirmative=affirmativeWarningText(part);
   const hits=warningRules.filter(([, ,re])=>re.test(affirmative)).map(([label])=>label);
-  // Treat the terse standalone source label "Language" as a language warning.
   if(/\b(?:violence|fear|sex|nudity)\s+language\b/i.test(affirmative)||/^language$/i.test(affirmative.trim()))hits.push('Language');
   for(const label of hits)labels.add(label);
-  if(!hits.length&&!/^(?:Steam content descriptor IDs:\s*)?\d+(?:\s*[, ]\s*\d+)*$/i.test(part.trim()))labels.add('Other warning');
+  if(!hits.length&&!/^\d+(?:\s*[, ]\s*\d+)*$/.test(part.trim()))labels.add('Other warning');
  }
- if(parts.length&&!labels.size)labels.add('Other warning');
  return [...labels];
 }
 
@@ -155,7 +177,22 @@ function warningAgePoints(age){
 // Count each detected category once, including warnings beyond the preview cap.
 // Missing components contribute no points, but are not evidence of safety.
 function warningScore(warnings,age){
- const categoryPoints=warnings.length?[...new Set(warnings)].reduce((sum,label)=>sum+(warningImportance[label]??0),0):null;
+ const unique=new Set(warnings);
+ // A descriptor sets a minimum for overlapping text evidence. Never stack
+ // the three Steam sexual-content tiers or duplicate existing text points.
+ let categoryPoints=unique.size?[...unique].filter(label=>!steamDescriptorByLabel.has(label)).reduce((sum,label)=>sum+(warningImportance[label]??0),0):null;
+ if(categoryPoints!==null){
+  const families=[
+   [[1,3,4],['Nudity','Sexual content']],
+   [[2],['Violence','Blood / gore','Extreme violence']],
+   [[5],['Mature content']]
+  ];
+  for(const [ids,textLabels] of families){
+   const descriptorPoints=Math.max(0,...ids.map(id=>steamDescriptors[id].label).filter(label=>unique.has(label)).map(label=>warningImportance[label]));
+   const textPoints=textLabels.filter(label=>unique.has(label)).reduce((sum,label)=>sum+warningImportance[label],0);
+   categoryPoints+=Math.max(0,descriptorPoints-textPoints);
+  }
+ }
  const agePoints=warningAgePoints(age);
  return categoryPoints===null&&agePoints===null?null:(categoryPoints??0)+(agePoints??0);
 }
@@ -211,9 +248,11 @@ const missing=v=>v===null||v===undefined||v===''||String(v).toLowerCase()==='unk
 function resultPill(k,v,label=v){return missing(v)?'':pill(k,v,label);}
 // Use a vector rather than an emoji to keep the warning monochrome on all platforms.
 function warningSymbol(label){
+ const steam=steamDescriptorByLabel.get(label);
+ if(steam)return '<svg class="warning-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor">'+steam.path+'</svg>';
  return label==='Photosensitivity'?'<svg class="warning-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"><path d="M13 2 4 14h7l-1 8 10-12h-8l1-8Z"/></svg>':esc(warningShort[label]||'!');
 }
-function pill(k,v,label=v){return filterButton(k,v,k==='warnings'&&v==='Photosensitivity'&&label===warningShort[v]?warningSymbol(v):esc(label),`pill ${k==='genres'||k==='steamGenres'?'genre':k==='type'||k==='collection'?'tier':k==='warnings'?'warning warning-'+(warningTones[v]||'neutral'):''}`,`${groups[k]}: ${stateLabel(String(v),k)} · Click to filter`)}
+function pill(k,v,label=v){return filterButton(k,v,k==='warnings'&&(v==='Photosensitivity'||steamDescriptorByLabel.has(v))&&label===warningShort[v]?warningSymbol(v):k==='warnings'&&steamDescriptorByLabel.has(v)?warningSymbol(v)+' '+esc(label):esc(label),`pill ${k==='genres'||k==='steamGenres'?'genre':k==='type'||k==='collection'?'tier':k==='warnings'?'warning warning-'+(warningTones[v]||'neutral'):''}`,`${groups[k]}: ${stateLabel(String(v),k)} · Click to filter`)}
 const tableCapabilityKeys=['controller','single','multi','coop','pvp'];
 function flags(g,detail=false,tableMode=false){const entries=tableMode?tableCapabilityKeys.map(k=>[k,fields[k]]):Object.entries(fields);return `<div class="${detail?'detail-flags':'features'}">${entries.map(([k,[label,ico]])=>{let v=String(g[k]);if(!detail&&missing(v))return '';let style=v==='true'||v==='full'?'yes':v==='partial'?'partial':v==='null'||v==='unknown'?'unknown':'no';let suffix=v==='partial'?'<sup>P</sup>':style==='unknown'?'<sup>?</sup>':'';return filterButton(k,v,icon(ico)+suffix+(detail?`<span>${esc(label)} · ${esc(stateLabel(v,k))}</span>`:''),`feature ${style}`,`${label}: ${stateLabel(v,k)} · Click to filter`) }).join('')}</div>`}
 function safeUrl(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
@@ -318,7 +357,7 @@ function displayPrice(g,dense=false){
 function previewControl(g){return safeUrl(g.raw.cover_image)?`<button class="preview-control" data-preview="${g.id}" aria-label="Preview cover for ${esc(g.name)}" aria-expanded="false">${icon('image')}</button>` :''}
 function money(g,n){if(n===null)return '—';try{return g.raw.currency?new Intl.NumberFormat('en-IE',{style:'currency',currency:g.raw.currency}).format(n):String(n)}catch{return `${n} ${g.raw.currency}`}}
 function price(g,detail=false){const sale=g.discount!==null&&g.discount>0&&g.original!==null;return `<div class="price-row">${g.free===true?filterButton('free','true','FREE','pill free','Free game · Click to filter'):`<span class="price-now" aria-label="${g.price===null?'Price unknown':'Current price'}">${esc(money(g,g.price))}</span>`}${(sale||detail&&g.original!==null)?`<${sale?'s':'span'} class="price-original">${esc(money(g,g.original))}</${sale?'s':'span'}>`:''}${g.discount!==null&&g.discount>0?`<span class="discount">−${esc(g.discount)}%</span>`:''}</div>`}
-function warn(g,detail=false){if(!g.warnings.length)return '<span class="muted" aria-label="Content warnings unknown">Unknown</span>';const labels=g.warnings.map(v=>pill('warnings',v)).join('');return detail?'<div class="pills">'+labels+'</div>'+g.warningText.map(v=>'<p class="detail-warning">'+esc(v)+'</p>').join(''):labels;}
+function warn(g,detail=false){if(!g.warnings.length)return '<span class="muted" aria-label="Content warnings unknown">Unknown</span>'+(detail?g.warningText.map(v=>'<p class="detail-warning">'+esc(v)+'</p>').join(''):'');const labels=g.warnings.map(v=>pill('warnings',v)).join('');return detail?'<div class="pills">'+labels+'</div>'+g.warningText.map(v=>'<p class="detail-warning">'+esc(v)+'</p>').join(''):labels;}
 function listPills(g,k,limit=Infinity,detail=false){const a=detail?g[k]:g[k].filter(v=>!missing(v));if(!a.length)return detail?'<span class="muted">—</span>':'';return a.slice(0,limit).map(v=>pill(k,v)).join('')+(a.length>limit?`<button class="pill" data-game="${g.id}" data-tip="Open complete list">+${a.length-limit}</button>`:'')}
 // Compact acquisition status, not a live Boosteroid playability indicator.
 const availabilityIcons={
@@ -431,7 +470,7 @@ document.addEventListener('click',e=>{if(!$('storeOptions').hidden&&!$('storeDro
 document.addEventListener('focusin',e=>{if(!$('storeOptions').hidden&&!$('storeDropdown').contains(e.target))setStoreDropdown(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('storeOptions').hidden){e.preventDefault();setStoreDropdown(false,true)}});
 $('sort').addEventListener('change',e=>setSort(e.target.value));$('direction').addEventListener('click',()=>{if(state.sort==='id')return;state.dir*=-1;state.page=1;schedule()});$('pageSize').addEventListener('change',e=>{manualSize=true;state.size=Number(e.target.value);state.page=1;schedule()});$('clear').addEventListener('click',reset);$('filterToggle').addEventListener('click',()=>openDrawer(matchMedia('(max-width:900px)').matches?!$('layout').classList.contains('drawer-open'):!state.desktopOpen));$('shade').addEventListener('click',()=>openDrawer(false));$('closeDrawer').addEventListener('click',()=>openDrawer(false));$('applyDrawer').addEventListener('click',()=>openDrawer(false));
-$('help').addEventListener('click',()=>{$('guideBody').innerHTML=Object.entries(fields).map(([k,[label,ico]])=>`<p style="margin-bottom:10px">${icon(ico)} &nbsp; ${label}</p>`).join('')+'<div class="warning-guide" aria-label="Warning badge meanings">'+warningOrder.map(label=>'<span class="pill warning warning-'+(warningTones[label]||'neutral')+'">'+warningSymbol(label)+' · '+esc(label)+' · '+warningImportance[label]+'/20</span>').join('')+'</div><p class="muted">Warning colors group related meanings. Importance 20 to 0 is the viewer’s display priority (0 means details and filters only), not an official rating or an objective severity assessment. Cards show the highest-priority five warnings (compact cards four); both tables show up to ten. Warning score sums the importance of all distinct detected categories, including those outside the preview, plus six times the source PEGI or explicit required age. Missing components add no points and remain unknown; scores with neither component sort last. This is a sorting heuristic, not a safety or official age rating. Open details for all descriptors. Missing values are omitted from cards and tables; blank does not mean unrestricted or unsupported. One game is shown per matched group. Store symbols open the actual store, or entry details when no link exists. Prices and other offer fields describe the selected matching entry; open details to compare stores. The header Stores selector combines selected storefronts with OR; no selection shows all. Selected content warnings use AND (all must match); other facets use OR within the same dimension. Filters must be satisfied by a single entry; counts represent distinct games.</p><p class="muted">New first orders games by descending Boosteroid ID, an approximation of catalogue addition order, not a confirmed addition date. Re-enabled older entries may retain their original ID.</p><p class="muted">Language and discrimination remain in filters and details but are omitted from listing badges. Offer icon: check = offer available; cross = no offer/delisted/unlisted; clock = coming soon; package or lock = special acquisition conditions. Green = supported or full controller support. Blue P = partial controller support. Grey = not supported. Amber with ? = unknown in details. Click any visible state to toggle its filter. Tags and badges also toggle filters; active filters can be removed at the top. On touch devices, use this guide for icon meanings. Use Tab and Enter to operate controls with a keyboard.</p>';$('guide').showModal()});
+$('help').addEventListener('click',()=>{$('guideBody').innerHTML=Object.entries(fields).map(([k,[label,ico]])=>`<p style="margin-bottom:10px">${icon(ico)} &nbsp; ${label}</p>`).join('')+'<div class="warning-guide" aria-label="Warning badge meanings">'+warningOrder.map(label=>'<span class="pill warning warning-'+(warningTones[label]||'neutral')+'">'+warningSymbol(label)+' · '+esc(label)+' · '+warningImportance[label]+'/20</span>').join('')+'</div><p class="muted">Warning colors group related meanings. Importance 20 to 0 is the viewer’s display priority (0 means details and filters only), not an official rating or an objective severity assessment. Cards show the highest-priority five warnings (compact cards four); both tables show up to ten. Warning score combines distinct detected warning priorities, including those outside the preview, plus six times the source PEGI or explicit required age. Steam descriptor IDs 1–5 have distinct icons and set a minimum for overlapping text warning points, without charging for the same theme twice. Unknown IDs remain uninterpreted. Missing components add no points and remain unknown; scores with neither component sort last. This is a sorting heuristic, not a safety or official age rating. Open details for all descriptors. Missing values are omitted from cards and tables; blank does not mean unrestricted or unsupported. One game is shown per matched group. Store symbols open the actual store, or entry details when no link exists. Prices and other offer fields describe the selected matching entry; open details to compare stores. The header Stores selector combines selected storefronts with OR; no selection shows all. Selected content warnings use AND (all must match); other facets use OR within the same dimension. Filters must be satisfied by a single entry; counts represent distinct games.</p><p class="muted">New first orders games by descending Boosteroid ID, an approximation of catalogue addition order, not a confirmed addition date. Re-enabled older entries may retain their original ID.</p><p class="muted">Language and discrimination remain in filters and details but are omitted from listing badges. Offer icon: check = offer available; cross = no offer/delisted/unlisted; clock = coming soon; package or lock = special acquisition conditions. Green = supported or full controller support. Blue P = partial controller support. Grey = not supported. Amber with ? = unknown in details. Click any visible state to toggle its filter. Tags and badges also toggle filters; active filters can be removed at the top. On touch devices, use this guide for icon meanings. Use Tab and Enter to operate controls with a keyboard.</p>';$('guide').showModal()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.facetToggle){const k=d.facetToggle;facetOpen.has(k)?facetOpen.delete(k):facetOpen.add(k);refreshFacets();return}if(d.facetMore){const k=d.facetMore;facetMore.has(k)?facetMore.delete(k):facetMore.add(k);refreshFacets();return}if(d.removeStore){setStoreSelected(d.removeStore,false);schedule();return}if(d.removeRange){delete state.ranges[d.removeRange];syncRanges();state.page=1;schedule();return}if(d.preview){togglePreview(b);return}if(d.filter){toggleFilter(d.filter,d.value);return}if(d.game){showDetail(d.game);return}if(d.mode){if(changeViewMode(d.mode))schedule();return}if(d.sort){setSort(d.sort);return}if(d.page){state.page=Number(d.page);schedule();$('paginationTop').scrollIntoView({block:'start'});return}if('reset'in d){reset();return}if(d.close)$(d.close).close()});
 for(const dialog of [$('detail'),$('guide')]){dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});} $('detail').addEventListener('close',()=>{const id=currentDetail?.id;currentDetail=null;if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else{const next=[...$('results').querySelectorAll('button[data-game]')].find(el=>Number(el.dataset.game)===id)||$('search');next.focus({preventScroll:true});}});
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)e.target.hidden=true},true);

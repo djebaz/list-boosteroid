@@ -237,3 +237,10 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .pill .warning-symbol{width:13px;height:13px;vertical-align:middle;stroke:currentColor;fill:none}
 .pill.warning[aria-pressed=true]{background:var(--warning-bg);color:var(--warning-fg);border-color:var(--warning-border);outline:2px solid var(--cyan);outline-offset:1px}
 .warning-guide{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.warning-guide .pill{display:inline-flex;align-items:center;white-space:normal;overflow:visible}
+
+/* Steam descriptor icons: related hues, distinct monochrome shapes. */
+.warning-steam-intimate{--warning-bg:#321950;--warning-border:#8e58bd;--warning-fg:#e9d5ff}
+.warning-steam-violent{--warning-bg:#551b24;--warning-border:#cc5864;--warning-fg:#ffd0d5}
+.warning-steam-adult{--warning-bg:#4a1458;--warning-border:#c261cf;--warning-fg:#f9d1ff}
+.warning-steam-frequent{--warning-bg:#42176c;--warning-border:#a86aeb;--warning-fg:#e8c5ff}
+.warning-steam-mature{--warning-bg:#263848;--warning-border:#61839c;--warning-fg:#d0e4f2}
