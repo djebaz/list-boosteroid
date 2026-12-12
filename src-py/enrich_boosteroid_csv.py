@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from game_identity import assign_groups
+from steam_playtests import PLAYTEST_SUFFIX, playtest_name, read_playtest_ids
 
 FIELDS = [
     'boosteroid_id', 'boosteroid_collection', 'title', 'steam_appid', 'store_url',
@@ -27,10 +28,8 @@ FIELDS = [
 LEGACY_FIELDS = FIELDS.copy()
 FIELDS = LEGACY_FIELDS + ['game_group_id']
 assert len(FIELDS) == 43
-APP_URL = re.compile(r'https?://store\.steampowered\.com/(?:agecheck/)?app/(\d+)', re.I)
-PLAYTEST_SUFFIX = re.compile(
-    r'\b(?:playtest|beta\s+test|(?:open|closed)\s+beta)\s*[)\]]*\s*$', re.I)
 TRIAL_SUFFIX = re.compile(r'\b(?:(free)\s+)?trial\s*[)\]]*\s*$', re.I)
+APP_URL = re.compile(r'https?://store\.steampowered\.com/(?:agecheck/)?app/(\d+)', re.I)
 
 
 class PlainText(HTMLParser):
@@ -364,7 +363,7 @@ def apply_user_tags(record, tags):
         record['steam_tags'], record['steam_tag_weights'] = tags.get(record['steam_appid'], ('', ''))
 
 
-def enrich(row, folder, cache, audit=None):
+def enrich(row, folder, cache, audit=None, playtest_ids=None):
     result = dict.fromkeys(FIELDS, '')
     result.update({
         'boosteroid_id': row.get('id', ''),
@@ -389,28 +388,41 @@ def enrich(row, folder, cache, audit=None):
         result['availability'] = 'unknown_missing_appid'
         return result
     appid = match.group(1)
+    playtest = (playtest_ids or {}).get(result['boosteroid_id'], {})
+    verified_playtest = (variant == 'beta' and playtest.get('source_appid') == appid
+                         and str(playtest.get('appid', '')).isdigit())
+    if verified_playtest:
+        appid = str(playtest['appid'])
     result['steam_appid'] = appid
     result['store_url'] = f'https://store.steampowered.com/app/{appid}/'
     status, data, stamp = load_response(folder, appid, cache)
     kind = data.get('type', '')
-    # Steam can list a named beta as either a playtest or a demo.
-    if variant == 'beta' and (kind == 'playtest' or (
-            kind == 'demo' and PLAYTEST_SUFFIX.search(text(data.get('name'))))):
+    # Appdetails can report a declared playtest as a game with is_free=false.
+    steam_title = text(data.get('name'))
+    if verified_playtest and playtest_name(steam_title) != playtest_name(result['title']):
+        verified_playtest = False
+        if status == 'ok':
+            status = 'variant_appid'
+    if verified_playtest or (variant == 'beta' and (kind == 'playtest' or (
+            kind == 'demo' and PLAYTEST_SUFFIX.search(steam_title)))):
         kind = 'beta'
     if status == 'ok' and variant and kind != variant:
         # A parent app can be the right landing page for a different product.
         status = 'variant_appid'
     result.update(api_status=status, collected_at=stamp)
-    result['availability'] = availability(data, status, (audit or {}).get(appid))
+    audited_offer = (audit or {}).get(appid)
+    result['availability'] = availability(data, status, audited_offer)
     if status != 'ok':
         return result
+    if verified_playtest and not audited_offer:
+        result['availability'] = 'unknown_playtest'
     result.update({
         'developer': joined(data.get('developers')) or result['developer'],
         'publisher': joined(data.get('publishers')) or result['publisher'],
         'short_description': text(data.get('short_description')),
         'long_description': description_text(data.get('about_the_game')) or description_text(data.get('detailed_description')),
-        'content_type': data.get('type', ''),
-        'is_free': boolean(data.get('is_free')),
+        'content_type': 'beta' if verified_playtest else data.get('type', ''),
+        'is_free': result['is_free'] if verified_playtest else boolean(data.get('is_free')),
         'cover_image': data.get('header_image', ''),
     })
     for key, label_column, id_column in [
@@ -460,7 +472,7 @@ def enrich(row, folder, cache, audit=None):
             warnings.append('Steam content descriptor IDs: ' + joined(descriptors['ids']))
     result['content_warnings'] = joined([w for w in warnings if w])
     price = data.get('price_overview')
-    if isinstance(price, dict):
+    if isinstance(price, dict) and not verified_playtest:
         result.update(price_original=money(price.get('initial')), price_current=money(price.get('final')),
                       currency=price.get('currency', ''), discount_percent=price.get('discount_percent', ''))
     release = data.get('release_date')
@@ -556,7 +568,8 @@ def main():
         cache = {}
         audit = load_availability_audit(args.availability_audit)
         tags = load_user_tags(args.tags_csv)
-        enriched = [enrich(row, folder, cache, audit) for row in rows]
+        playtest_ids = read_playtest_ids(folder, args.input)
+        enriched = [enrich(row, folder, cache, audit, playtest_ids) for row in rows]
         assign_groups(enriched)
         if args.steam_only:
             pairs = [(row, record) for row, record in zip(rows, enriched) if has_steam(row['platforms'])]

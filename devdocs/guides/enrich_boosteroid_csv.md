@@ -57,6 +57,14 @@ dlc_count, cover_image, api_status, collected_at.
   landing link, record `variant_appid`, and leave parent offer and metadata
   fields blank. Variant rows without a verified Steam response also skip
   Steam tags. Cache response IDs are independently checked for redirects.
+  For explicitly named betas and playtests, the collector checks Steam's public
+  Store Browse playtest relationships and requires one exact, case-insensitive
+  title match. It fetches that app's own appdetails and records the relationship
+  in the full run's input manifest, keyed to the source CSV checksum.
+  The curator uses the matched app's own metadata while preserving the source
+  free flag and beta type. Unavailable or ambiguous matches retain the guarded
+  fallback. Steam does not publish every field for playtest apps. Missing
+  descriptions, ratings, capabilities, and live offer evidence remain unknown.
 - api_status distinguishes ok, not_steam, missing_appid, api_success_false,
   variant_appid, appid_redirect and other cache/error conditions.
 - availability is true or a short reason, not a universal checkout guarantee.
