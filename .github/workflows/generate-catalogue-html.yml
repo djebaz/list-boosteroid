@@ -8,6 +8,8 @@ on:
       - 'src-py/generate_catalogue_html.py'
       - 'src-py/enrich_boosteroid_csv.py'
       - 'src-py/game_identity.py'
+      - 'src-py/catalogue_model.py'
+      - 'src-py/validate_catalogue_publish.py'
       - 'tests/test_catalogue_html.py'
       - 'tests/check_grouped_viewer.js'
       - 'tests/fixtures/catalogue.json'
@@ -81,6 +83,7 @@ jobs:
           python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --metrics data/output/html-build-metrics.json
           python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --check
           node tests/check_grouped_viewer.js data/output/boosteroid-catalogue.json
+          python src-py/validate_catalogue_publish.py data/output/boosteroid-catalogue.html
           python - <<'PY'
           import json
           import subprocess
