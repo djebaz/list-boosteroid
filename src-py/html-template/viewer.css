@@ -234,8 +234,8 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .pill.warning{
  --warning-strength:0;--warning-hue:215;--warning-chroma:12%;
  --warning-bg:hsl(var(--warning-hue),calc(12% + var(--warning-chroma) * var(--warning-strength)),calc(11% + 10% * var(--warning-strength)));
- --warning-border:hsl(var(--warning-hue),calc(18% + var(--warning-chroma) * var(--warning-strength)),calc(30% + 20% * var(--warning-strength)));
- --warning-fg:hsl(var(--warning-hue),calc(20% + var(--warning-chroma) * var(--warning-strength)),calc(77% + 12% * var(--warning-strength)));
+ --warning-border:hsl(var(--warning-hue),calc(18% + var(--warning-chroma) * var(--warning-strength)),calc(24% + 34% * var(--warning-strength)));
+ --warning-fg:hsl(var(--warning-hue),calc(20% + var(--warning-chroma) * var(--warning-strength)),calc(72% + 20% * var(--warning-strength)));
  background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-fg)
 }
 .pill.warning-violence{--warning-hue:352;--warning-chroma:66%}
@@ -631,4 +631,57 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .tablebox.dense .table-warnings .warning-symbol.warning-money-random,
 .grid.compact .game .card-warnings .warning-symbol.warning-money-random{
  width:19px;
+}
+
+/* Narrow tables: one full-width title followed by the offer/metadata band.
+   Use actual results width, including a desktop sidebar, rather than viewport
+   width. Wrap badges and storefronts instead of creating scrolling cells. */
+@container(max-width:899px){
+ .tablebox table,.tablebox thead,.tablebox tbody{display:block;width:100%;min-width:0}
+ .tablebox thead tr,.tablebox tbody tr{display:flex;flex-wrap:wrap;align-items:center;min-width:0}
+ .tablebox thead tr{background:#171f2a;gap:4px;padding:2px 6px}
+ .tablebox thead th{display:none}
+ .tablebox thead .col-name,.tablebox thead .col-price{display:block;width:auto}
+ .tablebox thead .col-name{flex:1}
+ .tablebox thead .col-price{flex:none}
+ .tablebox tbody tr{padding:5px 7px;gap:3px 7px;border-top:1px solid var(--line)}
+ .tablebox.dense tbody tr{padding-block:3px;gap:2px 6px}
+ .tablebox tbody td,.tablebox.dense tbody td{border:0;padding:0;max-width:100%;min-width:0;width:auto}
+ .tablebox tbody .col-name,.tablebox.dense tbody .col-name{flex:0 0 100%;width:100%}
+ .tablebox tbody .table-game .cover,.tablebox tbody .table-game .preview-control{display:none}
+ .tablebox tbody .table-game,.tablebox.dense tbody .table-game{width:100%;min-width:0}
+ .tablebox tbody .table-game .name,.tablebox.dense tbody .table-game .name{
+  display:block;width:100%;min-width:0;white-space:normal;overflow:visible;
+  overflow-wrap:anywhere;-webkit-line-clamp:unset;text-overflow:clip;
+ }
+ .tablebox tbody .col-price,.tablebox tbody .col-stores{flex:0 0 auto}
+ .tablebox tbody .col-price:empty,.tablebox tbody .col-stores:empty{display:none}
+ .tablebox tbody .price-row,.tablebox.dense tbody .price-row,
+ .tablebox.dense tbody .compact-offer-price{flex-wrap:wrap;gap:2px 4px;max-width:100%}
+ .tablebox.dense tbody .compact-offer-price .offer-source{white-space:normal;overflow-wrap:anywhere}
+ .tablebox tbody .col-stores .store-links{width:auto;max-width:100%;overflow:visible;flex-wrap:wrap;padding:0}
+ .tablebox tbody .col-warnings{flex:1 1 88px}
+ .tablebox tbody .col-warnings .table-warnings,
+ .tablebox.dense tbody .col-warnings .table-warnings{
+  flex-wrap:wrap;overflow:visible;gap:3px;padding:0;
+ }
+ .tablebox tbody .col-warnings .table-warnings .pill{flex:0 0 auto}
+ .tablebox tbody .col-metadata .table-metadata,
+ .tablebox tbody .col-capabilities .features{flex-wrap:wrap;overflow:visible;padding:0}
+ .tablebox tbody .col-metadata,.tablebox tbody .col-capabilities{flex:0 1 auto}
+ .tablebox tbody .col-capabilities .features{gap:3px}
+ .tablebox tbody .col-name .name:focus-visible,
+ .tablebox tbody .col-warnings .pill:focus-visible{outline-offset:-2px}
+ .tablebox tbody tr:hover{background:#1b222c}
+ .tablebox tbody tr:hover td{background:transparent}
+}
+/* Secondary fields have room in the tablet band; phones keep the offer,
+   stores and warnings visible, with every field available in game details. */
+@container(min-width:600px) and (max-width:899px){
+ .tablebox tbody .col-year,.tablebox tbody .col-rating,.tablebox tbody .col-availability{display:block;flex:0 0 auto}
+ .tablebox tbody .col-year:empty,.tablebox tbody .col-rating:empty,.tablebox tbody .col-availability:empty{display:none}
+}
+@container(max-width:599px){
+ .tablebox tbody .col-year,.tablebox tbody .col-rating,.tablebox tbody .col-availability,
+ .tablebox tbody .col-metadata,.tablebox tbody .col-capabilities{display:none}
 }
