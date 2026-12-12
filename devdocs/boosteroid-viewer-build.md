@@ -142,10 +142,25 @@ Desktop visual review: owner accepted the latest card/table refinement and purch
 
 Production Steam sibling reuse is outside PR #9 and will be implemented in a separate PR under issue #8; native Boosteroid discovery is closed with native artwork excluded and createdAt deferred.
 
-### Readable long descriptions
+## Readable long descriptions (PR #11)
 
 The curator converts cached Steam `about_the_game` (falling back to `detailed_description`) into normalized text with paragraph breaks, explicit line breaks, headings on separate lines and unordered bullets or sequential ordered-list numbers. List markers are emitted only when actual item text arrives, so nested paragraphs and leading source whitespace do not detach a marker; empty items are skipped. Incidental source whitespace is collapsed. Script/style content is ignored, and all source attributes, links, images and other markup are stripped. Short descriptions remain compact.
 
 Long descriptions with heading or emphasis styles use the existing string field with the prefix `@boosteroid-description-v1` followed by a newline. Text is entity-escaped and styled runs are enclosed in fixed `major`, `minor`, `bold`, `italic` or `bold-italic` tokens. These are a data format, not trusted source HTML. H1/H2 map to major headings, H3–H6 to minor headings, B/STRONG and I/EM to emphasis; heading style takes precedence over inline emphasis. The viewer maps only complete recognized tokens to fixed local markup, escapes every text fragment (including unexpected tags), and searches decoded text without format tokens. Legacy plain-text descriptions remain escaped and readable. No CSV columns or JSON fields change; quoted CSV and JSON preserve newlines.
 
-The detail view uses `white-space: pre-wrap`, restrained heading weights/sizes and full available section width (no 100-character cap). The full description remains scrollable, without a Read more control. Regenerate previously flattened or plain-text curated descriptions from the saved appdetails cache to recover formatting; rebuilding HTML alone cannot reconstruct lost styles or paragraph boundaries. No additional collection is required for this conversion.
+The detail view uses `white-space: pre-wrap` and the full available section width (no 100-character cap). The full description remains scrollable, without a Read more control. The final catalogue-owned typography is:
+
+| Source formatting | Viewer treatment | Size relative to description body | Font weight | Color |
+| --- | --- | --- | --- | --- |
+| H1/H2 | Major heading | 105% | 650 | `#a5bddd` |
+| H3–H6 | Minor heading | 100% | 650 | `#91acc9` |
+| B/STRONG | Inline strong emphasis | 100% | 650 | `#91acc9` |
+| I/EM | Inline italic emphasis | Inherited | Inherited | Inherited |
+
+Combined bold and italic uses both emphasis styles. Headings share line-height 1.3 and letter-spacing 0.01em. The muted steel-blue palette distinguishes headings and strong emphasis without competing with brighter catalogue accents. Ordinary body text remains unchanged.
+
+### Rebuild and validation
+
+Regenerate previously flattened or plain-text curated descriptions from the saved appdetails cache to recover formatting; rebuilding HTML alone cannot reconstruct lost styles or paragraph boundaries. No additional collection is required for this conversion. Once the curated data contains the versioned format, CSS-only refinements require only an HTML rebuild, without re-enrichment or Steam API calls.
+
+The owner confirmed the corrected list formatting at `e6e46ec`, subsequently confirmed rich-text rendering worked, and accepted the final muted-blue typography after the inline-emphasis color refinement at `9d6aaa70c09734c310e3089772761f22d24f38a1`. The [offline GitHub Actions checks](https://github.com/djebaz/list-boosteroid/actions/runs/48925372659) passed for that runtime commit. This records targeted owner visual approval and automated offline validation separately; it is not an exhaustive desktop/mobile compatibility or accessibility audit, nor proof of exact-head public publication. No local tests or new test cases were run/added for PR #11.
