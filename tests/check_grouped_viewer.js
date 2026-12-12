@@ -122,9 +122,9 @@ const css=fs.readFileSync(path.join(__dirname,'../src-py/html-template/viewer.cs
 const colored=specific.cardWarnings(sg,16);
 assert.equal(specific.warningOrder.length,specific.warningRules.length);
 assert.equal(new Set(specific.warningOrder).size,specific.warningRules.length);
-assert.deepEqual([...new Set(Object.values(specific.warningImportance))].sort((a,b)=>a-b),Array.from({length:21},(_,i)=>i));
+assert.deepEqual([...new Set(Object.values(specific.warningImportance))].sort((a,b)=>a-b),Array.from({length:21},(_,i)=>i).filter(i=>![8,9,19].includes(i)));
 assert.equal(specific.warningImportance.Photosensitivity,20);
-assert.equal(specific.warningImportance['Sexual violence / assault'],19);
+assert.equal(specific.warningImportance['Sexual violence / assault'],20);
 assert.equal(specific.warningImportance.Language,0);
 assert.equal(specific.warningImportance.Discrimination,0);
 for(let i=1;i<specific.warningOrder.length;i++)assert.ok(specific.warningImportance[specific.warningOrder[i-1]]>=specific.warningImportance[specific.warningOrder[i]]);
@@ -178,7 +178,7 @@ assert.equal(specific.warningScore(decoded),29);
 assert.equal(specific.warningScore([sd[1].label,sd[3].label,sd[4].label]),20);
 assert.equal(specific.warningScore([sd[2].label,'Violence']),15);
 assert.equal(specific.warningScore([sd[2].label,'Violence','Blood / gore']),24);
-assert.equal(specific.warningScore([sd[1].label,'Nudity','Sexual content']),17);
+assert.equal(specific.warningScore([sd[1].label,'Nudity','Sexual content']),25);
 assert.equal(specific.warningScore([sd[5].label,'Mature content']),4);
 assert.equal(specific.warningScore([sd[2].label,'Self-harm'],'PEGI 18'),139);
 assert.equal(new Set(Object.values(sd).map(d=>specific.warningSymbol(d.label))).size,5);
@@ -192,8 +192,8 @@ for(const label of specific.warningOrder){
 assert.match(css,/--warning-bg:hsl\(var\(--warning-hue\),calc\(12% \+ var\(--warning-chroma\) \* var\(--warning-strength\)\),calc\(7% \+ 25% \* var\(--warning-strength\)\)\)/);
 assert.equal(specific.warningClass('Violence'),'warning warning-violence warning-level-11');
 assert.equal(specific.warningClass('Extreme violence'),'warning warning-violence warning-level-14');
-assert.equal(specific.warningClass('Nudity'),'warning warning-intimate warning-level-8');
-assert.equal(specific.warningClass('Sexual violence / assault'),'warning warning-intimate warning-level-19');
+assert.equal(specific.warningClass('Nudity'),'warning warning-intimate warning-level-10');
+assert.equal(specific.warningClass('Sexual violence / assault'),'warning warning-intimate warning-level-20');
 for(const descriptor of Object.values(sd)){
  assert.ok(css.includes('.pill.warning-'+descriptor.tone+'{--warning-hue:'));
  assert.match(specific.warningClass(descriptor.label),/warning-steam-/);
@@ -218,10 +218,10 @@ for(const mode of ['cards','compact','table','dense']){
  const markup=mode==='cards'||mode==='compact'?specific.card(toneGame):specific.table([toneGame]);
  assert.match(markup,/warning-violence warning-level-14/);
  assert.match(markup,/warning-violence warning-level-11/);
- assert.match(markup,/warning-intimate warning-level-19/);
+ assert.match(markup,/warning-intimate warning-level-20/);
  assert.match(markup,/warning-steam-violent warning-level-15/);
 }
-assert.match(specific.warn(toneGame,true),/warning-intimate warning-level-8/);
+assert.match(specific.warn(toneGame,true),/warning-intimate warning-level-10/);
 const descriptorGame={...sg,warnings:Object.values(sd).map(d=>d.label),warningText:['Steam content descriptor IDs: 1','2','3','4','5']};
 for(const mode of ['cards','compact','table','dense']){
  specific.state.mode=mode;
