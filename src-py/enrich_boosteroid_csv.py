@@ -73,6 +73,7 @@ class DescriptionText(HTMLParser):
         self.parts = []
         self.pending = 0
         self.hidden = 0
+        self.item_pending = False
 
     def boundary(self, count, *, additive=False):
         self.pending = min(2, self.pending + count) if additive else max(self.pending, count)
@@ -82,13 +83,15 @@ class DescriptionText(HTMLParser):
             self.hidden += 1
         if self.hidden:
             return
-        if tag == 'br':
-            self.boundary(1, additive=True)
-        elif tag in self.BLOCKS:
-            self.boundary(2)
-        elif tag == 'li':
+        if tag == 'li':
             self.boundary(1)
-            self.handle_data('• ')
+            # Delay the marker until actual item text, including <li><p>...</p>.
+            self.item_pending = True
+        elif not self.item_pending:
+            if tag == 'br':
+                self.boundary(1, additive=True)
+            elif tag in self.BLOCKS:
+                self.boundary(2)
 
     def handle_endtag(self, tag):
         if tag in self.HIDDEN and self.hidden:
@@ -96,21 +99,26 @@ class DescriptionText(HTMLParser):
             return
         if self.hidden:
             return
-        if tag in self.BLOCKS:
+        if tag == 'li':
+            if not self.item_pending:
+                self.pending = 1
+            self.item_pending = False
+        elif tag in self.BLOCKS and not self.item_pending:
             self.boundary(2)
-        elif tag == 'li':
-            self.boundary(1)
 
     def handle_data(self, data):
         if self.hidden:
             return
-        if self.pending:
+        if self.pending or self.item_pending:
             if not data.strip():
                 return
-            if self.parts:
+            if self.parts and self.pending:
                 self.parts.append('\n' * self.pending)
             self.pending = 0
             data = data.lstrip()
+        if self.item_pending:
+            self.parts.append('• ')
+            self.item_pending = False
         self.parts.append(data)
 
 

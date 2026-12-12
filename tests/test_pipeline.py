@@ -56,7 +56,8 @@ class PipelineSmokeTests(unittest.TestCase):
                 'genres': [{'id': '1', 'description': 'Action'}],
                 'short_description': '<p>Short<br>summary</p>',
                 'about_the_game': ('<h2>Features</h2><p>First <b>paragraph</b><br>Next line</p>'
-                                   '<ul><li>One</li><li>Two &amp; three</li></ul>'
+                                   '<ul><li><p>One</p></li><li>\n <p><b>Two</b> &amp; three</p></li>'
+                                   '<li><p> </p></li></ul>'
                                    '<script>hidden</script><style>hidden</style>'
                                    '<p>Last<br><br>Another paragraph</p>')}}}), encoding='utf-8')
             output = root / 'output.csv'
