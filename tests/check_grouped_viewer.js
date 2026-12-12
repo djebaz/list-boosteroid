@@ -23,7 +23,7 @@ const payload={version:2,preview:false,fields,rows:[
 function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
  const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings};',context);
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore};',context);
  return context.viewer;
 }
 const defaults={cards:50,compact:100,table:200,dense:400};
@@ -103,7 +103,7 @@ assert.ok(!warningGame.warnings.includes('Drugs'));
 const specific=load({...payload,rows:[fixtureRow(102,'Specific warning fixture','',false,'','','','unknown').map((v,i)=>fields[i]==='content_warnings'?'Violence Blood Gore|Fear|Online Gameplay|In-Game Purchases (Includes Random Items)|General Mature Content|Strong Language|Drugs':v)]});
 const sg=specific.data[0];
 for(const label of ['Violence','Blood / gore','Fear / horror','Online interaction','In-game purchases','Randomized purchases','Mature content','Language','Drugs'])assert.ok(sg.warnings.includes(label),label);
-for(const mode of ['table','dense']){specific.state.mode=mode;const marks=specific.tableWarnings(sg);assert.match(marks,/>V<\/button>/);assert.match(marks,/>BG<\/button>/);assert.match(marks,/>H<\/button>/);assert.match(marks,/more-pill/);}
+for(const mode of ['table','dense']){specific.state.mode=mode;const marks=specific.tableWarnings(sg);assert.match(marks,/>V<\/button>/);assert.match(marks,/>BG<\/button>/);assert.match(marks,/>H<\/button>/);assert.doesNotMatch(marks,/more-pill/);}
 assert.match(specific.cardWarnings(sg,16),/Randomized purchases/);
 const css=fs.readFileSync(path.join(__dirname,'../src-py/html-template/viewer.css'),'utf8');
 const colored=specific.cardWarnings(sg,16);
@@ -127,13 +127,13 @@ assert.ok(!specific.warningCategories(['No depictions of suicide or torture.']).
 assert.ok(!specific.warningCategories(['No depictions of suicide or torture.']).includes('Torture'));
 assert.ok(specific.warningCategories(['No excessive gore, but violence is depicted. The story references suicide.']).includes('Self-harm'));
 assert.ok(specific.warningCategories(['This game may contain content not appropriate for all ages: Blood, Intense Violence.']).includes('Extreme violence'));
-const priorityGame={...sg,warnings:['In-game purchases','Language','Discrimination','Online interaction','Violence','Blood / gore','Extreme violence','Self-harm','Sexual violence / assault','Photosensitivity']};
-assert.deepEqual(Array.from(specific.listingWarnings(priorityGame)).slice(0,5),['Photosensitivity','Sexual violence / assault','Self-harm','Extreme violence','Blood / gore']);
+const priorityGame={...sg,warnings:['In-game purchases','Language','Discrimination','Online interaction','Violence','Blood / gore','Extreme violence','Self-harm','Sexual violence / assault','Photosensitivity','Torture','Animal cruelty','Drugs','Nudity','Fear / horror']};
+assert.deepEqual(Array.from(specific.listingWarnings(priorityGame)).slice(0,5),['Photosensitivity','Sexual violence / assault','Torture','Self-harm','Animal cruelty']);
 for(const mode of ['cards','compact','table','dense']){
  specific.state.mode=mode;
  const markup=mode==='cards'||mode==='compact'?specific.card(priorityGame):specific.table([priorityGame]);
  const warnings=Array.from(markup.matchAll(/data-filter="warnings" data-value="([^"]+)"/g),m=>m[1]);
- assert.equal(warnings.length,mode==='compact'||mode==='dense'?4:5);
+ assert.equal(warnings.length,mode==='compact'?4:mode==='cards'?5:10);
  assert.equal(warnings[0],'Photosensitivity');
  assert.doesNotMatch(markup,/⚡/u);
  if(mode==='table'||mode==='dense')assert.match(markup,/warning-medical[^>]*data-filter="warnings" data-value="Photosensitivity"[^>]*><svg class="warning-symbol"[^>]*stroke="currentColor"/);
@@ -143,6 +143,45 @@ for(const mode of ['cards','compact','table','dense']){
  assert.match(markup,/more-pill/);
 }
 assert.match(specific.warn(priorityGame,true),/data-value="In-game purchases"/);
+assert.equal(specific.warningScore(['Violence','Violence','Blood / gore','Language']),24);
+assert.equal(specific.warningScore(['Language']),0);
+assert.equal(specific.warningScore([]),null);
+assert.match(template,/<option value="warningScore">Warning score<\/option>/);
+const warningRow=(id,title,group,steam,url,warnings,genre='Action')=>fixtureRow(id,title,group,steam,url,'',genre,'unknown').map((v,i)=>fields[i]==='content_warnings'?warnings:v);
+const w=load({...payload,rows:[
+ warningRow(201,'Both','both',true,'https://store.steampowered.com/app/201/','Violence|Blood|Drugs'),
+ warningRow(202,'Both (Epic)','both',false,'https://store.epicgames.com/p/both','Violence|Blood'),
+ warningRow(203,'Violence only','',true,'https://store.steampowered.com/app/203/','Violence'),
+ warningRow(204,'Blood only','',false,'https://store.epicgames.com/p/blood','Blood'),
+ warningRow(205,'Split','split',true,'https://store.steampowered.com/app/205/','Violence'),
+ warningRow(206,'Split (Epic)','split',false,'https://store.epicgames.com/p/split','Blood'),
+ warningRow(207,'No metadata','',true,'https://store.steampowered.com/app/207/',''),
+ warningRow(208,'Language only','',true,'https://store.steampowered.com/app/208/','Strong language'),
+ warningRow(209,'Second both','',true,'https://store.steampowered.com/app/209/','Violence|Blood','RPG')
+]},{sort:'warningScore'});
+assert.equal(w.state.dir,-1);
+const wid=()=>Array.from(w.filtered(),g=>g.id);
+assert.equal(wid()[0],201);
+assert.equal(wid().at(-1),207);
+assert.equal(w.data.find(g=>g.id===201).warningScore,31);
+assert.equal(w.data.find(g=>g.id===208).warningScore,0);
+w.state.dir=1;
+assert.equal(wid()[0],208);assert.equal(wid().at(-1),207);
+w.state.dir=-1;
+w.state.filters.warnings=new Set(['Violence']);
+assert.equal(w.computeFacetCounts(w.data,['warnings']).warnings.get('Blood / gore'),2);
+w.state.filters.warnings.add('Blood / gore');
+assert.deepEqual(wid(),[201,209]); // Cannot combine warnings across storefront entries
+assert.equal(w.computeFacetCounts(w.data,['warnings']).warnings.get('Drugs'),1);
+assert.equal(w.storeCounts().get('steam'),2);
+assert.equal(w.storeCounts().get('epic'),1);
+w.state.filters.genres=new Set(['RPG']);
+assert.deepEqual(wid(),[209]);
+const wc=w.computeFacetCounts(w.data,['warnings','genres']);
+assert.equal(wc.genres.get('Action'),1);
+assert.equal(wc.warnings.get('Drugs'),undefined);
+w.state.filters.genres.add('Action');
+assert.deepEqual(wid(),[201,209]);
 assert.match(source,/warningSymbol\(label\)\+' · '\+esc\(label\)/);
 assert.doesNotMatch(source,/⚡/u);
 specific.state.mode='table';
@@ -158,7 +197,7 @@ for(const mode of ['table','dense']){
  assert.equal((markup.match(/class="feature /g)||[]).length,5);
  assert.match(markup,/data-value="PEGI 13"[^>]*>13<\/button>/);
  const marks=specific.tableWarnings(sg);
- assert.equal((marks.match(/data-filter="warnings"/g)||[]).length,mode==='dense'?4:5);
+ assert.equal((marks.match(/data-filter="warnings"/g)||[]).length,specific.listingWarnings(sg).length);
 }
 assert.match(specific.tableAge({...capGame,age:'Required age 18+'}),/data-value="Required age 18\+"[^>]*>18<\/button>/);
 assert.equal(specific.tableAge({...capGame,age:'Unknown'}),'');
