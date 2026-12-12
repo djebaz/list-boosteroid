@@ -37,9 +37,13 @@ can update the private HTML and JSON using a fast-forward push.
 
 The **Enrich Boosteroid catalogue** workflow runs automatically for relevant
 main pushes and same-repository pull requests, including changes to the viewer
-template. It builds and verifies the HTML inline after curation. A PR run
-uploads a preview artifact with read-only permissions. An Enrich run on main
-can commit the curated CSV pair, HTML, JSON and provenance to catalogue-data.
+template. It builds and verifies the HTML inline after curation. Same-repository
+PR updates automatically use the normal private enrichment path, as do manual
+feature-branch dispatches and main runs: they can persist new cache entries
+and commit the curated CSV pair, HTML, JSON and provenance to catalogue-data.
+The fixed-name private outputs therefore reflect the latest successful
+enrichment, which may be a PR build. The standalone HTML-only workflow retains
+its separate artifact-only feature-branch behavior.
 GitHub Actions commits do not recursively start push workflows. A failed
 generation or exhausted budget preserves the previous catalogue output.
 
