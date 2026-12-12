@@ -56,13 +56,28 @@ const warningTones={
 };
 // Display priority only, not a clinical or official age/severity classification.
 const warningPriorityLevels={
- 5:['Photosensitivity','Sexual violence / assault','Child / domestic abuse','Torture','Self-harm','Animal cruelty'],
- 4:['Extreme violence','Blood / gore','Psychological / body horror'],
- 3:['Violence','Fear / horror','Sexual content','Nudity','Drugs'],
- 2:['Gambling','Randomized purchases','Alcohol / tobacco','Mature content','Other warning'],
- 1:['In-game purchases','Online interaction','Language','Discrimination']
+ 20:['Photosensitivity'],
+ 19:['Sexual violence / assault'],
+ 18:['Child / domestic abuse'],
+ 17:['Torture'],
+ 16:['Self-harm'],
+ 15:['Animal cruelty'],
+ 14:['Extreme violence'],
+ 13:['Blood / gore'],
+ 12:['Psychological / body horror'],
+ 11:['Violence'],
+ 10:['Fear / horror'],
+ 9:['Sexual content'],
+ 8:['Nudity'],
+ 7:['Drugs'],
+ 6:['Gambling','Randomized purchases'],
+ 5:['Alcohol / tobacco'],
+ 4:['Mature content','Other warning'],
+ 3:['In-game purchases'],
+ 2:['Online interaction'],
+ 1:['Language','Discrimination']
 };
-const warningOrder=[5,4,3,2,1].flatMap(level=>warningPriorityLevels[level]);
+const warningOrder=Array.from({length:20},(_,i)=>20-i).flatMap(level=>warningPriorityLevels[level]||[]);
 const warningRank=new Map(warningOrder.map((label,i)=>[label,i]));
 const warningImportance=Object.fromEntries(Object.entries(warningPriorityLevels).flatMap(([level,labels])=>labels.map(label=>[label,Number(level)])));
 // Exclude clear negative descriptor lists, but keep affirmative clauses after
@@ -389,7 +404,7 @@ document.addEventListener('click',e=>{if(!$('storeOptions').hidden&&!$('storeDro
 document.addEventListener('focusin',e=>{if(!$('storeOptions').hidden&&!$('storeDropdown').contains(e.target))setStoreDropdown(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('storeOptions').hidden){e.preventDefault();setStoreDropdown(false,true)}});
 $('sort').addEventListener('change',e=>setSort(e.target.value));$('direction').addEventListener('click',()=>{if(state.sort==='id')return;state.dir*=-1;state.page=1;schedule()});$('pageSize').addEventListener('change',e=>{manualSize=true;state.size=Number(e.target.value);state.page=1;schedule()});$('clear').addEventListener('click',reset);$('filterToggle').addEventListener('click',()=>openDrawer(matchMedia('(max-width:900px)').matches?!$('layout').classList.contains('drawer-open'):!state.desktopOpen));$('shade').addEventListener('click',()=>openDrawer(false));$('closeDrawer').addEventListener('click',()=>openDrawer(false));$('applyDrawer').addEventListener('click',()=>openDrawer(false));
-$('help').addEventListener('click',()=>{$('guideBody').innerHTML=Object.entries(fields).map(([k,[label,ico]])=>`<p style="margin-bottom:10px">${icon(ico)} &nbsp; ${label}</p>`).join('')+'<div class="warning-guide" aria-label="Warning badge meanings">'+warningOrder.map(label=>'<span class="pill warning warning-'+(warningTones[label]||'neutral')+'">'+esc(warningShort[label])+' · '+esc(label)+' · '+warningImportance[label]+'/5</span>').join('')+'</div><p class="muted">Warning colors group related meanings. Importance 5 to 1 is the viewer’s display priority, not an official rating or an objective severity assessment. The highest-priority four or five warnings appear first in listings; open details for all descriptors. Missing values are omitted from cards and tables; blank does not mean unrestricted or unsupported. One game is shown per matched group. Store symbols open the actual store, or entry details when no link exists. Prices and other offer fields describe the selected matching entry; open details to compare stores. The header Stores selector combines selected storefronts with OR; no selection shows all. Filters must be satisfied by a single entry; counts represent distinct games.</p><p class="muted">New first orders games by descending Boosteroid ID, an approximation of catalogue addition order, not a confirmed addition date. Re-enabled older entries may retain their original ID.</p><p class="muted">Language and discrimination remain in filters and details but are omitted from listing badges. Offer icon: check = offer available; cross = no offer/delisted/unlisted; clock = coming soon; package or lock = special acquisition conditions. Green = supported or full controller support. Blue P = partial controller support. Grey = not supported. Amber with ? = unknown in details. Click any visible state to toggle its filter. Tags and badges also toggle filters; active filters can be removed at the top. On touch devices, use this guide for icon meanings. Use Tab and Enter to operate controls with a keyboard.</p>';$('guide').showModal()});
+$('help').addEventListener('click',()=>{$('guideBody').innerHTML=Object.entries(fields).map(([k,[label,ico]])=>`<p style="margin-bottom:10px">${icon(ico)} &nbsp; ${label}</p>`).join('')+'<div class="warning-guide" aria-label="Warning badge meanings">'+warningOrder.map(label=>'<span class="pill warning warning-'+(warningTones[label]||'neutral')+'">'+esc(warningShort[label])+' · '+esc(label)+' · '+warningImportance[label]+'/20</span>').join('')+'</div><p class="muted">Warning colors group related meanings. Importance 20 to 1 is the viewer’s display priority, not an official rating or an objective severity assessment. The highest-priority four or five warnings appear first in listings; open details for all descriptors. Missing values are omitted from cards and tables; blank does not mean unrestricted or unsupported. One game is shown per matched group. Store symbols open the actual store, or entry details when no link exists. Prices and other offer fields describe the selected matching entry; open details to compare stores. The header Stores selector combines selected storefronts with OR; no selection shows all. Filters must be satisfied by a single entry; counts represent distinct games.</p><p class="muted">New first orders games by descending Boosteroid ID, an approximation of catalogue addition order, not a confirmed addition date. Re-enabled older entries may retain their original ID.</p><p class="muted">Language and discrimination remain in filters and details but are omitted from listing badges. Offer icon: check = offer available; cross = no offer/delisted/unlisted; clock = coming soon; package or lock = special acquisition conditions. Green = supported or full controller support. Blue P = partial controller support. Grey = not supported. Amber with ? = unknown in details. Click any visible state to toggle its filter. Tags and badges also toggle filters; active filters can be removed at the top. On touch devices, use this guide for icon meanings. Use Tab and Enter to operate controls with a keyboard.</p>';$('guide').showModal()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.facetToggle){const k=d.facetToggle;facetOpen.has(k)?facetOpen.delete(k):facetOpen.add(k);refreshFacets();return}if(d.facetMore){const k=d.facetMore;facetMore.has(k)?facetMore.delete(k):facetMore.add(k);refreshFacets();return}if(d.removeStore){setStoreSelected(d.removeStore,false);schedule();return}if(d.removeRange){delete state.ranges[d.removeRange];syncRanges();state.page=1;schedule();return}if(d.preview){togglePreview(b);return}if(d.filter){toggleFilter(d.filter,d.value);return}if(d.game){showDetail(d.game);return}if(d.mode){if(changeViewMode(d.mode))schedule();return}if(d.sort){setSort(d.sort);return}if(d.page){state.page=Number(d.page);schedule();$('paginationTop').scrollIntoView({block:'start'});return}if('reset'in d){reset();return}if(d.close)$(d.close).close()});
 for(const dialog of [$('detail'),$('guide')]){dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});} $('detail').addEventListener('close',()=>{const id=currentDetail?.id;currentDetail=null;if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else{const next=[...$('results').querySelectorAll('button[data-game]')].find(el=>Number(el.dataset.game)===id)||$('search');next.focus({preventScroll:true});}});
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)e.target.hidden=true},true);

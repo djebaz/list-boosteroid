@@ -109,7 +109,13 @@ const css=fs.readFileSync(path.join(__dirname,'../src-py/html-template/viewer.cs
 const colored=specific.cardWarnings(sg,16);
 assert.equal(specific.warningOrder.length,specific.warningRules.length);
 assert.equal(new Set(specific.warningOrder).size,specific.warningRules.length);
-for(const [label] of specific.warningRules)assert.ok(specific.warningImportance[label]>=1&&specific.warningImportance[label]<=5,label);
+assert.deepEqual([...new Set(Object.values(specific.warningImportance))].sort((a,b)=>a-b),Array.from({length:20},(_,i)=>i+1));
+assert.equal(specific.warningImportance.Photosensitivity,20);
+assert.equal(specific.warningImportance['Sexual violence / assault'],19);
+assert.equal(specific.warningImportance.Language,1);
+assert.equal(specific.warningImportance.Discrimination,1);
+for(let i=1;i<specific.warningOrder.length;i++)assert.ok(specific.warningImportance[specific.warningOrder[i-1]]>=specific.warningImportance[specific.warningOrder[i]]);
+for(const [label] of specific.warningRules)assert.ok(specific.warningImportance[label]>=1&&specific.warningImportance[label]<=20,label);
 const sensitive=specific.warningCategories(['In-Game Purchases, Intense Violence, mention of suicide, sexual assault, child abuse, torture, animal cruelty, flashing lights and psychological horror']);
 for(const label of ['Photosensitivity','Sexual violence / assault','Child / domestic abuse','Torture','Self-harm','Animal cruelty','Extreme violence','Psychological / body horror'])assert.ok(sensitive.includes(label),label);
 const negated=specific.warningCategories(['There are no depictions of sexual abuse, drug use, or self-harm in the game. It contains graphic violence and references to suicide.']);
