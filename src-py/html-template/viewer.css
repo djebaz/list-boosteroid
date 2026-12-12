@@ -230,7 +230,7 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .tablebox .table-warnings{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;align-items:center}.tablebox .table-warnings::-webkit-scrollbar{display:none}.tablebox .table-warnings .pill{flex:none}.tablebox .table-warnings .pill:focus-visible{outline-offset:-2px}
 
 /* One intensity scale for warning categories, Steam descriptors and age ratings.
-   Hue identifies the family; the score selects a shared brightness band.
+   Hue identifies the family; priority 0–30 drives shared three-point brightness steps with smaller intermediate increments.
    Plain HSL/calc keeps this usable in standalone HTML and older mobile WebKit. */
 .pill.warning,.pill.age-rating{
  --warning-strength:0;--warning-hue:215;--warning-chroma:12%;
@@ -250,26 +250,36 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .pill.warning-medical{--warning-hue:215;--warning-chroma:3%}
 .pill.age-rating{--warning-hue:200;--warning-chroma:65%}
 .pill.warning-level-0{--warning-strength:0.00}
-.pill.warning-level-1{--warning-strength:0.00}
-.pill.warning-level-2{--warning-strength:0.00}
-.pill.warning-level-3{--warning-strength:0.15}
-.pill.warning-level-4{--warning-strength:0.15}
-.pill.warning-level-5{--warning-strength:0.15}
-.pill.warning-level-6{--warning-strength:0.15}
-.pill.warning-level-7{--warning-strength:0.30}
-.pill.warning-level-8{--warning-strength:0.30}
-.pill.warning-level-9{--warning-strength:0.48}
-.pill.warning-level-10{--warning-strength:0.48}
-.pill.warning-level-11{--warning-strength:0.48}
-.pill.warning-level-12{--warning-strength:0.62}
-.pill.warning-level-13{--warning-strength:0.62}
-.pill.warning-level-14{--warning-strength:0.62}
-.pill.warning-level-15{--warning-strength:0.75}
-.pill.warning-level-16{--warning-strength:0.75}
-.pill.warning-level-17{--warning-strength:0.88}
-.pill.warning-level-18{--warning-strength:0.88}
-.pill.warning-level-19{--warning-strength:1.00}
-.pill.warning-level-20{--warning-strength:1.00}
+.pill.warning-level-1{--warning-strength:0.01}
+.pill.warning-level-2{--warning-strength:0.02}
+.pill.warning-level-3{--warning-strength:0.10}
+.pill.warning-level-4{--warning-strength:0.11}
+.pill.warning-level-5{--warning-strength:0.12}
+.pill.warning-level-6{--warning-strength:0.20}
+.pill.warning-level-7{--warning-strength:0.21}
+.pill.warning-level-8{--warning-strength:0.22}
+.pill.warning-level-9{--warning-strength:0.30}
+.pill.warning-level-10{--warning-strength:0.31}
+.pill.warning-level-11{--warning-strength:0.32}
+.pill.warning-level-12{--warning-strength:0.40}
+.pill.warning-level-13{--warning-strength:0.41}
+.pill.warning-level-14{--warning-strength:0.42}
+.pill.warning-level-15{--warning-strength:0.50}
+.pill.warning-level-16{--warning-strength:0.51}
+.pill.warning-level-17{--warning-strength:0.52}
+.pill.warning-level-18{--warning-strength:0.60}
+.pill.warning-level-19{--warning-strength:0.61}
+.pill.warning-level-20{--warning-strength:0.62}
+.pill.warning-level-21{--warning-strength:0.70}
+.pill.warning-level-22{--warning-strength:0.71}
+.pill.warning-level-23{--warning-strength:0.72}
+.pill.warning-level-24{--warning-strength:0.80}
+.pill.warning-level-25{--warning-strength:0.81}
+.pill.warning-level-26{--warning-strength:0.82}
+.pill.warning-level-27{--warning-strength:0.90}
+.pill.warning-level-28{--warning-strength:0.91}
+.pill.warning-level-29{--warning-strength:0.92}
+.pill.warning-level-30{--warning-strength:1.00}
 .pill .warning-symbol{width:13px;height:13px;vertical-align:middle;stroke:currentColor;fill:none}
 
 .warning-guide{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.warning-guide .pill{display:inline-flex;align-items:center;white-space:normal;overflow:visible}
