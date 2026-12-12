@@ -164,7 +164,8 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 #detail .detail-description{max-width:100%}
 .detail-description .description-heading{font-weight:650;line-height:1.3;color:#a5bddd;letter-spacing:.01em}
 .detail-description .description-heading-major{font-size:1.05em}
-.detail-description .description-heading-minor{font-size:1em;color:#91acc9}
+.detail-description .description-heading-minor,.detail-description strong{color:#91acc9}
+.detail-description .description-heading-minor{font-size:1em}
 .detail-description strong{font-weight:650}
 #detailTitle{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){.detail-hero,.detail-secondary{grid-template-columns:1fr;gap:12px}.detail-summary .facts{margin-top:0}.detail-secondary{gap:6px}#detail .dialogbody{padding:14px}}
