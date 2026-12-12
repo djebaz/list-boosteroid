@@ -39,7 +39,7 @@ def main():
     pace = parser.add_mutually_exclusive_group()
     pace.add_argument('-r', '--rate', type=float, help='Target request-start rate per minute, including response time (default: 30; max: 90). Slow responses and retry cooldowns can reduce throughput.')
     pace.add_argument('-d', '--delay', type=float, help='Minimum pause in seconds after each request (alternative to -r; min: 0.666667).')
-    parser.add_argument('-n', '--limit', type=int, help='Process at most N source App IDs, including cached IDs. Verified playtest IDs can be added.')
+    parser.add_argument('-n', '--limit', type=int, help='Process at most N source App IDs, including cached IDs. Verified playtest and parent IDs can be added.')
     parser.add_argument('-s', '--skip', type=int, default=0, help='Skip the first N unique App IDs in CSV order (default: 0).')
     parser.add_argument('--plan', action='store_true', help='Print the selected range without HTTP requests or writing exports.')
     parser.add_argument('--appid-map', type=Path, help='Optional JSON object mapping Boosteroid IDs to verified Steam app IDs for missing store links.')
@@ -97,7 +97,9 @@ def main():
     # Separate partial exports so they never replace the full catalogue export.
     suffix = f'-s{args.skip}-n{args.limit if args.limit is not None else "all"}' if partial else ''
     playtest_ids = discover_playtests(rows, args.delay)
-    extra_playtests = sorted({match['appid'] for match in playtest_ids.values()} - selected)
+    related_appids = {match[key] for match in playtest_ids.values()
+                      for key in ('appid', 'parent_appid')}
+    extra_playtests = sorted(related_appids - selected)
     appids += extra_playtests
     if playtest_ids:
         print(json.dumps({'event': 'playtests_resolved', 'rows': len(playtest_ids),

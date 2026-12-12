@@ -76,7 +76,9 @@ def discover_playtests(rows, delay):
         title = playtest_name(row['title'])
         matches = [appid for appid in children if playtest_name(items.get(appid, {}).get('name')) == title]
         if len(matches) == 1:
-            resolved[row['id']] = {'source_appid': source_appid, 'appid': matches[0]}
+            appid = matches[0]
+            resolved[row['id']] = {'source_appid': source_appid, 'appid': appid,
+                                   'parent_appid': parent if appid == source_appid else source_appid}
     return resolved
 
 

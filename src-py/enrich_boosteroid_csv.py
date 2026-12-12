@@ -10,6 +10,7 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
+from catalogue_model import safe_cover
 from game_identity import assign_groups
 from steam_playtests import PLAYTEST_SUFFIX, playtest_name, read_playtest_ids
 
@@ -363,6 +364,38 @@ def apply_user_tags(record, tags):
         record['steam_tags'], record['steam_tag_weights'] = tags.get(record['steam_appid'], ('', ''))
 
 
+def fill_playtest_display_fallback(record, playtest, folder, cache):
+    """Fill missing playtest presentation from its verified Steam parent."""
+    if record['content_type'] != 'beta' or record['steam_appid'] != playtest.get('appid'):
+        return
+    parent_appid = str(playtest.get('parent_appid') or playtest.get('source_appid', ''))
+    if (parent_appid == record['steam_appid'] or not parent_appid.isascii()
+            or not parent_appid.isdecimal()):
+        return
+    if all(record[field] for field in ('cover_image', 'short_description', 'long_description')):
+        return
+    status, parent, _ = load_response(folder, parent_appid, cache)
+    if status != 'ok' or parent.get('type') != 'game':
+        return
+    cover = parent.get('header_image') or ''
+    if not record['cover_image'] and isinstance(cover, str) and safe_cover(cover, parent_appid):
+        record['cover_image'] = cover
+    if not record['short_description']:
+        short = text(parent.get('short_description'))
+        if short:
+            record['short_description'] = 'Base game · ' + short
+    if not record['long_description']:
+        long = description_text(parent.get('about_the_game')) or description_text(
+            parent.get('detailed_description'))
+        if long:
+            label = 'Base game description\n\n'
+            if long.startswith(DESCRIPTION_FORMAT):
+                long = DESCRIPTION_FORMAT + label + long[len(DESCRIPTION_FORMAT):]
+            else:
+                long = label + long
+            record['long_description'] = long
+
+
 def enrich(row, folder, cache, audit=None, playtest_ids=None):
     result = dict.fromkeys(FIELDS, '')
     result.update({
@@ -570,6 +603,10 @@ def main():
         tags = load_user_tags(args.tags_csv)
         playtest_ids = read_playtest_ids(folder, args.input)
         enriched = [enrich(row, folder, cache, audit, playtest_ids) for row in rows]
+        for record in enriched:
+            playtest = playtest_ids.get(record['boosteroid_id'])
+            if playtest:
+                fill_playtest_display_fallback(record, playtest, folder, cache)
         assign_groups(enriched)
         if args.steam_only:
             pairs = [(row, record) for row, record in zip(rows, enriched) if has_steam(row['platforms'])]
