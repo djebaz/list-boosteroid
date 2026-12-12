@@ -518,7 +518,7 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .grid.compact .game .card-store-overlay .store-link{flex:0 0 24px;width:24px;min-width:24px;height:24px}
 .grid .game .card-store-overlay .store-link:focus-visible{outline-offset:-2px}
 .grid.compact .game .body{
- display:grid;grid-template-rows:20px 25px repeat(3,25px);
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:20px 25px repeat(3,25px);
  align-content:start;gap:4px;padding:8px;
 }
 .grid.compact .game .heading{height:20px;min-height:0;display:block}
@@ -553,9 +553,13 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
    metadata. One row per facet, two lines for the description, and a
    capability footer. Missing metadata leaves its slot in place. */
 .grid:not(.compact) .game .body{
- display:grid;grid-template-rows:23px 29px 29px repeat(3,29px) 57px auto;
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:23px 29px 29px repeat(3,29px) 57px auto;
  align-content:start;gap:6px;padding:10px;
 }
+/* Constrain intrinsic metadata widths to the actual card column. */
+.grid .game .body>*{min-width:0;max-width:100%}
+.grid:not(.compact) .game .body .features .feature:focus-visible,
+.grid:not(.compact) .game .heading .name:focus-visible{outline-offset:-2px}
 .grid:not(.compact) .game .heading{display:block;min-height:0;height:23px}
 .grid:not(.compact) .game .heading .name{
  display:block;width:100%;max-width:100%;white-space:nowrap;overflow:hidden;
