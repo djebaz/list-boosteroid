@@ -78,7 +78,7 @@ def member_groups(records):
 
 def resolve_games(records):
     """Return positional game records and coverage metrics; no identity recheck."""
-    games, gained, rejected, conflicts = [], Counter(), Counter(), Counter()
+    games, gained, unavailable, retained, conflicts = [], Counter(), Counter(), Counter(), Counter()
     mixed = potential = improved = improved_games = 0
     for members in member_groups(records):
         donors = [i for i in members if records[i]["steam_member"]]
@@ -98,22 +98,32 @@ def resolve_games(records):
                 candidates = [i for i in eligible if usable(records[i], field)]
                 source = candidates[0] if candidates else -1
                 sources.append(source)
-                if targets and source < 0:
-                    rejected[field] += len(targets)
                 if len({records[i][field] for i in candidates}) > 1:
                     conflicts[field] += 1
         if not any(i >= 0 for i in sources):
             sources = []
         games.append([members, members[0], sources])
         improved_group = False
-        for i in targets:
-            fields = [field for field, source in zip(SHARED_FIELDS, sources)
-                      if source >= 0 and missing(records[i][field])]
-            if fields:
-                improved += 1
-                improved_group = True
-                gained.update(fields)
+        if donors:
+            for i in targets:
+                improved_entry = False
+                for field, source in zip(SHARED_FIELDS, sources or [-1] * len(SHARED_FIELDS)):
+                    if not missing(records[i][field]):
+                        retained[field] += 1
+                    elif source >= 0:
+                        gained[field] += 1
+                        improved_entry = True
+                    else:
+                        unavailable[field] += 1
+                if improved_entry:
+                    improved += 1
+                    improved_group = True
         improved_games += improved_group
+    # The three categories are disjoint and exhaustive for each mixed-group
+    # non-Steam entry; unavailable means still missing after sharing.
+    if any(gained[field] + retained[field] + unavailable[field] != potential
+           for field in SHARED_FIELDS):
+        raise ValueError("Inconsistent shared metadata coverage.")
     metrics = {
         "games": len(games),
         "mixed_steam_groups": mixed,
@@ -121,8 +131,9 @@ def resolve_games(records):
         "non_steam_entries_gaining_metadata": improved,
         "games_gaining_metadata": improved_games,
         "non_steam_grouped_without_gains": potential - improved,
-        "shared_field_gains": dict(sorted(gained.items())),
-        "shared_field_unavailable": dict(sorted(rejected.items())),
+        "shared_field_gains": {field: gained[field] for field in SHARED_FIELDS},
+        "shared_field_retained": {field: retained[field] for field in SHARED_FIELDS},
+        "shared_field_unavailable": {field: unavailable[field] for field in SHARED_FIELDS},
         "shared_field_source_conflicts": dict(sorted(conflicts.items())),
     }
     return games, metrics
