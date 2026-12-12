@@ -18,7 +18,7 @@
 | --- | --- |
 | Theme | Dark only; no light theme or system-theme switching in the initial viewer. |
 | Visual identity | Prefer the p0rnClassColab V16-inspired near-black/charcoal palette with turquoise primary accent over the other three reference styles. Final tokens and component styling are defined in viewer.css. |
-| Capability flags | Use a compact, consistent SVG icon vocabulary across all four views, with colored icons for true, greyed-out icons for false, and a distinct unknown indicator (for example, a question mark). Do not restrict cards to an arbitrary three metadata items. |
+| Capability flags | Use a compact, consistent SVG icon vocabulary in regular cards, both tables and details, with colored icons for true, greyed-out icons for false, and a distinct unknown indicator (for example, a question mark). Do not restrict cards to an arbitrary three metadata items. |
 | Enums | Use compact rectangular badges with short labels or recognizable icons where appropriate. Use consistent semantic colors and explain abbreviations. |
 | Interaction | Capability icons, enum badges and tags are filter shortcuts. Activating a shortcut adds its represented value to the existing filters rather than replacing unrelated selections. Active filters are visible and individually removable; provide a clear-all action. |
 | Filter semantics | OR within one multi-select facet except content warnings, which use AND; AND between independent facets. For example, RPG OR Strategy, AND controller support, AND online co-op. No configurable per-facet AND/OR operator in the first version. |
@@ -114,7 +114,7 @@ Reference files: [V16 gallery generator](https://github.com/djebaz/p0rnClassCola
 | Mode | Intended presentation |
 | --- | --- |
 | Cards | Larger cover, title, current price, discount, genre/tags preview and capability icons. |
-| Compact cards | Smaller cover and denser metadata; optimized for scanning many games. |
+| Compact cards | Smaller cover and denser metadata, abbreviated warning badges and no capability footer; optimized for scanning many games. |
 | Table | Thumbnail/title plus selected comparable fields such as price, release, score and capabilities; sortable headers. |
 | Compact table | Spreadsheet-style single-line rows, no inline cover images, and a small cover-preview icon where artwork exists; same sortable data fields as Table. |
 
@@ -150,21 +150,21 @@ The following 42-field matrix records the final display hierarchy, including the
 | `coming_soon` | Badge | Badge | Badge | Badge | Release status |
 | `store_url` | Store icon/link | Store icon/link | Store icon/link | Store icon/link | Store icon/link |
 | **Capabilities** | | | | | |
-| `single_player` | Icon | Icon | Icon | Icon | Icon and label |
-| `multiplayer` | Icon | Icon | Icon | Icon | Icon and label |
-| `coop` | Icon | Icon | Icon | Icon | Icon and label |
-| `pvp` | Icon | Icon | Icon | Icon | Icon and label |
-| `local_multiplayer` | Icon | Icon | Icon | Icon | Icon and label |
-| `online_multiplayer` | Icon | Icon | Icon | Icon | Icon and label |
-| `split_screen` | Icon | Icon | Icon | Icon | Icon and label |
-| `controller_support` | Enum icon | Enum icon | Enum icon | Enum icon | Icon and label |
+| `single_player` | Icon | — | Icon | Icon | Icon and label |
+| `multiplayer` | Icon | — | Icon | Icon | Icon and label |
+| `coop` | Icon | — | Icon | Icon | Icon and label |
+| `pvp` | Icon | — | Icon | Icon | Icon and label |
+| `local_multiplayer` | Icon | — | Icon | Icon | Icon and label |
+| `online_multiplayer` | Icon | — | Icon | Icon | Icon and label |
+| `split_screen` | Icon | — | Icon | Icon | Icon and label |
+| `controller_support` | Enum icon | — | Enum icon | Enum icon | Icon and label |
 | **Genres, tags and categories** | | | | | |
 | `boosteroid_genres` | Pills | Pills | Bounded shared preview | Bounded shared preview | Complete list |
 | `steam_genres` | Pills | — | Bounded shared preview | Bounded shared preview | Complete list |
 | `steam_tags` | Preview pills | Preview pills | Bounded shared preview | Bounded shared preview | Complete list |
 | `steam_categories` | — | — | — | — | Complete list |
 | `age_rating` | Badge | — | Badge | Badge | Rating |
-| `content_warnings` | Category badges | Category badges | Abbreviated badges | Abbreviated badges | Categories and original wording |
+| `content_warnings` | Category badges | Abbreviated badges | Abbreviated badges | Abbreviated badges | Categories and original wording |
 | **Ratings and additional content** | | | | | |
 | `metacritic_score` | Score | Score | Score | Score | Score |
 | `recommendations_count` | Count | — | Count | Count | Count |

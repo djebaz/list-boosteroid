@@ -322,11 +322,6 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .grid.compact .game .features{padding-top:6px;gap:3px}
 .grid.compact .game .store-link{width:26px;height:26px;min-width:26px;padding:3px}
 .grid.compact .game .store-link svg{width:16px;height:16px}
-.grid.compact .game{container:compact-card / inline-size}
-@container compact-card (min-width:222px){
- .grid.compact .game .features{grid-template-columns:repeat(8,minmax(0,1fr))}
- .grid.compact .game .feature{min-width:0;padding-inline:1px}
-}
 .price-now,.price-original,.discount,.rating,.tablebox .col-year,.tablebox .col-recommendations,.tablebox .col-dlc{
  font-variant-numeric:tabular-nums
 }
@@ -481,3 +476,21 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
   flex-basis:22px;width:22px;
  }
 }
+
+/* Compact cards are a scanning view, not a smaller copy of the full card.
+   Four abbreviated warning pills and overflow fit one row at normal widths;
+   very narrow cards retain access through cell-local horizontal scrolling. */
+.grid.compact .game .body{padding:8px;gap:4px}
+.grid.compact .game .heading{min-height:0}
+.grid.compact .game .card-warnings:not(:empty){
+ margin-top:1px;gap:4px;flex-wrap:nowrap;overflow-x:auto;
+ scrollbar-width:none;padding:1px 0 2px;
+}
+.grid.compact .game .card-warnings::-webkit-scrollbar{display:none}
+.grid.compact .game .card-warnings .pill{
+ display:inline-flex;align-items:center;justify-content:center;
+ flex:0 0 auto;min-width:23px;min-height:23px;
+ padding:2px 4px;white-space:nowrap;line-height:1.15;text-align:center;
+}
+.grid.compact .game .card-warnings .warning-symbol{width:13px;height:13px}
+.grid.compact .game .card-warnings .pill:focus-visible{outline-offset:-2px}
