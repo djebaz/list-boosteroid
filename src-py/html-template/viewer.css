@@ -194,13 +194,24 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .tablebox .col-warnings .table-age .pill{min-width:20px;text-align:center}
 .tablebox .col-warnings .table-warnings .more-pill{display:inline-flex;align-items:center}
 
-/* Allocate saved store/capability space to age and warnings. Visible widths total 100%. */
-.tablebox .col-name{width:19%}.tablebox .col-price{width:10%}.tablebox .col-stores{width:7%}.tablebox .col-year{width:4%}.tablebox .col-rating{width:5%}.tablebox .col-type{width:4%}.tablebox .col-collection{width:5%}.tablebox .col-recommendations{width:4%}.tablebox .col-dlc{width:3%}.tablebox .col-availability{width:7%}.tablebox .col-metadata{width:9%}.tablebox .col-warnings{width:14%}.tablebox .col-capabilities{width:9%}
-@container(max-width:1249px){.tablebox .col-name{width:23%}.tablebox .col-price{width:11%}.tablebox .col-stores{width:8%}.tablebox .col-year{width:5%}.tablebox .col-rating{width:6%}.tablebox .col-availability{width:9%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:15%}.tablebox .col-capabilities{width:11%}}
-@container(max-width:949px){.tablebox .col-name{width:24%}.tablebox .col-price{width:12%}.tablebox .col-stores{width:9%}.tablebox .col-year{width:6%}.tablebox .col-rating{width:7%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:17%}.tablebox .col-capabilities{width:13%}}
-@container(max-width:759px){.tablebox .col-name{width:27%}.tablebox .col-price{width:15%}.tablebox .col-stores{width:10%}.tablebox .col-metadata{width:13%}.tablebox .col-warnings{width:20%}.tablebox .col-capabilities{width:15%}}
-@container(max-width:599px){.tablebox .col-name{width:35%}.tablebox .col-price{width:20%}.tablebox .col-stores{width:13%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:20%}}
-@container(max-width:479px){.tablebox .col-name{width:40%}.tablebox .col-price{width:19%}.tablebox .col-stores{width:15%}.tablebox .col-warnings{width:26%}}
+/* Fixed icon budgets: three 20px stores + two 2px gaps + 6px cell padding.
+   Five 21px capabilities + four 2px gaps + 6px cell padding.
+   Let the title take remaining space; warnings receive the released width. */
+.tablebox .col-name{width:auto}.tablebox .col-price{width:10%}.tablebox .col-stores{width:70px}.tablebox .col-year{width:4%}.tablebox .col-rating{width:5%}.tablebox .col-recommendations{width:4%}.tablebox .col-dlc{width:3%}.tablebox .col-availability{width:36px;text-align:center}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:25%}.tablebox .col-capabilities{width:119px}
+.tablebox .col-stores .store-links{width:64px;max-width:100%}
+.tablebox .col-capabilities .feature,.tablebox.dense .col-capabilities .feature{flex:0 0 21px}
+.tablebox th.col-availability{font-size:10px;padding-inline:2px;white-space:nowrap}
+.pill.availability-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:23px;height:23px;min-height:23px;padding:2px}
+.pill.availability-icon svg{width:15px;height:15px}
+.pill.availability-yes{background:#163426;color:#9ad5ac;border-color:#416b50}
+.pill.availability-no{background:#30262b;color:#d4a9af;border-color:#78505a}
+.pill.availability-pending{background:#332c20;color:#e3c88e;border-color:#806437}
+.pill.availability-icon[aria-pressed=true]{outline:1px solid var(--cyan);outline-offset:1px}
+@container(max-width:1249px){.tablebox .col-price{width:11%}.tablebox .col-year{width:5%}.tablebox .col-rating{width:6%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:25%}}
+@container(max-width:949px){.tablebox .col-price{width:12%}.tablebox .col-year{width:6%}.tablebox .col-rating{width:7%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:24%}}
+@container(max-width:759px){.tablebox .col-price{width:15%}.tablebox .col-metadata{width:13%}.tablebox .col-warnings{width:25%}}
+@container(max-width:599px){.tablebox .col-price{width:20%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:29%}}
+@container(max-width:479px){.tablebox .col-price{width:20%}.tablebox .col-warnings{width:30%}}
 
 /* Header storefront multiselect: native checkboxes, anchored overlay, no layout shift. */
 .store-dropdown{position:relative;flex:0 0 auto;min-width:0}.store-dropdown>button{max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.store-dropdown>button[aria-expanded=true]{border-color:#409a9b;color:var(--cyan)}.store-options{position:absolute;z-index:25;top:calc(100% + 6px);left:0;width:min(290px,calc(100vw - 28px));max-height:min(65vh,420px);overflow:auto;background:var(--panel2);border:1px solid #48677d;border-radius:10px;padding:10px;box-shadow:var(--shadow)}.store-options[hidden]{display:none}.store-options-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.store-options-head button{min-height:28px;padding:3px 7px;font-size:12px}.store-options p{font-size:11px;margin:6px 0}.store-choice{display:flex;align-items:center;gap:8px;padding:6px 4px;min-height:34px;cursor:pointer;border-radius:5px;font-size:13px}.store-choice:hover{background:#202a36}.store-choice input{appearance:auto;accent-color:var(--cyan);width:17px;height:17px;min-height:0;padding:0;flex:none;margin:0}.store-count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}.store-choice span:nth-child(2){min-width:0;overflow-wrap:anywhere}@media(max-width:520px){.store-dropdown>button{max-width:135px}.store-options{left:50%;transform:translateX(-35%);width:min(252px,calc(100vw - 24px))}.store-choice{min-height:40px}}
@@ -214,12 +225,12 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 
 /* Restrained warning palette: low-chroma fills, readable text, no color-only meanings. */
 .pill.warning{background:var(--warning-bg,#222932);border-color:var(--warning-border,#526070);color:var(--warning-fg,#c3ccd7)}
-.warning-violence{--warning-bg:#39252a;--warning-border:#80474f;--warning-fg:#f0b5b8}
-.warning-blood{--warning-bg:#421d29;--warning-border:#975064;--warning-fg:#f6aec4}
+.warning-violence{--warning-bg:#4c1d24;--warning-border:#b74a56;--warning-fg:#fec0c5}
+.warning-blood{--warning-bg:#50152e;--warning-border:#b84b78;--warning-fg:#fbc0d9}
 .warning-fear{--warning-bg:#292735;--warning-border:#605875;--warning-fg:#c7bddc}
-.warning-intimate{--warning-bg:#34263d;--warning-border:#755584;--warning-fg:#e2c0ed}
+.warning-intimate{--warning-bg:#34145e;--warning-border:#8b45d2;--warning-fg:#e9d5ff}
 .warning-substance{--warning-bg:#2c3225;--warning-border:#626d50;--warning-fg:#cbd5ae}
-.warning-social{--warning-bg:#302b24;--warning-border:#736454;--warning-fg:#d9cabb}
+.warning-social{--warning-bg:#243440;--warning-border:#526e83;--warning-fg:#c4d9e8}
 .warning-commerce{--warning-bg:#382e1d;--warning-border:#806437;--warning-fg:#e9d29b}
 .warning-neutral{--warning-bg:#252b33;--warning-border:#526070;--warning-fg:#c3ccd7}
 .pill.warning[aria-pressed=true]{background:var(--warning-bg);color:var(--warning-fg);border-color:var(--warning-border);outline:2px solid var(--cyan);outline-offset:1px}

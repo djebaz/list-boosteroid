@@ -23,7 +23,7 @@ const payload={version:2,preview:false,fields,rows:[
 function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
  const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge};',context);
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn};',context);
  return context.viewer;
 }
 const defaults={cards:50,compact:100,table:200,dense:400};
@@ -62,6 +62,31 @@ assert.doesNotMatch(v.flags(missingRow),/feature unknown/);
 assert.match(v.flags(missingRow,true),/feature unknown/);
 assert.doesNotMatch(v.status(missingRow),/Unknown|Release \?/);
 assert.match(v.status(missingRow,true),/Unknown/);
+const offerFixture={...missingRow,type:'game',collection:'Install',availability:'Offer available',soon:false};
+assert.match(v.availabilityBadge(offerFixture),/availability-yes[^>]*data-filter="availability"[^>]*data-value="Offer available"/);
+assert.match(v.availabilityBadge({...offerFixture,availability:'delisted'}),/availability-no/);
+assert.match(v.availabilityBadge({...offerFixture,availability:'coming_soon'}),/availability-pending/);
+assert.equal(v.availabilityBadge({...offerFixture,availability:'unknown_not_steam'}),'');
+assert.match(v.availabilityBadge({...offerFixture,availability:'unknown_not_steam',soon:true}),/data-filter="soon" data-value="true"/);
+assert.doesNotMatch(v.status(offerFixture),/data-filter="(?:type|collection)"/);
+assert.match(v.status(offerFixture,true),/data-filter="type"/);
+assert.match(v.status(offerFixture,true),/data-filter="collection"/);
+const lowWarning={...offerFixture,warnings:['Language','Discrimination'],warningText:['Strong language','Discrimination']};
+assert.equal(v.cardWarnings(lowWarning,6),'');
+assert.equal(v.tableWarnings(lowWarning),'');
+assert.match(v.warn(lowWarning,true),/data-value="Language"/);
+assert.match(v.warn(lowWarning,true),/data-value="Discrimination"/);
+for(const mode of ['cards','compact','table','dense']){
+ v.state.mode=mode;
+ const markup=mode==='cards'||mode==='compact'?v.card(lowWarning):v.table([lowWarning]);
+ assert.doesNotMatch(markup,/class="col-(?:type|collection)"|data-filter="(?:type|collection)"|data-value="(?:Language|Discrimination)"/);
+ assert.match(markup,/availability-icon/);
+ if(mode==='table'||mode==='dense')assert.match(markup,/scope="col" aria-label="Offer availability"[^>]*>Avail\.<\/th>/);
+}
+const mixedWarning={...lowWarning,warnings:['Language','Discrimination','Violence','Nudity']};
+assert.doesNotMatch(v.cardWarnings(mixedWarning,2),/more-pill|data-value="(?:Language|Discrimination)"/);
+assert.match(v.cardWarnings(mixedWarning,2),/warning-intimate/);
+assert.match(v.tableWarnings(mixedWarning),/data-value="Violence"/);
 for(const mode of ['cards','compact','table','dense']){
  v.state.mode=mode;
  const markup=mode==='cards'||mode==='compact'?v.card(missingRow):v.table([missingRow]);
@@ -125,6 +150,13 @@ assert.match(v.displayPrice(g,true),/class="compact-offer-price"[^>]+aria-label=
 assert.match(v.displayPrice(g,true),/<small class="offer-source"[^>]*>Steam<\/small>/);
 assert.doesNotMatch(v.displayPrice(g),/compact-offer-price/);
 assert.match(css,/\.tablebox\.dense \.table-game-info\{[^}]*flex-direction:row/);
+assert.match(css,/\.tablebox \.col-stores\{width:70px\}/);
+assert.match(css,/\.tablebox \.col-stores \.store-links\{width:64px;max-width:100%\}/);
+assert.match(css,/\.tablebox \.col-capabilities\{width:119px\}/);
+assert.doesNotMatch(css,/\.tablebox \.col-stores\{width:\d+%/);
+assert.match(css,/\.warning-intimate\{--warning-bg:#34145e/);
+assert.match(css,/\.warning-violence\{--warning-bg:#4c1d24/);
+assert.match(css,/\.warning-social\{--warning-bg:#243440/);
 assert.match(css,/\.tablebox \.col-stores \.store-links\{[^}]*flex-wrap:nowrap/);
 assert.match(css,/\.tablebox\.dense \.compact-offer-price\{[^}]*flex-wrap:nowrap/);
 assert.match(css,/\.tablebox\.dense \.compact-offer-price \.offer-source\{[^}]*white-space:nowrap/);
