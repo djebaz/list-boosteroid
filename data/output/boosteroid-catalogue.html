@@ -235,9 +235,9 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
    Plain HSL/calc keeps this usable in standalone HTML and older mobile WebKit. */
 .pill.warning{
  --warning-strength:0;--warning-hue:215;--warning-chroma:12%;
- --warning-bg:hsl(var(--warning-hue),calc(12% + var(--warning-chroma) * var(--warning-strength)),calc(11% + 10% * var(--warning-strength)));
- --warning-border:hsl(var(--warning-hue),calc(18% + var(--warning-chroma) * var(--warning-strength)),calc(24% + 34% * var(--warning-strength)));
- --warning-fg:hsl(var(--warning-hue),calc(20% + var(--warning-chroma) * var(--warning-strength)),calc(72% + 20% * var(--warning-strength)));
+ --warning-bg:hsl(var(--warning-hue),calc(12% + var(--warning-chroma) * var(--warning-strength)),calc(7% + 20% * var(--warning-strength)));
+ --warning-border:hsl(var(--warning-hue),calc(18% + var(--warning-chroma) * var(--warning-strength)),calc(20% + 50% * var(--warning-strength)));
+ --warning-fg:hsl(var(--warning-hue),calc(20% + var(--warning-chroma) * var(--warning-strength)),calc(69% + 27% * var(--warning-strength)));
  background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-fg)
 }
 .pill.warning-violence{--warning-hue:352;--warning-chroma:66%}
