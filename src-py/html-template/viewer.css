@@ -160,7 +160,8 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .detail-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
 .detail-secondary .detail-section{min-width:0;margin:6px 0}
 .detail-secondary .pill{white-space:normal;overflow-wrap:anywhere;max-width:100%}
-#detail .detail-description{max-width:100ch}
+/* Long descriptions use the full available detail section width. */
+#detail .detail-description{max-width:100%}
 #detailTitle{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){.detail-hero,.detail-secondary{grid-template-columns:1fr;gap:12px}.detail-summary .facts{margin-top:0}.detail-secondary{gap:6px}#detail .dialogbody{padding:14px}}
 @media(max-width:520px){dialog#detail{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}#detail .dialogbody{padding:12px}.grid .game .features{grid-template-columns:repeat(4,minmax(0,1fr))}}
