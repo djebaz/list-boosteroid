@@ -23,7 +23,7 @@ const payload={version:2,preview:false,fields,rows:[
 function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
  const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail,steamDescriptors,warningSymbol};',context);
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail,steamDescriptors,warningSymbol,warningClass};',context);
  return context.viewer;
 }
 const defaults={cards:50,compact:100,table:200,dense:400};
@@ -170,6 +170,32 @@ assert.equal(specific.warningScore([sd[1].label,'Nudity','Sexual content']),17);
 assert.equal(specific.warningScore([sd[5].label,'Mature content']),4);
 assert.equal(specific.warningScore([sd[2].label,'Self-harm'],'PEGI 18'),139);
 assert.equal(new Set(Object.values(sd).map(d=>specific.warningSymbol(d.label))).size,5);
+for(const label of specific.warningOrder){
+ const level=specific.warningImportance[label];
+ const cls=specific.warningClass(label);
+ assert.match(cls,new RegExp('warning-level-'+level+'$'));
+ assert.ok(css.includes('.pill.warning-level-'+level+'{--warning-strength:'+(level/20).toFixed(2)+'}'));
+}
+assert.match(css,/--warning-bg:hsl\(var\(--warning-hue\),calc\(12% \+ var\(--warning-chroma\) \* var\(--warning-strength\)\),calc\(11% \+ 10% \* var\(--warning-strength\)\)\)/);
+assert.equal(specific.warningClass('Violence'),'warning warning-violence warning-level-11');
+assert.equal(specific.warningClass('Extreme violence'),'warning warning-violence warning-level-14');
+assert.equal(specific.warningClass('Nudity'),'warning warning-intimate warning-level-8');
+assert.equal(specific.warningClass('Sexual violence / assault'),'warning warning-intimate warning-level-19');
+for(const descriptor of Object.values(sd)){
+ assert.ok(css.includes('.pill.warning-'+descriptor.tone+'{--warning-bg:#'));
+ assert.match(specific.warningClass(descriptor.label),/warning-steam-/);
+}
+assert.match(source,/warningOrder\.map\(label=>'<span class="pill '\+warningClass\(label\)/);
+const toneGame={...sg,warnings:['Violence','Extreme violence','Sexual violence / assault','Nudity',sd[2].label]};
+for(const mode of ['cards','compact','table','dense']){
+ specific.state.mode=mode;
+ const markup=mode==='cards'||mode==='compact'?specific.card(toneGame):specific.table([toneGame]);
+ assert.match(markup,/warning-violence warning-level-14/);
+ assert.match(markup,/warning-violence warning-level-11/);
+ assert.match(markup,/warning-intimate warning-level-19/);
+ assert.match(markup,/warning-steam-violent warning-level-15/);
+}
+assert.match(specific.warn(toneGame,true),/warning-intimate warning-level-8/);
 const descriptorGame={...sg,warnings:Object.values(sd).map(d=>d.label),warningText:['Steam content descriptor IDs: 1','2','3','4','5']};
 for(const mode of ['cards','compact','table','dense']){
  specific.state.mode=mode;
@@ -257,8 +283,8 @@ assert.match(purchaseMarks,/warning-commerce[^>]*>\$<\/button>/);
 assert.match(purchaseMarks,/warning-commerce[^>]*>\$\?<\/button>/);
 assert.match(purchaseMarks,/warning-commerce[^>]*>G<\/button>/);
 assert.match(purchaseMarks,/warning-substance[^>]*>D<\/button>/);
-assert.match(css,/\.warning-commerce\{--warning-bg:#382e1d;--warning-border:#806437;--warning-fg:#e9d29b\}/);
-assert.match(css,/\.warning-substance\{--warning-bg:#2c3225;--warning-border:#626d50;--warning-fg:#cbd5ae\}/);
+assert.match(css,/\.pill\.warning-commerce\{--warning-hue:40;--warning-chroma:71%\}/);
+assert.match(css,/\.pill\.warning-substance\{--warning-hue:82;--warning-chroma:42%\}/);
 for(const tone of ['violence','blood','fear','commerce','neutral','social','substance'])assert.match(colored,new RegExp('warning-'+tone+'\\b'));
 for(const mode of ['table','dense']){specific.state.mode=mode;const marks=specific.tableWarnings(sg);assert.match(marks,/warning-violence/);assert.match(marks,/warning-blood/);assert.match(marks,/warning-fear/);}
 
@@ -279,9 +305,9 @@ assert.match(css,/\.tablebox \.col-stores\{width:70px\}/);
 assert.match(css,/\.tablebox \.col-stores \.store-links\{width:64px;max-width:100%\}/);
 assert.match(css,/\.tablebox \.col-capabilities\{width:119px\}/);
 assert.doesNotMatch(css,/\.tablebox \.col-stores\{width:\d+%/);
-assert.match(css,/\.warning-intimate\{--warning-bg:#34145e/);
-assert.match(css,/\.warning-violence\{--warning-bg:#4c1d24/);
-assert.match(css,/\.warning-social\{--warning-bg:#243440/);
+assert.match(css,/\.pill\.warning-intimate\{--warning-hue:274;--warning-chroma:78%\}/);
+assert.match(css,/\.pill\.warning-violence\{--warning-hue:352;--warning-chroma:66%\}/);
+assert.match(css,/\.pill\.warning-social\{--warning-hue:205;--warning-chroma:42%\}/);
 assert.match(css,/\.tablebox \.col-stores \.store-links\{[^}]*flex-wrap:nowrap/);
 assert.match(css,/\.tablebox\.dense \.compact-offer-price\{[^}]*flex-wrap:nowrap/);
 assert.match(css,/\.tablebox\.dense \.compact-offer-price \.offer-source\{[^}]*white-space:nowrap/);
