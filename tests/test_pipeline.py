@@ -53,7 +53,16 @@ class PipelineSmokeTests(unittest.TestCase):
             raw.mkdir()
             (raw / '10.json').write_text(json.dumps({'10': {'success': True, 'data': {
                 'steam_appid': 10, 'name': 'Example', 'type': 'game', 'is_free': False,
-                'genres': [{'id': '1', 'description': 'Action'}]}}}), encoding='utf-8')
+                'genres': [{'id': '1', 'description': 'Action'}],
+                'short_description': '<p>Short<br>summary</p>',
+                'about_the_game': ('<h2>Features</h2><p>First <b>paragraph</b><br>Next line</p>'
+                                   '<ul><li><p>One</p></li><li>\n <p><b>Two</b> &amp; three</p></li>'
+                                   '<li><p> </p></li></ul>'
+                                   '<script>hidden</script><style>hidden</style>'
+                                   '<h3>More features</h3><p>Last<br><br>Another paragraph</p>'
+                                   '<p><i>Italic</i> <strong><em>Both</em></strong> '
+                                   '&lt;img src=x onerror=alert(1)&gt; &amp; text\n wraps</p>'
+                                   '<ol><li>First</li><li> </li><li>Second</li></ol>')}}}), encoding='utf-8')
             output = root / 'output.csv'
             summary = json.loads(self.run_script('enrich_boosteroid_csv.py', '-i', source,
                                                 '-j', raw, '-o', output))
@@ -62,6 +71,15 @@ class PipelineSmokeTests(unittest.TestCase):
             with output.open(encoding='utf-8-sig', newline='') as handle:
                 records = list(csv.DictReader(handle, delimiter=';'))
             self.assertEqual(records[0]['title'], 'Example')
+            self.assertEqual(records[0]['short_description'], 'Short summary')
+            self.assertEqual(records[0]['long_description'],
+                             '@boosteroid-description-v1\n<major>Features</major>\n\n'
+                             'First<bold> paragraph</bold>\nNext line\n\n'
+                             '• One\n• <bold>Two</bold> &amp; three\n\n'
+                             '<minor>More features</minor>\n\nLast\n\nAnother paragraph\n\n'
+                             '<italic>Italic</italic><bold-italic> Both</bold-italic> '
+                             '&lt;img src=x onerror=alert(1)&gt; &amp; text wraps\n\n'
+                             '1. First\n2. Second')
             self.assertEqual(records[1]['api_status'], 'not_steam')
             with (root / 'boosteroid-only_steam_curated.csv').open(encoding='utf-8-sig', newline='') as handle:
                 self.assertEqual(len(list(csv.DictReader(handle, delimiter=';'))), 1)

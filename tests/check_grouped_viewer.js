@@ -23,7 +23,7 @@ const payload={version:2,preview:false,fields,rows:[
 function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
  const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail,steamDescriptors,warningSymbol,warningClass,pillClass,activeFilterChip,activeStoreChip};',context);
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail,steamDescriptors,warningSymbol,warningClass,pillClass,activeFilterChip,activeStoreChip,descriptionRuns};',context);
  return context.viewer;
 }
 const defaults={cards:50,compact:100,table:200,dense:400};
@@ -54,6 +54,18 @@ const template=fs.readFileSync(path.join(__dirname,'../src-py/html-template/temp
 for(const size of Object.values(defaults))assert.ok(template.includes('<option value="'+size+'">'+size+'</option>'));
 assert.match(template,/id="storeToggle"/);assert.match(template,/id="storeChoices"/);assert.doesNotMatch(template,/id="dataset"/);
 const v=load(payload);
+const rich='@boosteroid-description-v1\n<major>Features</major>\n\n<bold>Strong</bold> <italic>Italic</italic> <bold-italic>Both</bold-italic>\n<minor>More</minor>\n1. Item &amp; text &lt;script&gt; &amp;lt;';
+assert.equal(v.descriptionRuns(rich),'Features\n\nStrong Italic Both\nMore\n1. Item & text <script> &lt;');
+assert.match(v.descriptionRuns(rich,true),/<span class="description-heading description-heading-major" role="heading" aria-level="4">Features<\/span>/);
+assert.match(v.descriptionRuns(rich,true),/<strong>Strong<\/strong> <em>Italic<\/em> <strong><em>Both<\/em><\/strong>/);
+assert.match(v.descriptionRuns(rich,true),/<span class="description-heading description-heading-minor" role="heading" aria-level="5">More<\/span>/);
+assert.match(v.descriptionRuns(rich,true),/1\. Item &amp; text &lt;script&gt; &amp;lt;/);
+assert.equal(v.descriptionRuns('Legacy <b>text</b>\n• Item',true),'Legacy &lt;b&gt;text&lt;/b&gt;\n• Item');
+assert.equal(v.descriptionRuns('@boosteroid-description-v1\n<bold onclick="x">bad</bold><img src=x>',true),'&lt;bold onclick=&quot;x&quot;&gt;bad&lt;/bold&gt;&lt;img src=x&gt;');
+const richSearch=load({...payload,rows:payload.rows.map((row,i)=>i===0?row.map((value,j)=>fields[j]==='long_description'?rich:value):row)});
+assert.ok(richSearch.data[0].search.some(segment=>segment.includes('strong italic both')));
+assert.ok(richSearch.data[0].search.every(segment=>!segment.includes('boosteroid-description-v1')&&!segment.includes('<major>')));
+
 const missingRow=v.data.find(g=>g.id===9);
 assert.equal(v.displayPrice(missingRow),'');
 assert.equal(v.cardWarnings(missingRow,3),'');
@@ -218,7 +230,14 @@ for(const mode of ['cards','compact','table','dense']){
  assert.match(markup,/class="warning-symbol"/);
  assert.equal((markup.match(/class="warning-symbol"/g)||[]).length,mode==='compact'?4:5);
 }
-assert.match(specific.warn({...descriptorGame,warnings:[],warningText:['Steam content descriptor IDs: 99']},true),/Steam content descriptor IDs: 99/);
+const descriptorDetails=specific.warn({...descriptorGame,warningText:['Original & <warning>','Steam content descriptor IDs: 1','2','3','4','5','Another note']},true);
+assert.match(descriptorDetails,/Original &amp; &lt;warning&gt;/);
+assert.match(descriptorDetails,/Another note/);
+assert.match(descriptorDetails,/Steam: General mature content/);
+assert.doesNotMatch(descriptorDetails,/Steam content descriptor IDs:|class="detail-warning">\d+<\/p>/);
+const unknownDescriptorDetails=specific.warn({...descriptorGame,warnings:[],warningText:['Steam content descriptor IDs: 99','100']},true);
+assert.match(unknownDescriptorDetails,/Content warnings unknown/);
+assert.doesNotMatch(unknownDescriptorDetails,/Steam content descriptor IDs:|class="detail-warning">\d+<\/p>/);
 
 const aged=load({...payload,rows:[
  fixtureRow(301,'Younger many warnings','',true,'https://store.steampowered.com/app/301/','','','unknown').map((v,i)=>fields[i]==='content_warnings'?'Extreme violence|Blood|Drugs|Nudity':fields[i]==='age_rating'?'PEGI 12':v),

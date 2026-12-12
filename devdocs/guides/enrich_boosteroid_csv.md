@@ -45,7 +45,7 @@ dlc_count, cover_image, api_status, collected_at.
 - English headers only. Steam selection is a case-insensitive substring match.
 - Preserve source order by default and original game titles; non-Steam source data is retained.
 - English Steam descriptions/categories/genres require English JSON; no translation.
-- Long descriptions are HTML-cleaned about_the_game, falling back to detailed_description.
+- Long descriptions use cached `about_the_game`, falling back to `detailed_description`. Preserve readable paragraph/line breaks, list markers and controlled heading/emphasis runs in the existing field; source attributes and unsupported markup are stripped. See the [description format and rebuild contract](../boosteroid-viewer-build.md#readable-long-descriptions-pr-11). Short descriptions remain compact.
 - Prices use France context and numeric major units; unknown values remain blank.
 - Compact | lists preserve aligned labels/IDs and tag weights.
 - Join by App ID, never guessed title similarity.
