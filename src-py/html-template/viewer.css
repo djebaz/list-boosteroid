@@ -272,3 +272,118 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .pill.warning-steam-adult{--warning-bg:#811278;--warning-border:#f071de;--warning-fg:#ffe4fa}
 .pill.warning-steam-frequent{--warning-bg:#6518a0;--warning-border:#c68aff;--warning-fg:#f5e5ff}
 .pill.warning-steam-mature{--warning-bg:#164d78;--warning-border:#68b3ee;--warning-fg:#e0f2ff}
+
+/* Visual refinement pass 1: shared spacing and typography, without changing
+   warning semantics, palette, listing density contracts or viewer behavior. */
+:root{
+ --pill-gap:5px;--pill-size:12px;--pill-x:7px;--pill-y:3px;
+ --compact-pill-gap:4px;--compact-pill-size:11px;
+}
+.shell{max-width:1920px;padding-inline:20px}
+.masthead{padding-block:18px 12px}
+.toolbar{padding-block:8px;gap:7px}
+.tools,.tools2{gap:6px}
+.tools2 label{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.tools2 select,.tools2 #direction{min-height:34px;padding-block:5px;color:var(--text)}
+.filtercount{font-variant-numeric:tabular-nums}
+.active-filters{gap:5px}
+.layout{padding-top:12px;gap:14px}
+.pagination-top{margin-bottom:9px}
+.pagination button{min-height:34px;padding-block:5px}
+
+/* Keep the original warning colors, glyphs, labels and selected-state styling. */
+.pills{gap:var(--pill-gap)}
+.pill{
+ font-size:var(--pill-size);font-weight:500;line-height:1.25;
+ min-height:25px;padding:var(--pill-y) var(--pill-x);
+ border-style:solid;border-width:1px;border-radius:5px;
+}
+.pill.warning{font-weight:600}
+.warning-guide{gap:var(--pill-gap)}
+.warning-guide .pill{gap:4px}
+.compact .pills{gap:var(--compact-pill-gap)}
+.compact .pill{
+ font-size:var(--compact-pill-size);min-height:23px;padding:2px 5px;
+}
+
+/* Preserve the four existing layouts; reduce unnecessary card whitespace. */
+.grid .game .body{gap:7px}
+.grid .game .heading{gap:6px;min-height:2.55em}
+.grid .game .meta{min-height:21px;gap:6px}
+.grid .game .card-warnings:not(:empty){margin-top:2px;row-gap:5px}
+.grid .game .card-warnings .pill{white-space:normal;text-align:left;overflow-wrap:anywhere}
+.grid .game .features{padding-top:8px;gap:4px}
+.grid .game .description-preview{line-height:1.45}
+.grid.compact .game .body{gap:5px}
+.grid.compact .game .heading{min-height:2.5em}
+.grid.compact .game .price-row{min-height:23px}
+.grid.compact .game .meta{min-height:19px}
+.grid.compact .game .card-warnings:not(:empty){row-gap:4px}
+.grid.compact .game .features{padding-top:6px;gap:3px}
+.grid.compact .game .store-link{width:26px;height:26px;min-width:26px;padding:3px}
+.grid.compact .game .store-link svg{width:16px;height:16px}
+.grid.compact .game{container:compact-card / inline-size}
+@container compact-card (min-width:222px){
+ .grid.compact .game .features{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .grid.compact .game .feature{min-width:0;padding-inline:1px}
+}
+.price-now,.price-original,.discount,.rating,.tablebox .col-year,.tablebox .col-recommendations,.tablebox .col-dlc{
+ font-variant-numeric:tabular-nums
+}
+.offer-source{font-size:11px}
+.grid .game .price-now{font-size:16px}
+.grid.compact .game .price-now{font-size:14px}
+
+/* Give regular tables a little more breathing room while keeping the dense
+   table single-line and maintaining the existing fixed column budgets. */
+.tablebox:not(.dense) td{padding-block:6px}
+.tablebox th button{font-size:11px;padding-block:5px;gap:3px}
+.tablebox .col-stores,.tablebox .col-availability,.tablebox .col-metadata,.tablebox .col-warnings,.tablebox .col-capabilities{font-size:11px}
+.tablebox:not(.dense) .table-game .name{font-size:13px}
+.tablebox:not(.dense) .pill{font-size:11px;min-height:25px;padding:3px 4px}
+.tablebox.dense .pill{font-size:10px;min-height:23px;padding:2px 4px}
+.tablebox .table-warnings,.tablebox.dense .table-warnings{gap:4px;padding-block:2px}
+.tablebox .table-warnings .warning{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-width:23px;font-weight:650;line-height:1.15;text-align:center;
+}
+.tablebox:not(.dense) .table-warnings .warning{min-width:25px}
+.tablebox .table-warnings .warning-symbol{width:14px;height:14px}
+.tablebox.dense .table-warnings .warning-symbol{width:13px;height:13px}
+.tablebox .col-warnings .table-age{margin-inline-end:3px}
+.tablebox .col-warnings .table-age .pill{min-width:23px}
+.tablebox .table-warnings .warning[aria-pressed=true],
+.tablebox .table-warnings .pill[aria-pressed=true]{outline-offset:-2px}
+.tablebox .table-warnings .pill:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.tablebox .table-metadata{gap:3px}
+.tablebox.dense .offer-source{font-size:10px}
+.tablebox .pill.availability-icon{width:23px;height:23px;min-height:23px;padding:2px}
+
+/* Compact the existing detail layout without moving or hiding any fields. */
+#detail .dialogbody{padding:18px}
+.detail-hero{gap:16px}
+.detail-summary .facts{gap:6px}
+.detail-summary .fact{padding:7px 9px;line-height:1.4}
+.detail-summary .fact small{font-size:11px}
+.detail-summary .detail-section{margin-top:10px}
+.detail-summary .detail-flags{gap:5px}
+.detail-secondary{margin-top:12px;gap:8px 16px}
+.detail-section h3{margin-bottom:6px}
+
+@media(max-width:900px){
+ .shell{padding-inline:14px}
+ .masthead{padding-block:17px 12px}
+ .pill{min-height:28px}
+ .compact .pill{min-height:25px}
+ .tablebox:not(.dense) .pill{min-height:25px}
+ .tablebox.dense .pill{min-height:23px}
+ .tools2 label{gap:4px}
+}
+@media(max-width:760px){#detail .dialogbody{padding:14px}.detail-hero{gap:12px}.detail-secondary{gap:6px}}
+@media(max-width:520px){
+ .shell{padding-inline:10px}
+ .tools2{gap:5px}
+ #detail .dialogbody{padding:12px}
+ .tablebox .table-warnings,.tablebox.dense .table-warnings{gap:3px}
+ .tablebox .table-warnings .warning{min-width:22px}
+}
