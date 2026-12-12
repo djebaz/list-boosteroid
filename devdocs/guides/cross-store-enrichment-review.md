@@ -1,12 +1,34 @@
 # Native discovery and cross-store cache reuse (issue #8, phases 1–2)
 
-This PR deliberately does not enable new public metadata. No changes to the 16-column source or 42-column curated schemas, HTML payload, production enrichment or Pages publication.
+PR #9 completes native field discovery, offline matching/review infrastructure, generic display grouping and the viewer refinements. It deliberately enables no new public metadata or artwork reuse. The raw 16-column source remains unchanged; the approved curated 43-column and compact JSON v2 contracts add only the group identifier. Legacy 42-column snapshots remain readable. Production Steam sibling reuse belongs to a separate PR under issue #8.
 
 ## Native discovery
 
 Use the updated Brave snippet in a signed-in catalogue tab. Change a catalogue filter without reloading and run `await inspectBoosteroidFields()` instead of the full CSV export. In Orion use **Inspect fields**, change a filter, then **Save inventory**. The mode requests only the first page (at most 50 records) of each existing collection, not the genres or entire catalogue. It reports allowlisted top-level metadata field names and counts by JSON type only. No raw values, URL, credentials or arbitrary object keys are included. Normal CSV export is unchanged; no new permissions.
 
-This sample may miss older records and fields nested in objects. Locally inspect a few representative application responses in the browser's Network response panel, including storefronts absent from the sample. Do not copy headers or full response objects into GitHub. Record only reviewed, sanitized field/type examples, controller meaning, timestamp semantics and permitted image host/path patterns; verify actual image dimensions, stability, credential-free access and permissions before any integration. A name/type alone is not proof of semantics or rights. No live inspection has been performed by the author.
+### Completed owner investigation — 2026-12-12
+
+The owner ran the inventory on a physical iPhone using Orion. The supplied version-1 sanitized inventory covers the first 50 records of Catalogue and Install (100 total); the following transcription contains only field names, types and counts, not raw values or URLs.
+
+| Field | Catalogue (50) | Install (50) |
+| --- | --- | --- |
+| controller | 50 boolean | 50 boolean |
+| createdAt | 50 number | 50 number |
+| descriptionUrl | 1 string, 49 null | 47 string, 3 null |
+| developer | 49 string, 1 null | 48 string, 2 null |
+| genre | 50 array | 50 array |
+| id | 50 number | 50 number |
+| maintenance | 50 boolean | 50 boolean |
+| monetizeType | 50 string | 50 string |
+| name | 50 string | 50 string |
+| platform | 50 array | 50 array |
+| publisher | 50 string | 50 string |
+| stores | 50 object | 50 object |
+| unavailable | 50 boolean | 50 boolean |
+
+Owner decision after physical investigation: the only potentially useful additions were createdAt and native cover artwork. Native artwork is excluded: the owner reports that reuse rights are unavailable. The artwork finding comes from the owner's inspection, not from the sanitized field inventory. The inventory does not establish timestamp semantics, controller meaning, nested fields, or image availability/rights. No new controller inference is permitted. createdAt is deferred; do not treat it as confirmed addition time or change the ID-based New first sort. descriptionUrl and other native fields will not be pursued for additional enrichment in this scope. No native artwork/description collection, storage, public reuse, schema extension or additional permission is approved.
+
+Native discovery is complete by explicit exclusion of unsupported/unapproved sources, not a claim that every possible field or semantic has been exhaustively verified. Brave inventory parity is covered offline; a separate physical Brave discovery run is not evidenced and is not required for the owner's decision to stop native research. Do not commit raw response objects, credentials, headers, signed URLs or private review artifacts.
 
 ## Offline cache sibling audit
 
@@ -30,9 +52,9 @@ Then run the same command with a new --report-dir and --review path. It writes a
 
 ## Validation and next decisions
 
-- Offline tests cover matching, ambiguity, variant rejection, stale/denied approvals, invalid cache identity and image URLs, and storefront invariants. JS fixture tests check inventory parity and absence of raw data; physical Brave/Orion validation is still required.
-- Run the audit on the current matched snapshot and review a representative sample of both reviewable and rejected entries. Issue #8's 377 normalized-title candidates are a baseline, not a confirmed match count.
-- Approve public content/rights and source labels before enabling cache reuse in the production curator; actual native fields and controller semantics remain open until the logged-in test. No IGDB, SteamGridDB, RAWG, schema changes or public deployment changes in this PR.
+- Offline tests cover matching, ambiguity, variant rejection, stale/denied approvals, invalid cache identity and image URLs, and storefront invariants. JS fixture tests check inventory parity and absence of raw data. Physical Orion inventory was owner-validated; physical Brave inventory was not independently evidenced.
+- Real-snapshot candidate reviews informed the generic grouping rules (see expanded discovery below). Issue #8's 377 normalized-title candidates are a baseline, not a confirmed match count. Further permission-gated, field-level verification is needed before production reuse.
+- Production Steam sibling reuse is explicitly deferred to the next PR. Verify identity with conservative corroboration/explicit reviewed approvals, permit only compatible missing game-level fields, preserve all storefront-specific fields and Steam scope, and establish applicable rights and provenance before public reuse. Report actual coverage gains, ambiguous/unmatched/skipped counts and offline validation. Group IDs alone are not authorization to copy metadata. IGDB, SteamGridDB, RAWG and broader artwork fallbacks remain separate, permission-gated follow-ups.
 
 
 ## Expanded discovery (multi-store groups and first significant word)
@@ -59,6 +81,6 @@ The shared `src-py/game_identity.py` module is the only title identity normalize
 
 The 16-column source stays unchanged. Both curated CSVs append a single `game_group_id` field (43 columns). Nonempty IDs are deterministic 20-character SHA-256 prefixes of the canonical title, shared by every member of a multi-entry group; singletons and ambiguous App-ID groups are blank. IDs do not depend on member order, number of stores or manual review. Every store keeps its own Boosteroid row, link, price, availability, Steam membership and metadata. No metadata or images are copied. The full catalogue is authoritative; the Steam-only CSV keeps the same key even when other members are outside the subset. The previous 42-column CSVs remain readable; HTML-only generation derives groups from that snapshot until the next enrichment emits the new column. No raw-data re-collection is necessary for the migration.
 
-Compact viewer JSON schema version 2 appends the same string key to each positional row, stored once per row with no repeated lists. The standalone boosteroid-catalogue.json is byte-identical to the embedded JSON payload. HTML shows a group count beside grouped titles and other storefront entries in the detail view, with navigation and existing store links. Both files are generated from the same snapshot; private data-branch workflows publish them together, while Pages still publishes HTML only. No rights or metadata-reuse policy is changed. The previous audit's explicit field-permission preview remains separate from automatic identity grouping.
+Compact viewer JSON schema version 2 appends the same string key to each positional row, stored once per row with no repeated lists. The standalone boosteroid-catalogue.json is byte-identical to the embedded JSON payload. HTML collapses matching rows into one result per group and exposes all known storefront entries in the shared detail view, with navigation and existing store links. Both files are generated from the same snapshot; private data-branch workflows publish them together, while Pages still publishes HTML only. No rights or metadata-reuse policy is changed. The previous audit's explicit field-permission preview remains separate from automatic identity grouping.
 
 The viewer now collapses matching rows into a single game result in every view; the underlying CSV/JSON rows and group identifiers are unchanged. See the [viewer build guide](../boosteroid-viewer-build.md#one-result-per-game-grouped-viewer) for representative, filter, price, sorting and storefront link behavior.

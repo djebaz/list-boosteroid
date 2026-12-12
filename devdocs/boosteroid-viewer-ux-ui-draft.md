@@ -1,7 +1,7 @@
 # Boosteroid catalogue viewer — UX/UI and implementation guidelines
 
 **Status:** Implemented and owner-validated on 11 December 2026 for [issue #4](https://github.com/djebaz/list-boosteroid/issues/4). Reference findings below are retained as design history; sections 5–8 describe the final implementation and validation boundary.  
-**References reviewed:** `djebaz/hentscrap`, `djebaz/carrouf-promo`, `djebaz/FluxGymTrain` (Civitai explorer) and `djebaz/p0rnClassColab` (V16 HTML gallery and color gallery), main branches, 11 December 2026. Findings are based on source and documentation review, not visual or device testing. The agreed decisions below supersede earlier candidate directions in the reference findings. The revised viewer has since been accepted by the owner on desktop and a physical iPhone.
+**References reviewed:** `djebaz/hentscrap`, `djebaz/carrouf-promo`, `djebaz/FluxGymTrain` (Civitai explorer) and `djebaz/p0rnClassColab` (V16 HTML gallery and color gallery), main branches, 11 December 2026. Findings are based on source and documentation review, not visual or device testing. The agreed decisions below supersede earlier candidate directions in the reference findings. The earlier revised viewer was accepted on desktop and a physical iPhone; the latest grouped/refined viewer has desktop owner visual acceptance, with current-head physical iPhone smoke still outstanding.
 
 ## 1. Agreed product direction
 
@@ -193,7 +193,7 @@ The following 42-field matrix records the final display hierarchy, including the
 - Compact table must not render inline artwork or let cover dimensions determine row height. Use a small preview icon on hover/focus and click/tap where a valid cover exists; dismiss the preview without changing row height. Regular Table retains thumbnails.
 - Controller support is an enum in the curated data (e.g. full, partial, unknown), unlike the other gameplay capability booleans. Preserve the source distinction; the viewer uses green for full, blue with P for partial, grey for explicit negative states, and amber with a question mark for unknown.
 
-The revised viewer implements these field-level decisions. The owner accepted the full-catalogue viewer on desktop and physical iPhone; detailed device-specific timing and accessibility checks remain outside that reported smoke validation.
+The current card and table refinements supersede earlier field-level display decisions where they differ. Earlier physical iPhone acceptance and latest desktop visual acceptance are distinct validation records; current-head physical iPhone smoke, detailed timing and accessibility checks remain outstanding.
 
 ### 5.2 Approved independent review refinements
 
@@ -220,7 +220,7 @@ The revised viewer implements these field-level decisions. The owner accepted th
 
 ## 7. Responsive and accessibility validation
 
-The owner accepted the revised UX and full-catalogue browsing on desktop and a physical iPhone. This is manual smoke validation, not an exhaustive browser, tablet, orientation, keyboard, contrast or assistive-technology audit. A new performance benchmark is appropriate if the catalogue grows substantially or behavior regresses. The iOS file-preview environment may differ from a browser and remote covers require connectivity.
+The owner accepted the earlier revised UX and full-catalogue browsing on desktop and a physical iPhone, and the latest refinements on desktop. Current-head physical iPhone smoke remains outstanding. This is manual validation, not an exhaustive browser, tablet, orientation, keyboard, contrast or assistive-technology audit. A new performance benchmark is appropriate if the catalogue grows substantially or behavior regresses. The iOS file-preview environment may differ from a browser and remote covers require connectivity.
 
 ## 8. Maintenance boundaries
 
@@ -234,3 +234,5 @@ The header Stores dropdown replaces the former single dataset selector. Multi-ch
 Both table previews show up to ten highest-importance warning categories on one line, scrollable within the cell if necessary; regular cards show nine abbreviated warnings (compact four). Warning score combines distinct detected warning priorities on the matching representative, reconciling overlap with the five source-specific Steam descriptors, plus six times the explicitly supplied PEGI or required age, sortable descending by default. Missing components contribute no points but remain unknown; scores missing both components sort last. The full score and breakdown are available in details.
 
 Warning badge styling: keep semantic hues; text-derived categories increase in chroma and brightness with their individual 0–20 importance. Steam-specific descriptors retain related hues but use stronger saturated tones and distinct icons. The same palette is applied to both table views, both card views, details and the icon guide; scoring, warning filters, ordering and preview caps are unchanged.
+
+Final styling and validation are recorded in [viewer build notes](boosteroid-viewer-build.md#final-pr-9-validation-and-styling-baseline-2026-12-12). The latest implemented listing layout and field visibility take precedence over historical reference proposals and early validation snapshots.
