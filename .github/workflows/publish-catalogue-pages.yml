@@ -2,17 +2,12 @@ name: Publish Boosteroid catalogue to Pages
 
 on:
   workflow_run:
-    workflows: ['Generate Boosteroid HTML catalogue', 'Enrich Boosteroid catalogue']
+    workflows: ['Enrich Boosteroid catalogue']
     types: [completed]
-    branches: [main, catalogue-data]
-  workflow_dispatch:
-    inputs:
-      publish:
-        description: 'Push the HTML to the public repository (unchecked: validate only)'
-        type: boolean
-        default: false
+    branches: [main]
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -23,38 +18,51 @@ jobs:
   publish:
     if: >-
       github.repository == 'djebaz/list-boosteroid' &&
-      ((github.event_name == 'workflow_run' &&
-        github.event.workflow_run.conclusion == 'success' &&
-        github.event.workflow_run.head_repository.full_name == github.repository) ||
-       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - name: Check out trusted publisher and viewer source
+      - name: Check out the trusted main commit that triggered enrichment
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
           path: pipeline
 
-      - name: Check out only the current private HTML snapshot
-        uses: actions/checkout@v4
+      - name: Download the exact build from that Enrich run
+        uses: actions/download-artifact@v4
         with:
-          ref: catalogue-data
+          name: boosteroid-curated-${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
           path: snapshot
-          sparse-checkout: /data/output/boosteroid-catalogue.html
-          sparse-checkout-cone-mode: false
 
-      - name: Validate the exact HTML before accessing the public credential
+      - name: Verify the build provenance and validate the HTML
         shell: bash
+        env:
+          ENRICH_RUN_ID: ${{ github.event.workflow_run.id }}
+          ENRICH_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          ENRICH_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          path=data/output/boosteroid-catalogue.html
-          git -C snapshot cat-file blob "HEAD:$path" > "$RUNNER_TEMP/catalogue.html"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          provenance = json.loads(Path("snapshot/run-provenance.json").read_text(encoding="utf-8"))
+          if (provenance["workflow_run_id"] != os.environ["ENRICH_RUN_ID"]
+              or str(provenance["workflow_run_attempt"]) != os.environ["ENRICH_RUN_ATTEMPT"]
+              or provenance["pipeline_commit"] != os.environ["ENRICH_HEAD_SHA"]):
+              raise SystemExit("Catalogue artifact does not belong to the triggering main build.")
+          PY
+          cp -- snapshot/boosteroid-catalogue.html "$RUNNER_TEMP/catalogue.html"
           python pipeline/src-py/validate_catalogue_publish.py "$RUNNER_TEMP/catalogue.html"
 
       - name: Require the scoped public publishing credential
-        if: github.event_name != 'workflow_dispatch' || inputs.publish
         shell: bash
         env:
           PAGES_PUBLISH_TOKEN: ${{ secrets.PAGES_PUBLISH_TOKEN }}
@@ -65,7 +73,6 @@ jobs:
           fi
 
       - name: Check out the public destination
-        if: github.event_name != 'workflow_dispatch' || inputs.publish
         uses: actions/checkout@v4
         with:
           repository: djebaz/boosteroid-catalogue
@@ -74,16 +81,9 @@ jobs:
           token: ${{ secrets.PAGES_PUBLISH_TOKEN }}
 
       - name: Push only index.html if it changed
-        if: github.event_name != 'workflow_dispatch' || inputs.publish
         shell: bash
         run: |
           set -euo pipefail
-          path=data/output/boosteroid-catalogue.html
-          git -C snapshot fetch --no-tags --depth=1 origin refs/heads/catalogue-data
-          if [[ "$(git -C snapshot rev-parse "FETCH_HEAD:$path")" != "$(git -C snapshot rev-parse "HEAD:$path")" ]]; then
-            echo "::error::The private HTML changed during validation. Retry against the latest snapshot."
-            exit 1
-          fi
           test -z "$(git -C public status --porcelain)"
           test ! -L public/index.html
           if cmp -s "$RUNNER_TEMP/catalogue.html" public/index.html; then
@@ -99,5 +99,4 @@ jobs:
           git -C public push origin HEAD:refs/heads/main
 
       - name: Verify the deployed Pages bytes over HTTPS
-        if: github.event_name != 'workflow_dispatch' || inputs.publish
         run: python pipeline/src-py/validate_catalogue_publish.py "$RUNNER_TEMP/catalogue.html" --verify-live

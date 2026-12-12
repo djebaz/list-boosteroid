@@ -10,7 +10,9 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
+from catalogue_model import missing, safe_cover
 from game_identity import assign_groups
+from steam_playtests import PLAYTEST_SUFFIX, playtest_name, read_playtest_ids
 
 FIELDS = [
     'boosteroid_id', 'boosteroid_collection', 'title', 'steam_appid', 'store_url',
@@ -27,6 +29,7 @@ FIELDS = [
 LEGACY_FIELDS = FIELDS.copy()
 FIELDS = LEGACY_FIELDS + ['game_group_id']
 assert len(FIELDS) == 43
+TRIAL_SUFFIX = re.compile(r'\b(?:(free)\s+)?trial\s*[)\]]*\s*$', re.I)
 APP_URL = re.compile(r'https?://store\.steampowered\.com/(?:agecheck/)?app/(\d+)', re.I)
 
 
@@ -340,12 +343,111 @@ def load_user_tags(path):
     return result
 
 
+def steam_variant(title, source_free):
+    if PLAYTEST_SUFFIX.search(title):
+        return 'beta'
+    trial = TRIAL_SUFFIX.search(title)
+    if re.search(r'\bdemo\b', title, re.I) or (trial and (trial.group(1) or source_free == 'true')):
+        return 'demo'
+    return ''
+
+
+def can_use_steam_tags(record):
+    status = record['api_status']
+    if status in {'not_steam', 'missing_appid', 'variant_appid', 'appid_redirect'}:
+        return False
+    return status == 'ok' or record['content_type'] not in {'beta', 'demo'}
+
+
 def apply_user_tags(record, tags):
-    # Do not assign the full game's tags to a mismatched demo or redirected app.
-    if record['api_status'] not in {'not_steam', 'missing_appid', 'variant_appid', 'appid_redirect'}:
+    if can_use_steam_tags(record):
         record['steam_tags'], record['steam_tag_weights'] = tags.get(record['steam_appid'], ('', ''))
 
-def enrich(row, folder, cache, audit=None):
+
+PLAYTEST_CONTEXT_FIELDS = (
+    ('developer', 'Developer'), ('publisher', 'Publisher'),
+    ('boosteroid_genres', 'Boosteroid genres'), ('steam_genres', 'Steam genres'),
+    ('steam_categories', 'Steam categories'), ('steam_tags', 'Steam tags'),
+    ('single_player', 'Single-player'), ('multiplayer', 'Multiplayer'),
+    ('coop', 'Co-op'), ('pvp', 'PvP'), ('local_multiplayer', 'Local multiplayer'),
+    ('online_multiplayer', 'Online multiplayer'), ('split_screen', 'Split screen'),
+    ('controller_support', 'Controller support'), ('age_rating', 'Age rating'),
+    ('content_warnings', 'Content warnings'), ('is_free', 'Free game'),
+    ('availability', 'Offer availability'), ('price_current', 'Current price'),
+    ('price_original', 'Original price'), ('currency', 'Currency'),
+    ('discount_percent', 'Discount (%)'), ('release_date', 'Release date'),
+    ('coming_soon', 'Coming soon'), ('metacritic_score', 'Steam-sourced Metacritic'),
+    ('recommendations_count', 'Steam recommendations'), ('dlc_count', 'DLC count'),
+)
+
+
+def playtest_parent_id(playtest):
+    appid = str(playtest.get('parent_appid') or playtest.get('source_appid', ''))
+    return appid if appid.isascii() and appid.isdecimal() and appid != playtest.get('appid') else ''
+
+
+def fill_playtest_display_fallback(record, playtest, parents, folder, cache, audit, tags):
+    """Show missing fields from the verified base game without changing facet inputs."""
+    if record['content_type'] != 'beta' or record['steam_appid'] != playtest.get('appid'):
+        return
+    parent_appid = playtest_parent_id(playtest)
+    if not parent_appid:
+        return
+    parent = parents.get(parent_appid)
+    if parent is None:
+        parent = enrich({'platforms': 'steam',
+                         'store_urls': f'https://store.steampowered.com/app/{parent_appid}/'},
+                        folder, cache, audit)
+        if parent['api_status'] != 'ok' or parent['content_type'] != 'game':
+            return
+        apply_user_tags(parent, tags)
+        parents[parent_appid] = parent
+
+    cover = parent['cover_image']
+    if missing(record['cover_image']) and safe_cover(cover, parent_appid):
+        record['cover_image'] = cover
+    if missing(record['short_description']) and not missing(parent['short_description']):
+        record['short_description'] = 'Base game · ' + parent['short_description']
+
+    description = record['long_description']
+    if missing(description):
+        description = ''
+        if not missing(parent['long_description']):
+            description = parent['long_description']
+            if description.startswith(DESCRIPTION_FORMAT):
+                description = DESCRIPTION_FORMAT + '<major>Base game description</major>\n\n' + (
+                    description[len(DESCRIPTION_FORMAT):])
+            else:
+                description = 'Base game description\n\n' + description
+
+    context = []
+    for field, label in PLAYTEST_CONTEXT_FIELDS:
+        current = '' if record[field] is None else str(record[field])
+        fallback = '' if parent[field] is None else str(parent[field])
+        if not (missing(current) or current.startswith('unknown_')):
+            continue
+        if missing(fallback) or fallback.startswith('unknown_'):
+            continue
+        if field == 'availability':
+            fallback = 'Offer available' if fallback == 'true' else fallback.replace('_', ' ')
+        elif fallback in ('true', 'false'):
+            fallback = 'Yes' if fallback == 'true' else 'No'
+        else:
+            fallback = fallback.replace('|', ' · ')
+        context.append(f'{escape(label)} · {escape(fallback)}')
+
+    if context:
+        if description.startswith(DESCRIPTION_FORMAT):
+            description = description[len(DESCRIPTION_FORMAT):]
+        else:
+            description = escape(description)
+        context_section = '<major>Base game metadata</major>\n' + '\n'.join(context)
+        description = DESCRIPTION_FORMAT + (
+            description + '\n\n' + context_section if description else context_section)
+    record['long_description'] = description
+
+
+def enrich(row, folder, cache, audit=None, playtest_ids=None):
     result = dict.fromkeys(FIELDS, '')
     result.update({
         'boosteroid_id': row.get('id', ''),
@@ -362,32 +464,49 @@ def enrich(row, folder, cache, audit=None):
     if not has_steam(row.get('platforms', '')):
         result['api_status'] = 'not_steam'
         return result
+    variant = steam_variant(result['title'], result['is_free'])
+    result['content_type'] = variant
     match = APP_URL.search(row.get('store_urls', ''))
     if not match:
         result['api_status'] = 'missing_appid'
         result['availability'] = 'unknown_missing_appid'
         return result
     appid = match.group(1)
+    playtest = (playtest_ids or {}).get(result['boosteroid_id'], {})
+    verified_playtest = (variant == 'beta' and playtest.get('source_appid') == appid
+                         and str(playtest.get('appid', '')).isdigit())
+    if verified_playtest:
+        appid = str(playtest['appid'])
     result['steam_appid'] = appid
     result['store_url'] = f'https://store.steampowered.com/app/{appid}/'
     status, data, stamp = load_response(folder, appid, cache)
+    kind = data.get('type', '')
+    # Appdetails can report a declared playtest as a game with is_free=false.
+    steam_title = text(data.get('name'))
+    if verified_playtest and playtest_name(steam_title) != playtest_name(result['title']):
+        verified_playtest = False
+        if status == 'ok':
+            status = 'variant_appid'
+    if verified_playtest or (variant == 'beta' and (kind == 'playtest' or (
+            kind == 'demo' and PLAYTEST_SUFFIX.search(steam_title)))):
+        kind = 'beta'
+    if status == 'ok' and variant and kind != variant:
+        # A parent app can be the right landing page for a different product.
+        status = 'variant_appid'
     result.update(api_status=status, collected_at=stamp)
-    result['availability'] = availability(data, status, (audit or {}).get(appid))
+    audited_offer = (audit or {}).get(appid)
+    result['availability'] = availability(data, status, audited_offer)
     if status != 'ok':
         return result
-    if re.search(r'\bdemo\b', row.get('title', ''), re.I) and data.get('type') != 'demo':
-        # The store link identifies the parent game, not this demo variant.
-        result['api_status'] = 'variant_appid'
-        result['availability'] = 'unknown_variant_appid'
-        result['content_type'] = 'demo'
-        return result
+    if verified_playtest and not audited_offer:
+        result['availability'] = 'unknown_playtest'
     result.update({
         'developer': joined(data.get('developers')) or result['developer'],
         'publisher': joined(data.get('publishers')) or result['publisher'],
         'short_description': text(data.get('short_description')),
         'long_description': description_text(data.get('about_the_game')) or description_text(data.get('detailed_description')),
-        'content_type': data.get('type', ''),
-        'is_free': boolean(data.get('is_free')),
+        'content_type': 'beta' if verified_playtest else data.get('type', ''),
+        'is_free': result['is_free'] if verified_playtest else boolean(data.get('is_free')),
         'cover_image': data.get('header_image', ''),
     })
     for key, label_column, id_column in [
@@ -437,7 +556,7 @@ def enrich(row, folder, cache, audit=None):
             warnings.append('Steam content descriptor IDs: ' + joined(descriptors['ids']))
     result['content_warnings'] = joined([w for w in warnings if w])
     price = data.get('price_overview')
-    if isinstance(price, dict):
+    if isinstance(price, dict) and not verified_playtest:
         result.update(price_original=money(price.get('initial')), price_current=money(price.get('final')),
                       currency=price.get('currency', ''), discount_percent=price.get('discount_percent', ''))
     release = data.get('release_date')
@@ -533,7 +652,8 @@ def main():
         cache = {}
         audit = load_availability_audit(args.availability_audit)
         tags = load_user_tags(args.tags_csv)
-        enriched = [enrich(row, folder, cache, audit) for row in rows]
+        playtest_ids = read_playtest_ids(folder, args.input)
+        enriched = [enrich(row, folder, cache, audit, playtest_ids) for row in rows]
         assign_groups(enriched)
         if args.steam_only:
             pairs = [(row, record) for row, record in zip(rows, enriched) if has_steam(row['platforms'])]
@@ -541,13 +661,22 @@ def main():
             enriched = [record for _, record in pairs]
         if args.fetch_tags and not args.dry_run:
             from fetch_steam_tags import collect_user_tags
-            ids = [r['steam_appid'] for r in enriched if r['steam_appid'] and r['api_status'] not in {'not_steam', 'missing_appid', 'variant_appid', 'appid_redirect'}]
+            ids = [r['steam_appid'] for r in enriched if r['steam_appid'] and can_use_steam_tags(r)]
+            ids.extend(parent_appid for playtest in playtest_ids.values()
+                       if (parent_appid := playtest_parent_id(playtest)))
             tags = collect_user_tags(ids, args.tags_cache or Path(__file__).resolve().parents[1] / 'data/cache/steam-tags', args.tags_batch)
         # Normalize source lists too, but never prose such as descriptions/warnings.
         for record in enriched:
             apply_user_tags(record, tags)
             for column in ('developer', 'publisher', 'store_url', 'boosteroid_genres', 'boosteroid_genre_ids'):
                 record[column] = '|'.join(part.strip() for part in record[column].split('|'))
+        parents = {record['steam_appid']: record for record in enriched
+                   if record['steam_appid'] and record['content_type'] == 'game'
+                   and record['api_status'] == 'ok'}
+        for record in enriched:
+            playtest = playtest_ids.get(record['boosteroid_id'])
+            if playtest:
+                fill_playtest_display_fallback(record, playtest, parents, folder, cache, audit, tags)
         steam_enriched = [record for row, record in zip(rows, enriched) if has_steam(row['platforms'])]
         if args.stable_timestamps:
             stable_catalogue_rows(enriched, args.output)

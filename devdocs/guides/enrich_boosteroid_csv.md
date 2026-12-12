@@ -49,7 +49,29 @@ dlc_count, cover_image, api_status, collected_at.
 - Prices use France context and numeric major units; unknown values remain blank.
 - Compact | lists preserve aligned labels/IDs and tag weights.
 - Join by App ID, never guessed title similarity.
-- Demo variants and redirect mismatches do not inherit incorrect full-game metadata.
+- A Steam storefront link can be the parent game's landing page for a demo,
+  trial, beta or playtest. Explicit demo titles, names ending in “Free Trial”
+  or a source-free “Trial,” and explicit beta/playtest suffixes require
+  compatible Steam metadata before enrichment. Steam can classify a correctly
+  named beta as a demo. On a type mismatch, keep the source title, flags and
+  landing link, record `variant_appid`, and leave parent offer and metadata
+  fields blank. Variant rows without a verified Steam response also skip
+  Steam tags. Cache response IDs are independently checked for redirects.
+  For explicitly named betas and playtests, the collector checks Steam's public
+  Store Browse playtest relationships and requires one exact, case-insensitive
+  title match. It fetches that app's own appdetails and records the relationship
+  in the full run's input manifest, keyed to the source CSV checksum.
+  The curator uses the matched app's own metadata while preserving the source
+  free flag and beta type. Unavailable or ambiguous matches retain the guarded
+  fallback. When a verified playtest lacks cover art or a description, the
+  curator can fill that field from the verified parent game's cached Steam
+  response for display in the viewer. Fallback descriptions begin with a
+  base-game label, and the details panel identifies a fallback cover. The
+  playtest's own content always takes precedence. Other missing display
+  fields are listed under Base game metadata in the detail view when the
+  parent supplies them. The labelled context does not replace the
+  playtest's own price, availability, ratings, tags, or capability fields
+  used for filters and sorting.
 - api_status distinguishes ok, not_steam, missing_appid, api_success_false,
   variant_appid, appid_redirect and other cache/error conditions.
 - availability is true or a short reason, not a universal checkout guarantee.

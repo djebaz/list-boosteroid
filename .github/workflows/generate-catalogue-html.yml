@@ -2,20 +2,6 @@ name: Generate Boosteroid HTML catalogue
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'src-py/html-template/**'
-      - 'src-py/generate_catalogue_html.py'
-      - 'src-py/enrich_boosteroid_csv.py'
-      - 'src-py/game_identity.py'
-      - 'src-py/catalogue_model.py'
-      - 'src-py/validate_catalogue_publish.py'
-      - 'tests/test_catalogue_html.py'
-      - 'tests/check_grouped_viewer.js'
-      - 'tests/fixtures/catalogue.json'
-      - '.github/workflows/generate-catalogue-html.yml'
-      - 'data/output/boosteroid-curated.csv'
-      - 'data/output/boosteroid-only_steam_curated.csv'
 
 permissions:
   contents: read

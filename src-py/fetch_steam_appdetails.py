@@ -11,6 +11,8 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+from steam_playtests import discover_playtests
+
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -37,7 +39,7 @@ def main():
     pace = parser.add_mutually_exclusive_group()
     pace.add_argument('-r', '--rate', type=float, help='Target request-start rate per minute, including response time (default: 30; max: 90). Slow responses and retry cooldowns can reduce throughput.')
     pace.add_argument('-d', '--delay', type=float, help='Minimum pause in seconds after each request (alternative to -r; min: 0.666667).')
-    parser.add_argument('-n', '--limit', type=int, help='Process at most N unique App IDs, including cached IDs.')
+    parser.add_argument('-n', '--limit', type=int, help='Process at most N source App IDs, including cached IDs. Verified playtest and parent IDs can be added.')
     parser.add_argument('-s', '--skip', type=int, default=0, help='Skip the first N unique App IDs in CSV order (default: 0).')
     parser.add_argument('--plan', action='store_true', help='Print the selected range without HTTP requests or writing exports.')
     parser.add_argument('--appid-map', type=Path, help='Optional JSON object mapping Boosteroid IDs to verified Steam app IDs for missing store links.')
@@ -94,12 +96,20 @@ def main():
     write_json(locale_path, expected_locale)
     # Separate partial exports so they never replace the full catalogue export.
     suffix = f'-s{args.skip}-n{args.limit if args.limit is not None else "all"}' if partial else ''
-    write_json(output / ('input-manifest' + suffix + '.json'), {'input': str(args.input), 'input_sha256': hashlib.sha256(args.input.read_bytes()).hexdigest(), 'steam_rows': len(rows), 'unique_appids': len(appids), 'country': 'fr', 'language': 'english', 'id_lookups': resolved, 'started_at': now(), 'selection': selection, 'delay_seconds': args.delay})
+    playtest_ids = discover_playtests(rows, args.delay)
+    related_appids = {match[key] for match in playtest_ids.values()
+                      for key in ('appid', 'parent_appid')}
+    extra_playtests = sorted(related_appids - selected)
+    appids += extra_playtests
+    if playtest_ids:
+        print(json.dumps({'event': 'playtests_resolved', 'rows': len(playtest_ids),
+                          'additional_appids': len(extra_playtests)}), flush=True)
+    write_json(output / ('input-manifest' + suffix + '.json'), {'input': str(args.input), 'input_sha256': hashlib.sha256(args.input.read_bytes()).hexdigest(), 'steam_rows': len(rows), 'unique_appids': len(appids), 'country': 'fr', 'language': 'english', 'id_lookups': resolved, 'playtest_ids': playtest_ids, 'started_at': now(), 'selection': selection, 'delay_seconds': args.delay})
     results = {}
     errors = {}
     started = time.monotonic()
-    last_finished = 0.0
-    last_started = None
+    last_started = time.monotonic() if playtest_ids else None
+    last_finished = last_started or 0.0
     print(json.dumps({'event': 'started', 'rows': len(rows), 'unique_appids': len(appids), 'output': str(output)}), flush=True)
     for index, appid in enumerate(appids, 1):
         target = raw_dir / (appid + '.json')
@@ -115,7 +125,9 @@ def main():
                 pass
         url = f'https://store.steampowered.com/api/appdetails?appids={appid}&cc=fr&l=english'
         non_rate_errors = 0
-        for attempt in range(1, 11):
+        optional = appid not in selected
+        attempts = 1 if optional else 10
+        for attempt in range(1, attempts + 1):
             if args.rate is not None:
                 last_started = pace_request_starts(args.delay, last_started)
             else:
@@ -139,9 +151,12 @@ def main():
                 error = {'appid': appid, 'url': url, 'attempt': attempt, 'http_status': status, 'error': str(exc), 'at': now()}
                 with (output / 'request-errors.jsonl').open('a', encoding='utf-8') as handle:
                     handle.write(json.dumps(error, ensure_ascii=False) + '\n')
+                if optional:
+                    print(json.dumps({'event': 'playtest_metadata_unavailable', 'appid': appid}), flush=True)
+                    break
                 if status != 429:
                     non_rate_errors += 1
-                if non_rate_errors >= 3 or attempt == 10:
+                if non_rate_errors >= 3 or attempt == attempts:
                     errors[appid] = error
                     break
                 wait = 60 if status == 429 else min(60, 5 * (2 ** (non_rate_errors - 1)))
@@ -157,6 +172,10 @@ def main():
         writer = csv.DictWriter(handle, fieldnames=columns, delimiter=';')
         writer.writeheader()
         for row in rows:
+            playtest = playtest_ids.get(row['id'])
+            if playtest:
+                row['steam_appid_requested'] = playtest['appid']
+                row['steam_id_source'] = 'steam_playtest'
             appid = row['steam_appid_requested']
             result = results.get(appid, {})
             data = result.get('data') or {}
