@@ -179,17 +179,28 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .tablebox.dense .compact-offer-price .offer-source{display:inline-block;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Dedicated Stores column, kept visible at every table width. */
-.tablebox .col-stores{width:9%;text-align:left}
+.tablebox .col-stores{text-align:left}
 .tablebox th.col-stores{padding-inline:4px;font-size:12px;color:#c6d4e2}
 .tablebox .col-stores .store-links{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;align-items:center;padding:2px 0}
 .tablebox .col-stores .store-links::-webkit-scrollbar{display:none}
 .tablebox .col-stores .store-link:focus-visible{outline-offset:-2px}
-.tablebox .col-name{width:19%}.tablebox .col-price{width:11%}.tablebox .col-metadata{width:9%}.tablebox .col-capabilities{width:14%}
-@container(max-width:1249px){.tablebox .col-stores{width:12%}.tablebox .col-name{width:23%}.tablebox .col-price{width:11%}.tablebox .col-metadata{width:12%}.tablebox .col-capabilities{width:15%}}
-@container(max-width:949px){.tablebox .col-stores{width:14%}.tablebox .col-name{width:24%}.tablebox .col-price{width:12%}.tablebox .col-metadata{width:11%}.tablebox .col-capabilities{width:18%}}
-@container(max-width:759px){.tablebox .col-stores{width:16%}.tablebox .col-name{width:27%}.tablebox .col-price{width:16%}.tablebox .col-metadata{width:13%}.tablebox .col-capabilities{width:18%}}
-@container(max-width:599px){.tablebox .col-stores{width:22%}.tablebox .col-name{width:34%}.tablebox .col-price{width:21%}.tablebox .col-metadata{width:12%}}
-@container(max-width:479px){.tablebox .col-stores{width:26%}.tablebox .col-name{width:40%}.tablebox .col-price{width:22%}}
+.tablebox .col-stores .store-links{padding:1px 0;gap:2px}
+.tablebox .col-stores .store-link,.tablebox.dense .col-stores .store-link{width:20px;min-width:20px;height:23px}
+.tablebox .col-capabilities .feature,.tablebox.dense .col-capabilities .feature{flex:0 1 21px;min-width:0}
+.tablebox .col-capabilities .features{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+.tablebox .col-capabilities .features::-webkit-scrollbar{display:none}
+.tablebox .col-capabilities .feature:focus-visible{outline-offset:-2px}
+.tablebox .col-warnings .table-age{display:inline-flex;flex:none;overflow:visible}
+.tablebox .col-warnings .table-age .pill{min-width:20px;text-align:center}
+.tablebox .col-warnings .table-warnings .more-pill{display:inline-flex;align-items:center}
+
+/* Allocate saved store/capability space to age and warnings. Visible widths total 100%. */
+.tablebox .col-name{width:19%}.tablebox .col-price{width:10%}.tablebox .col-stores{width:7%}.tablebox .col-year{width:4%}.tablebox .col-rating{width:5%}.tablebox .col-type{width:4%}.tablebox .col-collection{width:5%}.tablebox .col-recommendations{width:4%}.tablebox .col-dlc{width:3%}.tablebox .col-availability{width:7%}.tablebox .col-metadata{width:9%}.tablebox .col-warnings{width:14%}.tablebox .col-capabilities{width:9%}
+@container(max-width:1249px){.tablebox .col-name{width:23%}.tablebox .col-price{width:11%}.tablebox .col-stores{width:8%}.tablebox .col-year{width:5%}.tablebox .col-rating{width:6%}.tablebox .col-availability{width:9%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:15%}.tablebox .col-capabilities{width:11%}}
+@container(max-width:949px){.tablebox .col-name{width:24%}.tablebox .col-price{width:12%}.tablebox .col-stores{width:9%}.tablebox .col-year{width:6%}.tablebox .col-rating{width:7%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:17%}.tablebox .col-capabilities{width:13%}}
+@container(max-width:759px){.tablebox .col-name{width:27%}.tablebox .col-price{width:15%}.tablebox .col-stores{width:10%}.tablebox .col-metadata{width:13%}.tablebox .col-warnings{width:20%}.tablebox .col-capabilities{width:15%}}
+@container(max-width:599px){.tablebox .col-name{width:35%}.tablebox .col-price{width:20%}.tablebox .col-stores{width:13%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:20%}}
+@container(max-width:479px){.tablebox .col-name{width:40%}.tablebox .col-price{width:19%}.tablebox .col-stores{width:15%}.tablebox .col-warnings{width:26%}}
 
 /* Header storefront multiselect: native checkboxes, anchored overlay, no layout shift. */
 .store-dropdown{position:relative;flex:0 0 auto;min-width:0}.store-dropdown>button{max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.store-dropdown>button[aria-expanded=true]{border-color:#409a9b;color:var(--cyan)}.store-options{position:absolute;z-index:25;top:calc(100% + 6px);left:0;width:min(290px,calc(100vw - 28px));max-height:min(65vh,420px);overflow:auto;background:var(--panel2);border:1px solid #48677d;border-radius:10px;padding:10px;box-shadow:var(--shadow)}.store-options[hidden]{display:none}.store-options-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.store-options-head button{min-height:28px;padding:3px 7px;font-size:12px}.store-options p{font-size:11px;margin:6px 0}.store-choice{display:flex;align-items:center;gap:8px;padding:6px 4px;min-height:34px;cursor:pointer;border-radius:5px;font-size:13px}.store-choice:hover{background:#202a36}.store-choice input{appearance:auto;accent-color:var(--cyan);width:17px;height:17px;min-height:0;padding:0;flex:none;margin:0}.store-count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}.store-choice span:nth-child(2){min-width:0;overflow-wrap:anywhere}@media(max-width:520px){.store-dropdown>button{max-width:135px}.store-options{left:50%;transform:translateX(-35%);width:min(252px,calc(100vw - 24px))}.store-choice{min-height:40px}}

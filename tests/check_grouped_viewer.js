@@ -23,7 +23,7 @@ const payload={version:2,preview:false,fields,rows:[
 function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
  const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings};',context);
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge};',context);
  return context.viewer;
 }
 const defaults={cards:50,compact:100,table:200,dense:400};
@@ -85,6 +85,24 @@ const colored=specific.cardWarnings(sg,16);
 specific.state.mode='table';
 const purchaseGame={...sg,warnings:['In-game purchases','Randomized purchases','Gambling','Drugs']};
 const purchaseMarks=specific.tableWarnings(purchaseGame);
+const capGame={...sg,controller:'full',single:true,multi:true,coop:true,pvp:false,local:true,online:true,split:true,age:'PEGI 13'};
+assert.equal((specific.flags(capGame,false,true).match(/class="feature /g)||[]).length,5);
+assert.equal((specific.flags(capGame).match(/class="feature /g)||[]).length,8);
+assert.equal((specific.flags(capGame,true).match(/class="feature /g)||[]).length,8);
+for(const mode of ['table','dense']){
+ specific.state.mode=mode;
+ const markup=specific.table([capGame]);
+ assert.equal((markup.match(/class="feature /g)||[]).length,5);
+ assert.match(markup,/data-value="PEGI 13"[^>]*>13<\/button>/);
+ const marks=specific.tableWarnings(sg);
+ assert.equal((marks.match(/data-filter="warnings"/g)||[]).length,mode==='dense'?4:6);
+}
+assert.match(specific.tableAge({...capGame,age:'Required age 18+'}),/data-value="Required age 18\+"[^>]*>18<\/button>/);
+assert.equal(specific.tableAge({...capGame,age:'Unknown'}),'');
+specific.state.mode='cards';
+assert.match(specific.card(capGame),/>PEGI 13<\/button>/);
+assert.equal((specific.card(capGame).match(/class="feature /g)||[]).length,8);
+specific.state.mode='table';
 assert.match(purchaseMarks,/warning-commerce[^>]*>\$<\/button>/);
 assert.match(purchaseMarks,/warning-commerce[^>]*>\$\?<\/button>/);
 assert.match(purchaseMarks,/warning-commerce[^>]*>G<\/button>/);
