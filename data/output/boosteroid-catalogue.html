@@ -181,17 +181,28 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .tablebox.dense .compact-offer-price .offer-source{display:inline-block;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Dedicated Stores column, kept visible at every table width. */
-.tablebox .col-stores{width:9%;text-align:left}
+.tablebox .col-stores{text-align:left}
 .tablebox th.col-stores{padding-inline:4px;font-size:12px;color:#c6d4e2}
 .tablebox .col-stores .store-links{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;align-items:center;padding:2px 0}
 .tablebox .col-stores .store-links::-webkit-scrollbar{display:none}
 .tablebox .col-stores .store-link:focus-visible{outline-offset:-2px}
-.tablebox .col-name{width:19%}.tablebox .col-price{width:11%}.tablebox .col-metadata{width:9%}.tablebox .col-capabilities{width:14%}
-@container(max-width:1249px){.tablebox .col-stores{width:12%}.tablebox .col-name{width:23%}.tablebox .col-price{width:11%}.tablebox .col-metadata{width:12%}.tablebox .col-capabilities{width:15%}}
-@container(max-width:949px){.tablebox .col-stores{width:14%}.tablebox .col-name{width:24%}.tablebox .col-price{width:12%}.tablebox .col-metadata{width:11%}.tablebox .col-capabilities{width:18%}}
-@container(max-width:759px){.tablebox .col-stores{width:16%}.tablebox .col-name{width:27%}.tablebox .col-price{width:16%}.tablebox .col-metadata{width:13%}.tablebox .col-capabilities{width:18%}}
-@container(max-width:599px){.tablebox .col-stores{width:22%}.tablebox .col-name{width:34%}.tablebox .col-price{width:21%}.tablebox .col-metadata{width:12%}}
-@container(max-width:479px){.tablebox .col-stores{width:26%}.tablebox .col-name{width:40%}.tablebox .col-price{width:22%}}
+.tablebox .col-stores .store-links{padding:1px 0;gap:2px}
+.tablebox .col-stores .store-link,.tablebox.dense .col-stores .store-link{width:20px;min-width:20px;height:23px}
+.tablebox .col-capabilities .feature,.tablebox.dense .col-capabilities .feature{flex:0 1 21px;min-width:0}
+.tablebox .col-capabilities .features{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+.tablebox .col-capabilities .features::-webkit-scrollbar{display:none}
+.tablebox .col-capabilities .feature:focus-visible{outline-offset:-2px}
+.tablebox .col-warnings .table-age{display:inline-flex;flex:none;overflow:visible}
+.tablebox .col-warnings .table-age .pill{min-width:20px;text-align:center}
+.tablebox .col-warnings .table-warnings .more-pill{display:inline-flex;align-items:center}
+
+/* Allocate saved store/capability space to age and warnings. Visible widths total 100%. */
+.tablebox .col-name{width:19%}.tablebox .col-price{width:10%}.tablebox .col-stores{width:7%}.tablebox .col-year{width:4%}.tablebox .col-rating{width:5%}.tablebox .col-type{width:4%}.tablebox .col-collection{width:5%}.tablebox .col-recommendations{width:4%}.tablebox .col-dlc{width:3%}.tablebox .col-availability{width:7%}.tablebox .col-metadata{width:9%}.tablebox .col-warnings{width:14%}.tablebox .col-capabilities{width:9%}
+@container(max-width:1249px){.tablebox .col-name{width:23%}.tablebox .col-price{width:11%}.tablebox .col-stores{width:8%}.tablebox .col-year{width:5%}.tablebox .col-rating{width:6%}.tablebox .col-availability{width:9%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:15%}.tablebox .col-capabilities{width:11%}}
+@container(max-width:949px){.tablebox .col-name{width:24%}.tablebox .col-price{width:12%}.tablebox .col-stores{width:9%}.tablebox .col-year{width:6%}.tablebox .col-rating{width:7%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:17%}.tablebox .col-capabilities{width:13%}}
+@container(max-width:759px){.tablebox .col-name{width:27%}.tablebox .col-price{width:15%}.tablebox .col-stores{width:10%}.tablebox .col-metadata{width:13%}.tablebox .col-warnings{width:20%}.tablebox .col-capabilities{width:15%}}
+@container(max-width:599px){.tablebox .col-name{width:35%}.tablebox .col-price{width:20%}.tablebox .col-stores{width:13%}.tablebox .col-metadata{width:12%}.tablebox .col-warnings{width:20%}}
+@container(max-width:479px){.tablebox .col-name{width:40%}.tablebox .col-price{width:19%}.tablebox .col-stores{width:15%}.tablebox .col-warnings{width:26%}}
 
 /* Header storefront multiselect: native checkboxes, anchored overlay, no layout shift. */
 .store-dropdown{position:relative;flex:0 0 auto;min-width:0}.store-dropdown>button{max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.store-dropdown>button[aria-expanded=true]{border-color:#409a9b;color:var(--cyan)}.store-options{position:absolute;z-index:25;top:calc(100% + 6px);left:0;width:min(290px,calc(100vw - 28px));max-height:min(65vh,420px);overflow:auto;background:var(--panel2);border:1px solid #48677d;border-radius:10px;padding:10px;box-shadow:var(--shadow)}.store-options[hidden]{display:none}.store-options-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.store-options-head button{min-height:28px;padding:3px 7px;font-size:12px}.store-options p{font-size:11px;margin:6px 0}.store-choice{display:flex;align-items:center;gap:8px;padding:6px 4px;min-height:34px;cursor:pointer;border-radius:5px;font-size:13px}.store-choice:hover{background:#202a36}.store-choice input{appearance:auto;accent-color:var(--cyan);width:17px;height:17px;min-height:0;padding:0;flex:none;margin:0}.store-count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}.store-choice span:nth-child(2){min-width:0;overflow-wrap:anywhere}@media(max-width:520px){.store-dropdown>button{max-width:135px}.store-options{left:50%;transform:translateX(-35%);width:min(252px,calc(100vw - 24px))}.store-choice{min-height:40px}}
@@ -368,7 +379,8 @@ function filterButton(k,v,content,cls='',tip=''){v=String(v);return `<button cla
 const missing=v=>v===null||v===undefined||v===''||String(v).toLowerCase()==='unknown'||v==='null';
 function resultPill(k,v,label=v){return missing(v)?'':pill(k,v,label);}
 function pill(k,v,label=v){return filterButton(k,v,esc(label),`pill ${k==='genres'||k==='steamGenres'?'genre':k==='type'||k==='collection'?'tier':k==='warnings'?'warning warning-'+(warningTones[v]||'neutral'):''}`,`${groups[k]}: ${stateLabel(String(v),k)} · Click to filter`)}
-function flags(g,detail=false){return `<div class="${detail?'detail-flags':'features'}">${Object.entries(fields).map(([k,[label,ico]])=>{let v=String(g[k]);if(!detail&&missing(v))return '';let style=v==='true'||v==='full'?'yes':v==='partial'?'partial':v==='null'||v==='unknown'?'unknown':'no';let suffix=v==='partial'?'<sup>P</sup>':style==='unknown'?'<sup>?</sup>':'';return filterButton(k,v,icon(ico)+suffix+(detail?`<span>${esc(label)} · ${esc(stateLabel(v,k))}</span>`:''),`feature ${style}`,`${label}: ${stateLabel(v,k)} · Click to filter`) }).join('')}</div>`}
+const tableCapabilityKeys=['controller','single','multi','coop','pvp'];
+function flags(g,detail=false,tableMode=false){const entries=tableMode?tableCapabilityKeys.map(k=>[k,fields[k]]):Object.entries(fields);return `<div class="${detail?'detail-flags':'features'}">${entries.map(([k,[label,ico]])=>{let v=String(g[k]);if(!detail&&missing(v))return '';let style=v==='true'||v==='full'?'yes':v==='partial'?'partial':v==='null'||v==='unknown'?'unknown':'no';let suffix=v==='partial'?'<sup>P</sup>':style==='unknown'?'<sup>?</sup>':'';return filterButton(k,v,icon(ico)+suffix+(detail?`<span>${esc(label)} · ${esc(stateLabel(v,k))}</span>`:''),`feature ${style}`,`${label}: ${stateLabel(v,k)} · Click to filter`) }).join('')}</div>`}
 function safeUrl(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function cover(g){const u=safeUrl(g.raw.cover_image);return `<button class="cover" data-game="${g.id}" aria-label="Open ${esc(g.name)} details" data-tip="Open game details"><span class="placeholder">${esc(g.name)}<br>Cover unavailable</span>${u?`<img src="${esc(u)}" alt="" loading="lazy" decoding="async">`:''}</button>`}
 function storeIdentity(url){
@@ -491,12 +503,18 @@ function tableMetadata(g,dense){
   const remaining=entries.length-selected.length;
   return selected.map(([k,v])=>pill(k,v)).join('')+(remaining>0?`<button class="pill more-pill" data-game="${g.id}" aria-label="View ${remaining} more genres and tags" data-tip="Open all genres and tags">+${remaining}</button>`:'');
 }
-function tableWarnings(g){if(!g.warnings.length)return '';const limit=state.mode==='dense'?3:4;return g.warnings.slice(0,limit).map(v=>pill('warnings',v,warningShort[v]||'!')).join('')+(g.warnings.length>limit?`<button class="pill more-pill" data-game="${g.id}" aria-label="View all content warnings" data-tip="Open all content warnings">+${g.warnings.length-limit}</button>`:'');}
+function tableWarnings(g){if(!g.warnings.length)return '';const limit=state.mode==='dense'?4:6;return g.warnings.slice(0,limit).map(v=>pill('warnings',v,warningShort[v]||'!')).join('')+(g.warnings.length>limit?`<button class="pill more-pill" data-game="${g.id}" aria-label="View all content warnings" data-tip="Open all content warnings">+${g.warnings.length-limit}</button>`:'');}
+// Keep the full source rating in the filter value and tooltip, not the cell label.
+function tableAge(g){
+ if(missing(g.age))return '';
+ const match=String(g.age).match(/^(?:PEGI\s+|Required age\s+)?(\d+)\+?$/i);
+ return '<span class="table-age">'+pill('age',g.age,match?match[1]:g.age)+'</span>';
+}
 function table(items){
   const cols=[['name','Game'],['price','Price'],['year','Year'],['rating','Score'],['type','Type'],['collection','Collection'],['recommendations','Recs.'],['dlc','DLC']];
   const dense=state.mode==='dense';
   const heading=([k,label])=>`<th class="col-${k}" scope="col" aria-sort="${state.sort===k?(state.dir===1?'ascending':'descending'):'none'}"><button class="${state.sort===k?'sorted':''}" data-sort="${k}" data-tip="Sort by ${label}"><span>${label}</span><span class="sort-arrow">${state.sort===k?(state.dir===1?'↑':'↓'):'↕'}</span></button></th>`;
-  return `<div class="tablebox ${dense?'dense':''}"><p class="table-note">Open a game for all fields. Stores are shown separately; secondary columns adapt to the available width.</p><table><thead><tr>${cols.slice(0,2).map(heading).join('')}<th class="col-stores" scope="col">Stores</th>${cols.slice(2).map(heading).join('')}<th class="col-availability">Availability</th><th class="col-metadata">Genres / tags</th><th class="col-warnings"><span class="warning-heading">Age / warnings</span></th><th class="col-capabilities">Capabilities</th></tr></thead><tbody>${items.map(g=>`<tr><td class="col-name"><div class="table-game">${dense?previewControl(g):cover(g)}<div class="table-game-info">${name(g)}</div></div></td><td class="col-price">${displayPrice(g,dense)}</td><td class="col-stores">${groupStoreLinks(g)}</td><td class="col-year">${esc(g.year||'')}</td><td class="col-rating">${rating(g)}</td><td class="col-type">${resultPill('type',g.type)}</td><td class="col-collection">${resultPill('collection',g.collection)}</td><td class="col-recommendations">${g.recommendations??''}</td><td class="col-dlc">${g.dlc??''}</td><td class="col-availability"><div class="pills">${resultPill('availability',g.availability)}${g.soon===true?pill('soon','true','Coming soon'):''}</div></td><td class="col-metadata"><div class="pills table-metadata">${tableMetadata(g,dense)}</div></td><td class="col-warnings"><div class="pills table-warnings">${missing(g.age)?'':`<span class="table-age">${pill('age',g.age)}</span>`}${tableWarnings(g)}</div></td><td class="col-capabilities">${flags(g)}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="tablebox ${dense?'dense':''}"><p class="table-note">Open a game for all fields. Tables show five key capabilities; secondary columns adapt to available width.</p><table><thead><tr>${cols.slice(0,2).map(heading).join('')}<th class="col-stores" scope="col">Stores</th>${cols.slice(2).map(heading).join('')}<th class="col-availability">Availability</th><th class="col-metadata">Genres / tags</th><th class="col-warnings"><span class="warning-heading">Age / warnings</span></th><th class="col-capabilities">Capabilities</th></tr></thead><tbody>${items.map(g=>`<tr><td class="col-name"><div class="table-game">${dense?previewControl(g):cover(g)}<div class="table-game-info">${name(g)}</div></div></td><td class="col-price">${displayPrice(g,dense)}</td><td class="col-stores">${groupStoreLinks(g)}</td><td class="col-year">${esc(g.year||'')}</td><td class="col-rating">${rating(g)}</td><td class="col-type">${resultPill('type',g.type)}</td><td class="col-collection">${resultPill('collection',g.collection)}</td><td class="col-recommendations">${g.recommendations??''}</td><td class="col-dlc">${g.dlc??''}</td><td class="col-availability"><div class="pills">${resultPill('availability',g.availability)}${g.soon===true?pill('soon','true','Coming soon'):''}</div></td><td class="col-metadata"><div class="pills table-metadata">${tableMetadata(g,dense)}</div></td><td class="col-warnings"><div class="pills table-warnings">${tableAge(g)}${tableWarnings(g)}</div></td><td class="col-capabilities">${flags(g,false,true)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function facets(){
  const keys=groupKeys.filter(k=>facetOpen.has(k)),counts=countsForOpenFacets(keys);
