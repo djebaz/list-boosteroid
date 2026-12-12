@@ -305,8 +305,16 @@ assert.match(compactCard,/data-value="Violence"[^>]*>V<\/button>/);
 assert.match(compactCard,/warning-steam-violent[^>]*><svg class="warning-symbol"/);
 assert.match(specific.cardWarnings({...capGame,warnings:['Violence']},4),/>Violence<\/button>/);
 specific.state.mode='table';
-assert.match(purchaseMarks,/warning-commerce[^>]*>\$<\/button>/);
-assert.match(purchaseMarks,/warning-commerce[^>]*>\$\?<\/button>/);
+assert.match(purchaseMarks,/data-value="In-game purchases"[^>]*><svg class="warning-symbol warning-money"[^>]*viewBox="0 0 24 24"/);
+assert.match(purchaseMarks,/data-value="Randomized purchases"[^>]*><svg class="warning-symbol warning-money warning-money-random"[^>]*viewBox="0 0 32 24"/);
+for(const mode of ['cards','compact','table','dense']){
+ specific.state.mode=mode;
+ const markup=mode==='cards'||mode==='compact'?specific.card(purchaseGame):specific.table([purchaseGame]);
+ assert.match(markup,/data-value="In-game purchases"[^>]*><svg class="warning-symbol warning-money"/);
+ assert.match(markup,/data-value="Randomized purchases"[^>]*><svg class="warning-symbol warning-money warning-money-random"/);
+}
+assert.match(specific.warn(purchaseGame,true),/>In-game purchases<\/button>/);
+assert.match(specific.warn(purchaseGame,true),/>Randomized purchases<\/button>/);
 assert.match(purchaseMarks,/warning-commerce[^>]*>G<\/button>/);
 assert.match(purchaseMarks,/warning-substance[^>]*>D<\/button>/);
 assert.match(css,/\.pill\.warning-commerce\{--warning-hue:40;--warning-chroma:71%\}/);

@@ -253,12 +253,16 @@ function resultPill(k,v,label=v){return missing(v)?'':pill(k,v,label);}
 // Use a vector rather than an emoji to keep the warning monochrome on all platforms.
 function warningSymbol(label){
  const steam=steamDescriptorByLabel.get(label);
+ if(label==='In-game purchases'||label==='Randomized purchases'){
+  const random=label==='Randomized purchases';
+  return '<svg class="warning-symbol warning-money'+(random?' warning-money-random':'')+'" viewBox="0 0 '+(random?'32':'24')+' 24" aria-hidden="true" fill="none" stroke="currentColor"><path stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 2.5v19M19 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H5"/>'+(random?'<path stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M24 7.5a3 3 0 1 1 5 2.2c-2 1.4-2.5 2.3-2.5 4M26.5 18h.01"/>':'')+'</svg>';
+ }
  if(steam)return '<svg class="warning-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor">'+steam.path+'</svg>';
  return label==='Photosensitivity'?'<svg class="warning-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"><path d="M13 2 4 14h7l-1 8 10-12h-8l1-8Z"/></svg>':esc(warningShort[label]||'!');
 }
 function pillClass(k,v){return 'pill'+(k==='genres'||k==='steamGenres'?' genre':k==='type'||k==='collection'?' tier':k==='warnings'?' '+warningClass(v):'')}
 function capabilityTone(v){return v==='true'||v==='full'?'yes':v==='partial'?'partial':v==='null'||v==='unknown'?'unknown':'no'}
-function pill(k,v,label=v){return filterButton(k,v,k==='warnings'&&(v==='Photosensitivity'||steamDescriptorByLabel.has(v))&&label===warningShort[v]?warningSymbol(v):k==='warnings'&&steamDescriptorByLabel.has(v)?warningSymbol(v)+' '+esc(label):esc(label),pillClass(k,v),`${groups[k]}: ${stateLabel(String(v),k)} · Click to filter`)}
+function pill(k,v,label=v){return filterButton(k,v,k==='warnings'&&(v==='Photosensitivity'||v==='In-game purchases'||v==='Randomized purchases'||steamDescriptorByLabel.has(v))&&label===warningShort[v]?warningSymbol(v):k==='warnings'&&steamDescriptorByLabel.has(v)?warningSymbol(v)+' '+esc(label):esc(label),pillClass(k,v),`${groups[k]}: ${stateLabel(String(v),k)} · Click to filter`)}
 const tableCapabilityKeys=['controller','single','multi','coop','pvp'];
 function flags(g,detail=false,tableMode=false){const entries=tableMode?tableCapabilityKeys.map(k=>[k,fields[k]]):Object.entries(fields);return `<div class="${detail?'detail-flags':'features'}">${entries.map(([k,[label,ico]])=>{let v=String(g[k]);if(!detail&&missing(v))return '';let style=capabilityTone(v);let suffix=v==='partial'?'<sup>P</sup>':style==='unknown'?'<sup>?</sup>':'';return filterButton(k,v,icon(ico)+suffix+(detail?`<span>${esc(label)} · ${esc(stateLabel(v,k))}</span>`:''),`feature ${style}`,`${label}: ${stateLabel(v,k)} · Click to filter`) }).join('')}</div>`}
 function safeUrl(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}

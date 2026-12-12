@@ -607,3 +607,18 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 @media(max-width:520px){
  .grid:not(.compact){grid-template-columns:1fr}
 }
+
+/* A wider, consistent vector dollar instead of the narrow system-font glyph.
+   The randomized-purchase icon keeps its question mark and existing palette. */
+.pill .warning-symbol.warning-money{
+ width:15px;height:15px;flex-shrink:0;
+}
+.pill .warning-symbol.warning-money-random{width:20px}
+.tablebox.dense .table-warnings .warning-symbol.warning-money,
+.grid.compact .game .card-warnings .warning-symbol.warning-money{
+ width:14px;height:14px;
+}
+.tablebox.dense .table-warnings .warning-symbol.warning-money-random,
+.grid.compact .game .card-warnings .warning-symbol.warning-money-random{
+ width:19px;
+}
