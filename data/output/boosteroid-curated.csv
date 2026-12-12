@@ -3710,7 +3710,7 @@ Halo’s iconic vehicles return with more ways to create unforgettable chaos. Fo
 
 Remix every mission with optional “Skull” modifiers that add variety and challenge with randomized weapons, enemies, and environments.";Adventure|Action;9|8;Action|Adventure;1|25;Single-player|Multi-player|Co-op|Online Co-op|Steam Achievements|Full controller support|Adjustable Text Size|Camera Comfort|Chat Speech-to-text|Chat Text-to-speech|Color Alternatives|#category_contrast_controls|Custom Volume Controls|Adjustable Difficulty|Narrated Game Menus|#category_playable_at_your_own_pace|Playable without Timed Input|DualShock Controller Support|DualShock Controller Support|DualSense Controller Support|DualSense Controller Support|Stereo Sound|Subtitle Options|Surround Sound|Family Sharing;2|1|9|38|22|28|64|67|72|73|66|82|68|78|71|80|74|55|56|57|58|69|65|70|62;FPS|Action|Co-op|Singleplayer|Sci-fi|Shooter|Remake|Artificial Intelligence|First-Person|Space|Aliens|Adventure|Story Rich|Atmospheric|Violent|Cinematic|Lore-Rich|Political Sim|Great Soundtrack|Multiplayer;1079|881|763|750|691|677|564|510|510|478|478|411|384|302|293|289|257|234|221|216;game;true;true;true;false;false;true;false;full;PEGI 16;Violence Horror|This Game may contain content not appropriate for all ages, or may not be appropriate for viewing at work: Blood and Gore, Intense Violence, Strong Language|Steam content descriptor IDs: 2|5;false;true;59.99;47.99;EUR;20;28 Jul, 2026;false;;12831;1;https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2806050/30d8542d35d7919b34e5f5dbe955d04c3f99e6da/header.jpg?t=1786379031;ok;2026-12-12T03:20:55.183541+00:00;3cb8de0e5700a4fed121
 3009;Catalogue;Sealbreakers Playtest;4772530;https://store.steampowered.com/app/4772530/;Fire Sparrow Studio;Fire Sparrow Studio;Base game · A top-down 3D roguelite brawler where a disgraced warrior fights immortal tyrants in a collapsing reality. Break the world back with nothing but fists.;"@boosteroid-description-v1
-Base game description
+<major>Base game description</major>
 
 Break the world back in<bold> Sealbreakers</bold>, a top-down roguelite beat ‘em up where every run changes how you fight. Throw brutal combos, land cinematic finishers, snap perfect parries. Your moveset grows room by room. What kind of fighter will you become?
 
@@ -3742,7 +3742,22 @@ Medieval kingdoms collide with modern dystopia. Time itself is corrupted.
 
 The Seals were built to contain chaos. Now the only way to stop the chaos from spreading is to…
 
-BREAK. THEM. ALL.";Action|Adventure;8|9;;;;;;;beta;;;;;;;;;;;true;unknown_playtest;;;;;17 Aug, 2026;false;;;;https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4772530/81995d5ac5350210c1f8d29b5d3df356518aea1a/header.jpg?t=1786980623;ok;2026-12-12T04:36:11.216403+00:00;
+BREAK. THEM. ALL.
+
+<major>Base game metadata</major>
+Steam genres · Action · Adventure
+Steam categories · Single-player · Steam Achievements · Full controller support · Family Sharing
+Steam tags · Beat &#x27;em up · Action · Roguelite · Top-Down · Action RPG · Martial Arts · Fighting · Roguelike · Singleplayer · Spectacle fighter · Comic Book · Action Roguelike · 3D · Controller · Stylized · Fantasy · Funny · Combat · PvE · Adventure
+Single-player · Yes
+Multiplayer · No
+Co-op · No
+PvP · No
+Local multiplayer · No
+Online multiplayer · No
+Split screen · No
+Controller support · full
+Offer availability · coming soon
+DLC count · 1";Action|Adventure;8|9;;;;;;;beta;;;;;;;;;;;true;unknown_playtest;;;;;17 Aug, 2026;false;;;;https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4772530/81995d5ac5350210c1f8d29b5d3df356518aea1a/header.jpg?t=1786980623;ok;2026-12-12T04:40:35.696302+00:00;
 3001;Catalogue;RV There Yet? (Xbox);;https://www.xbox.com/uk-UA/games/store/rv-there-yet/9MW79BJVF3QX;Nuggets Entertainment;Nuggets Entertainment;;;Action|Adventure;8|9;;;;;;;;;;;;;;;;;;false;unknown_not_steam;;;;;;;;;;;not_steam;;825ca97230364076d2c2
 3000;Catalogue;Abyssus (Xbox);;https://www.xbox.com/en-US/games/store/abyssus/9P8NKVVB0XQJ;DoubleMoose Games;The Arcade Crew;;;Action|Adventure;8|9;;;;;;;;;;;;;;;;;;false;unknown_not_steam;;;;;;;;;;;not_steam;;ad1b1f51d6c400cef3c6
 2999;Catalogue;Junkster (Xbox);;https://www.xbox.com/en-US/games/store/junkster/9NZPKBFF0CV9;Stormcloud Games Limited;Stormcloud Games Limited;;;Action|Adventure;8|9;;;;;;;;;;;;;;;;;;false;unknown_not_steam;;;;;;;;;;;not_steam;;
@@ -31172,7 +31187,8 @@ DOOM SnapMap – a powerful, but easy-to-use game and level editor – allows fo
 21;Catalogue;World of Warships;;https://cloud.boosteroid.com/special-offers/wargaming-wow-get-promocode;;Wargaming;;;Action|MMO;8|18;;;;;;;;;;;;;;;;;;true;unknown_not_steam;;;;;;;;;;;not_steam;;
 20;Catalogue;World of Warplanes;;https://worldofwarplanes.com/;;Wargaming;;;Action|MMO;8|18;;;;;;;;;;;;;;;;;;true;unknown_not_steam;;;;;;;;;;;not_steam;;
 2;Catalogue;World of Tanks (EU);;https://worldoftanks.eu/;Wargaming;Wargaming;;;Action|MMO;8|18;;;;;;;;;;;;;;;;;;true;unknown_not_steam;;;;;;;;;;;not_steam;;
-3283;Install;Monster Hunter Wilds: Ascendance Beta test;3065170;https://store.steampowered.com/app/3065170/;CAPCOM Co., Ltd.;CAPCOM Co., Ltd.;Base game · The unbridled force of nature runs wild and relentless, with environments transforming drastically from one moment to the next. This is a story of monsters and humans and their struggles to live in harmony in a world of duality.;"Base game description
+3283;Install;Monster Hunter Wilds: Ascendance Beta test;3065170;https://store.steampowered.com/app/3065170/;CAPCOM Co., Ltd.;CAPCOM Co., Ltd.;Base game · The unbridled force of nature runs wild and relentless, with environments transforming drastically from one moment to the next. This is a story of monsters and humans and their struggles to live in harmony in a world of duality.;"@boosteroid-description-v1
+Base game description
 
 The unbridled force of nature runs wild and relentless, with environments transforming drastically from one moment to the next.
 
@@ -31194,7 +31210,29 @@ Hunting
 As the world around them changes, so must the hunters and their tactics. Not only will hunters have a multitude of weapons and armor to choose from, but the art of the hunt itself has evolved as hunters learn to anticipate monsters’ behavior and familiarize themselves with their environment.
 
 Characters
-From hunting partners to fellow expedition members, you’ll encounter plenty of those who will support you on your journey.";Action|Adventure|Role-Playing;8|9|12;;;;;;;beta;;;;;;;;;;;true;unknown_playtest;;;;;10 Dec, 2026;false;;;;https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3065170/c23f56f792a888e18851a9cc045f01d8d6eedf6c/header.jpg?t=1796956105;ok;2026-12-12T04:36:11.170344+00:00;
+From hunting partners to fellow expedition members, you’ll encounter plenty of those who will support you on your journey.
+
+<major>Base game metadata</major>
+Steam genres · Action · Adventure · RPG
+Steam categories · Single-player · Multi-player · Co-op · Online Co-op · Cross-Platform Multiplayer · Steam Achievements · Full controller support · Steam Trading Cards · Adjustable Text Size · Camera Comfort · Color Alternatives · Custom Volume Controls · Keyboard Only Option · DualShock Controller Support · DualSense Controller Support · Steam Input API Support · Stereo Sound · Subtitle Options · Surround Sound · Steam Cloud · HDR available · Family Sharing
+Steam tags · Hunting · Action · Multiplayer · Online Co-Op · Co-op · Character Customization · Open World · Dragons · Third Person · Action RPG · Dating Sim · Adventure · Fantasy · RPG · Singleplayer · Cute · Atmospheric · Great Soundtrack · Underwater · Souls-like
+Single-player · Yes
+Multiplayer · Yes
+Co-op · Yes
+PvP · No
+Local multiplayer · No
+Online multiplayer · Yes
+Split screen · No
+Controller support · full
+Age rating · PEGI 16
+Content warnings · Violence In-Game Purchase
+Offer availability · Offer available
+Current price · 29.99
+Original price · 39.99
+Currency · EUR
+Discount (%) · 25
+Steam recommendations · 202528
+DLC count · 201";Action|Adventure|Role-Playing;8|9|12;;;;;;;beta;;;;;;;;;;;true;unknown_playtest;;;;;10 Dec, 2026;false;;;;https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3065170/c23f56f792a888e18851a9cc045f01d8d6eedf6c/header.jpg?t=1796956105;ok;2026-12-12T04:40:35.665344+00:00;
 3282;Install;Battlefield 6;2807960;https://store.steampowered.com/app/2807960/;Battlefield Studios;Electronic Arts;The ultimate all-out warfare experience. In a war of tanks, fighter jets, and massive combat arsenals, your squad is the deadliest weapon.;"The ultimate all-out warfare experience. Fight in high-intensity infantry combat. Rip through the skies in aerial dogfights. Demolish your environment for a strategic advantage. Harness complete control over every action and movement using the Kinesthetic Combat System. In a war of tanks, fighter jets, and massive combat arsenals, the deadliest weapon is your squad. This is Battlefield 6.
 
 Victory, however you envision it. Battlefield 6 has more ways to win than ever before. Seize glory in iconic massive maps, or jump into fast-paced close quarters combat. Change the rules of war with the revamped and refined Battlefield Portal. Fight in iconic locations all over the world including Cairo, Brooklyn, Gibraltar, Japan, and more. More ways to play. More paths to victory.
