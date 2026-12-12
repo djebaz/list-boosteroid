@@ -229,12 +229,13 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 /* Show several warning categories without adding lines to the compact table. */
 .tablebox .table-warnings{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;align-items:center}.tablebox .table-warnings::-webkit-scrollbar{display:none}.tablebox .table-warnings .pill{flex:none}.tablebox .table-warnings .pill:focus-visible{outline-offset:-2px}
 
-/* Semantic hue stays fixed; 0–20 importance increases chroma and brightness.
+/* One intensity scale for warning categories, Steam descriptors and age ratings.
+   Hue identifies the family; the score selects a shared brightness band.
    Plain HSL/calc keeps this usable in standalone HTML and older mobile WebKit. */
-.pill.warning{
+.pill.warning,.pill.age-rating{
  --warning-strength:0;--warning-hue:215;--warning-chroma:12%;
- --warning-bg:hsl(var(--warning-hue),calc(12% + var(--warning-chroma) * var(--warning-strength)),calc(7% + 20% * var(--warning-strength)));
- --warning-border:hsl(var(--warning-hue),calc(18% + var(--warning-chroma) * var(--warning-strength)),calc(20% + 50% * var(--warning-strength)));
+ --warning-bg:hsl(var(--warning-hue),calc(12% + var(--warning-chroma) * var(--warning-strength)),calc(7% + 25% * var(--warning-strength)));
+ --warning-border:hsl(var(--warning-hue),calc(18% + var(--warning-chroma) * var(--warning-strength)),calc(20% + 55% * var(--warning-strength)));
  --warning-fg:hsl(var(--warning-hue),calc(20% + var(--warning-chroma) * var(--warning-strength)),calc(69% + 27% * var(--warning-strength)));
  background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-fg)
 }
@@ -247,37 +248,38 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .pill.warning-commerce{--warning-hue:40;--warning-chroma:71%}
 .pill.warning-neutral{--warning-hue:215;--warning-chroma:12%}
 .pill.warning-medical{--warning-hue:215;--warning-chroma:3%}
+.pill.age-rating{--warning-hue:200;--warning-chroma:65%}
 .pill.warning-level-0{--warning-strength:0.00}
-.pill.warning-level-1{--warning-strength:0.05}
-.pill.warning-level-2{--warning-strength:0.10}
+.pill.warning-level-1{--warning-strength:0.00}
+.pill.warning-level-2{--warning-strength:0.00}
 .pill.warning-level-3{--warning-strength:0.15}
-.pill.warning-level-4{--warning-strength:0.20}
-.pill.warning-level-5{--warning-strength:0.25}
-.pill.warning-level-6{--warning-strength:0.30}
-.pill.warning-level-7{--warning-strength:0.35}
-.pill.warning-level-8{--warning-strength:0.40}
-.pill.warning-level-9{--warning-strength:0.45}
-.pill.warning-level-10{--warning-strength:0.50}
-.pill.warning-level-11{--warning-strength:0.55}
-.pill.warning-level-12{--warning-strength:0.60}
-.pill.warning-level-13{--warning-strength:0.65}
-.pill.warning-level-14{--warning-strength:0.70}
+.pill.warning-level-4{--warning-strength:0.15}
+.pill.warning-level-5{--warning-strength:0.15}
+.pill.warning-level-6{--warning-strength:0.15}
+.pill.warning-level-7{--warning-strength:0.30}
+.pill.warning-level-8{--warning-strength:0.30}
+.pill.warning-level-9{--warning-strength:0.48}
+.pill.warning-level-10{--warning-strength:0.48}
+.pill.warning-level-11{--warning-strength:0.48}
+.pill.warning-level-12{--warning-strength:0.62}
+.pill.warning-level-13{--warning-strength:0.62}
+.pill.warning-level-14{--warning-strength:0.62}
 .pill.warning-level-15{--warning-strength:0.75}
-.pill.warning-level-16{--warning-strength:0.80}
-.pill.warning-level-17{--warning-strength:0.85}
-.pill.warning-level-18{--warning-strength:0.90}
-.pill.warning-level-19{--warning-strength:0.95}
+.pill.warning-level-16{--warning-strength:0.75}
+.pill.warning-level-17{--warning-strength:0.88}
+.pill.warning-level-18{--warning-strength:0.88}
+.pill.warning-level-19{--warning-strength:1.00}
 .pill.warning-level-20{--warning-strength:1.00}
 .pill .warning-symbol{width:13px;height:13px;vertical-align:middle;stroke:currentColor;fill:none}
 
 .warning-guide{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.warning-guide .pill{display:inline-flex;align-items:center;white-space:normal;overflow:visible}
 
-/* Steam descriptors: saturated source-specific tones, related hues and monochrome symbols. */
-.pill.warning-steam-intimate{--warning-bg:#481779;--warning-border:#b77aee;--warning-fg:#f3e5ff}
-.pill.warning-steam-violent{--warning-bg:#821828;--warning-border:#ef7585;--warning-fg:#ffe0e4}
-.pill.warning-steam-adult{--warning-bg:#811278;--warning-border:#f071de;--warning-fg:#ffe4fa}
-.pill.warning-steam-frequent{--warning-bg:#6518a0;--warning-border:#c68aff;--warning-fg:#f5e5ff}
-.pill.warning-steam-mature{--warning-bg:#164d78;--warning-border:#68b3ee;--warning-fg:#e0f2ff}
+/* Steam descriptors retain related hues and distinct symbols; they use the same intensity scale. */
+.pill.warning-steam-intimate{--warning-hue:274;--warning-chroma:80%}
+.pill.warning-steam-violent{--warning-hue:352;--warning-chroma:80%}
+.pill.warning-steam-adult{--warning-hue:308;--warning-chroma:80%}
+.pill.warning-steam-frequent{--warning-hue:274;--warning-chroma:80%}
+.pill.warning-steam-mature{--warning-hue:205;--warning-chroma:80%}
 
 /* Visual refinement pass 1: shared spacing and typography, without changing
    warning semantics, palette, listing density contracts or viewer behavior. */

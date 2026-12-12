@@ -186,15 +186,16 @@ for(const label of specific.warningOrder){
  const level=specific.warningImportance[label];
  const cls=specific.warningClass(label);
  assert.match(cls,new RegExp('warning-level-'+level+'$'));
- assert.ok(css.includes('.pill.warning-level-'+level+'{--warning-strength:'+(level/20).toFixed(2)+'}'));
+ const strength=[0,0,0,.15,.15,.15,.15,.30,.30,.48,.48,.48,.62,.62,.62,.75,.75,.88,.88,1,1][level];
+ assert.ok(css.includes('.pill.warning-level-'+level+'{--warning-strength:'+strength.toFixed(2)+'}'));
 }
-assert.match(css,/--warning-bg:hsl\(var\(--warning-hue\),calc\(12% \+ var\(--warning-chroma\) \* var\(--warning-strength\)\),calc\(7% \+ 20% \* var\(--warning-strength\)\)\)/);
+assert.match(css,/--warning-bg:hsl\(var\(--warning-hue\),calc\(12% \+ var\(--warning-chroma\) \* var\(--warning-strength\)\),calc\(7% \+ 25% \* var\(--warning-strength\)\)\)/);
 assert.equal(specific.warningClass('Violence'),'warning warning-violence warning-level-11');
 assert.equal(specific.warningClass('Extreme violence'),'warning warning-violence warning-level-14');
 assert.equal(specific.warningClass('Nudity'),'warning warning-intimate warning-level-8');
 assert.equal(specific.warningClass('Sexual violence / assault'),'warning warning-intimate warning-level-19');
 for(const descriptor of Object.values(sd)){
- assert.ok(css.includes('.pill.warning-'+descriptor.tone+'{--warning-bg:#'));
+ assert.ok(css.includes('.pill.warning-'+descriptor.tone+'{--warning-hue:'));
  assert.match(specific.warningClass(descriptor.label),/warning-steam-/);
 }
 assert.match(source,/warningOrder\.map\(label=>'<span class="pill '\+warningClass\(label\)/);
@@ -205,7 +206,7 @@ for(const label of specific.warningOrder){
  assert.match(markup,/aria-label="Remove Content warnings:/);
  assert.doesNotMatch(markup,/aria-pressed=/);
 }
-assert.match(specific.activeFilterChip('age','PEGI 18'),/class="pill active-filter-chip"/);
+assert.match(specific.activeFilterChip('age','PEGI 18'),/class="pill age-rating warning-level-18 active-filter-chip"/);
 assert.match(specific.activeFilterChip('genres','Action'),/class="pill genre active-filter-chip"/);
 assert.match(specific.activeFilterChip('controller','full'),/class="feature yes active-filter-chip"/);
 assert.match(specific.activeFilterChip('availability','Offer available'),/class="pill availability-yes active-filter-chip"/);
