@@ -422,7 +422,8 @@ def fill_playtest_display_fallback(record, playtest, parents, folder, cache, aud
 
     context = []
     for field, label in PLAYTEST_CONTEXT_FIELDS:
-        current, fallback = record[field], parent[field]
+        current = '' if record[field] is None else str(record[field])
+        fallback = '' if parent[field] is None else str(parent[field])
         if not (missing(current) or current.startswith('unknown_')):
             continue
         if missing(fallback) or fallback.startswith('unknown_'):
