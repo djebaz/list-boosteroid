@@ -218,7 +218,14 @@ for(const mode of ['cards','compact','table','dense']){
  assert.match(markup,/class="warning-symbol"/);
  assert.equal((markup.match(/class="warning-symbol"/g)||[]).length,mode==='compact'?4:5);
 }
-assert.match(specific.warn({...descriptorGame,warnings:[],warningText:['Steam content descriptor IDs: 99']},true),/Steam content descriptor IDs: 99/);
+const descriptorDetails=specific.warn({...descriptorGame,warningText:['Original & <warning>','Steam content descriptor IDs: 1','2','3','4','5','Another note']},true);
+assert.match(descriptorDetails,/Original &amp; &lt;warning&gt;/);
+assert.match(descriptorDetails,/Another note/);
+assert.match(descriptorDetails,/Steam: General mature content/);
+assert.doesNotMatch(descriptorDetails,/Steam content descriptor IDs:|class="detail-warning">\d+<\/p>/);
+const unknownDescriptorDetails=specific.warn({...descriptorGame,warnings:[],warningText:['Steam content descriptor IDs: 99','100']},true);
+assert.match(unknownDescriptorDetails,/Content warnings unknown/);
+assert.doesNotMatch(unknownDescriptorDetails,/Steam content descriptor IDs:|class="detail-warning">\d+<\/p>/);
 
 const aged=load({...payload,rows:[
  fixtureRow(301,'Younger many warnings','',true,'https://store.steampowered.com/app/301/','','','unknown').map((v,i)=>fields[i]==='content_warnings'?'Extreme violence|Blood|Drugs|Nudity':fields[i]==='age_rating'?'PEGI 12':v),

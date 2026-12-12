@@ -61,6 +61,70 @@ def text(value):
     return ' '.join(''.join(parser.parts).split())
 
 
+class DescriptionText(HTMLParser):
+    """Preserve readable block structure without retaining source HTML."""
+
+    BLOCKS = {'p', 'div', 'section', 'article', 'blockquote', 'ul', 'ol',
+              'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr'}
+    HIDDEN = {'script', 'style'}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.pending = 0
+        self.hidden = 0
+
+    def boundary(self, count, *, additive=False):
+        self.pending = min(2, self.pending + count) if additive else max(self.pending, count)
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.HIDDEN:
+            self.hidden += 1
+        if self.hidden:
+            return
+        if tag == 'br':
+            self.boundary(1, additive=True)
+        elif tag in self.BLOCKS:
+            self.boundary(2)
+        elif tag == 'li':
+            self.boundary(1)
+            self.handle_data('• ')
+
+    def handle_endtag(self, tag):
+        if tag in self.HIDDEN and self.hidden:
+            self.hidden -= 1
+            return
+        if self.hidden:
+            return
+        if tag in self.BLOCKS:
+            self.boundary(2)
+        elif tag == 'li':
+            self.boundary(1)
+
+    def handle_data(self, data):
+        if self.hidden:
+            return
+        if self.pending:
+            if not data.strip():
+                return
+            if self.parts:
+                self.parts.append('\n' * self.pending)
+            self.pending = 0
+            data = data.lstrip()
+        self.parts.append(data)
+
+
+def description_text(value):
+    """Return safe plain text with line breaks, paragraphs and list bullets."""
+    if not value:
+        return ''
+    parser = DescriptionText()
+    parser.feed(str(value))
+    parser.close()
+    lines = [' '.join(line.split()) for line in ''.join(parser.parts).splitlines()]
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(lines)).strip()
+
+
 def joined(values):
     if not isinstance(values, list):
         return ''
@@ -261,7 +325,7 @@ def enrich(row, folder, cache, audit=None):
         'developer': joined(data.get('developers')) or result['developer'],
         'publisher': joined(data.get('publishers')) or result['publisher'],
         'short_description': text(data.get('short_description')),
-        'long_description': text(data.get('about_the_game')) or text(data.get('detailed_description')),
+        'long_description': description_text(data.get('about_the_game')) or description_text(data.get('detailed_description')),
         'content_type': data.get('type', ''),
         'is_free': boolean(data.get('is_free')),
         'cover_image': data.get('header_image', ''),

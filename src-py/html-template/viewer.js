@@ -437,7 +437,23 @@ function displayPrice(g,dense=false,hideSource=false){
 function previewControl(g){return safeUrl(value(g,'cover_image'))?`<button class="preview-control" data-preview="${g.id}" aria-label="Preview cover for ${esc(g.name)}" aria-expanded="false">${icon('image')}</button>` :''}
 function money(g,n){if(n===null)return '—';try{return g.raw.currency?new Intl.NumberFormat('en-IE',{style:'currency',currency:g.raw.currency}).format(n):String(n)}catch{return `${n} ${g.raw.currency}`}}
 function price(g,detail=false){const sale=g.discount!==null&&g.discount>0&&g.original!==null;return `<div class="price-row">${g.free===true?filterButton('free','true','FREE','pill free','Free game · Click to filter'):`<span class="price-now" aria-label="${g.price===null?'Price unknown':'Current price'}">${esc(money(g,g.price))}</span>`}${(sale||detail&&g.original!==null)?`<${sale?'s':'span'} class="price-original">${esc(money(g,g.original))}</${sale?'s':'span'}>`:''}${g.discount!==null&&g.discount>0?`<span class="discount">−${esc(g.discount)}%</span>`:''}</div>`}
-function warn(g,detail=false){if(!g.warnings.length)return '<span class="muted" aria-label="Content warnings unknown">Unknown</span>'+(detail?g.warningText.map(v=>'<p class="detail-warning">'+esc(v)+'</p>').join(''):'');const labels=g.warnings.map(v=>pill('warnings',v)).join('');return detail?'<div class="pills">'+labels+'</div>'+g.warningText.map(v=>'<p class="detail-warning">'+esc(v)+'</p>').join(''):labels;}
+// Descriptor IDs remain in warningText for classification, not visible prose.
+function visibleWarningText(parts){
+ let descriptorTail=false;
+ return parts.filter(part=>{
+  const text=part.trim();
+  if(/^Steam content descriptor IDs:/i.test(text)){descriptorTail=true;return false;}
+  if(descriptorTail&&/^\d+(?:\s*[, ]\s*\d+)*$/.test(text))return false;
+  descriptorTail=false;
+  return true;
+ });
+}
+function warn(g,detail=false){
+ const notes=detail?visibleWarningText(g.warningText).map(v=>'<p class="detail-warning">'+esc(v)+'</p>').join(''):'';
+ if(!g.warnings.length)return '<span class="muted" aria-label="Content warnings unknown">Unknown</span>'+notes;
+ const labels=g.warnings.map(v=>pill('warnings',v)).join('');
+ return detail?'<div class="pills">'+labels+'</div>'+notes:labels;
+}
 function listPills(g,k,limit=Infinity,detail=false){const a=detail?g[k]:g[k].filter(v=>!missing(v));if(!a.length)return detail?'<span class="muted">—</span>':'';return a.slice(0,limit).map(v=>pill(k,v)).join('')+(a.length>limit?`<button class="pill" data-game="${g.id}" data-tip="Open complete list">+${a.length-limit}</button>`:'')}
 // Compact acquisition status, not a live Boosteroid playability indicator.
 const availabilityIcons={

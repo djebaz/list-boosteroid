@@ -53,7 +53,12 @@ class PipelineSmokeTests(unittest.TestCase):
             raw.mkdir()
             (raw / '10.json').write_text(json.dumps({'10': {'success': True, 'data': {
                 'steam_appid': 10, 'name': 'Example', 'type': 'game', 'is_free': False,
-                'genres': [{'id': '1', 'description': 'Action'}]}}}), encoding='utf-8')
+                'genres': [{'id': '1', 'description': 'Action'}],
+                'short_description': '<p>Short<br>summary</p>',
+                'about_the_game': ('<h2>Features</h2><p>First <b>paragraph</b><br>Next line</p>'
+                                   '<ul><li>One</li><li>Two &amp; three</li></ul>'
+                                   '<script>hidden</script><style>hidden</style>'
+                                   '<p>Last<br><br>Another paragraph</p>')}}}), encoding='utf-8')
             output = root / 'output.csv'
             summary = json.loads(self.run_script('enrich_boosteroid_csv.py', '-i', source,
                                                 '-j', raw, '-o', output))
@@ -62,6 +67,10 @@ class PipelineSmokeTests(unittest.TestCase):
             with output.open(encoding='utf-8-sig', newline='') as handle:
                 records = list(csv.DictReader(handle, delimiter=';'))
             self.assertEqual(records[0]['title'], 'Example')
+            self.assertEqual(records[0]['short_description'], 'Short summary')
+            self.assertEqual(records[0]['long_description'],
+                             'Features\n\nFirst paragraph\nNext line\n\n'
+                             '• One\n• Two & three\n\nLast\n\nAnother paragraph')
             self.assertEqual(records[1]['api_status'], 'not_steam')
             with (root / 'boosteroid-only_steam_curated.csv').open(encoding='utf-8-sig', newline='') as handle:
                 self.assertEqual(len(list(csv.DictReader(handle, delimiter=';'))), 1)
