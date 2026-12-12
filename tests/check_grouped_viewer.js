@@ -188,7 +188,7 @@ for(const label of specific.warningOrder){
  assert.match(cls,new RegExp('warning-level-'+level+'$'));
  assert.ok(css.includes('.pill.warning-level-'+level+'{--warning-strength:'+(level/20).toFixed(2)+'}'));
 }
-assert.match(css,/--warning-bg:hsl\(var\(--warning-hue\),calc\(12% \+ var\(--warning-chroma\) \* var\(--warning-strength\)\),calc\(11% \+ 10% \* var\(--warning-strength\)\)\)/);
+assert.match(css,/--warning-bg:hsl\(var\(--warning-hue\),calc\(12% \+ var\(--warning-chroma\) \* var\(--warning-strength\)\),calc\(7% \+ 20% \* var\(--warning-strength\)\)\)/);
 assert.equal(specific.warningClass('Violence'),'warning warning-violence warning-level-11');
 assert.equal(specific.warningClass('Extreme violence'),'warning warning-violence warning-level-14');
 assert.equal(specific.warningClass('Nudity'),'warning warning-intimate warning-level-8');
