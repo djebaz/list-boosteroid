@@ -131,7 +131,9 @@ class DescriptionText(HTMLParser):
             del self.styles[index:]
         if tag == 'li' and self.items:
             if not self.items.pop():
-                self.boundary(1)
+                # A nested paragraph must not insert a blank line between items.
+                self.pending = 1
+                self.space = False
         elif tag in self.BLOCKS and not (self.items and self.items[-1]):
             self.boundary(2)
         if tag in ('ul', 'ol') and self.lists:
