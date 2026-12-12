@@ -114,7 +114,7 @@ Reference files: [V16 gallery generator](https://github.com/djebaz/p0rnClassCola
 | Mode | Intended presentation |
 | --- | --- |
 | Cards | Larger cover, title, current price, discount, genre/tags preview and capability icons. |
-| Compact cards | Smaller cover, title, price, storefront icons, genre/tag preview and abbreviated warnings; no year, Metacritic score, availability, separate price-source label or capability footer. Optimized for scanning many games. |
+| Compact cards | Cover with top-right storefront icons, single-line title, price and three fixed-height rows for distinct genres, tags and abbreviated warnings. No year, Metacritic score, availability, separate price-source label or capability footer. Optimized for aligned scanning. |
 | Table | Thumbnail/title plus selected comparable fields such as price, release, score and capabilities; sortable headers. |
 | Compact table | Spreadsheet-style single-line rows, no inline cover images, and a small cover-preview icon where artwork exists; same sortable data fields as Table. |
 
@@ -160,7 +160,7 @@ The following 42-field matrix records the final display hierarchy, including the
 | `controller_support` | Enum icon | — | Enum icon | Enum icon | Icon and label |
 | **Genres, tags and categories** | | | | | |
 | `boosteroid_genres` | Pills | Pills | Bounded shared preview | Bounded shared preview | Complete list |
-| `steam_genres` | Pills | — | Bounded shared preview | Bounded shared preview | Complete list |
+| `steam_genres` | Pills | Deduplicated shared genre row | Bounded shared preview | Bounded shared preview | Complete list |
 | `steam_tags` | Preview pills | Preview pills | Bounded shared preview | Bounded shared preview | Complete list |
 | `steam_categories` | — | — | — | — | Complete list |
 | `age_rating` | Badge | — | Badge | Badge | Rating |

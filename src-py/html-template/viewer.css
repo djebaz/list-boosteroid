@@ -494,3 +494,50 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 }
 .grid.compact .game .card-warnings .warning-symbol{width:13px;height:13px}
 .grid.compact .game .card-warnings .pill:focus-visible{outline-offset:-2px}
+
+/* Compact cards share a fixed sequence of aligned slots. Empty rows occupy
+   the same height as populated rows; store links sit beside, not inside,
+   the cover button so every control remains independently operable. */
+.grid.compact .game .compact-cover{position:relative;min-width:0}
+.grid.compact .game .compact-store-overlay{
+ position:absolute;top:5px;right:5px;max-width:calc(100% - 10px);
+ display:flex;justify-content:flex-end;pointer-events:none;
+}
+.grid.compact .game .compact-store-overlay .store-links{
+ pointer-events:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+ padding:3px;gap:3px;border-radius:6px;background:#0b0c10d9;
+}
+.grid.compact .game .compact-store-overlay .store-links::-webkit-scrollbar{display:none}
+.grid.compact .game .compact-store-overlay .store-link{flex:0 0 24px;width:24px;min-width:24px;height:24px}
+.grid.compact .game .compact-store-overlay .store-link:focus-visible{outline-offset:-2px}
+.grid.compact .game .body{
+ display:grid;grid-template-rows:20px 25px repeat(3,25px);
+ align-content:start;gap:4px;padding:8px;
+}
+.grid.compact .game .heading{height:20px;min-height:0;display:block}
+.grid.compact .game .heading .name{
+ display:block;width:100%;max-width:100%;white-space:nowrap;overflow:hidden;
+ text-overflow:ellipsis;line-height:20px;
+}
+.grid.compact .game .compact-price-slot{min-width:0;overflow:hidden}
+.grid.compact .game .compact-price-slot .price-row{
+ margin:0;min-height:25px;height:25px;flex-wrap:nowrap;gap:4px;
+ overflow-x:auto;scrollbar-width:none;white-space:nowrap;
+}
+.grid.compact .game .compact-price-slot .price-row::-webkit-scrollbar{display:none}
+.grid.compact .game .body .compact-metadata-row,
+.grid.compact .game .body .compact-metadata-row:empty,
+.grid.compact .game .body .card-warnings.compact-metadata-row:not(:empty){
+ display:flex;align-items:center;min-width:0;height:25px;
+ margin:0;padding:1px 0;gap:4px;flex-wrap:nowrap;
+ overflow-x:auto;scrollbar-width:none;
+}
+.grid.compact .game .compact-metadata-row::-webkit-scrollbar{display:none}
+.grid.compact .game .compact-metadata-row .pill{
+ flex:0 1 auto;min-width:0;min-height:23px;height:23px;max-width:100%;
+ padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ line-height:17px;
+}
+.grid.compact .game .compact-metadata-row .more-pill{flex:0 0 auto;min-width:23px}
+.grid.compact .game .card-warnings.compact-metadata-row .pill{flex:0 0 auto;min-width:23px}
+.grid.compact .game .compact-metadata-row .pill:focus-visible{outline-offset:-2px}

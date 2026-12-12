@@ -80,7 +80,8 @@ for(const mode of ['cards','compact','table','dense']){
  v.state.mode=mode;
  const markup=mode==='cards'||mode==='compact'?v.card(lowWarning):v.table([lowWarning]);
  assert.doesNotMatch(markup,/class="col-(?:type|collection)"|data-filter="(?:type|collection)"|data-value="(?:Language|Discrimination)"/);
- assert.match(markup,/availability-icon/);
+ if(mode==='compact')assert.doesNotMatch(markup,/availability-icon/);
+ else assert.match(markup,/availability-icon/);
  if(mode==='table'||mode==='dense')assert.match(markup,/scope="col" aria-label="Offer availability"[^>]*>Avail\.<\/th>/);
 }
 const mixedWarning={...lowWarning,warnings:['Language','Discrimination','Violence','Nudity']};
@@ -333,6 +334,20 @@ assert.match(compactPrice,/class="price-now"/);
 v.state.mode='compact';
 assert.doesNotMatch(v.card(g),/class="offer-source"/);
 assert.match(v.card(g),/store-steam/);
+const alignedCard=v.card({...g,genres:['Action','Adventure','Action'],steamGenres:['action','RPG'],tags:['ACTION','Open World','open world','Singleplayer','Story Rich']});
+assert.match(alignedCard,/<div class="compact-cover"><button class="cover"[^]*?<\/button><div class="compact-store-overlay"><span class="store-links"/);
+assert.match(alignedCard,/<div class="heading"><button class="name"[^]*?<\/button><\/div><div class="compact-price-slot"/);
+const genresRow=alignedCard.match(/<div class="pills card-genres compact-metadata-row"[^>]*>(.*?)<\/div>/)[1];
+const tagsRow=alignedCard.match(/<div class="pills card-tags compact-metadata-row"[^>]*>(.*?)<\/div>/)[1];
+assert.equal((genresRow.match(/data-value="Action"/g)||[]).length,1);
+assert.doesNotMatch(tagsRow,/data-value="ACTION"/);
+assert.equal((tagsRow.match(/data-value="Open World"/g)||[]).length,1);
+assert.match(genresRow,/>\+1<\/button>/);
+assert.match(tagsRow,/>\+1<\/button>/);
+const emptyRows=v.card({...g,genres:[],steamGenres:[],tags:[],warnings:[]});
+for(const label of ['Genres','Tags','Content warnings'])assert.ok(emptyRows.includes('aria-label="'+label+'"></div>'));
+assert.match(css,/grid-template-rows:20px 25px repeat\(3,25px\)/);
+
 assert.match(css,/\.tablebox\.dense \.table-game-info\{[^}]*flex-direction:row/);
 assert.match(css,/\.tablebox \.col-stores\{width:70px\}/);
 assert.match(css,/\.tablebox \.col-stores \.store-links\{width:64px;max-width:100%\}/);

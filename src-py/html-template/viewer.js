@@ -396,7 +396,34 @@ function name(g){return `<button class="name" data-game="${g.id}" aria-label="${
 // Keep lower-priority descriptors in details and facets, not result badges.
 const listingWarnings=g=>g.warnings.filter(v=>(warningImportance[v]??0)>0).sort((a,b)=>(warningRank.get(a)??Infinity)-(warningRank.get(b)??Infinity));
 function cardWarnings(g,limit,short=false){const visible=listingWarnings(g);if(!visible.length)return '';return visible.slice(0,limit).map(v=>pill('warnings',v,short?(warningShort[v]||'!'):v)).join('')+(visible.length>limit?`<button class="pill more-pill" data-game="${g.id}" aria-label="View all content warnings" data-tip="Open all content warnings">+${visible.length-limit}</button>`:'');}
-function card(g){const compact=state.mode==='compact';return `<article class="game">${cover(g)}<div class="body"><div class="heading">${name(g)}${groupStoreLinks(g)}</div>${displayPrice(g,false,compact)}${compact?'':`<div class="meta">${g.year?`<span>${esc(g.year)}</span>`:''}${rating(g)}${g.recommendations===null?'':`<span data-tip="Recommendations">${g.recommendations} rec.</span>`}${resultPill('age',g.age)}</div><div class="card-status">${status(g)}</div>`}<div class="pills card-genres">${listPills(g,'genres',compact?2:3)}${compact?'':listPills(g,'steamGenres',2)}${listPills(g,'tags',compact?1:3)}</div><div class="pills card-warnings">${cardWarnings(g,compact?4:5,compact)}</div>${!compact&&g.raw.short_description?`<p class="description-preview">${esc(g.raw.short_description)}</p>`:''}${compact?'':flags(g)}</div></article>`;}
+// Deduplicate presentation only. Keep the chosen pill's original facet/value;
+// all source values, including duplicate labels, remain in filters and details.
+function compactMetadata(g){
+ const key=v=>String(v).trim().toLowerCase();
+ const genres=new Map(),tags=new Map();
+ for(const k of ['genres','steamGenres']){
+  for(const v of g[k]){
+   if(missing(v))continue;
+   const id=key(v),previous=genres.get(id);
+   if(!previous||(!isActive(previous[0],previous[1])&&isActive(k,v)))genres.set(id,[k,v]);
+  }
+ }
+ for(const v of g.tags){
+  if(missing(v))continue;
+  const id=key(v),previous=tags.get(id);
+  if(!genres.has(id)&&(!previous||(!isActive(previous[0],previous[1])&&isActive('tags',v))))tags.set(id,['tags',v]);
+ }
+ const row=(entries,label)=>{
+  const all=[...entries.values()],shown=all.slice(0,2);
+  return shown.map(([k,v])=>pill(k,v)).join('')+(all.length>shown.length?`<button class="pill more-pill" data-game="${g.id}" aria-label="View all ${label}" data-tip="Open all ${label}">+${all.length-shown.length}</button>`:'');
+ };
+ return {genres:row(genres,'genres'),tags:row(tags,'tags')};
+}
+function compactCard(g){
+ const metadata=compactMetadata(g);
+ return `<article class="game"><div class="compact-cover">${cover(g)}<div class="compact-store-overlay">${groupStoreLinks(g)}</div></div><div class="body"><div class="heading">${name(g)}</div><div class="compact-price-slot">${displayPrice(g,false,true)}</div><div class="pills card-genres compact-metadata-row" aria-label="Genres">${metadata.genres}</div><div class="pills card-tags compact-metadata-row" aria-label="Tags">${metadata.tags}</div><div class="pills card-warnings compact-metadata-row" aria-label="Content warnings">${cardWarnings(g,4,true)}</div></div></article>`;
+}
+function card(g){if(state.mode==='compact')return compactCard(g);return `<article class="game">${cover(g)}<div class="body"><div class="heading">${name(g)}${groupStoreLinks(g)}</div>${displayPrice(g)}<div class="meta">${g.year?`<span>${esc(g.year)}</span>`:''}${rating(g)}${g.recommendations===null?'':`<span data-tip="Recommendations">${g.recommendations} rec.</span>`}${resultPill('age',g.age)}</div><div class="card-status">${status(g)}</div><div class="pills card-genres">${listPills(g,'genres',3)}${listPills(g,'steamGenres',2)}${listPills(g,'tags',3)}</div><div class="pills card-warnings">${cardWarnings(g,5)}</div>${g.raw.short_description?`<p class="description-preview">${esc(g.raw.short_description)}</p>`:''}${flags(g)}</div></article>`;}
 function tableMetadata(g,dense){
   const entries=[...g.genres.map(v=>['genres',v]),...g.steamGenres.map(v=>['steamGenres',v]),...g.tags.map(v=>['tags',v])];
   if(!entries.length)return '';
