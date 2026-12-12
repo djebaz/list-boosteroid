@@ -113,7 +113,7 @@ Reference files: [V16 gallery generator](https://github.com/djebaz/p0rnClassCola
 
 | Mode | Intended presentation |
 | --- | --- |
-| Cards | Larger cover, title, current price, discount, genre/tags preview and capability icons. |
+| Cards | Larger cover with top-right storefront icons, single-line title, price/availability, year/score/recommendations/age, aligned distinct genre/tag rows, abbreviated warnings, two-line description and capability icons. |
 | Compact cards | Cover with top-right storefront icons, single-line title, price and three fixed-height rows for distinct genres, tags and abbreviated warnings. No year, Metacritic score, availability, separate price-source label or capability footer. Optimized for aligned scanning. |
 | Table | Thumbnail/title plus selected comparable fields such as price, release, score and capabilities; sortable headers. |
 | Compact table | Spreadsheet-style single-line rows, no inline cover images, and a small cover-preview icon where artwork exists; same sortable data fields as Table. |
@@ -164,7 +164,7 @@ The following 42-field matrix records the final display hierarchy, including the
 | `steam_tags` | Preview pills | Preview pills | Bounded shared preview | Bounded shared preview | Complete list |
 | `steam_categories` | — | — | — | — | Complete list |
 | `age_rating` | Badge | — | Badge | Badge | Rating |
-| `content_warnings` | Category badges | Abbreviated badges | Abbreviated badges | Abbreviated badges | Categories and original wording |
+| `content_warnings` | Abbreviated badges | Abbreviated badges | Abbreviated badges | Abbreviated badges | Categories and original wording |
 | **Ratings and additional content** | | | | | |
 | `metacritic_score` | Score | — | Score | Score | Score |
 | `recommendations_count` | Count | — | Count | Count | Count |
@@ -231,6 +231,6 @@ The owner accepted the revised UX and full-catalogue browsing on desktop and a p
 
 The header Stores dropdown replaces the former single dataset selector. Multi-checkbox selections use OR, with distinct game counts under other filters and one visible result per group. No selection means all storefronts. Store selections combine with other filters on an individual matching entry; group icons continue showing all known storefronts.
 
-Both table previews show up to ten highest-importance warning categories on one line, scrollable within the cell if necessary; cards retain five (compact four). Warning score combines distinct detected warning priorities on the matching representative, reconciling overlap with the five source-specific Steam descriptors, plus six times the explicitly supplied PEGI or required age, sortable descending by default. Missing components contribute no points but remain unknown; scores missing both components sort last. The full score and breakdown are available in details.
+Both table previews show up to ten highest-importance warning categories on one line, scrollable within the cell if necessary; regular cards show seven abbreviated warnings (compact four). Warning score combines distinct detected warning priorities on the matching representative, reconciling overlap with the five source-specific Steam descriptors, plus six times the explicitly supplied PEGI or required age, sortable descending by default. Missing components contribute no points but remain unknown; scores missing both components sort last. The full score and breakdown are available in details.
 
 Warning badge styling: keep semantic hues; text-derived categories increase in chroma and brightness with their individual 0–20 importance. Steam-specific descriptors retain related hues but use stronger saturated tones and distinct icons. The same palette is applied to both table views, both card views, details and the icon guide; scoring, warning filters, ordering and preview caps are unchanged.
