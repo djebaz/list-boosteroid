@@ -1,4 +1,6 @@
 /data/**
+!/data/input/
+!/data/input/boosteroid-catalogue.csv
 !/data/README.md
 __pycache__/
 *.py[cod]
