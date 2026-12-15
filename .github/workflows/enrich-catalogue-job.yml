@@ -49,6 +49,7 @@ jobs:
           python-version: '3.11'
 
       - name: Validate source
+        id: source
         run: |
           python - <<'PY'
           import csv
@@ -83,8 +84,15 @@ jobs:
           expected = "id,title,is_free,price_status,collection,developer,publisher,genres,genre_ids,unavailable,store_urls,maintenance,controller_support,platforms,price_type,url".split(",")
           if source.is_symlink() or not source.is_file():
               raise SystemExit("Expected a regular dated catalogue CSV on catalogue-data.")
-          raw = source.read_bytes()
-          with source.open(encoding="utf-8-sig", newline="") as handle:
+          import io
+          data_commit = subprocess.check_output(["git", "-C", "catalogue-snapshot", "rev-parse", "HEAD"], text=True).strip()
+          pipeline_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          input_commit = pipeline_commit if priority else data_commit
+          raw = subprocess.check_output([
+              "git", "-C", "." if priority else "catalogue-snapshot",
+              "show", f"HEAD:data/{source.name}",
+          ])
+          with io.StringIO(raw.decode("utf-8-sig"), newline="") as handle:
               reader = csv.DictReader(handle, delimiter=";", strict=True)
               if reader.fieldnames != expected:
                   raise SystemExit("Unexpected catalogue headers.")
@@ -103,12 +111,18 @@ jobs:
                   if not previous.is_file() or any(p.is_symlink() for p in (previous, *previous.parents)):
                       raise SystemExit(f"Invalid previous output: {name}")
                   shutil.copyfile(previous, output / name)
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
           manifest = {
               "input_filename": source.name,
               "input_source": input_source,
               "input_sha256": hashlib.sha256(raw).hexdigest(),
-              "data_commit": subprocess.check_output(["git", "-C", "catalogue-snapshot", "rev-parse", "HEAD"], text=True).strip(),
-              "pipeline_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "data_commit": data_commit,
+              "pipeline_commit": pipeline_commit,
+              "input_commit": input_commit,
+              "trigger_event": os.environ["GITHUB_EVENT_NAME"],
+              "trigger_ref": os.environ["GITHUB_REF"],
+              "trigger_sha": os.environ["GITHUB_SHA"],
+              "trigger_before": event.get("before"),
               "workflow_run_id": os.environ["GITHUB_RUN_ID"],
               "workflow_run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
               "rows": len(rows),
@@ -240,6 +254,17 @@ jobs:
           python src-py/enrich_boosteroid_csv.py -f -S --force
           python src-py/generate_catalogue_html.py --metrics "$RUNNER_TEMP/catalogue-html-metrics.json"
           python src-py/generate_catalogue_html.py --check
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          root = Path("data/output")
+          manifest = root / "run-provenance.json"
+          meta = json.loads(manifest.read_text(encoding="utf-8"))
+          meta["html_sha256"] = hashlib.sha256((root / "boosteroid-catalogue.html").read_bytes()).hexdigest()
+          manifest.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+          PY
           BASH
           result=$?
           set -e
@@ -249,19 +274,23 @@ jobs:
           exit "$result"
 
       - name: Commit new cache entries to catalogue-data
+        id: cache
         if: ${{ inputs.publish_data && !cancelled() && steps.seed.outcome == 'success' }}
         run: |
           python "$RUNNER_TEMP/steam-cache-sync.py" persist
           if git -C catalogue-snapshot diff --cached --quiet; then
             echo "No new cache entries."
+            echo "result=Unchanged" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git -C catalogue-snapshot config user.name "github-actions[bot]"
           git -C catalogue-snapshot config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C catalogue-snapshot commit -m "Extend Steam cache (run $GITHUB_RUN_ID)"
           git -C catalogue-snapshot push origin HEAD:refs/heads/catalogue-data
+          echo "result=Updated" >> "$GITHUB_OUTPUT"
 
       - name: Commit successful curated outputs to catalogue-data
+        id: private
         if: ${{ inputs.publish_data && success() && steps.collect.outcome == 'success' }}
         run: |
           python - <<'PY'
@@ -285,17 +314,22 @@ jobs:
           git -C catalogue-snapshot add -f -- data/output/boosteroid-curated.csv data/output/boosteroid-only_steam_curated.csv data/output/boosteroid-catalogue.html data/output/boosteroid-catalogue.json data/output/run-provenance.json
           if git -C catalogue-snapshot diff --cached --quiet; then
             echo "No output changes."
+            echo "result=Unchanged" >> "$GITHUB_OUTPUT"
+            echo "commit=$(git -C catalogue-snapshot rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git -C catalogue-snapshot config user.name "github-actions[bot]"
           git -C catalogue-snapshot config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C catalogue-snapshot commit -m "Publish curated catalogue (run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT)"
           git -C catalogue-snapshot push origin HEAD:refs/heads/catalogue-data
+          echo "result=Updated" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git -C catalogue-snapshot rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Upload enriched catalogue
+        id: upload
         uses: actions/upload-artifact@v4
         with:
-          name: boosteroid-curated-${{ github.run_id }}
+          name: boosteroid-curated-${{ github.run_id }}-attempt-${{ github.run_attempt }}
           path: |
             data/output/boosteroid-curated.csv
             data/output/boosteroid-only_steam_curated.csv
@@ -304,3 +338,16 @@ jobs:
             data/output/run-provenance.json
           if-no-files-found: error
           retention-days: 30
+
+      - name: Summarize catalogue enrichment
+        if: always()
+        env:
+          SUMMARY_STEPS: ${{ toJSON(steps) }}
+          SUMMARY_STATUS: ${{ job.status }}
+          SUMMARY_PUBLISH_DATA: ${{ inputs.publish_data }}
+        run: |
+          if [ -f tools/actions_summary.py ]; then
+            python tools/actions_summary.py enrich
+          else
+            echo "## Catalogue enrichment — pipeline summary unavailable; see job log" >> "$GITHUB_STEP_SUMMARY"
+          fi

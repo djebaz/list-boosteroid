@@ -58,6 +58,7 @@ jobs:
           python-version: '3.11'
 
       - name: Offline generator tests
+        id: tests
         run: python -m unittest discover -s tests -p test_catalogue_html.py -v
 
       - name: Build and verify full catalogue
@@ -86,13 +87,10 @@ jobs:
               output.write(f"json_sha256={metrics['json_sha256']}\n")
               production = os.environ["SOURCE_BRANCH"] == "main" or (os.environ["SOURCE_BRANCH"] == "catalogue-data" and os.environ["MAIN_AVAILABLE"] == "true")
               output.write(f"production_code={str(production).lower()}\n")
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
-              summary.write("## Full catalogue HTML build\n\n")
-              for key, value in metrics.items():
-                  summary.write(f"- **{key}**: {value}\n")
           PY
 
       - name: Upload standalone HTML
+        id: upload
         uses: actions/upload-artifact@v4
         with:
           name: boosteroid-catalogue-html
@@ -102,6 +100,18 @@ jobs:
             data/output/html-build-metrics.json
           if-no-files-found: error
           retention-days: 30
+
+      - name: Summarize standalone catalogue build
+        if: always()
+        env:
+          SUMMARY_STEPS: ${{ toJSON(steps) }}
+          SUMMARY_STATUS: ${{ job.status }}
+        run: |
+          if [ -f tools/actions_summary.py ]; then
+            python tools/actions_summary.py html-build
+          else
+            echo "## Standalone catalogue — summary unavailable; see job log" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   publish:
     # Feature-branch builds and pre-merge fallback builds remain artifact-only.
@@ -135,6 +145,7 @@ jobs:
           path: generated
 
       - name: Verify snapshot and publish HTML and JSON
+        id: write
         shell: bash
         env:
           DATA_COMMIT: ${{ needs.generate.outputs.data_commit }}
@@ -166,7 +177,9 @@ jobs:
             exit 1
           fi
           if [ -f "$target" ] && cmp -s "$source" "$target" && [ -f "$json_target" ] && cmp -s "$json_source" "$json_target"; then
-            echo "HTML and JSON unchanged; no commit needed." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "HTML and JSON unchanged; no commit needed."
+            echo "result=unchanged" >> "$GITHUB_OUTPUT"
+            echo "commit=$DATA_COMMIT" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           cp -- "$source" "$target"
@@ -176,4 +189,21 @@ jobs:
           git -C catalogue-snapshot config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C catalogue-snapshot commit -m "Publish HTML catalogue (run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT)"
           git -C catalogue-snapshot push origin HEAD:refs/heads/catalogue-data
-          echo "Published HTML and JSON to catalogue-data." >> "$GITHUB_STEP_SUMMARY"
+          echo "result=updated" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git -C catalogue-snapshot rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Summarize private HTML and JSON result
+        if: always()
+        env:
+          RESULT: ${{ steps.write.outputs.result }}
+          COMMIT: ${{ steps.write.outputs.commit }}
+        run: |
+          case "$RESULT" in
+            updated) echo "## Private HTML and JSON — updated" ;;
+            unchanged) echo "## Private HTML and JSON — unchanged; no commit needed" ;;
+            *) echo "## Private HTML and JSON — write not confirmed; see job log" ;;
+          esac >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            printf '\n[Private output commit](%s/%s/commit/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$COMMIT" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          printf '\nThis workflow does not deploy to public Pages.\n' >> "$GITHUB_STEP_SUMMARY"

@@ -17,6 +17,8 @@ ZIP as-is (no outer ZIP) and verifies that `manifest.json` and the three runtime
 JavaScript files are at its root. No credentials are needed. Artifacts are retained
 for 30 days, subject to repository settings.
 
+The run summary lists the packaged commit, extension version, ZIP verification and artifact link. Passing packaging checks do not establish Brave or physical iOS compatibility.
+
 The build runs automatically on extension/workflow changes in pull requests to
 `main` and pushes to `main`. Once the workflow exists on `main`, use **Run workflow**
 to build a selected branch manually. Before merging, use the PR's automatic build.

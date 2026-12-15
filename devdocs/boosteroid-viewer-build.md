@@ -49,19 +49,15 @@ generation or exhausted budget preserves the previous catalogue output.
 
 ## Publish to the public GitHub Pages site
 
-`Publish Boosteroid catalogue to Pages` runs in the private repository after
-a successful Enrich run triggered by a push to main. It downloads that run's
-exact artifact, checks the run ID, attempt and pipeline commit, and validates
-the HTML against the triggering main commit before accessing the public
-publishing credential. Manual builds and PR previews stay private.
+`Publish Boosteroid catalogue to Pages` can publish after a successful **Enrich Boosteroid catalogue** push to `main` or **Enrich catalogue-data uploads** push to `catalogue-data` that added or changed the selected dated CSV. It downloads the artifact for that exact run and attempt, validates its provenance and HTML against trusted `main`, and checks that the snapshot and pipeline are still current before accessing the public credential. For uploads, the CSV trigger and pipeline commits are verified separately. Manual builds and PR previews stay private. The copy of the upload workflow on `main` is the reference used to verify the existing caller on `catalogue-data`; keep the two copies identical.
 
 1. In GitHub, create a fine-grained PAT owned by a maintainer with admin access and a verified email on the public repository. Select only `djebaz/boosteroid-catalogue`, with **Contents: Read and write**. Add it as the Actions secret `PAGES_PUBLISH_TOKEN` in the private `djebaz/list-boosteroid` repository and renew it before expiry.
 2. Keep the public site's Pages source set to the root of `main`. The publisher validates the production schema, compares the complete document with the trusted viewer template, and checks for recognizable private-data patterns. This check is a safeguard, not a substitute for reviewing changes to the viewer or exported data.
 3. If the public `index.html` differs, the workflow makes a normal push that changes only that file. No change means no commit. The workflow then checks the exact served bytes at [the public catalogue URL](https://djebaz.github.io/boosteroid-catalogue/). A failed verification can mean the commit was pushed but Pages has not deployed it yet; inspect the public Pages run before retrying.
 
-To retry failed publication, rerun the publisher from the same GitHub Actions
-run. If validation rejects the HTML, fix the source and build it again through
-Enrich on main. A run with unchanged HTML makes no public commit.
+To retry a transient publication or HTTPS verification failure, rerun the publisher while its source build is still current. If validation rejects the HTML, fix the source and start a fresh eligible production build. A newer successful production run supersedes older runs, even if the newer output did not need a public commit.
+
+The publisher's summary identifies the source run, snapshot, public commit when known, and whether the served bytes were verified. A pushed commit with a failed HTTPS check is reported separately from a build that never reached the public repository. The standalone HTML workflow has its own build and private-write summaries: an artifact or a private HTML/JSON update does not deploy to Pages.
 
 ## New first sorting
 

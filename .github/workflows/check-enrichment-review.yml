@@ -14,6 +14,8 @@ on:
       - 'src-py/html-template/**'
       - 'tests/**'
       - '.github/workflows/check-enrichment-review.yml'
+      - 'tools/actions_summary.py'
+      - 'tools/catalogue_pages.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,8 +31,26 @@ jobs:
         with:
           python-version: '3.11'
       - name: Offline Python suite
-        run: python -m unittest discover -s tests -v
-      - name: Offline exporter inventory checks
+        id: python
+        shell: bash
         run: |
-          node tests/check_native_inventory.js
-          node tests/check_grouped_viewer.js
+          python -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/offline-python.log"
+      - name: Offline exporter inventory checks
+        id: inventory
+        shell: bash
+        run: node tests/check_native_inventory.js 2>&1 | tee "$RUNNER_TEMP/offline-inventory.log"
+      - name: Offline grouped viewer checks
+        id: viewer
+        shell: bash
+        run: node tests/check_grouped_viewer.js 2>&1 | tee "$RUNNER_TEMP/offline-viewer.log"
+      - name: Summarize offline review checks
+        if: always()
+        env:
+          SUMMARY_STEPS: ${{ toJSON(steps) }}
+          SUMMARY_STATUS: ${{ job.status }}
+        run: |
+          if [ -f tools/actions_summary.py ]; then
+            python tools/actions_summary.py checks
+          else
+            echo "## Offline review checks — summary unavailable; see job log" >> "$GITHUB_STEP_SUMMARY"
+          fi

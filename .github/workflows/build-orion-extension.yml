@@ -27,6 +27,7 @@ jobs:
           persist-credentials: false
 
       - name: Package and verify extension
+        id: package
         shell: bash
         run: |
           python3 - <<'PY'
@@ -64,9 +65,21 @@ jobs:
           PY
 
       - name: Upload installable ZIP (no outer archive)
+        id: upload
         uses: actions/upload-artifact@v7
         with:
           path: dist/orion-boosteroid.zip
           archive: false
           if-no-files-found: error
           retention-days: 30
+
+      - name: Summarize browser extension package
+        if: always()
+        env:
+          SUMMARY_STEPS: ${{ toJSON(steps) }}
+        run: |
+          if [ -f tools/actions_summary.py ]; then
+            python tools/actions_summary.py extension
+          else
+            echo "## Browser extension package — summary unavailable; see job log" >> "$GITHUB_STEP_SUMMARY"
+          fi
