@@ -31,7 +31,8 @@ class ResolverTest(unittest.TestCase):
     def test_automatic_recovery_reuses_recorded_identity_despite_company_conflict(self):
         root = Path(__file__).resolve().parents[1] / "devdocs/research/steam-appid-resolution"
         capture = json.loads((root / "extended-capture.json").read_text(encoding="utf-8"))
-        row = dict(next(t for t in capture["targets"] if t["id"] == "2196"), platforms="", store_urls="")
+        row = dict(next(t for t in capture["targets"] if t["id"] == "2196"),
+                   platforms="steam", store_urls="https://store.steampowered.com/bundle/10")
         api = Steam(30, 12)
         api.searches.update(capture["search"])
         api.details.update(capture["details"])

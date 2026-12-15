@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 from generate_catalogue_html import VIEWER_FIELDS, assemble, compact_json
 from steam_price_history import history_appid, validate_public_history
 from catalogue_model import SHARED_FIELDS, validate_games
-from steam_identity import APP_ID
+from steam_identity import APP_ID, steam_appids
 
 
 SITE = "https://djebaz.github.io/boosteroid-catalogue/"
@@ -84,7 +84,8 @@ def validate(raw):
         by_id = dict(zip(ids, records))
         if not isinstance(recovered, dict) or any(
                 key not in by_id or not isinstance(appid, str) or not APP_ID.fullmatch(appid)
-                or not by_id[key]["steam_member"] or by_id[key]["store_url"]
+                or not by_id[key]["steam_member"]
+                or steam_appids({"store_urls": by_id[key]["store_url"]})
                 or by_id[key]["content_type"] in {"beta", "demo", "playtest", "dlc"}
                 for key, appid in recovered.items()):
             raise ValueError("Invalid recovered Steam storefront reference.")

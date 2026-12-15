@@ -39,7 +39,7 @@ def missing(value):
 def source_appid(row):
     """Read the exact canonical Steam store App ID already present in an entry."""
     recovered = row.get("recovered_appid", "")
-    if not row["store_url"] and re.fullmatch(r"[1-9][0-9]*", recovered):
+    if re.fullmatch(r"[1-9][0-9]*", recovered):
         return recovered
     try:
         p = urlsplit(row["store_url"])

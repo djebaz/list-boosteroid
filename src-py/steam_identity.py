@@ -50,7 +50,7 @@ def load_registry():
 def reviewed_entry(row, registry):
     entry = registry.get(row.get("id", row.get("boosteroid_id", "")))
     platform = (row.get("platforms") or "").lower()
-    if (entry and not row.get("store_urls", row.get("store_url", "")).strip()
+    if (entry and not steam_appids({"store_urls": row.get("store_urls", row.get("store_url", ""))})
             and (not platform or "steam" in platform)
             and ("steam" in platform or row.get("steam_member") or STEAM_SUFFIX.search(row["title"]))
             and identity_decision(row["title"], entry["boosteroid_title"])[0] == "same_game"):

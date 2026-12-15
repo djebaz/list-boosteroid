@@ -76,7 +76,7 @@ def history_appid(row):
     if match:
         return match[1]
     recovered = row.get("recovered_appid", "")
-    return recovered if not row.get("store_url") and APP_ID.fullmatch(recovered) else None
+    return recovered if APP_ID.fullmatch(recovered) else None
 
 
 def public_history(records, state):

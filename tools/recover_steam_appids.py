@@ -7,13 +7,13 @@ from steam_appid_resolution_poc import (
     STORE, Steam, api_evidence, decide, discovery, variant, write_new,
 )
 from audit_cross_store_matches import source_rows
-from steam_identity import RECOVERY_STATE, STEAM_SUFFIX, load_registry, read_registry
+from steam_identity import RECOVERY_STATE, STEAM_SUFFIX, load_registry, read_registry, steam_appids
 from fetch_steam_appdetails import write_json
 
 
 def eligible(row, registry):
     platform = row["platforms"].lower()
-    return (row["id"] not in registry and not row["store_urls"].strip()
+    return (row["id"] not in registry and not steam_appids(row)
             and ("steam" in platform or (not platform and STEAM_SUFFIX.search(row["title"])))
             and not variant(row["title"]))
 
