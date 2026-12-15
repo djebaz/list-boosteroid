@@ -54,3 +54,45 @@ def classify(paths, *, pull_request=False, draft=False, same_repository=True,
         guard=pull_request,
         rejected=rejected,
     )
+
+
+def main():
+    """Classify a GitHub event using a complete local Git diff."""
+    import json
+    import os
+    import subprocess
+    from pathlib import Path
+
+    def git(*args):
+        return subprocess.check_output(["git", *args])
+
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+    kind = os.environ["GITHUB_EVENT_NAME"]
+    pr = event.get("pull_request")
+    if pr:
+        base, head = pr["base"]["sha"], pr["head"]["sha"]
+        # Disable rename detection so both sides are always classified.
+        changed = git("diff", "--no-renames", "--name-only", "-z", base + "..." + head)
+        decision = classify(
+            [os.fsdecode(p) for p in changed.split(b"\0") if p],
+            pull_request=True, draft=pr["draft"],
+            same_repository=pr["head"]["repo"]["full_name"] == os.environ["GITHUB_REPOSITORY"],
+        )
+    elif kind == "push":
+        before, after = event["before"], event["after"]
+        changed = git("diff", "--no-renames", "--name-only", "-z", before, after)
+        decision = classify([os.fsdecode(p) for p in changed.split(b"\0") if p])
+    elif kind == "workflow_dispatch":
+        decision = Decision(False, True, False, False, ())
+    else:
+        raise ValueError(f"Unsupported event: {kind}")
+    print(decision)
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+        for name in ("build", "offline", "orion", "guard"):
+            print(f"{name}={str(getattr(decision, name)).lower()}", file=output)
+    if decision.rejected:
+        raise SystemExit("Protected paths changed: " + repr(decision.rejected))
+
+
+if __name__ == "__main__":
+    main()
