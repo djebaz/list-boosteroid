@@ -32,10 +32,10 @@ Generate the standalone viewer and its compact JSON from the existing curated CS
 python .\src-py\generate_catalogue_html.py
 ```
 
-Open `data/output/boosteroid-catalogue.html` locally or browse the [public catalogue](https://djebaz.github.io/boosteroid-catalogue/). The standalone HTML-only workflow rebuilds the viewer without contacting Steam. See the [viewer build and Pages publishing guide](devdocs/boosteroid-viewer-build.md) for private workflow outputs and publication.
+Open `data/output/boosteroid-catalogue.html` locally or browse the [public catalogue](https://djebaz.github.io/boosteroid-catalogue/). Select `html_only` in **Build Boosteroid catalogue** to rebuild without contacting Steam. See the [viewer build and Pages publishing guide](devdocs/boosteroid-viewer-build.md) for private workflow outputs and publication.
 
 For a fresh catalogue, run `src-js/export_boosteroid_catalogue.js` as a Brave
-DevTools snippet, not with Node. Save its export as `data/input/boosteroid-catalogue.csv`.
+DevTools snippet, not with Node. Save its export as `data/input/boosteroid-catalogue.csv` and commit the replacement directly to `main` (not a PR). The relevant push automatically builds and, after validation and persistence, publishes the catalogue. For PR previews, use the Actions artifacts or the shared private `main:data/output-test/` snapshot.
 
 ## Project layout
 
@@ -50,7 +50,12 @@ devdocs/
    guides/            Commands, workflow and script details
    architecture/      Data flow and format contracts
    current_dev_status.md
-data/                Local inputs, caches, audit evidence and generated outputs (ignored)
+data/input/          Fixed-name raw CSV (main only)
+data/cache/          Allowlisted production Steam cache (main only)
+data/steam-price-watch/ Private price history and reports
+data/output/         Generated production CSVs, HTML, JSON and provenance
+data/output-test/    Latest successful private PR preview (trusted mirror)
+data/audits/         Local evidence (ignored)
 ```
 
 No redundant launchers: run the Python CLI files directly from `src-py/`.
@@ -61,7 +66,7 @@ old French caches and partial exports are excluded.
 
 - [Workflow and commands](devdocs/guides/workflow.md)
 - [GitHub Actions catalogue enrichment](devdocs/guides/github_actions_enrichment.md)
-- [HTML catalogue generation and standalone workflow](devdocs/boosteroid-viewer-build.md)
+- [HTML catalogue generation and publication](devdocs/boosteroid-viewer-build.md)
 - [Browser export](devdocs/guides/export_boosteroid_catalogue.md)
 - [Orion extension: package, install and export](devdocs/guides/orion_extension.md)
 - [Steam collector](devdocs/guides/fetch_steam_appdetails.md)

@@ -1,88 +1,122 @@
-# GitHub Actions catalogue enrichment
+# GitHub Actions catalogue builds
 
-The `catalogue-data` branch stores dated raw catalogue snapshots and the
-reusable Steam cache. Upload the unmodified Orion CSV to `data/`, retaining
-the `boosteroid-catalogue-YYYY-MM-DD.csv` filename. The workflow selects the
-latest valid filename date. Replace the same file for another export on the
-same day. Do not merge the data branch into main.
+## Normal operation
 
-The **Enrich Boosteroid catalogue** workflow runs automatically for relevant
-main pushes and same-repository pull requests. Triggers include dated raw CSVs,
-the curator, the HTML template and workflow code. Manual dispatch remains available
-with a maximum duration of 3, 5 (default), 10, 15 or 30 minutes.
+Upload the unmodified English-header Orion/Brave export directly to main as
+`data/input/boosteroid-catalogue.csv`, replacing the same file. Git records its
+history; do not upload data through a PR or to the archived catalogue-data branch.
+The private repository remains private.
 
-Same-repository PR runs automatically perform the same private enrichment and
-output persistence as manual feature-branch dispatches and main runs. They can
-append cache entries and update the fixed-name curated CSVs, HTML, JSON and
-provenance on catalogue-data; no manual dispatch is needed after a relevant PR
-push. These runs share the existing write-enabled concurrency group and never
-force-push. The private output may reflect a PR pipeline commit; consult
-run-provenance.json for its identity. Fork PRs remain excluded.
+The four top-level workflows are Build Boosteroid catalogue, Offline checks,
+Publish Boosteroid catalogue to Pages, and Build Orion extension. The reusable
+build job is not a separate user-facing workflow.
 
-On `catalogue-data`, a push touching a dated source CSV starts **Enrich catalogue-data uploads** using the trusted `main` pipeline. Public Pages can consume the exact validated build from that upload if it added or changed the selected snapshot, or from a successful **Enrich Boosteroid catalogue** run triggered by a push to `main`. PR and manual runs remain private. See the [publisher and Actions summaries](../boosteroid-viewer-build.md#publish-to-the-public-github-pages-site) for the public status and retry path.
+| Trigger | Build | Offline suite | Public publication |
+| --- | --- | --- | --- |
+| Relevant main raw/source/workflow push | Incremental | Yes | After validated persistence |
+| Tests-only main change | None | Yes | No |
+| Orion-only change | None | Yes for relevant source | No; independent packaging |
+| Docs/generated-only change | No heavy job | No | No |
+| Relevant same-repo draft PR | Private preview | No | No |
+| Relevant ready PR | Private preview | Yes | No |
+| PR becomes ready | No duplicate build | Yes if relevant | No |
+| Manual catalogue dispatch | Selected mode | No separate suite | Main only |
+| Monday/Thursday 21:00 Europe/Paris | Price refresh on main | No | After validated persistence |
+| Manual offline dispatch | None | Yes, including draft branches | No |
 
-The job checks out the selected pipeline commit and the latest catalogue-data
-snapshot. It chooses the newest dated CSV from the pipeline checkout or
-catalogue-data, using the pipeline copy for equal dates. It validates the source CSV and copies it byte-for-byte to
-the normal local input path. It validates both locale markers and reusable
-JSON entries before seeding the workspace:
+A complete Git diff classifies changes, including both names of renames. A
+protected-path violation rejects a PR preview or Orion package and fails its
+guard, even on manual catalogue dispatch. The trusted base guard inspects PR
+diffs without running PR code and posts a status on the exact PR head. Repository
+protection must independently enforce that status before rollout; the GitHub
+ruleset endpoint was unavailable for this private repository on the current
+plan, and branch-protection read access was denied. This is a rollout blocker,
+not verified enforcement.
 
-- `data/cache/steam-appdetails/cache-locale.json` and `raw/<appid>.json`
-- `data/cache/steam-tags/context.json`, `tag_names.json`, and `<appid>.json`
+## Manual modes and outputs
 
-Both marked cache directories must exist. English metadata and French pricing
-are required. Only missing entries are fetched; appdetails uses 30 requests
-per minute, and the curator fetches missing tags in batches. Existing cached
-prices are not refreshed. No historical availability audit or App ID map is
-supplied. Missing verified IDs remain in the output; collector request
-failures stop export.
+Use Build Boosteroid catalogue > Run workflow and choose the desired branch:
 
-On success or ordinary collection failure, a run with write access attempts to append
-validated new cache JSON files to catalogue-data using the built-in
-GITHUB_TOKEN with contents write permission. Existing entries are not
-overwritten or deleted. No commit is made if nothing is new. A non-fast-forward
-push or branch protection rejects the save; no force push is used. Avoid
-editing the data branch while a job is running, and pull before the next local
-upload. No Actions cache or personal access token is needed. Never commit
-credentials, browser logs or temporary files to the data branch. The main
-branch continues to ignore local data.
+- incremental (default): collect missing metadata and tags, curate, render, validate.
+- refresh_prices: also refresh French EUR prices and regenerate outputs.
+- html_only: render and validate using compatible existing curated CSVs and
+  price history, with no Steam requests. A PR requires its own previous successful
+  curated pair; a non-PR feature branch can use the current production pair.
+  A main HTML-only build can publish while a raw-input update awaits enrichment,
+  provided its pinned curated state and rendering source remain current.
 
-After successful collection and cache persistence, a run with write access stages
-five files to `catalogue-data:data/output/` with stable names:
+The budget remains 3, 5 (default), 10, 15 or 30 minutes. Price batches are 200
+(default) or 100. Scheduled runs use Paris local time including DST. Ordinary
+builds cannot mark an outstanding scheduled price refresh complete; a failed
+refresh is reported, and a subsequent build warns if the last scheduled slot is
+still outstanding. Manually retry refresh_prices as needed.
 
-- `boosteroid-curated.csv`
-- `boosteroid-only_steam_curated.csv`
-- `boosteroid-catalogue.html`
-- `boosteroid-catalogue.json`
-- `run-provenance.json`
+Production reads current main data into its own workspace, validates the English/FR
+cache, and persists the approved cache entries, both CSVs, HTML, JSON and
+run-provenance.json only to main. A validated price refresh also persists
+state.json, changes.csv and summary.json. Partial collection can retain validated
+cache entries without replacing outputs. Publication consumes the exact persisted
+validated production artifact, never a preview; it rechecks freshness before
+pushing only index.html to the public repository.
 
-The workflow enables `-S` / `--stable-timestamps` and seeds the previous
-published CSVs into the workspace. Unchanged rows retain their previous
-`collected_at` values; new or changed rows use the normal timestamp behavior.
-Rows are ordered by collection and descending numeric Boosteroid ID. When
-catalogue data and viewer sources are unchanged, the CSVs and HTML are byte-identical and only provenance changes. HTML generation and deterministic verification run after successful curation within the existing budget. Any generation failure prevents publication of the entire output set, while the existing cache-persistence step still runs. Git retains the history in normal commits. The commit message and provenance record the workflow
-run ID and attempt. If collection fails or exhausts its budget, the previous
-published outputs remain unchanged, while new validated cache entries can
-still be saved. A rejected push fails the run without force-pushing.
-The ZIP remains an Actions artifact only; it is not committed to the branch.
+Each PR restores its own one-day cache artifact or, on failure to restore it,
+initializes from current main. Subsequent runs reuse their own cache; no PR
+cache enters production. Successful previews retain individual raw CSV/HTML/JSON
+downloads and a separate output bundle for one day. The trusted publisher's
+private mirror job updates one shared main:data/output-test/ directory (fixed
+filenames, no PR subfolders) and one bot-owned PR status comment with the exact
+source and links. The shared directory intentionally reflects the latest
+eligible successful PR snapshot; a failed, closed or stale run cannot replace
+it. The mirror is never a production input or publication source.
 
-Download `boosteroid-curated-<run ID>-attempt-<attempt>` from a successful run. It includes both 43-column curated CSVs, standalone HTML, compact JSON, and `run-provenance.json` (input filename and hash, source and pipeline commits, trigger ref and commit, workflow run ID and attempt, source counts, and HTML hash). Artifacts are retained for 30 days subject to repository settings.
+Production and preview builds have independent concurrency groups; all main
+writers share a queued concurrency group, including the public publisher and
+private mirror. This conservatively serializes the whole production build with
+main writes rather than adding a second write-transaction workflow. GitHub's
+queue: max avoids ordinary pending-run replacement (up to 100 pending jobs).
+Human push races fail rather than force-pushing; retry with current main.
 
-The enrichment summary links the artifact and identifies the trigger, input, and private output status, with source rows and unique IDs separate from the two curated row counts. A successful eligible build is not itself a public deployment. The offline review summary reports the checked-out commit and check results, with short failure excerpts when available and a link to the full run. Neither summary is live browser validation.
+## One-time manual cutover (issue #37)
 
-Offline checks run separately from enrichment. The first manual trial (run #9) validated the CSV
+There is no migration helper or workflow. The new build requires the fixed raw
+input and valid marked caches on main. Before enabling the new production build,
+review the independent merge guard and write permissions. Do not merge the
+archive branch into main or import a preview output as production.
+
+1. Record the current main SHA, last known-good production data snapshot SHA,
+   catalogue-data head SHA and public deployment SHA. Retain catalogue-data as a
+   read-only historical/rollback reference. Do not upload new data to it.
+2. After the reviewed implementation is merged, create a local detached worktree
+   at the verified production data snapshot. Copy the newest validated raw CSV
+   to data/input/boosteroid-catalogue.csv on main, and copy only the existing
+   allowlisted English/France cache entries and private price history. Inspect
+   markers, exact App IDs, and staged paths. Do not copy previous generated
+   outputs, diagnostics or PR test outputs. The historical shared cache had
+   legacy PR contributions; treat the reviewed snapshot as the initial baseline,
+   with strict PR isolation starting at cutover.
+3. Commit the verified data transfer directly to main using normal Git, then
+   run the new build (automatically triggered by raw upload). Verify source counts,
+   output hashes, both locale markers, price history and the private output set.
+   The first build may have no previous curated CSV timestamps to reuse; subsequent
+   incremental builds preserve stable timestamps.
+4. Verify the independent publisher serves the exact validated production HTML.
+   Run the trigger matrix, manual modes, PR cache recovery and failure/expiry
+   smoke checks. Keep the public site's last valid output if a build fails.
+5. Only after owner verification, retire the obsolete storage branch if desired.
+   Preserve its history in a named archival reference or tag before deletion.
+
+Rollback: keep the old main code SHA and archived data commit available. If
+cutover fails, stop new uploads/refreshes, retain the last valid public HTML, and
+revert the workflow changes through a reviewed change; restore the legacy
+production route only after verifying the archived snapshot. Never force-push
+main, publish a PR preview, or delete historical data as part of rollback.
+
+## Historical validation
+
+The following is historical pre-cutover evidence, not validation of the new workflow. The first manual trial (run #9) validated the CSV
 and started Steam requests, then the owner cancelled to preserve quota.
 The owner has since pushed the marked local cache to catalogue-data.
 Runs #10 and #11 validated incremental cache persistence, resumption and
 artifact generation. Runs #12 and #13 validated initial publication and
 fast-forward replacement from the feature branch; they revealed timestamp
 churn. Runs #15 and #16 verified stable CSV publication. Runs #17 and #18 verified the complete HTML integration: first publication added the HTML, and the repeat changed only provenance. See [full validation evidence](../boosteroid-viewer-build.md#full-catalogue-validation-11-december-2026).
-
-
-## Standalone HTML catalogue
-
-The manual **Generate Boosteroid HTML catalogue** workflow rebuilds HTML from
-the two existing curated CSVs without enrichment. Use it for an explicit
-HTML-only build. Automatic changes use Enrich, which builds HTML inline, so
-the two workflows no longer start automatically for the same template change.
-See [HTML generation](../boosteroid-viewer-build.md).

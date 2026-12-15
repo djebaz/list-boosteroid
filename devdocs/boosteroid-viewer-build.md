@@ -29,27 +29,27 @@ has been removed from the implementation branch. The historical prototype is
 preserved on `preview/issue-4-catalogue-viewer`. Offline tests build fixtures
 directly without relying on a committed HTML artifact.
 
-The **Generate Boosteroid HTML catalogue** workflow is the manual HTML-only
-build. It reads a pinned checkout of the latest curated CSV pair from
-catalogue-data, verifies reproducibility, and uploads HTML and metrics as an
-artifact. Feature branch builds are artifact-only. The main HTML-only workflow
-can update the private HTML and JSON using a fast-forward push.
+The **Build Boosteroid catalogue** workflow offers manual html_only mode,
+which uses existing compatible curated CSVs and applicable price state without
+contacting Steam. It verifies deterministic HTML/JSON, grouped viewer behavior
+and publication safety. Relevant automatic changes use the same incremental
+collection/curation/render pipeline. Production outputs are tracked on main;
+PR caches and outputs stay in isolated one-day artifacts. Trusted automation
+mirrors the latest eligible successful private preview to main:data/output-test/.
+The shared mirror is never an input or public publication source.
 
-The **Enrich Boosteroid catalogue** workflow runs automatically for relevant
-main pushes and same-repository pull requests, including changes to the viewer
-template. It builds and verifies the HTML inline after curation. Same-repository
-PR updates automatically use the normal private enrichment path, as do manual
-feature-branch dispatches and main runs: they can persist new cache entries
-and commit the curated CSV pair, HTML, JSON and provenance to catalogue-data.
-The fixed-name private outputs therefore reflect the latest successful
-enrichment, which may be a PR build. The standalone HTML-only workflow retains
-its separate artifact-only feature-branch behavior.
-GitHub Actions commits do not recursively start push workflows. A failed
-generation or exhausted budget preserves the previous catalogue output.
+GitHub Actions commits do not recursively start push workflows. Failed generation
+or exhausted budgets preserve the previous valid output set.
 
 ## Publish to the public GitHub Pages site
 
-`Publish Boosteroid catalogue to Pages` can publish after a successful **Enrich Boosteroid catalogue** push to `main` or **Enrich catalogue-data uploads** push to `catalogue-data` that added or changed the selected dated CSV. It downloads the artifact for that exact run and attempt, validates its provenance and HTML against trusted `main`, and checks that the snapshot and pipeline are still current before accessing the public credential. For uploads, the CSV trigger and pipeline commits are verified separately. Manual builds and PR previews stay private. The copy of the upload workflow on `main` is the reference used to verify the existing caller on `catalogue-data`; keep the two copies identical.
+`Publish Boosteroid catalogue to Pages` can publish after every successful
+eligible **Build Boosteroid catalogue** run on main (relevant push, scheduled
+refresh or any manual mode). It verifies that the exact source run and attempt
+were validated and persisted on main, rechecks relevant source and input
+fingerprints and rejects stale production artifacts. HTML-only publication pins
+the production curated pair/price state and is not blocked by a pending raw
+upload. PR artifacts and shared test output are always private.
 
 1. In GitHub, create a fine-grained PAT owned by a maintainer with admin access and a verified email on the public repository. Select only `djebaz/boosteroid-catalogue`, with **Contents: Read and write**. Add it as the Actions secret `PAGES_PUBLISH_TOKEN` in the private `djebaz/list-boosteroid` repository and renew it before expiry.
 2. Keep the public site's Pages source set to the root of `main`. The publisher validates the production schema, compares the complete document with the trusted viewer template, and checks for recognizable private-data patterns. This check is a safeguard, not a substitute for reviewing changes to the viewer or exported data.
@@ -57,7 +57,7 @@ generation or exhausted budget preserves the previous catalogue output.
 
 To retry a transient publication or HTTPS verification failure, rerun the publisher while its source build is still current. If validation rejects the HTML, fix the source and start a fresh eligible production build. A newer successful production run supersedes older runs, even if the newer output did not need a public commit.
 
-The publisher's summary identifies the source run, snapshot, public commit when known, and whether the served bytes were verified. A pushed commit with a failed HTTPS check is reported separately from a build that never reached the public repository. The standalone HTML workflow has its own build and private-write summaries: an artifact or a private HTML/JSON update does not deploy to Pages.
+The publisher's summary identifies the source run, snapshot, public commit when known, and whether the served bytes were verified. A pushed commit with a failed HTTPS check is reported separately from a build that never reached the public repository. Manual HTML-only builds on main are eligible for public publication after successful production persistence; non-main previews are not.
 
 ## New first sorting
 
