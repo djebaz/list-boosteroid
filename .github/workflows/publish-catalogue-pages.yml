@@ -108,6 +108,7 @@ jobs:
         if: always()
         env:
           SUMMARY_STEPS: ${{ toJSON(steps) }}
+          SUMMARY_STATUS: ${{ job.status }}
         run: |
           if [ -f pipeline/tools/actions_summary.py ]; then
             python pipeline/tools/actions_summary.py pages
@@ -139,7 +140,20 @@ jobs:
           path: pipeline
           fetch-depth: 0
       - name: Commit test outputs to the PR branch and update status
+        id: preview
         env:
           GH_TOKEN: ${{ github.token }}
           PUBLISH_ROUTE: preview
         run: python pipeline/tools/catalogue_publish.py
+
+      - name: Summarize private PR output persistence
+        if: always()
+        env:
+          SUMMARY_STEPS: ${{ toJSON(steps) }}
+          SUMMARY_STATUS: ${{ job.status }}
+        run: |
+          if [ -f pipeline/tools/actions_summary.py ]; then
+            python pipeline/tools/actions_summary.py preview
+          else
+            echo "## Private preview persistence — trusted checkout unavailable" >> "$GITHUB_STEP_SUMMARY"
+          fi

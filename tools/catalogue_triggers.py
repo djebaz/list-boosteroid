@@ -75,12 +75,16 @@ def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     kind = os.environ["GITHUB_EVENT_NAME"]
     pr = event.get("pull_request")
+    changed_count = None
+    output_only_update = False
     if pr:
         base, head = pr["base"]["sha"], pr["head"]["sha"]
         # Disable rename detection so both sides are always classified.
         changed = git("diff", "--no-renames", "--name-only", "-z", base + "..." + head)
+        paths = [os.fsdecode(p) for p in changed.split(b"\0") if p]
+        changed_count = len(paths)
         decision = classify(
-            [os.fsdecode(p) for p in changed.split(b"\0") if p],
+            paths,
             pull_request=True, draft=pr["draft"],
             same_repository=pr["head"]["repo"]["full_name"] == os.environ["GITHUB_REPOSITORY"],
         )
@@ -89,19 +93,32 @@ def main():
         if event.get("action") == "synchronize" and event.get("before"):
             delta = git("diff", "--no-renames", "--name-only", "-z", event["before"], head)
             if test_output_only(os.fsdecode(p) for p in delta.split(b"\0") if p):
+                output_only_update = True
                 decision = replace(decision, build=False, offline=False, orion=False)
     elif kind == "push":
         before, after = event["before"], event["after"]
         changed = git("diff", "--no-renames", "--name-only", "-z", before, after)
-        decision = classify([os.fsdecode(p) for p in changed.split(b"\0") if p])
+        paths = [os.fsdecode(p) for p in changed.split(b"\0") if p]
+        changed_count = len(paths)
+        decision = classify(paths)
     elif kind == "workflow_dispatch":
         decision = Decision(False, True, False, False, ())
     else:
         raise ValueError(f"Unsupported event: {kind}")
+    reason = ("Protected production paths changed" if decision.rejected else
+              "Manual offline dispatch" if kind == "workflow_dispatch" else
+              "Test-output-only update" if output_only_update else
+              "Draft pull request" if pr and pr["draft"] else
+              "Relevant source, workflow or test changes" if decision.offline else
+              "No relevant offline paths changed")
     print(decision)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         for name in ("build", "offline", "orion", "guard"):
             print(f"{name}={str(getattr(decision, name)).lower()}", file=output)
+        print(f"reason={reason}", file=output)
+        print(f"protected_count={len(decision.rejected)}", file=output)
+        if changed_count is not None:
+            print(f"changed_count={changed_count}", file=output)
     if decision.rejected:
         raise SystemExit("Protected paths changed: " + repr(decision.rejected))
 

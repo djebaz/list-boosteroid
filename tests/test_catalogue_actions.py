@@ -152,10 +152,26 @@ class ProductionArtifactTests(unittest.TestCase):
 
 
 class PreviewRoutingTests(unittest.TestCase):
+    def test_artifact_download_specifies_repository_outside_checkout(self):
+        with tempfile.TemporaryDirectory() as area:
+            old = Path.cwd()
+            os.chdir(area)
+            try:
+                with patch.object(publisher, "artifacts", return_value=[{"name": "bundle"}]), \
+                     patch.object(publisher.subprocess, "run") as download:
+                    with self.assertRaisesRegex(ValueError, "Unexpected output bundle files"):
+                        publisher.load_bundle({"id": 123}, "bundle")
+                    download.assert_called_once_with(
+                        ["gh", "run", "download", "123", "--repo", publisher.REPOSITORY,
+                         "--name", "bundle", "--dir", "snapshot"], check=True)
+            finally:
+                os.chdir(old)
+
     def test_failed_preview_updates_status_without_branch_write(self):
         with patch.object(publisher, "preview_pr", return_value={"number": 38}), \
              patch.object(publisher, "update_status") as status, \
-             patch.object(publisher, "commit_preview") as commit:
+             patch.object(publisher, "commit_preview") as commit, \
+             patch.object(publisher, "emit"):
             publisher.persist_preview({"conclusion": "failure"})
             status.assert_called_once()
             commit.assert_not_called()
@@ -216,6 +232,144 @@ class PreviewRoutingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unsafe preview destination"):
                 publisher.commit_preview({"number": 38}, {"head_sha": "1" * 40, "head_branch": "main"}, {})
             push.assert_not_called()
+
+
+class BuildSummaryTests(unittest.TestCase):
+    def render(self, steps, env, values=None, renderer="build"):
+        values = values or {}
+        with patch.object(actions_summary, "STEPS", steps), \
+             patch.dict(os.environ, env, clear=False), \
+             patch.object(actions_summary, "info", side_effect=lambda path: values.get(Path(path).name, {})), \
+             patch.object(actions_summary, "head", return_value="a" * 40):
+            return "\n".join(getattr(actions_summary, renderer)())
+
+    def test_preview_reports_cache_coverage_and_individual_download(self):
+        text = self.render(
+            {"collect": {"outcome": "success"}, "cache_upload": {"outcome": "success"},
+             "raw_html": {"outcome": "success", "outputs": {"artifact-id": "123"}}},
+            {"SUMMARY_STATUS": "success", "BUILD_PRODUCTION": "false", "BUILD_PR": "39", "BUILD_MODE": "incremental"},
+            {"summary.json": {"selection": {"selected_appids": 1602, "cached_selected_appids": 1602},
+                              "success": 1600, "api_success_false": ["1", "2"], "request_errors": [], "missing_appids": []},
+             "catalogue-cache-metrics.json": {"origin": "PR artifact", "previous_run": "321"},
+             "catalogue-html-metrics.json": {"html_bytes": 1048576, "compact_json_bytes": 524288}})
+        self.assertIn("1,602 / 100.0%", text)
+        self.assertIn("PR artifact", text)
+        self.assertIn("Download HTML", text)
+        self.assertIn("1.00 MiB", text)
+        self.assertIn("Trusted PR-branch output writer", text)
+        self.assertNotIn("Production files persisted", text)
+
+    def test_failed_build_does_not_claim_validation_or_publish(self):
+        text = self.render(
+            {"prepare": {"outcome": "success"}, "collect": {"outcome": "failure"}, "partial": {"outcome": "success"}},
+            {"SUMMARY_STATUS": "failure", "BUILD_PRODUCTION": "true", "BUILD_PR": "0", "BUILD_MODE": "refresh_prices"})
+        self.assertIn("Failed stage:", text)
+        self.assertIn("Not fully validated", text)
+        self.assertIn("Refresh intent remains outstanding", text)
+        self.assertIn("No eligible publication", text)
+
+    def test_html_only_reports_no_collection(self):
+        text = self.render({"collect": {"outcome": "success"}},
+                           {"SUMMARY_STATUS": "success", "BUILD_PRODUCTION": "false", "BUILD_PR": "0", "BUILD_MODE": "html_only"})
+        self.assertIn("no Steam collection requested", text)
+        self.assertIn("Existing curated inputs", text)
+        self.assertNotIn("Already cached / coverage", text)
+
+    def test_pages_reports_freshness_skip(self):
+        text = self.render(
+            {"provenance": {"outcome": "success", "outputs": {"decision": "publish"}},
+             "fresh": {"outcome": "success", "outputs": {"decision": "skip", "reason": "Source advanced"}}},
+            {"SUMMARY_STATUS": "success"}, renderer="pages")
+        self.assertIn("Public catalogue — skipped", text)
+        self.assertIn("Source advanced", text)
+        self.assertNotIn("published and verified", text)
+
+    def test_preview_reports_committed_snapshot_not_deployment(self):
+        sha = "a" * 40
+        text = self.render(
+            {"preview": {"outcome": "success", "outputs": {"decision": "committed", "pr": "39", "commit": sha}}},
+            {"SUMMARY_STATUS": "success"}, renderer="preview")
+        self.assertIn(f"/tree/{sha}/data/output-test", text)
+        self.assertIn("No public deployment", text)
+
+
+class OfflineSummaryTests(unittest.TestCase):
+    def metrics(self, content):
+        with tempfile.TemporaryDirectory() as area:
+            path = Path(area) / "offline-python.log"
+            path.write_text(content, encoding="utf-8")
+            return actions_summary.python_test_metrics(path)
+
+    def test_verbose_results_reconcile_with_totals(self):
+        data = self.metrics(
+            "test_a (test_pipeline.Smoke) ... ok\n"
+            "test_b (test_catalogue_actions.GitTests) ... Switched to a new branch 'feature'\n"
+            "noise from git\nok\n"
+            "test_c (test_pipeline.Smoke) ... skipped 'fixture missing'\n"
+            "test_d (test_pipeline.Smoke) ... FAIL\n"
+            "test_e (test_catalogue_actions.GitTests) ... ERROR\n"
+            "test_f (test_pipeline.Smoke) ... expected failure\n"
+            "test_g (test_pipeline.Smoke) ... unexpected success\n"
+            "Ran 7 tests in 0.123s\n"
+            "FAILED (failures=1, errors=1, skipped=1, expected failures=1, unexpected successes=1)\n")
+        self.assertEqual(data["total"], 7)
+        self.assertEqual(data["passed"], 2)
+        self.assertEqual(data["failures"], 1)
+        self.assertEqual(data["errors"], 1)
+        self.assertEqual(data["skipped"], 1)
+        self.assertEqual(data["expected"], 1)
+        self.assertEqual(data["unexpected"], 1)
+        self.assertEqual(data["duration"], 0.123)
+        self.assertEqual(data["suites"]["test_pipeline"]["ok"], 1)
+        self.assertEqual(data["suites"]["test_catalogue_actions"]["ERROR"], 1)
+
+    def test_incomplete_or_unreconciled_logs_never_invent_pass_counts(self):
+        self.assertEqual(self.metrics("test_a (test_pipeline.Smoke) ... ok\n"), {})
+        data = self.metrics("test_a (test_pipeline.Smoke) ... ok\nRan 3 tests in 0.200s\nOK\n")
+        self.assertEqual(data["total"], 3)
+        self.assertIsNone(data["passed"])
+        self.assertEqual(data["suites"], {})
+
+    def test_offline_summary_renders_reconciled_counts_and_js_states(self):
+        with tempfile.TemporaryDirectory() as area:
+            root = Path(area)
+            (root / "offline-python.log").write_text(
+                "test_a (test_pipeline.Smoke) ... ok\nRan 1 test in 0.004s\nOK\n",
+                encoding="utf-8")
+            steps = {name: {"outcome": "success"} for name in ("python", "inventory", "viewer")}
+            with patch.object(actions_summary, "TEMP", root), \
+                 patch.object(actions_summary, "STEPS", steps), \
+                 patch.dict(os.environ, {"SUMMARY_STATUS": "success"}):
+                result = "\n".join(actions_summary.checks())
+        self.assertIn("| Executed | 1 |", result)
+        self.assertIn("| Passed | 1 |", result)
+        self.assertIn("0.004 s", result)
+        self.assertIn("test\\_pipeline", result)
+        self.assertIn("| Exporter inventory (Node) | Passed |", result)
+        self.assertIn("| Grouped viewer (Node) | Passed |", result)
+
+    def test_routing_explains_draft_skip(self):
+        steps = {"paths": {"outcome": "success", "outputs": {
+            "offline": "false", "reason": "Draft pull request",
+            "changed_count": "3", "protected_count": "0"}}}
+        with patch.object(actions_summary, "STEPS", steps):
+            text = "\n".join(actions_summary.routing())
+        self.assertIn("Full offline suite skipped", text)
+        self.assertIn("Draft pull request", text)
+        self.assertIn("| Changed paths | 3 |", text)
+
+    def test_guard_summary_distinguishes_rejection_from_status_delivery(self):
+        steps = {"checkout": {"outcome": "success"}, "fetch": {"outcome": "success"},
+                 "guard": {"outcome": "failure", "outputs": {
+                     "changed_count": "4", "protected_count": "1"}},
+                 "report": {"outcome": "success"}}
+        with patch.object(actions_summary, "STEPS", steps), \
+             patch.dict(os.environ, {"SUMMARY_STATUS": "failure"}):
+            text = "\n".join(actions_summary.guard())
+        self.assertIn("| Rejected production paths | 1 |", text)
+        self.assertIn("| Protected-path decision | Failed |", text)
+        self.assertIn("| Commit status reported | Passed |", text)
+        self.assertIn("does not establish that repository rules require", text)
 
 
 class FailureExcerptTests(unittest.TestCase):

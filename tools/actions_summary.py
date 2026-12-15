@@ -79,8 +79,10 @@ def trigger():
         return f"[PR #{number}]({ROOT}/pull/{number})" if isinstance(number, int) else "PR preview"
     if event == "push":
         return "Dated CSV upload to `catalogue-data`" if ref == "catalogue-data" else "Main push"
-    if price_dispatch():
-        return "Manual Steam price refresh on `main`"
+    if event == "schedule":
+        return "Scheduled Steam price refresh (Paris time)"
+    if price_dispatch() or (event == "workflow_dispatch" and os.environ.get("BUILD_MODE") == "refresh_prices"):
+        return "Manual Steam price refresh"
     return f"Manual run · {md(ref)}"
 
 
@@ -133,14 +135,14 @@ def steam_prices():
     summary = info("data/steam-price-watch/summary.json")
     counts = summary.get("counts", {})
     ok = summary.get("status") == "complete"
-    if ok and os.environ.get("SUMMARY_PUBLISH_DATA") == "false":
+    if ok and os.environ.get("BUILD_PRODUCTION", os.environ.get("SUMMARY_PUBLISH_DATA")) == "false":
         detail = "Preview only: no private baseline was changed and no public deployment was requested."
-    elif ok and outcome("private") == "success":
+    elif ok and (outcome("persist") == "success" or outcome("private") == "success"):
         detail = "Verified observations were saved with the private catalogue. Public Pages has its own deployment result."
     elif ok:
         detail = "The scan completed, but a private catalogue update was not confirmed."
     else:
-        detail = f"Stopped without advancing the price history. {md(summary.get('error'))}"
+        detail = "Refresh did not complete; no successful price-history advancement confirmed. See the run log."
     return [f"## French Steam price refresh — {'complete' if ok else 'failed'}", "", detail, "", *table(
         ("Inventory", f"{md(summary.get('appids'))} linked App IDs · {md(summary.get('unlinked_steam_rows'))} Steam rows without links"),
         ("Requests", f"{md(summary.get('requests'))} total · {md(counts.get('free_checks', 0))} individual free-status checks · {md(summary.get('elapsed_seconds'))} s"),
@@ -155,11 +157,11 @@ def steam_prices():
 def pages():
     event = info(os.environ.get("GITHUB_EVENT_PATH", "")).get("workflow_run", {})
     run_id = event.get("id")
-    run_link = f"[Enrichment run]({ROOT}/actions/runs/{run_id})" if isinstance(run_id, int) else "Unavailable"
-    meta = info("snapshot/run-provenance.json") if outcome("download") == "success" else {}
+    run_link = f"[Catalogue build]({ROOT}/actions/runs/{run_id})" if isinstance(run_id, int) else "Unavailable"
+    meta = info("snapshot/run-provenance.json")
     destination = output("push", "result")
-    if output("provenance", "decision") == "skip":
-        heading, detail = "skipped", md(output("provenance", "reason"))
+    if output("provenance", "decision") == "skip" or output("fresh", "decision") == "skip":
+        heading, detail = "skipped", md(output("fresh", "reason") or output("provenance", "reason"))
     elif outcome("live") == "success":
         heading = "published and verified" if destination == "updated" else "already current — verified"
         detail = "[Open the public catalogue](https://djebaz.github.io/boosteroid-catalogue/)"
@@ -171,7 +173,12 @@ def pages():
         detail = failure(stage)
     return [f"## Public catalogue — {heading}", "", detail, "", *table(
         ("Source build", f"{run_link} · attempt {md(event.get('run_attempt'))} · {md(event.get('head_branch'))}"),
-        ("Snapshot", f"{md(meta.get('input_filename'))} · {commit(meta.get('input_commit'))}"),
+        ("Mode / source", f"{md(meta.get('mode'))} · {commit(meta.get('pipeline_commit') or event.get('head_sha'))}"),
+        ("Input / data snapshot", f"{md(meta.get('input_filename'))} · {commit(meta.get('data_commit'))}"),
+        ("HTML SHA-256", md(meta.get("html_sha256"))),
+        ("Persisted artifact verification", state("provenance")),
+        ("HTML safety / freshness recheck", f"{state('validate')} / {state('fresh')}"),
+        ("Public push / live HTTPS", f"{state('push')} / {state('live')}"),
         ("Destination", commit(output("push", "commit"), "https://github.com/djebaz/boosteroid-catalogue")),
     )]
 
@@ -190,12 +197,135 @@ def extension():
                    ("Download", f"{artifact('upload', archive.name)} · {archive.stat().st_size:,} bytes" if ok and archive.is_file() else "Unavailable"))]
 
 
+TEST_START = re.compile(r"^(test_[A-Za-z0-9_]+) \(([A-Za-z0-9_.]+)\) \.\.\.\s*(.*)$")
+TEST_RESULT = re.compile(r"^(ok|FAIL|ERROR|skipped(?: .*)?|expected failure|unexpected success)$")
+TEST_TOTAL = re.compile(r"^Ran (\d+) tests? in ([\d.]+)s$")
+TEST_END = re.compile(r"^(OK|FAILED)(?: \(([^)]*)\))?$")
+
+
+def python_test_metrics(path):
+    """Read bounded unittest output; never infer pass counts from a truncated log."""
+    try:
+        if path.stat().st_size > 2 * 1024 * 1024:
+            return {}
+        raw = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return {}
+    suites = {}
+    pending = None
+    total = duration = result = None
+    counts = {}
+    for raw_line in raw.splitlines():
+        line = TERMINAL.sub("", raw_line).strip()
+        match = TEST_START.fullmatch(line)
+        if match:
+            pending = match[2].split(".")[0]
+            line = match[3]
+        if pending and (match := TEST_RESULT.fullmatch(line)):
+            key = "skipped" if line.startswith("skipped") else line
+            row = suites.setdefault(pending, {})
+            row[key] = row.get(key, 0) + 1
+            pending = None
+        if match := TEST_TOTAL.fullmatch(line):
+            total, duration = int(match[1]), float(match[2])
+            result, counts = None, {}
+        elif total is not None and (match := TEST_END.fullmatch(line)):
+            result = match[1]
+            counts = {key.strip(): int(value) for key, value in re.findall(r"([a-z ]+)=(\d+)", match[2] or "")}
+    if result is None:
+        return {}
+    failures, errors = counts.get("failures", 0), counts.get("errors", 0)
+    skipped, expected = counts.get("skipped", 0), counts.get("expected failures", 0)
+    unexpected = counts.get("unexpected successes", 0)
+    # Subtest/fixture errors can outnumber executed tests. Report incidents,
+    # not a fabricated count of successful test cases, when logs disagree.
+    observed = sum(sum(row.values()) for row in suites.values())
+    observed_failures = sum(row.get("FAIL", 0) for row in suites.values())
+    observed_errors = sum(row.get("ERROR", 0) for row in suites.values())
+    complete = (observed == total and observed_failures == failures and observed_errors == errors
+                and all(sum(row.get(key, 0) for row in suites.values()) == count
+                        for key, count in (("skipped", skipped), ("expected failure", expected),
+                                           ("unexpected success", unexpected))))
+    return {"total": total, "duration": duration, "failures": failures, "errors": errors,
+            "skipped": skipped, "expected": expected, "unexpected": unexpected,
+            "passed": sum(row.get("ok", 0) for row in suites.values()) if complete else None,
+            "suites": suites if complete else {}, "result": result}
+
+
+def offline_context():
+    event = info(os.environ.get("GITHUB_EVENT_PATH", ""))
+    pr = event.get("pull_request", {})
+    return (
+        ("Context", f"[PR #{event['number']}]({ROOT}/pull/{event['number']})" if pr and isinstance(event.get("number"), int) else trigger()),
+        ("Event / action", f"{md(os.environ.get('GITHUB_EVENT_NAME'))} / {md(event.get('action') or 'None')}"),
+        ("PR status", "Draft" if pr.get("draft") else "Ready for review" if pr else "Not a PR event"),
+        ("PR head", commit(pr.get("head", {}).get("sha"))),
+        ("Base revision", commit(pr.get("base", {}).get("sha"))),
+    )
+
+
+def routing():
+    decision = output("paths", "offline")
+    reason = output("paths", "reason")
+    disposition = ("Full offline suite scheduled" if decision == "true" else "Full offline suite skipped") if outcome("paths") == "success" else "Classification failed; suite not scheduled"
+    return ["## Offline check routing", "", disposition, "", *table(
+        *offline_context(),
+        ("Changed paths", md(output("paths", "changed_count") or "Not applicable")),
+        ("Protected production paths", md(output("paths", "protected_count"))),
+        ("Decision reason", md(reason or "See classifier log")),
+        ("Classification", state("paths")),
+    ), "", "The trusted PR guard runs independently of the full offline suite."]
+
+
+def guard():
+    """Summarize trusted-base verification, not a claim of repository enforcement."""
+    return [f"## Trusted protected-path guard — {md(job_status())}", "",
+            "Only trusted base code was checked out. The PR commit was fetched for diff inspection, not execution.", "",
+            *table(*offline_context(),
+                   ("Trusted checkout", state("checkout")),
+                   ("Exact PR head fetched", state("fetch")),
+                   ("Changed paths inspected", md(output("guard", "changed_count"))),
+                   ("Rejected production paths", md(output("guard", "protected_count"))),
+                   ("Protected-path decision", state("guard")),
+                   ("Commit status reported", state("report")),
+                   ("Status context", "catalogue/protected-paths")),
+            "", "Protected: raw input, production cache, price state and production output. PR test outputs are mergeable.",
+            "", "A successful status does not establish that repository rules require or independently enforce it."]
+
+
 def checks():
     status = job_status()
-    pr_head = info(os.environ.get("GITHUB_EVENT_PATH", "")).get("pull_request", {}).get("head", {}).get("sha")
-    lines = [f"## Offline review checks — {md(status)}", "", "Offline validation only; no live collection, browser smoke, or deployment.", "",
-             *table(("Context", trigger()), ("Tested commit", commit(head())), ("PR head", commit(pr_head)) if pr_head else ("Run", f"[Job log]({RUN})"),
-                    ("Python suite", state("python")), ("Exporter inventory (Node)", state("inventory")), ("Grouped viewer (Node)", state("viewer")))]
+    metrics = python_test_metrics(TEMP / "offline-python.log") if outcome("python") in ("success", "failure") else {}
+    lines = [f"## Offline review checks — {md(status)}", "",
+             "Offline validation only; no live collection, browser smoke, or deployment.", "",
+             "### Execution context", "", *table(*offline_context(),
+                 ("Tested commit", commit(head())), ("Run", f"[Full job log]({RUN})")),
+             "", "### Check results", "", *table(
+                 ("Python suite", state("python")),
+                 ("Exporter inventory (Node)", state("inventory")),
+                 ("Grouped viewer (Node)", state("viewer")))]
+    if metrics:
+        lines += ["", "### Python test totals", "", *table(
+            ("Executed", number(metrics["total"])),
+            ("Passed", number(metrics["passed"])),
+            ("Failures / errors", f"{number(metrics['failures'])} / {number(metrics['errors'])}"),
+            ("Skipped / expected failures", f"{number(metrics['skipped'])} / {number(metrics['expected'])}"),
+            ("Unexpected successes", number(metrics["unexpected"])),
+            ("Duration", f"{metrics['duration']:.3f} s"),
+        )]
+        if metrics["suites"]:
+            lines += ["", "### Test suites", "",
+                      "| Suite | Passed | Failures / errors | Skipped | Other |",
+                      "| --- | ---: | ---: | ---: | ---: |"]
+            for name, row in sorted(metrics["suites"].items())[:50]:
+                lines.append(f"| {md(name)} | {row.get('ok', 0)} | {row.get('FAIL', 0)} / {row.get('ERROR', 0)} | "
+                             f"{row.get('skipped', 0)} | {row.get('expected failure', 0) + row.get('unexpected success', 0)} |")
+            if len(metrics["suites"]) > 50:
+                lines += ["", "Additional suites: see the full log."]
+        else:
+            lines += ["", "Per-suite counts unavailable: verbose results do not reconcile with the unittest totals."]
+    else:
+        lines += ["", "Python totals unavailable (not run, interrupted or incomplete log)."]
     if status == "failed":
         lines += ["", f"[Full job log]({RUN})"]
     excerpts = []
@@ -258,9 +388,133 @@ def html_build():
     ), "", "This workflow does not deploy to public Pages."]
 
 
+def number(value):
+    """Format numeric metrics only; never render arbitrary diagnostic payloads."""
+    return f"{value:,}" if isinstance(value, (int, float)) and not isinstance(value, bool) else "Unavailable"
+
+
+def size(value):
+    return f"{value / (1024 * 1024):.2f} MiB ({value:,} bytes)" if isinstance(value, int) else "Unavailable"
+
+
+def build():
+    """Summarize the unified build without confusing artifacts with deployment."""
+    meta = info("data/output/run-provenance.json")
+    cache = info(TEMP / "catalogue-cache-metrics.json")
+    scan = info("data/cache/steam-appdetails/summary.json")
+    selected = scan.get("selection", {})
+    metrics = info(TEMP / "catalogue-html-metrics.json")
+    curated = info(TEMP / "catalogue-curation.json")
+    mode = os.environ.get("BUILD_MODE", "incremental")
+    production = os.environ.get("BUILD_PRODUCTION") == "true"
+    pr = os.environ.get("BUILD_PR", "0")
+    successful = outcome("collect") == "success"
+    persisted = outcome("persist") == "success"
+    status = job_status()
+    stage = failed({"source": "Source checkout", "snapshot": "Production snapshot", "prepare": "Input/cache preparation",
+                    "collect": "Collection, curation, rendering or validation", "partial": "Partial cache persistence",
+                    "persist": "Production persistence", "cache": "PR cache packaging", "cache_upload": "PR cache upload",
+                    "upload": "Validated bundle upload", "raw_html": "HTML upload", "raw_csv": "CSV upload",
+                    "raw_steam": "Steam CSV upload", "raw_json": "JSON upload", "price_report": "Private price report upload"})
+    labels = {"incremental": "Incremental", "refresh_prices": "Steam price refresh", "html_only": "HTML only"}
+    scope = "Production" if production else f"Private PR #{pr}" if pr.isdecimal() and int(pr) else "Private branch"
+    detail = ("Production files persisted; public deployment is reported separately."
+              if persisted else "Private preview; no production files or public site changed."
+              if status == "succeeded" and not production else "No successful production persistence confirmed.")
+    lines = [f"## Catalogue build — {md(scope)} · {md(status)}", "", detail, ""]
+    if status != "succeeded":
+        lines += [failure(stage), ""]
+    if pr.isdecimal() and int(pr):
+        lines += [f"[Pull request #{pr}]({ROOT}/pull/{pr}) · [Full run log]({RUN})", ""]
+    elapsed = None
+    try:
+        import time
+        elapsed = max(0, round(time.time() - int(os.environ["BUDGET_START"])))
+    except (KeyError, ValueError):
+        pass
+    lines += ["### Build context", "", *table(
+        ("Mode / trigger", f"{md(labels.get(mode, mode))} · {trigger()}"),
+        ("Branch / source", f"{md(os.environ.get('BUILD_BRANCH'))} · {commit(meta.get('pipeline_commit') or head())}"),
+        ("Production data snapshot", commit(meta.get("data_commit"))),
+        ("Raw input", md(meta.get("input_filename"))),
+        ("Raw SHA-256", f"`{md(meta.get('input_sha256'))}`"),
+        ("Run / budget", f"Attempt {md(os.environ.get('GITHUB_RUN_ATTEMPT'))} · {number(elapsed)} s / {md(os.environ.get('MAX_MINUTES'))} min"),
+        ("Source rows / unique IDs", "Existing curated inputs" if mode == "html_only" else f"{number(meta.get('rows'))} / {number(meta.get('unique_ids'))}"),
+    )]
+    lines += ["", "### Steam cache and collection", ""]
+    if mode == "html_only":
+        lines += ["HTML-only mode: no Steam collection requested."]
+    else:
+        total, hits = selected.get("selected_appids"), selected.get("cached_selected_appids")
+        hit_rate = f"{100 * hits / total:.1f}%" if isinstance(total, int) and total > 0 and isinstance(hits, int) else "Unavailable"
+        lines += table(
+            ("Cache origin", md(cache.get("origin")) + (f" · fallback: {md(cache['fallback'])}" if cache.get("fallback") else "")),
+            ("Previous PR cache", f"[Source run]({ROOT}/actions/runs/{cache['previous_run']})" if str(cache.get("previous_run", "")).isdigit() else "Not restored"),
+            ("Seed inventory", f"{number(cache.get('appdetails_entries'))} appdetails · {number(cache.get('tag_entries'))} tag entries"),
+            ("Selected Steam App IDs", number(total)),
+            ("Already cached / coverage", f"{number(hits)} / {hit_rate}"),
+            ("Uncached selected IDs", number(total - hits) if isinstance(total, int) and isinstance(hits, int) else "Unavailable"),
+            ("Successful / unavailable responses", f"{number(scan.get('success'))} / {number(len(scan['api_success_false'])) if isinstance(scan.get('api_success_false'), list) else 'Unavailable'}"),
+            ("Request errors / rows without App IDs", f"{number(len(scan['request_errors'])) if isinstance(scan.get('request_errors'), list) else 'Unavailable'} / {number(len(scan['missing_appids'])) if isinstance(scan.get('missing_appids'), list) else 'Unavailable'}"),
+            ("Collector duration", f"{number(scan.get('elapsed_seconds'))} s"),
+            ("Cache persistence", f"Main: {state('persist')} · partial: {state('partial')}" if production else f"PR artifact: {state('cache_upload')} · {artifact('cache_upload', 'Cache bundle (1 day)')}"),
+        )
+    lines += ["", "### Catalogue output and viewer metrics", ""]
+    lines += table(
+        ("Curated baseline", md(cache.get("curated_baseline"))),
+        ("All-platform / Steam rows", f"{rows('boosteroid-curated.csv')} / {rows('boosteroid-only_steam_curated.csv')}"),
+        ("Rows with Steam tags", number(curated.get("rows_with_tags"))),
+        ("Curated columns", number(curated.get("columns"))),
+        ("Multi-store groups / grouped rows", f"{number(metrics.get('multi_store_groups'))} / {number(metrics.get('grouped_rows'))}"),
+        ("HTML / compact JSON", f"{size(metrics.get('html_bytes'))} / {size(metrics.get('compact_json_bytes'))}"),
+        ("JSON reduction vs legacy", f"{number(metrics.get('json_reduction_percent'))}%" if metrics.get("json_reduction_percent") is not None else "Unavailable"),
+        ("Price history", f"{number(metrics.get('steam_price_history_apps'))} App IDs · {size(metrics.get('steam_price_history_bytes'))}"),
+        ("HTML generation time", f"{number(metrics.get('generation_seconds'))} s"),
+        ("Validation", "Generator tests, deterministic HTML/JSON, grouped viewer and publication safety passed" if successful else "Not fully validated"),
+    )
+    lines += ["", "### Persistence and downloads", "", *table(
+        ("Production Git persistence", f"{state('persist')} · {commit(output('persist', 'commit'))}" if production else "Not requested"),
+        ("Validated bundle", artifact("upload", "HTML, JSON, both CSVs and provenance")),
+        ("Raw HTML", artifact("raw_html", "Download HTML")),
+        ("Raw all-platform CSV", artifact("raw_csv", "Download CSV")),
+        ("Raw Steam CSV", artifact("raw_steam", "Download Steam CSV")),
+        ("Raw JSON", artifact("raw_json", "Download JSON")),
+        ("Retention", "30 days (bundle)" if production else "1 day (preview artifacts)"),
+        ("Next step", "Independent public publisher" if status == "succeeded" and persisted and outcome("upload") == "success" else "Trusted PR-branch output writer" if pr.isdecimal() and int(pr) and status == "succeeded" else "No eligible publication"),
+    )]
+    if mode == "refresh_prices":
+        lines += [""] + steam_prices()
+        if info("data/steam-price-watch/summary.json").get("status") != "complete" or (production and not persisted):
+            lines += ["", "**Refresh intent remains outstanding.** Retry the price-refresh mode."]
+    return lines
+
+
+def preview():
+    """Report the actual trusted PR persistence result separately from the build."""
+    event = info(os.environ.get("GITHUB_EVENT_PATH", "")).get("workflow_run", {})
+    meta = info("snapshot/run-provenance.json")
+    run_id = event.get("id")
+    pr = output("preview", "pr")
+    sha = output("preview", "commit")
+    decision = output("preview", "decision")
+    saved = decision == "committed"
+    link = f"[Browse committed test outputs]({ROOT}/tree/{sha}/data/output-test)" if isinstance(sha, str) and re.fullmatch(r"[a-f0-9]{40}", sha) else "Not confirmed"
+    return [f"## Private PR output persistence — {md(job_status())}", "",
+            "No public deployment is performed by this job.", "",
+            *table(("Source build", f"[Run {run_id}]({ROOT}/actions/runs/{run_id})" if isinstance(run_id, int) else "Unavailable"),
+                   ("PR / branch", f"#{md(pr)} · {md(event.get('head_branch'))}"),
+                   ("Tested source", commit(event.get("head_sha"))),
+                   ("Source rows", number(meta.get("rows"))),
+                   ("Test-output commit", commit(sha)),
+                   ("Output snapshot", link),
+                   ("Disposition", "Committed; status update " + state("preview").lower() if saved else md(output("preview", "reason") or "No successful output commit confirmed")),
+                   ("Public Pages", "Not requested")),
+            "", failure("Trusted PR output persistence") if outcome("preview") == "failure" else ""]
+
+
 def main():
     render = {"enrich": enrich, "pages": pages, "extension": extension, "checks": checks,
-              "html-build": html_build, "steam-prices": steam_prices}
+              "html-build": html_build, "steam-prices": steam_prices, "build": build, "preview": preview, "routing": routing, "guard": guard}
     lines = render[sys.argv[1]]()
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as file:
         file.write("\n".join(lines) + "\n")

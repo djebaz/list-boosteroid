@@ -225,18 +225,21 @@ def prepare():
         rows = []
     # Restore cache independently from successful output snapshots; failures never promote outputs.
     restored = False
+    restored_meta = None
+    fallback_reason = None
     if pr:
         try:
             with tempfile.TemporaryDirectory() as area:
                 artifact = Path(area)
-                restore_artifact(f"pr-state-{pr}", artifact)
+                restored_meta = restore_artifact(f"pr-state-{pr}", artifact)
                 cache_copy(artifact / "cache", ROOT / "cache")
                 if (artifact / PRICE).exists():
                     price_check(artifact / PRICE)
                     copy(artifact / PRICE, ROOT / PRICE)
                 restored = True
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
-            print(f"PR cache restoration failed ({type(exc).__name__}); reinitializing from main")
+            fallback_reason = type(exc).__name__
+            print(f"PR cache restoration failed ({fallback_reason}); reinitializing from main")
             shutil.rmtree(ROOT / "cache", ignore_errors=True)
             shutil.rmtree(ROOT / "steam-price-watch", ignore_errors=True)
     if not restored:
@@ -271,6 +274,16 @@ def prepare():
                 copy(source / "output" / name, ROOT / "output" / name)
             elif mode == "html_only":
                 raise ValueError("HTML-only requires existing curated CSVs")
+    cache_info = {
+        "origin": "PR artifact" if restored else "Not required" if mode == "html_only" else "Main snapshot",
+        "fallback": fallback_reason,
+        "previous_run": restored_meta.get("workflow_run_id") if restored else None,
+        "curated_baseline": "PR artifact" if previous else "Main snapshot",
+        "appdetails_entries": sum(p.is_file() for p in (ROOT / "cache/steam-appdetails/raw").glob("[0-9]*.json")),
+        "tag_entries": sum(p.is_file() for p in (ROOT / "cache/steam-tags").glob("[0-9]*.json")),
+    }
+    if os.environ.get("RUNNER_TEMP"):
+        json_write(Path(os.environ["RUNNER_TEMP"]) / "catalogue-cache-metrics.json", cache_info)
     baseline = {name: digest(ROOT / "output" / name) for name in PAIR}
     manifest = {
         "mode": mode, "pr": pr, "production": production,
@@ -372,6 +385,9 @@ def persist():
     for offset in range(0, len(allowed), 200):
         git(SNAPSHOT, "add", "-A", "-f", "--", *sorted(allowed)[offset:offset+200])
     commit_main(SNAPSHOT, allowed, f"Persist catalogue run {os.environ['GITHUB_RUN_ID']}")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+            print("commit=" + git(SNAPSHOT, "rev-parse", "HEAD").decode().strip(), file=stream)
 
 if __name__ == "__main__":
     commands = {"prepare": prepare, "finish": finish, "pack-cache": pack_cache, "persist": persist}

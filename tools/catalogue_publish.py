@@ -40,7 +40,7 @@ def load_bundle(run, name):
     target = Path("snapshot")
     if not target.exists():
         target.mkdir(exist_ok=False)
-        subprocess.run(["gh", "run", "download", str(run["id"]), "--name", name,
+        subprocess.run(["gh", "run", "download", str(run["id"]), "--repo", REPOSITORY, "--name", name,
                         "--dir", str(target)], check=True)
     require(set(p.name for p in target.iterdir()) == set(OUTPUTS), "Unexpected output bundle files")
     meta = read_json(target / "run-provenance.json")
@@ -68,18 +68,18 @@ def verify_production(run):
     saved = ROOT / "data/output"
     # The committed state is the publication ledger. It records no-op builds too.
     if not (saved / "run-provenance.json").is_file() or digest(saved / "run-provenance.json") != digest(Path("snapshot/run-provenance.json")):
-        emit({"decision": "skip"})
+        emit({"decision": "skip", "reason": "Production persistence is absent or a newer build supersedes this artifact"})
         print("Production persistence is absent or a newer build supersedes this artifact")
         return
     for name in OUTPUTS[:-1]:
         require(digest(saved / name) == meta["files"][name], "Persisted output differs from validated artifact")
     html_only = meta["mode"] == "html_only"
     if source_fingerprint(ROOT, html_only=html_only) != meta["source_fingerprint"]:
-        emit({"decision": "skip"})
+        emit({"decision": "skip", "reason": "Relevant production source advanced"})
         print("Relevant production source advanced")
         return
     if not html_only and digest(ROOT / "data" / RAW_PATH) != meta["input_sha256"]:
-        emit({"decision": "skip"})
+        emit({"decision": "skip", "reason": "Raw production input advanced"})
         print("Raw production input advanced")
         return
     require(digest(ROOT / "data" / PRICE) == meta["steam_price_state_sha256"], "Production price state advanced")
@@ -191,16 +191,20 @@ def commit_preview(pr, run, meta):
 def persist_preview(run):
     pr = preview_pr(run)
     if not pr:
+        emit({"decision": "skip", "reason": "No current matching open PR"})
         return
     if run["conclusion"] != "success":
         update_status(pr, run, f"Build {run['conclusion']}. This PR's last successful test snapshot is unchanged.")
+        emit({"decision": "unchanged", "pr": pr["number"], "reason": "Source build did not succeed"})
         return
     name = f"pr-output-{pr['number']}"
     if not any(a["name"] == name for a in artifacts(run["id"])):
-        return  # No eligible preview (irrelevant paths or a skipped job).
+        emit({"decision": "skip", "pr": pr["number"], "reason": "No eligible preview bundle"})
+        return
     meta = load_bundle(run, name)
     require(meta["pr"] == pr["number"] and meta["production"] is False, "Wrong PR output identity")
     commit = commit_preview(pr, run, meta)
+    emit({"decision": "committed", "pr": pr["number"], "commit": commit})
     raw = {a["name"]: a for a in artifacts(run["id"])}
     links = []
     for filename in OUTPUTS[:-1]:
@@ -226,7 +230,7 @@ def main():
                 and run["conclusion"] == "success", "Ineligible production run")
         name = f"catalogue-{run['id']}-attempt-{run['run_attempt']}"
         if not any(a["name"] == name for a in artifacts(run["id"])):
-            emit({"decision": "skip"})
+            emit({"decision": "skip", "reason": "No eligible production bundle"})
             return
         verify_production(run)
     elif route == "preview":
