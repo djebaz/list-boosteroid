@@ -82,6 +82,22 @@ current PR head before a normal fast-forward push. It never writes main. GitHub'
 queue: max avoids ordinary pending-run replacement (up to 100 pending jobs).
 Human push races fail rather than force-pushing; retry with current main.
 
+## Actions job summaries
+
+The unified build summary reports source/input provenance, Steam cache origin and
+coverage, curated counts, viewer metrics, price refresh details, persistence and
+individual artifact links. The independent publisher reports artifact verification,
+freshness, public commit and live HTTPS verification. The trusted PR output writer
+reports the tested source and generated-only commit separately.
+
+Offline checks report test execution totals and duration, a reconciled per-module
+breakdown, JavaScript check outcomes and bounded failure excerpts. Incomplete or
+unreconciled unittest logs do not produce guessed pass counts. The classifier
+explains whether the offline suite is scheduled or skipped and why. The trusted
+protected-path guard reports the exact PR head/base, path counts, rejection
+outcome and commit-status delivery separately; successful delivery is not proof
+of independently enforced repository protection.
+
 ## One-time manual cutover (issue #37)
 
 There is no migration helper or workflow. The new build requires the fixed raw

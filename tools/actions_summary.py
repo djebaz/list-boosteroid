@@ -231,7 +231,7 @@ def python_test_metrics(path):
             result, counts = None, {}
         elif total is not None and (match := TEST_END.fullmatch(line)):
             result = match[1]
-            counts = {key: int(value) for key, value in re.findall(r"([a-z ]+)=(\d+)", match[2] or "")}
+            counts = {key.strip(): int(value) for key, value in re.findall(r"([a-z ]+)=(\d+)", match[2] or "")}
     if result is None:
         return {}
     failures, errors = counts.get("failures", 0), counts.get("errors", 0)
@@ -256,7 +256,7 @@ def offline_context():
     event = info(os.environ.get("GITHUB_EVENT_PATH", ""))
     pr = event.get("pull_request", {})
     return (
-        ("Context", trigger()),
+        ("Context", f"[PR #{event['number']}]({ROOT}/pull/{event['number']})" if pr and isinstance(event.get("number"), int) else trigger()),
         ("Event / action", f"{md(os.environ.get('GITHUB_EVENT_NAME'))} / {md(event.get('action') or 'None')}"),
         ("PR status", "Draft" if pr.get("draft") else "Ready for review" if pr else "Not a PR event"),
         ("PR head", commit(pr.get("head", {}).get("sha"))),

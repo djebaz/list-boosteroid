@@ -293,6 +293,85 @@ class BuildSummaryTests(unittest.TestCase):
         self.assertIn("No public deployment", text)
 
 
+class OfflineSummaryTests(unittest.TestCase):
+    def metrics(self, content):
+        with tempfile.TemporaryDirectory() as area:
+            path = Path(area) / "offline-python.log"
+            path.write_text(content, encoding="utf-8")
+            return actions_summary.python_test_metrics(path)
+
+    def test_verbose_results_reconcile_with_totals(self):
+        data = self.metrics(
+            "test_a (test_pipeline.Smoke) ... ok\n"
+            "test_b (test_catalogue_actions.GitTests) ... Switched to a new branch 'feature'\n"
+            "noise from git\nok\n"
+            "test_c (test_pipeline.Smoke) ... skipped 'fixture missing'\n"
+            "test_d (test_pipeline.Smoke) ... FAIL\n"
+            "test_e (test_catalogue_actions.GitTests) ... ERROR\n"
+            "test_f (test_pipeline.Smoke) ... expected failure\n"
+            "test_g (test_pipeline.Smoke) ... unexpected success\n"
+            "Ran 7 tests in 0.123s\n"
+            "FAILED (failures=1, errors=1, skipped=1, expected failures=1, unexpected successes=1)\n")
+        self.assertEqual(data["total"], 7)
+        self.assertEqual(data["passed"], 2)
+        self.assertEqual(data["failures"], 1)
+        self.assertEqual(data["errors"], 1)
+        self.assertEqual(data["skipped"], 1)
+        self.assertEqual(data["expected"], 1)
+        self.assertEqual(data["unexpected"], 1)
+        self.assertEqual(data["duration"], 0.123)
+        self.assertEqual(data["suites"]["test_pipeline"]["ok"], 1)
+        self.assertEqual(data["suites"]["test_catalogue_actions"]["ERROR"], 1)
+
+    def test_incomplete_or_unreconciled_logs_never_invent_pass_counts(self):
+        self.assertEqual(self.metrics("test_a (test_pipeline.Smoke) ... ok\n"), {})
+        data = self.metrics("test_a (test_pipeline.Smoke) ... ok\nRan 3 tests in 0.200s\nOK\n")
+        self.assertEqual(data["total"], 3)
+        self.assertIsNone(data["passed"])
+        self.assertEqual(data["suites"], {})
+
+    def test_offline_summary_renders_reconciled_counts_and_js_states(self):
+        with tempfile.TemporaryDirectory() as area:
+            root = Path(area)
+            (root / "offline-python.log").write_text(
+                "test_a (test_pipeline.Smoke) ... ok\nRan 1 test in 0.004s\nOK\n",
+                encoding="utf-8")
+            steps = {name: {"outcome": "success"} for name in ("python", "inventory", "viewer")}
+            with patch.object(actions_summary, "TEMP", root), \
+                 patch.object(actions_summary, "STEPS", steps), \
+                 patch.dict(os.environ, {"SUMMARY_STATUS": "success"}):
+                result = "\n".join(actions_summary.checks())
+        self.assertIn("| Executed | 1 |", result)
+        self.assertIn("| Passed | 1 |", result)
+        self.assertIn("0.004 s", result)
+        self.assertIn("test\\_pipeline", result)
+        self.assertIn("| Exporter inventory (Node) | Passed |", result)
+        self.assertIn("| Grouped viewer (Node) | Passed |", result)
+
+    def test_routing_explains_draft_skip(self):
+        steps = {"paths": {"outcome": "success", "outputs": {
+            "offline": "false", "reason": "Draft pull request",
+            "changed_count": "3", "protected_count": "0"}}}
+        with patch.object(actions_summary, "STEPS", steps):
+            text = "\n".join(actions_summary.routing())
+        self.assertIn("Full offline suite skipped", text)
+        self.assertIn("Draft pull request", text)
+        self.assertIn("| Changed paths | 3 |", text)
+
+    def test_guard_summary_distinguishes_rejection_from_status_delivery(self):
+        steps = {"checkout": {"outcome": "success"}, "fetch": {"outcome": "success"},
+                 "guard": {"outcome": "failure", "outputs": {
+                     "changed_count": "4", "protected_count": "1"}},
+                 "report": {"outcome": "success"}}
+        with patch.object(actions_summary, "STEPS", steps), \
+             patch.dict(os.environ, {"SUMMARY_STATUS": "failure"}):
+            text = "\n".join(actions_summary.guard())
+        self.assertIn("| Rejected production paths | 1 |", text)
+        self.assertIn("| Protected-path decision | Failed |", text)
+        self.assertIn("| Commit status reported | Passed |", text)
+        self.assertIn("does not establish that repository rules require", text)
+
+
 class FailureExcerptTests(unittest.TestCase):
     def test_extracts_a_bounded_failure_without_sensitive_or_raw_lines(self):
         with tempfile.TemporaryDirectory() as area:
