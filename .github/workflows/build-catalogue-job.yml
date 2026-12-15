@@ -39,13 +39,16 @@ jobs:
       STEAM_PRICE_BATCH_SIZE: ${{ inputs.batch_size }}
     steps:
       - name: Record budget start
+        id: budget
         run: echo "BUDGET_START=$(date +%s)" >> "$GITHUB_ENV"
       - name: Check out source
+        id: source
         uses: actions/checkout@v7
         with:
           ref: ${{ inputs.head }}
           persist-credentials: false
       - name: Read current production snapshot
+        id: snapshot
         uses: actions/checkout@v7
         with:
           ref: main
@@ -68,7 +71,7 @@ jobs:
             echo "::error::Not enough time for build; increase the manual budget."
             exit 1
           fi
-          timeout --kill-after=5s "$remaining"s bash -e -s <<'BASH'
+          timeout --kill-after=5s "$remaining"s bash -eo pipefail -s <<'BASH'
           price_state=data/steam-price-watch/state.json
           if [ "$BUILD_MODE" != html_only ]; then
             python src-py/fetch_steam_appdetails.py --plan
@@ -94,7 +97,7 @@ jobs:
             fi
             price_args=()
             if [ -f "$price_state" ]; then price_args=(--steam-price-state "$price_state"); fi
-            python src-py/enrich_boosteroid_csv.py -f -S --force "${price_args[@]}"
+            python src-py/enrich_boosteroid_csv.py -f -S --force "${price_args[@]}" | tee "$RUNNER_TEMP/catalogue-curation.json"
           fi
           price_args=()
           if [ -f "$price_state" ]; then price_args=(--steam-price-state "$price_state"); fi
@@ -106,9 +109,11 @@ jobs:
           python tools/catalogue_state.py finish
           BASH
       - name: Preserve validated partial production cache
+        id: partial
         if: inputs.production && !cancelled() && steps.prepare.outcome == 'success' && steps.collect.outcome == 'failure' && inputs.mode != 'html_only'
         run: python tools/catalogue_state.py persist partial
       - name: Persist validated production outputs
+        id: persist
         if: inputs.production && success()
         run: python tools/catalogue_state.py persist
       - name: Package PR cache, including partial progress
@@ -116,6 +121,7 @@ jobs:
         if: inputs.pr != 0 && !cancelled() && steps.prepare.outcome == 'success' && inputs.mode != 'html_only'
         run: python tools/catalogue_state.py pack-cache
       - name: Retain isolated PR cache
+        id: cache_upload
         if: inputs.pr != 0 && !cancelled() && steps.cache.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
@@ -125,6 +131,7 @@ jobs:
           overwrite: true
           if-no-files-found: error
       - name: Upload exact validated build bundle
+        id: upload
         uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.pr != 0 && format('pr-output-{0}', inputs.pr) || format('catalogue-{0}-attempt-{1}', github.run_id, github.run_attempt) }}
@@ -138,6 +145,7 @@ jobs:
           overwrite: true
           if-no-files-found: error
       - name: Upload raw catalogue HTML
+        id: raw_html
         if: "!inputs.production && success()"
         uses: actions/upload-artifact@v7
         with:
@@ -146,6 +154,7 @@ jobs:
           retention-days: 1
           overwrite: true
       - name: Upload raw catalogue CSV
+        id: raw_csv
         if: "!inputs.production && success()"
         uses: actions/upload-artifact@v7
         with:
@@ -154,6 +163,7 @@ jobs:
           retention-days: 1
           overwrite: true
       - name: Upload raw Steam CSV
+        id: raw_steam
         if: "!inputs.production && success()"
         uses: actions/upload-artifact@v7
         with:
@@ -162,6 +172,7 @@ jobs:
           retention-days: 1
           overwrite: true
       - name: Upload raw catalogue JSON
+        id: raw_json
         if: "!inputs.production && success()"
         uses: actions/upload-artifact@v7
         with:
@@ -169,12 +180,25 @@ jobs:
           archive: false
           retention-days: 1
           overwrite: true
-      - name: Summarize result
+      - name: Upload private price scan report
+        id: price_report
+        if: always() && inputs.mode == 'refresh_prices' && steps.prepare.outcome == 'success' && !cancelled()
+        uses: actions/upload-artifact@v7
+        with:
+          name: steam-price-report-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            data/steam-price-watch/summary.json
+            data/steam-price-watch/changes.csv
+          retention-days: ${{ inputs.production && 30 || 1 }}
+          if-no-files-found: ignore
+      - name: Summarize catalogue build
         if: always()
+        env:
+          SUMMARY_STATUS: ${{ job.status }}
+          SUMMARY_STEPS: ${{ toJSON(steps) }}
         run: |
-          echo "## Catalogue build" >> "$GITHUB_STEP_SUMMARY"
-          echo "Mode: $BUILD_MODE; production: $BUILD_PRODUCTION; PR: $BUILD_PR" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$BUILD_MODE" = refresh_prices ] && [ "${{ job.status }}" != success ]; then
-            echo "::warning::Price refresh did not complete; refresh intent remains outstanding. Retry the price-refresh mode."
-            echo "Price refresh remains outstanding." >> "$GITHUB_STEP_SUMMARY"
+          if [ -f tools/actions_summary.py ]; then
+            python tools/actions_summary.py build
+          else
+            echo "## Catalogue build — source checkout unavailable" >> "$GITHUB_STEP_SUMMARY"
           fi
