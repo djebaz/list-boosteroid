@@ -23,7 +23,7 @@ const payload={version:2,preview:false,fields,rows:[
 function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
  const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail,steamDescriptors,warningSymbol,warningClass,pillClass,activeFilterChip,activeStoreChip,descriptionRuns,detailMarkup(g){renderDetail(g);return $('detailBody').innerHTML;}};',context);
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail,steamDescriptors,warningSymbol,warningClass,pillClass,activeFilterChip,activeStoreChip,descriptionRuns,detailMarkup(g){renderDetail(g);return $("detailBody").innerHTML;}};',context);
  return context.viewer;
 }
 const defaults={cards:50,compact:100,table:200,dense:400};
