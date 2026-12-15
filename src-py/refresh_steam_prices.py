@@ -13,7 +13,6 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from fetch_steam_appdetails import pace_request_starts
 from steam_price_history import APP_ID, STATE_FILE, STEAM_APP, append_quote, load_state, valid_amounts
 
 
@@ -152,13 +151,7 @@ def refresh(apps, free, baseline, state, *, batch_size, free_checks, summary):
     prior = state["apps"]
     known_free = free | {key for key, points in prior.items() if points[-1][4]}
     counts = summary["counts"]
-    # Respect the same request-start spacing as the existing collector, including
-    # the hand-off after metadata and between batched and individual requests.
-    previous = time.monotonic()
-
     def fetch(chunk, detail=False):
-        nonlocal previous
-        previous = pace_request_starts(2, previous)
         summary["requests"] += 1
         return request(chunk, detail=detail), int(time.time())
 
