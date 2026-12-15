@@ -1,0 +1,86 @@
+{
+  "appid": "9010",
+  "pairs": [
+    [
+      "FPS",
+      1140
+    ],
+    [
+      "Action",
+      980
+    ],
+    [
+      "Classic",
+      980
+    ],
+    [
+      "World War II",
+      972
+    ],
+    [
+      "Supernatural",
+      679
+    ],
+    [
+      "Alternate History",
+      630
+    ],
+    [
+      "Shooter",
+      545
+    ],
+    [
+      "Singleplayer",
+      523
+    ],
+    [
+      "First-Person",
+      488
+    ],
+    [
+      "Horror",
+      430
+    ],
+    [
+      "Atmospheric",
+      403
+    ],
+    [
+      "Gore",
+      337
+    ],
+    [
+      "Multiplayer",
+      332
+    ],
+    [
+      "Zombies",
+      284
+    ],
+    [
+      "Stealth",
+      261
+    ],
+    [
+      "Sci-fi",
+      248
+    ],
+    [
+      "Adventure",
+      217
+    ],
+    [
+      "Retro",
+      213
+    ],
+    [
+      "Great Soundtrack",
+      168
+    ],
+    [
+      "Old School",
+      159
+    ]
+  ],
+  "checked_at": "2026-12-15T20:04:15.870819+00:00"
+}

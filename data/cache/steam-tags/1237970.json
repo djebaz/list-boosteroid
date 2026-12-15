@@ -1,0 +1,86 @@
+{
+  "appid": "1237970",
+  "pairs": [
+    [
+      "FPS",
+      952
+    ],
+    [
+      "Mechs",
+      785
+    ],
+    [
+      "Multiplayer",
+      757
+    ],
+    [
+      "Shooter",
+      740
+    ],
+    [
+      "Singleplayer",
+      713
+    ],
+    [
+      "Parkour",
+      691
+    ],
+    [
+      "Action",
+      683
+    ],
+    [
+      "Sci-fi",
+      648
+    ],
+    [
+      "First-Person",
+      560
+    ],
+    [
+      "Futuristic",
+      543
+    ],
+    [
+      "PvP",
+      432
+    ],
+    [
+      "Military",
+      382
+    ],
+    [
+      "Combat",
+      382
+    ],
+    [
+      "Fast-Paced",
+      377
+    ],
+    [
+      "Team-Based",
+      270
+    ],
+    [
+      "Time Travel",
+      265
+    ],
+    [
+      "Hero Shooter",
+      227
+    ],
+    [
+      "Co-op",
+      221
+    ],
+    [
+      "Violent",
+      213
+    ],
+    [
+      "Gore",
+      146
+    ]
+  ],
+  "checked_at": "2026-12-15T20:04:15.872207+00:00"
+}

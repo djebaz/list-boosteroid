@@ -1,0 +1,86 @@
+{
+  "appid": "527230",
+  "pairs": [
+    [
+      "RPG",
+      806
+    ],
+    [
+      "Online Co-Op",
+      746
+    ],
+    [
+      "Turn-Based",
+      711
+    ],
+    [
+      "Roguelike",
+      697
+    ],
+    [
+      "Strategy",
+      692
+    ],
+    [
+      "Multiplayer",
+      683
+    ],
+    [
+      "Open World",
+      680
+    ],
+    [
+      "Co-op",
+      642
+    ],
+    [
+      "Turn-Based Combat",
+      634
+    ],
+    [
+      "Tabletop",
+      565
+    ],
+    [
+      "Adventure",
+      560
+    ],
+    [
+      "Roguelite",
+      541
+    ],
+    [
+      "Turn-Based Strategy",
+      320
+    ],
+    [
+      "Party-Based RPG",
+      307
+    ],
+    [
+      "Local Co-Op",
+      266
+    ],
+    [
+      "Board Game",
+      255
+    ],
+    [
+      "Indie",
+      242
+    ],
+    [
+      "Fantasy",
+      229
+    ],
+    [
+      "Hex Grid",
+      212
+    ],
+    [
+      "Strategy RPG",
+      200
+    ]
+  ],
+  "checked_at": "2026-12-15T20:04:15.871129+00:00"
+}

@@ -1,0 +1,82 @@
+{
+  "appid": "4384550",
+  "pairs": [
+    [
+      "Action",
+      1334
+    ],
+    [
+      "Shooter",
+      859
+    ],
+    [
+      "FPS",
+      822
+    ],
+    [
+      "First-Person",
+      749
+    ],
+    [
+      "Realistic",
+      676
+    ],
+    [
+      "Military",
+      603
+    ],
+    [
+      "War",
+      530
+    ],
+    [
+      "PvE",
+      475
+    ],
+    [
+      "Open World",
+      475
+    ],
+    [
+      "Singleplayer",
+      475
+    ],
+    [
+      "PvP",
+      438
+    ],
+    [
+      "Multiplayer",
+      420
+    ],
+    [
+      "Story Rich",
+      402
+    ],
+    [
+      "Violent",
+      383
+    ],
+    [
+      "Gore",
+      383
+    ],
+    [
+      "Co-op",
+      347
+    ],
+    [
+      "Online Co-Op",
+      292
+    ],
+    [
+      "Zombies",
+      182
+    ],
+    [
+      "Artificial Intelligence",
+      146
+    ]
+  ],
+  "checked_at": "2026-12-15T20:04:15.869194+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "622630",
+  "pairs": [
+    [
+      "Adventure",
+      835
+    ],
+    [
+      "Indie",
+      813
+    ],
+    [
+      "Horror",
+      711
+    ],
+    [
+      "Casual",
+      689
+    ],
+    [
+      "Puzzle",
+      624
+    ],
+    [
+      "Cartoony",
+      580
+    ],
+    [
+      "First-Person",
+      551
+    ],
+    [
+      "Interactive Fiction",
+      537
+    ],
+    [
+      "Cartoon",
+      515
+    ],
+    [
+      "Singleplayer",
+      508
+    ],
+    [
+      "Walking Simulator",
+      508
+    ],
+    [
+      "Dark",
+      486
+    ],
+    [
+      "Action",
+      486
+    ],
+    [
+      "Free to Play",
+      428
+    ],
+    [
+      "Stylized",
+      421
+    ],
+    [
+      "Story Rich",
+      406
+    ],
+    [
+      "Multiplayer",
+      283
+    ],
+    [
+      "Exploration",
+      210
+    ],
+    [
+      "Mystery",
+      203
+    ],
+    [
+      "Atmospheric",
+      196
+    ]
+  ],
+  "checked_at": "2026-12-15T20:04:15.870168+00:00"
+}

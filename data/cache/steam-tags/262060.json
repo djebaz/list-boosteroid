@@ -1,0 +1,86 @@
+{
+  "appid": "262060",
+  "pairs": [
+    [
+      "Turn-Based Combat",
+      1085
+    ],
+    [
+      "Dungeon Crawler",
+      889
+    ],
+    [
+      "Dark Fantasy",
+      880
+    ],
+    [
+      "Roguelike",
+      797
+    ],
+    [
+      "RPG",
+      776
+    ],
+    [
+      "Lovecraftian",
+      735
+    ],
+    [
+      "Difficult",
+      638
+    ],
+    [
+      "Turn-Based",
+      491
+    ],
+    [
+      "Singleplayer",
+      445
+    ],
+    [
+      "Perma Death",
+      419
+    ],
+    [
+      "Strategy",
+      410
+    ],
+    [
+      "Atmospheric",
+      375
+    ],
+    [
+      "Dark",
+      364
+    ],
+    [
+      "Indie",
+      318
+    ],
+    [
+      "2D",
+      308
+    ],
+    [
+      "Roguelite",
+      286
+    ],
+    [
+      "Horror",
+      255
+    ],
+    [
+      "Gothic",
+      243
+    ],
+    [
+      "Fantasy",
+      223
+    ],
+    [
+      "Great Soundtrack",
+      51
+    ]
+  ],
+  "checked_at": "2026-12-15T20:04:15.871441+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "cursor": 3193,
+  "entries": {
+    "1962": {
+      "appid": "690830",
+      "boosteroid_title": "Foundation (Steam)",
+      "steam_title": "Foundation",
+      "source": "steam_identity_first",
+      "evidence": "https://store.steampowered.com/app/690830/|https://store.steampowered.com/api/appdetails/?appids=690830&cc=fr&l=english"
+    }
+  }
+}

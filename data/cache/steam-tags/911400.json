@@ -1,0 +1,86 @@
+{
+  "appid": "911400",
+  "pairs": [
+    [
+      "Action",
+      1300
+    ],
+    [
+      "Adventure",
+      1173
+    ],
+    [
+      "Assassins",
+      1093
+    ],
+    [
+      "Open World",
+      1035
+    ],
+    [
+      "Stealth",
+      886
+    ],
+    [
+      "Historical",
+      782
+    ],
+    [
+      "Parkour",
+      632
+    ],
+    [
+      "Third Person",
+      586
+    ],
+    [
+      "Singleplayer",
+      575
+    ],
+    [
+      "Story Rich",
+      425
+    ],
+    [
+      "Multiplayer",
+      276
+    ],
+    [
+      "Great Soundtrack",
+      207
+    ],
+    [
+      "Action-Adventure",
+      195
+    ],
+    [
+      "Gore",
+      172
+    ],
+    [
+      "RPG",
+      138
+    ],
+    [
+      "Alternate History",
+      126
+    ],
+    [
+      "Atmospheric",
+      126
+    ],
+    [
+      "Action RPG",
+      115
+    ],
+    [
+      "Co-op",
+      80
+    ],
+    [
+      "Sci-fi",
+      69
+    ]
+  ],
+  "checked_at": "2026-12-15T20:04:15.871643+00:00"
+}

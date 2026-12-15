@@ -1,0 +1,86 @@
+{
+  "appid": "4465480",
+  "pairs": [
+    [
+      "Action",
+      937
+    ],
+    [
+      "FPS",
+      826
+    ],
+    [
+      "eSports",
+      748
+    ],
+    [
+      "Shooter",
+      721
+    ],
+    [
+      "Violent",
+      677
+    ],
+    [
+      "Free to Play",
+      628
+    ],
+    [
+      "First-Person",
+      614
+    ],
+    [
+      "Multiplayer",
+      610
+    ],
+    [
+      "Tactical",
+      569
+    ],
+    [
+      "Team-Based",
+      521
+    ],
+    [
+      "3D",
+      498
+    ],
+    [
+      "PvP",
+      439
+    ],
+    [
+      "Military",
+      435
+    ],
+    [
+      "Combat",
+      409
+    ],
+    [
+      "Anime",
+      357
+    ],
+    [
+      "Co-op",
+      320
+    ],
+    [
+      "LGBTQ+",
+      308
+    ],
+    [
+      "Horror",
+      271
+    ],
+    [
+      "Family Friendly",
+      59
+    ],
+    [
+      "Dating Sim",
+      44
+    ]
+  ],
+  "checked_at": "2026-12-15T20:04:15.871759+00:00"
+}

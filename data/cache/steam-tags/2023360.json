@@ -1,0 +1,86 @@
+{
+  "appid": "2023360",
+  "pairs": [
+    [
+      "Metroidvania",
+      673
+    ],
+    [
+      "Singleplayer",
+      641
+    ],
+    [
+      "Platformer",
+      639
+    ],
+    [
+      "3D",
+      637
+    ],
+    [
+      "Lovecraftian",
+      637
+    ],
+    [
+      "Adventure",
+      634
+    ],
+    [
+      "Difficult",
+      608
+    ],
+    [
+      "Action",
+      558
+    ],
+    [
+      "Action-Adventure",
+      543
+    ],
+    [
+      "2D Platformer",
+      505
+    ],
+    [
+      "Souls-like",
+      457
+    ],
+    [
+      "Fantasy",
+      448
+    ],
+    [
+      "Cinematic",
+      436
+    ],
+    [
+      "Mystery",
+      424
+    ],
+    [
+      "Supernatural",
+      388
+    ],
+    [
+      "Dark Fantasy",
+      376
+    ],
+    [
+      "Roguelite",
+      376
+    ],
+    [
+      "Psychological",
+      355
+    ],
+    [
+      "Combat",
+      335
+    ],
+    [
+      "Noir",
+      321
+    ]
+  ],
+  "checked_at": "2026-12-15T20:04:15.870920+00:00"
+}

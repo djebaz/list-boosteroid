@@ -1,0 +1,86 @@
+{
+  "appid": "3830",
+  "pairs": [
+    [
+      "Platformer",
+      1317
+    ],
+    [
+      "Comedy",
+      1152
+    ],
+    [
+      "Adventure",
+      995
+    ],
+    [
+      "Singleplayer",
+      862
+    ],
+    [
+      "Action",
+      753
+    ],
+    [
+      "Funny",
+      694
+    ],
+    [
+      "3D Platformer",
+      620
+    ],
+    [
+      "Third Person",
+      618
+    ],
+    [
+      "Classic",
+      535
+    ],
+    [
+      "Story Rich",
+      427
+    ],
+    [
+      "Psychological",
+      395
+    ],
+    [
+      "Great Soundtrack",
+      306
+    ],
+    [
+      "Surreal",
+      253
+    ],
+    [
+      "Collectathon",
+      238
+    ],
+    [
+      "Cartoony",
+      234
+    ],
+    [
+      "Exploration",
+      198
+    ],
+    [
+      "Action-Adventure",
+      145
+    ],
+    [
+      "3D",
+      132
+    ],
+    [
+      "Indie",
+      64
+    ],
+    [
+      "Psychedelic",
+      51
+    ]
+  ],
+  "checked_at": "2026-12-15T20:04:15.870472+00:00"
+}

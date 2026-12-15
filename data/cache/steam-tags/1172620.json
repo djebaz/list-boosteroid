@@ -1,0 +1,86 @@
+{
+  "appid": "1172620",
+  "pairs": [
+    [
+      "Multiplayer",
+      974
+    ],
+    [
+      "Open World",
+      883
+    ],
+    [
+      "Adventure",
+      849
+    ],
+    [
+      "Pirates",
+      784
+    ],
+    [
+      "Co-op",
+      705
+    ],
+    [
+      "Online Co-Op",
+      670
+    ],
+    [
+      "PvP",
+      602
+    ],
+    [
+      "Sailing",
+      582
+    ],
+    [
+      "Action",
+      569
+    ],
+    [
+      "First-Person",
+      434
+    ],
+    [
+      "Exploration",
+      405
+    ],
+    [
+      "Naval",
+      369
+    ],
+    [
+      "PvE",
+      327
+    ],
+    [
+      "Funny",
+      303
+    ],
+    [
+      "Massively Multiplayer",
+      284
+    ],
+    [
+      "FPS",
+      264
+    ],
+    [
+      "Atmospheric",
+      253
+    ],
+    [
+      "Singleplayer",
+      247
+    ],
+    [
+      "Swordplay",
+      245
+    ],
+    [
+      "Great Soundtrack",
+      242
+    ]
+  ],
+  "checked_at": "2026-12-15T20:04:15.871536+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "329430",
+  "pairs": [
+    [
+      "Zombies",
+      1275
+    ],
+    [
+      "Survival",
+      1226
+    ],
+    [
+      "Open World",
+      1074
+    ],
+    [
+      "Base Building",
+      830
+    ],
+    [
+      "Post-apocalyptic",
+      585
+    ],
+    [
+      "Singleplayer",
+      562
+    ],
+    [
+      "Multiplayer",
+      526
+    ],
+    [
+      "Action",
+      524
+    ],
+    [
+      "RPG",
+      424
+    ],
+    [
+      "Third Person",
+      396
+    ],
+    [
+      "Simulation",
+      335
+    ],
+    [
+      "Survival Horror",
+      325
+    ],
+    [
+      "Sandbox",
+      314
+    ],
+    [
+      "Atmospheric",
+      270
+    ],
+    [
+      "Crafting",
+      257
+    ],
+    [
+      "Co-op",
+      257
+    ],
+    [
+      "Gore",
+      239
+    ],
+    [
+      "Perma Death",
+      221
+    ],
+    [
+      "Adventure",
+      215
+    ],
+    [
+      "Great Soundtrack",
+      136
+    ]
+  ],
+  "checked_at": "2026-12-15T20:04:15.870673+00:00"
+}

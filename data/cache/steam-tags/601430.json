@@ -1,0 +1,86 @@
+{
+  "appid": "601430",
+  "pairs": [
+    [
+      "Horror",
+      1071
+    ],
+    [
+      "Survival Horror",
+      908
+    ],
+    [
+      "Psychological Horror",
+      691
+    ],
+    [
+      "Story Rich",
+      653
+    ],
+    [
+      "Open World",
+      620
+    ],
+    [
+      "Action",
+      605
+    ],
+    [
+      "Gore",
+      543
+    ],
+    [
+      "Adventure",
+      537
+    ],
+    [
+      "Singleplayer",
+      519
+    ],
+    [
+      "Atmospheric",
+      448
+    ],
+    [
+      "Third-Person Shooter",
+      445
+    ],
+    [
+      "Third Person",
+      439
+    ],
+    [
+      "Violent",
+      391
+    ],
+    [
+      "Zombies",
+      383
+    ],
+    [
+      "Stealth",
+      368
+    ],
+    [
+      "Survival",
+      350
+    ],
+    [
+      "Shooter",
+      273
+    ],
+    [
+      "First-Person",
+      267
+    ],
+    [
+      "Dark",
+      258
+    ],
+    [
+      "Great Soundtrack",
+      222
+    ]
+  ],
+  "checked_at": "2026-12-15T20:04:15.870263+00:00"
+}
