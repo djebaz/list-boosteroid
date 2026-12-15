@@ -151,13 +151,22 @@ class ProductionArtifactTests(unittest.TestCase):
 
 
 class PreviewRoutingTests(unittest.TestCase):
-    def test_failed_preview_updates_status_without_mirror_write(self):
+    def test_failed_preview_updates_status_without_branch_write(self):
         with patch.object(publisher, "preview_pr", return_value={"number": 38}), \
              patch.object(publisher, "update_status") as status, \
-             patch.object(publisher, "commit_main") as commit:
-            publisher.mirror({"conclusion": "failure"})
+             patch.object(publisher, "commit_preview") as commit:
+            publisher.persist_preview({"conclusion": "failure"})
             status.assert_called_once()
             commit.assert_not_called()
+
+
+    def test_preview_commit_targets_pr_branch_only(self):
+        with patch.object(publisher, "current_main"), \
+             patch.object(publisher, "current_pr", return_value={"head": {"ref": "main"}}), \
+             patch.object(publisher.subprocess, "run") as push:
+            with self.assertRaisesRegex(ValueError, "Unsafe preview destination"):
+                publisher.commit_preview({"number": 38}, {"head_sha": "1" * 40, "head_branch": "main"}, {})
+            push.assert_not_called()
 
 
 class FailureExcerptTests(unittest.TestCase):

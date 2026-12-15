@@ -1,7 +1,7 @@
 """Offline contract tests for the issue #37 trigger classifier."""
 import unittest
 
-from tools.catalogue_triggers import classify
+from tools.catalogue_triggers import classify, test_output_only
 
 
 class CatalogueTriggerTests(unittest.TestCase):
@@ -14,8 +14,7 @@ class CatalogueTriggerTests(unittest.TestCase):
                      "data/boosteroid-catalogue-2026-12-15.csv",
                      "data/cache/steam-appdetails/raw/10.json",
                      "data/steam-price-watch/state.json",
-                     "data/output/boosteroid-catalogue.html",
-                     "data/output-test/run-provenance.json"):
+                     "data/output/boosteroid-catalogue.html"):
             for draft in (True, False):
                 for manual in (True, False):
                     with self.subTest(path=path, draft=draft, manual=manual):
@@ -57,6 +56,17 @@ class CatalogueTriggerTests(unittest.TestCase):
         d = classify(["data/output-test/boosteroid-catalogue.html",
                       "data/cache/steam-tags/10.json"])
         self.assertFalse(d.build or d.offline or d.orion)
+
+    def test_test_outputs_are_mergeable_and_do_not_trigger_work(self):
+        path = "data/output-test/run-provenance.json"
+        d = classify([path], pull_request=True)
+        self.assertTrue(d.guard)
+        self.assertFalse(d.rejected or d.build or d.offline or d.orion)
+        self.assertTrue(test_output_only([path]))
+        self.assertFalse(test_output_only([path, "src-py/catalogue_model.py"]))
+        self.assertFalse(test_output_only([]))
+        d = classify([path, "data/output/boosteroid-catalogue.html"], pull_request=True)
+        self.assertEqual(d.rejected, ("data/output/boosteroid-catalogue.html",))
 
     def test_manual_docs_branch(self):
         d = classify(["README.md"], pull_request=True, manual=True)

@@ -6,9 +6,9 @@ from pathlib import Path
 import subprocess
 
 if __package__:
-    from .catalogue_triggers import classify
+    from .catalogue_triggers import classify, test_output_only
 else:
-    from catalogue_triggers import classify
+    from catalogue_triggers import classify, test_output_only
 
 
 def git(*args):
@@ -76,6 +76,9 @@ def main():
         if decision.rejected:
             raise ValueError(f"Protected paths changed: {decision.rejected!r}")
         enabled = decision.build
+        if kind == "pull_request" and event.get("action") == "synchronize" and event.get("before"):
+            if test_output_only(changed(event["before"], head)):
+                enabled = False
     elif kind == "push":
         enabled = production and classify(changed(event["before"], event["after"])).build
     elif kind in ("schedule", "workflow_dispatch"):

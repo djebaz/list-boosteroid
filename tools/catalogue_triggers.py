@@ -5,7 +5,8 @@ from fnmatch import fnmatchcase
 from pathlib import PurePosixPath
 
 RAW = ("data/input/boosteroid-catalogue.csv", "data/boosteroid-catalogue-*.csv")
-GENERATED = ("data/cache/**", "data/steam-price-watch/**", "data/output/**", "data/output-test/**")
+GENERATED = ("data/cache/**", "data/steam-price-watch/**", "data/output/**")
+TEST_OUTPUT = ("data/output-test/**",)
 CATALOGUE = RAW + (
     "src-py/**", ".github/workflows/build-catalogue.yml",
     ".github/workflows/build-catalogue-job.yml",
@@ -54,10 +55,17 @@ def classify(paths, *, pull_request=False, draft=False, same_repository=True,
     )
 
 
+def test_output_only(paths):
+    """Recognize generated-only updates without changing full-PR guard semantics."""
+    paths = tuple(paths)
+    return bool(paths) and all(matches(path, TEST_OUTPUT) for path in paths)
+
+
 def main():
     """Classify a GitHub event using a complete local Git diff."""
     import json
     import os
+    from dataclasses import replace
     import subprocess
     from pathlib import Path
 
@@ -76,6 +84,12 @@ def main():
             pull_request=True, draft=pr["draft"],
             same_repository=pr["head"]["repo"]["full_name"] == os.environ["GITHUB_REPOSITORY"],
         )
+        # A synchronize event can contain a test-only commit even though the
+        # entire PR still includes source changes. The full diff is still guarded.
+        if event.get("action") == "synchronize" and event.get("before"):
+            delta = git("diff", "--no-renames", "--name-only", "-z", event["before"], head)
+            if test_output_only(os.fsdecode(p) for p in delta.split(b"\0") if p):
+                decision = replace(decision, build=False, offline=False, orion=False)
     elif kind == "push":
         before, after = event["before"], event["after"]
         changed = git("diff", "--no-renames", "--name-only", "-z", before, after)
