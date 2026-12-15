@@ -3,6 +3,7 @@
 from datetime import datetime, timezone
 import json
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -159,6 +160,54 @@ class PreviewRoutingTests(unittest.TestCase):
             status.assert_called_once()
             commit.assert_not_called()
 
+
+    def test_preview_commit_preserves_source_and_only_updates_test_outputs(self):
+        with tempfile.TemporaryDirectory() as area:
+            root = Path(area)
+            checkout = root / "pipeline"
+            checkout.mkdir()
+            remote = root / "remote.git"
+
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(checkout), *args]).decode().strip()
+
+            git("init", "-b", "main")
+            git("config", "user.name", "Test")
+            git("config", "user.email", "test@example.invalid")
+            (checkout / "README.md").write_text("unchanged", encoding="utf-8")
+            git("add", "README.md")
+            git("commit", "-m", "base")
+            main = git("rev-parse", "HEAD")
+            git("checkout", "-b", "feature")
+            (checkout / "source.py").write_text("source", encoding="utf-8")
+            git("add", "source.py")
+            git("commit", "-m", "source")
+            head = git("rev-parse", "HEAD")
+            git("init", "--bare", str(remote))
+            git("remote", "add", "origin", str(remote))
+            git("push", "origin", "main", "feature")
+            git("checkout", "main")
+            snapshot = root / "snapshot"
+            snapshot.mkdir()
+            for filename in state.OUTPUTS:
+                (snapshot / filename).write_bytes(filename.encode())
+            old = Path.cwd()
+            os.chdir(root)
+            try:
+                with patch.object(publisher, "ROOT", checkout), \
+                     patch.object(publisher, "current_main"), \
+                     patch.object(publisher, "current_pr", return_value={"head": {"ref": "feature"}}):
+                    commit = publisher.commit_preview({"number": 38}, {
+                        "head_sha": head, "head_branch": "feature", "id": 123
+                    }, {"pr": 38, "workflow_run_number": 1, "workflow_run_attempt": 1})
+            finally:
+                os.chdir(old)
+            self.assertEqual(git("rev-parse", commit + "^"), head)
+            self.assertEqual(set(git("diff", "--name-only", head, commit).splitlines()),
+                             {"data/output-test/" + name for name in state.OUTPUTS})
+            self.assertEqual(git("ls-remote", "origin", "refs/heads/feature").split()[0], commit)
+            self.assertEqual(git("ls-remote", "origin", "refs/heads/main").split()[0], main)
+            self.assertEqual(git("rev-parse", "HEAD"), main)
 
     def test_preview_commit_targets_pr_branch_only(self):
         with patch.object(publisher, "current_main"), \

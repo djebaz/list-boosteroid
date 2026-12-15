@@ -34,9 +34,10 @@ which uses existing compatible curated CSVs and applicable price state without
 contacting Steam. It verifies deterministic HTML/JSON, grouped viewer behavior
 and publication safety. Relevant automatic changes use the same incremental
 collection/curation/render pipeline. Production outputs are tracked on main;
-PR caches and outputs stay in isolated one-day artifacts. Trusted automation
-mirrors the latest eligible successful private preview to main:data/output-test/.
-The shared mirror is never an input or public publication source.
+PR caches stay in isolated one-day artifacts. Trusted automation commits the latest
+eligible successful preview to data/output-test/ on its PR branch, alongside
+one-day raw artifacts. Test outputs may merge normally but are never an input
+or public publication source.
 
 GitHub Actions commits do not recursively start push workflows. Failed generation
 or exhausted budgets preserve the previous valid output set.
@@ -49,7 +50,7 @@ refresh or any manual mode). It verifies that the exact source run and attempt
 were validated and persisted on main, rechecks relevant source and input
 fingerprints and rejects stale production artifacts. HTML-only publication pins
 the production curated pair/price state and is not blocked by a pending raw
-upload. PR artifacts and shared test output are always private.
+upload. PR artifacts and committed test outputs are always private.
 
 1. In GitHub, create a fine-grained PAT owned by a maintainer with admin access and a verified email on the public repository. Select only `djebaz/boosteroid-catalogue`, with **Contents: Read and write**. Add it as the Actions secret `PAGES_PUBLISH_TOKEN` in the private `djebaz/list-boosteroid` repository and renew it before expiry.
 2. Keep the public site's Pages source set to the root of `main`. The publisher validates the production schema, compares the complete document with the trusted viewer template, and checks for recognizable private-data patterns. This check is a safeguard, not a substitute for reviewing changes to the viewer or exported data.

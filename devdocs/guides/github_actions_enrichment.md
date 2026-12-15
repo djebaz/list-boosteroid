@@ -24,7 +24,7 @@ build job is not a separate user-facing workflow.
 | Monday/Thursday 21:00 Europe/Paris | Price refresh on main | No | After validated persistence |
 | Manual offline dispatch | None | Yes, including draft branches | No |
 
-A complete Git diff classifies changes, including both names of renames. A
+A complete Git diff classifies changes, including both names of renames. Test outputs under data/output-test/ are mergeable; all production data paths remain protected. A
 protected-path violation rejects a PR preview or Orion package and fails its
 guard, even on manual catalogue dispatch. The trusted base guard inspects PR
 diffs without running PR code and posts a status on the exact PR head. Repository
@@ -63,16 +63,22 @@ Each PR restores its own one-day cache artifact or, on failure to restore it,
 initializes from current main. Subsequent runs reuse their own cache; no PR
 cache enters production. Successful previews retain individual raw CSV/HTML/JSON
 downloads and a separate output bundle for one day. The trusted publisher's
-private mirror job updates one shared main:data/output-test/ directory (fixed
-filenames, no PR subfolders) and one bot-owned PR status comment with the exact
-source and links. The shared directory intentionally reflects the latest
-eligible successful PR snapshot; a failed, closed or stale run cannot replace
-it. The mirror is never a production input or publication source.
+private preview job commits the complete fixed-name set to data/output-test/
+on the originating PR branch, and maintains a bot-owned PR status comment with
+the exact source, committed snapshot and raw links. Failed or stale runs leave
+that PR's last successful output intact. Different PRs never overwrite one
+another. The test-output directory can be included in an ordinary squash merge;
+on main it is inert, not a production input or public publication source.
+Test-only commits do not trigger the heavy catalogue build or offline suite,
+even if the full PR diff also contains source changes. The protected-path guard
+still inspects the full PR diff. The source run identifies the source commit
+before the generated-only commit; required checks on the final mergeable HEAD
+must be verified separately (do not present a previous HEAD's check as a new
+execution).
 
-Production and preview builds have independent concurrency groups; all main
-writers share a queued concurrency group, including the public publisher and
-private mirror. This conservatively serializes the whole production build with
-main writes rather than adding a second write-transaction workflow. GitHub's
+Production and preview builds have independent concurrency groups; production builds and the public publisher share a queued main-writer group.
+Each PR output writer has its own queued branch group and verifies the exact
+current PR head before a normal fast-forward push. It never writes main. GitHub's
 queue: max avoids ordinary pending-run replacement (up to 100 pending jobs).
 Human push races fail rather than force-pushing; retry with current main.
 
