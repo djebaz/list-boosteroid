@@ -1,0 +1,913 @@
+{
+  "sha256": "13c04a3db2510f14ac1a8a2152db24180a8a1e668d6958b9659f6b31cfacca9f",
+  "locale": {
+    "cc": "fr",
+    "l": "english"
+  },
+  "metrics": {
+    "seconds": 25.015,
+    "calls": {
+      "storesearch": 32,
+      "appdetails": 24
+    },
+    "errors": {},
+    "decisions": {
+      "not_applicable": 1,
+      "automatic": 17,
+      "manual_review": 8,
+      "unresolved": 3
+    }
+  },
+  "rows": [
+    {
+      "boosteroid_id": "3193",
+      "boosteroid_title": "Next Fest October 2026 (Steam)",
+      "decision": "not_applicable",
+      "accepted_app_id": null,
+      "candidates": [],
+      "reason": "festival, not a game"
+    },
+    {
+      "boosteroid_id": "2982",
+      "boosteroid_title": "Call of Duty®: Black Ops 6 (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 4384550,
+      "candidates": [
+        {
+          "app_id": 3159170,
+          "search_title": "Call of Duty®: Black Ops 6 - Hella Fresh: Starter Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 3696030,
+          "search_title": "Call of Duty®: Black Ops 6 - Tracer Pack: ReANIMEted Ultra Skin",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 4384550,
+          "search_title": "Call of Duty®: Black Ops 6",
+          "details_title": "Call of Duty®: Black Ops 6",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/4384550/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "2196",
+      "boosteroid_title": "MindsEye (Steam)",
+      "decision": "manual_review",
+      "accepted_app_id": null,
+      "candidates": [
+        {
+          "app_id": 3265250,
+          "search_title": "MindsEye",
+          "details_title": "MindsEye",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "company_review"
+        },
+        {
+          "app_id": 3511940,
+          "search_title": "MindsEye: Premium Pass",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 3804130,
+          "search_title": "MindsEye Deluxe Edition Upgrade",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "reason": "variant, conflicting, or incomplete evidence"
+    },
+    {
+      "boosteroid_id": "1607",
+      "boosteroid_title": "Bellwright (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 1812450,
+      "candidates": [
+        {
+          "app_id": 1812450,
+          "search_title": "Bellwright",
+          "details_title": "Bellwright",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        },
+        {
+          "app_id": 3100670,
+          "search_title": "Bellwright Soundtrack",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/1812450/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "1601",
+      "boosteroid_title": "No Rest for the Wicked (Steam)",
+      "decision": "manual_review",
+      "accepted_app_id": null,
+      "candidates": [
+        {
+          "app_id": 1371980,
+          "search_title": "No Rest for the Wicked",
+          "details_title": "No Rest for the Wicked",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "company_review"
+        },
+        {
+          "app_id": 4600710,
+          "search_title": "No Rest for the Wicked Early Access Soundtrack",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "reason": "variant, conflicting, or incomplete evidence"
+    },
+    {
+      "boosteroid_id": "1600",
+      "boosteroid_title": "Sky: Children of the Light (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 2325290,
+      "candidates": [
+        {
+          "app_id": 2325290,
+          "search_title": "Sky: Children of the Light",
+          "details_title": "Sky: Children of the Light",
+          "product_type": "game",
+          "is_free": true,
+          "has_price": false,
+          "check": "passes"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/2325290/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "1599",
+      "boosteroid_title": "Bendy: Secrets of the Machine (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 622630,
+      "candidates": [
+        {
+          "app_id": 622630,
+          "search_title": "Bendy: Secrets of the Machine",
+          "details_title": "Bendy: Secrets of the Machine",
+          "product_type": "game",
+          "is_free": true,
+          "has_price": false,
+          "check": "passes"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/622630/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "1484",
+      "boosteroid_title": "The Evil Within 2 (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 601430,
+      "candidates": [
+        {
+          "app_id": 601430,
+          "search_title": "The Evil Within 2",
+          "details_title": "The Evil Within 2",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        },
+        {
+          "app_id": 757570,
+          "search_title": "The Evil Within 2 Demo",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/601430/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "1482",
+      "boosteroid_title": "Psychonauts 2 (Steam)",
+      "decision": "manual_review",
+      "accepted_app_id": null,
+      "candidates": [
+        {
+          "app_id": 607080,
+          "search_title": "Psychonauts 2",
+          "details_title": "Psychonauts 2",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "company_review"
+        },
+        {
+          "app_id": 1726810,
+          "search_title": "Psychonauts 2 (Original Soundtrack), Vol. 1",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1927960,
+          "search_title": "Psychonauts 2 (Original Soundtrack), Vol. 2",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2155510,
+          "search_title": "Psychonauts 2 (Original Soundtrack), Vol. 3",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "reason": "variant, conflicting, or incomplete evidence"
+    },
+    {
+      "boosteroid_id": "1481",
+      "boosteroid_title": "Psychonauts (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 3830,
+      "candidates": [
+        {
+          "app_id": 3830,
+          "search_title": "Psychonauts",
+          "details_title": "Psychonauts",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        },
+        {
+          "app_id": 3838,
+          "search_title": "Psychonauts Original Soundtrack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 3839,
+          "search_title": "Psychonauts Original Score",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 607080,
+          "search_title": "Psychonauts 2",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 788690,
+          "search_title": "Psychonauts in the Rhombus of Ruin",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1726810,
+          "search_title": "Psychonauts 2 (Original Soundtrack), Vol. 1",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1927960,
+          "search_title": "Psychonauts 2 (Original Soundtrack), Vol. 2",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2155510,
+          "search_title": "Psychonauts 2 (Original Soundtrack), Vol. 3",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/3830/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "1480",
+      "boosteroid_title": "Tell Me Why (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 1180660,
+      "candidates": [
+        {
+          "app_id": 1180660,
+          "search_title": "Tell Me Why",
+          "details_title": "Tell Me Why",
+          "product_type": "game",
+          "is_free": true,
+          "has_price": false,
+          "check": "passes"
+        },
+        {
+          "app_id": 1238430,
+          "search_title": "Tell Me Why: Chapter 2",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1266670,
+          "search_title": "Tell Me Why: Chapter 3",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1432030,
+          "search_title": "Tell Me Why Original Soundtrack",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/1180660/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "1349",
+      "boosteroid_title": "State of Decay: YOSE (Steam)",
+      "decision": "manual_review",
+      "accepted_app_id": null,
+      "candidates": [
+        {
+          "app_id": 329430,
+          "search_title": "State of Decay: YOSE",
+          "details_title": "State of Decay: YOSE",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "company_review"
+        }
+      ],
+      "reason": "variant, conflicting, or incomplete evidence"
+    },
+    {
+      "boosteroid_id": "1265",
+      "boosteroid_title": "Return to Castle Wolfenstein (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 9010,
+      "candidates": [
+        {
+          "app_id": 9010,
+          "search_title": "Return to Castle Wolfenstein",
+          "details_title": "Return to Castle Wolfenstein",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/9010/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "1256",
+      "boosteroid_title": "The Last Case of Benedict Fox (Steam)",
+      "decision": "manual_review",
+      "accepted_app_id": null,
+      "candidates": [
+        {
+          "app_id": 2023360,
+          "search_title": "The Last Case of Benedict Fox Definitive Edition",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2402840,
+          "search_title": "The Last Case of Benedict Fox Soundtrack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2402850,
+          "search_title": "The Last Case of Benedict Fox Art Book",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "reason": "variant, conflicting, or incomplete evidence"
+    },
+    {
+      "boosteroid_id": "1131",
+      "boosteroid_title": "As Dusk Falls (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 1341820,
+      "candidates": [
+        {
+          "app_id": 1341820,
+          "search_title": "As Dusk Falls",
+          "details_title": "As Dusk Falls",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        },
+        {
+          "app_id": 2164090,
+          "search_title": "As Dusk Falls Original Soundtrack",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/1341820/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "970",
+      "boosteroid_title": "For The King (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 527230,
+      "candidates": [
+        {
+          "app_id": 527230,
+          "search_title": "For The King",
+          "details_title": "For The King",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        },
+        {
+          "app_id": 1433560,
+          "search_title": "For The King: Lost Civilization Adventure Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1630170,
+          "search_title": "For The King: Cyclops Armor",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1676840,
+          "search_title": "For The King II",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1709620,
+          "search_title": "For The King: Ninja Cosmetic Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1768602,
+          "search_title": "For The King: Dynasty Cosmetic Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 3840390,
+          "search_title": "For The King II: Tinkerers Of Fate Character Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 3840400,
+          "search_title": "For The King II: Fallen Oaths Character Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 4354810,
+          "search_title": "For The King II: Into The Wild Character Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 5169060,
+          "search_title": "For The King II: Dust to Dust Character Pack",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/527230/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "873",
+      "boosteroid_title": "Myth of Empires (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 1371580,
+      "candidates": [
+        {
+          "app_id": 1371580,
+          "search_title": "Myth of Empires",
+          "details_title": "Myth of Empires",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        },
+        {
+          "app_id": 2817400,
+          "search_title": "Myth of Empires - Musical Instruments Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2817410,
+          "search_title": "Myth of Empires - Dongzhou Map",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2893560,
+          "search_title": "Myth of Empires - Royal Carriages Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 3042590,
+          "search_title": "Myth of Empires - Hellenic Civilization Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 3502710,
+          "search_title": "Myth of Empires - Xizhou Civilization Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 4510830,
+          "search_title": "Myth of Empires: Throne",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 5424360,
+          "search_title": "Myth of Empires: Throne - Voidbound Realm",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/1371580/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "721",
+      "boosteroid_title": "Forza Horizon 4 (Steam)",
+      "decision": "unresolved",
+      "accepted_app_id": null,
+      "candidates": [],
+      "reason": "no comparable app surfaced in store search"
+    },
+    {
+      "boosteroid_id": "375",
+      "boosteroid_title": "Darkest Dungeon (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 262060,
+      "candidates": [
+        {
+          "app_id": 262060,
+          "search_title": "Darkest Dungeon®",
+          "details_title": "Darkest Dungeon®",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        },
+        {
+          "app_id": 345800,
+          "search_title": "Darkest Dungeon Soundtrack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 580100,
+          "search_title": "Darkest Dungeon®: The Crimson Court",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 702540,
+          "search_title": "Darkest Dungeon®: The Shieldbreaker",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1940340,
+          "search_title": "Darkest Dungeon® II",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2393240,
+          "search_title": "Darkest Dungeon® II: The Soundtrack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2598510,
+          "search_title": "Darkest Dungeon® II: The Binding Blade",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 3205310,
+          "search_title": "Darkest Dungeon® II: Inhuman Bondage",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 3591040,
+          "search_title": "Darkest Dungeon® II: Infernal Supporter Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 4964110,
+          "search_title": "Darkest Dungeon®: The Fire's Edge",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/262060/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "303",
+      "boosteroid_title": "Sea of Thieves: 2025 Edition (Steam)",
+      "decision": "unresolved",
+      "accepted_app_id": null,
+      "candidates": [],
+      "reason": "no comparable app surfaced in store search"
+    },
+    {
+      "boosteroid_id": "168",
+      "boosteroid_title": "Assassin's Creed® III Remastered (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 911400,
+      "candidates": [
+        {
+          "app_id": 911400,
+          "search_title": "Assassin's Creed® III Remastered",
+          "details_title": "Assassin's Creed® III Remastered",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/911400/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "54",
+      "boosteroid_title": "Counter-Strike: Global Offensive (Steam)",
+      "decision": "unresolved",
+      "accepted_app_id": null,
+      "candidates": [],
+      "reason": "no comparable app surfaced in store search"
+    },
+    {
+      "boosteroid_id": "937",
+      "boosteroid_title": "Middle-earth: Shadow of War (Steam)",
+      "decision": "manual_review",
+      "accepted_app_id": null,
+      "candidates": [
+        {
+          "app_id": 356190,
+          "search_title": "Middle-earth™: Shadow of War™",
+          "details_title": "Middle-earth™: Shadow of War™",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "company_review"
+        },
+        {
+          "app_id": 561950,
+          "search_title": "Middle-earth™: Shadow of War™ High Resolution Texture Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 666840,
+          "search_title": "Middle-earth™: Shadow of War™ 4K Cinematic Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 716270,
+          "search_title": "Middle-earth™: Shadow of War™ Expansion Pass",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 784070,
+          "search_title": "Middle-earth™: Shadow of War™ Story Expansion Pass",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 853650,
+          "search_title": "Middle-earth™: Shadow of War™ Demo",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "reason": "variant, conflicting, or incomplete evidence"
+    },
+    {
+      "boosteroid_id": "1628",
+      "boosteroid_title": "The Last of Us Part I (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 1888930,
+      "candidates": [
+        {
+          "app_id": 1888930,
+          "search_title": "The Last of Us™ Part I",
+          "details_title": "The Last of Us™ Part I",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        },
+        {
+          "app_id": 2254450,
+          "search_title": "The Last of Us™ Part I - Upgrade to Digital Deluxe Edition",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/1888930/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "1150",
+      "boosteroid_title": "Assassin's Creed Valhalla (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 2208920,
+      "candidates": [
+        {
+          "app_id": 2208920,
+          "search_title": "Assassin's Creed Valhalla",
+          "details_title": "Assassin's Creed Valhalla",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        },
+        {
+          "app_id": 2210140,
+          "search_title": "Assassin's Creed® Valhalla - Dawn of Ragnarök",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2210141,
+          "search_title": "Assassin's Creed® Valhalla - The Siege of Paris",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2210142,
+          "search_title": "Assassin's Creed® Valhalla - Wrath of the Druids",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2210740,
+          "search_title": "Assassin's Creed® Valhalla - Season Pass",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/2208920/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "960",
+      "boosteroid_title": "Titanfall 2 (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 1237970,
+      "candidates": [
+        {
+          "app_id": 1237970,
+          "search_title": "Titanfall® 2",
+          "details_title": "Titanfall® 2",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        },
+        {
+          "app_id": 1238100,
+          "search_title": "Titanfall® 2: Monarch's Reign Bundle",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1238102,
+          "search_title": "Titanfall® 2: Colony Reborn Bundle",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1238103,
+          "search_title": "Titanfall® 2: Prime Titan Bundle",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1238104,
+          "search_title": "Titanfall® 2: Angel City's Most Wanted Bundle",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1238105,
+          "search_title": "Titanfall® 2 Nitro Scorch Pack",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/1237970/",
+      "reason": "unique validated exact match"
+    },
+    {
+      "boosteroid_id": "1393",
+      "boosteroid_title": "Far Cry 6 (Steam)",
+      "decision": "manual_review",
+      "accepted_app_id": null,
+      "candidates": [
+        {
+          "app_id": 2369390,
+          "search_title": "Far Cry® 6",
+          "details_title": "Far Cry® 6",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "company_review"
+        },
+        {
+          "app_id": 2369450,
+          "search_title": "Far Cry® 6: Lost Between Worlds",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2369452,
+          "search_title": "Far Cry® 6 Game of the Year Upgrade Pass",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2369454,
+          "search_title": "Far Cry® 6 DLC 3 Joseph: Collapse",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2369456,
+          "search_title": "Far Cry® 6 DLC 2 Pagan: Control",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2369458,
+          "search_title": "Far Cry® 6 DLC 1 Vaas: Insanity",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2369470,
+          "search_title": "Far Cry® 6 Season Pass",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2369472,
+          "search_title": "Far Cry 6 - Starter Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2383690,
+          "search_title": "Far Cry 6 Demo",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 2432590,
+          "search_title": "Far Cry 6 - HD Textures",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "reason": "variant, conflicting, or incomplete evidence"
+    },
+    {
+      "boosteroid_id": "1007",
+      "boosteroid_title": "Sid Meier's Civilization V (Steam)",
+      "decision": "manual_review",
+      "accepted_app_id": null,
+      "candidates": [
+        {
+          "app_id": 8930,
+          "search_title": "Sid Meier's Civilization® V",
+          "details_title": "Sid Meier's Civilization® V",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "company_review"
+        },
+        {
+          "app_id": 16870,
+          "search_title": "Sid Meier's Civilization V: Gods and Kings",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 65900,
+          "search_title": "Sid Meier's Civilization® V: Demo",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 213910,
+          "search_title": "Sid Meier's Civilization V: Gods & Kings Demo",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 235580,
+          "search_title": "Sid Meier's Civilization V: Brave New World",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 242180,
+          "search_title": "Sid Meier's Civilization V: Brave New World Demo",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "reason": "variant, conflicting, or incomplete evidence"
+    },
+    {
+      "boosteroid_id": "753",
+      "boosteroid_title": "Battlefield V (Steam)",
+      "decision": "automatic",
+      "accepted_app_id": 1238810,
+      "candidates": [
+        {
+          "app_id": 1238810,
+          "search_title": "Battlefield™ V",
+          "details_title": "Battlefield™ V",
+          "product_type": "game",
+          "is_free": false,
+          "has_price": true,
+          "check": "passes"
+        },
+        {
+          "app_id": 1264170,
+          "search_title": "Battlefield V - Premium Starter Pack",
+          "check": "title_variant_not_accepted"
+        },
+        {
+          "app_id": 1264171,
+          "search_title": "Battlefield V - Starter Pack",
+          "check": "title_variant_not_accepted"
+        }
+      ],
+      "steam_url": "https://store.steampowered.com/app/1238810/",
+      "reason": "unique validated exact match"
+    }
+  ]
+}
