@@ -341,26 +341,27 @@ def build():
         ("Curated baseline", md(cache.get("curated_baseline"))),
         ("All-platform / Steam rows", f"{rows('boosteroid-curated.csv')} / {rows('boosteroid-only_steam_curated.csv')}"),
         ("Rows with Steam tags", number(curated.get("rows_with_tags"))),
+        ("Curated columns", number(curated.get("columns"))),
         ("Multi-store groups / grouped rows", f"{number(metrics.get('multi_store_groups'))} / {number(metrics.get('grouped_rows'))}"),
         ("HTML / compact JSON", f"{size(metrics.get('html_bytes'))} / {size(metrics.get('compact_json_bytes'))}"),
-        ("JSON reduction vs legacy", f"{number(metrics.get('json_reduction_percent'))}%"),
+        ("JSON reduction vs legacy", f"{number(metrics.get('json_reduction_percent'))}%" if metrics.get("json_reduction_percent") is not None else "Unavailable"),
         ("Price history", f"{number(metrics.get('steam_price_history_apps'))} App IDs · {size(metrics.get('steam_price_history_bytes'))}"),
         ("HTML generation time", f"{number(metrics.get('generation_seconds'))} s"),
         ("Validation", "Generator tests, deterministic HTML/JSON, grouped viewer and publication safety passed" if successful else "Not fully validated"),
     )
     lines += ["", "### Persistence and downloads", "", *table(
-        ("Production Git persistence", state("persist") if production else "Not requested"),
+        ("Production Git persistence", f"{state('persist')} · {commit(output('persist', 'commit'))}" if production else "Not requested"),
         ("Validated bundle", artifact("upload", "HTML, JSON, both CSVs and provenance")),
         ("Raw HTML", artifact("raw_html", "Download HTML")),
         ("Raw all-platform CSV", artifact("raw_csv", "Download CSV")),
         ("Raw Steam CSV", artifact("raw_steam", "Download Steam CSV")),
         ("Raw JSON", artifact("raw_json", "Download JSON")),
         ("Retention", "30 days (bundle)" if production else "1 day (preview artifacts)"),
-        ("Next step", "Independent public publisher" if persisted and outcome("upload") == "success" else "Trusted PR-branch output writer" if pr.isdecimal() and int(pr) and status == "succeeded" else "No eligible publication"),
+        ("Next step", "Independent public publisher" if status == "succeeded" and persisted and outcome("upload") == "success" else "Trusted PR-branch output writer" if pr.isdecimal() and int(pr) and status == "succeeded" else "No eligible publication"),
     )]
     if mode == "refresh_prices":
         lines += [""] + steam_prices()
-        if status != "succeeded":
+        if info("data/steam-price-watch/summary.json").get("status") != "complete" or (production and not persisted):
             lines += ["", "**Refresh intent remains outstanding.** Retry the price-refresh mode."]
     return lines
 

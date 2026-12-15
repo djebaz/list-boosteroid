@@ -170,7 +170,8 @@ class PreviewRoutingTests(unittest.TestCase):
     def test_failed_preview_updates_status_without_branch_write(self):
         with patch.object(publisher, "preview_pr", return_value={"number": 38}), \
              patch.object(publisher, "update_status") as status, \
-             patch.object(publisher, "commit_preview") as commit:
+             patch.object(publisher, "commit_preview") as commit, \
+             patch.object(publisher, "emit"):
             publisher.persist_preview({"conclusion": "failure"})
             status.assert_called_once()
             commit.assert_not_called()
@@ -231,6 +232,65 @@ class PreviewRoutingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unsafe preview destination"):
                 publisher.commit_preview({"number": 38}, {"head_sha": "1" * 40, "head_branch": "main"}, {})
             push.assert_not_called()
+
+
+class BuildSummaryTests(unittest.TestCase):
+    def render(self, steps, env, values=None, renderer="build"):
+        values = values or {}
+        with patch.object(actions_summary, "STEPS", steps), \
+             patch.dict(os.environ, env, clear=False), \
+             patch.object(actions_summary, "info", side_effect=lambda path: values.get(Path(path).name, {})), \
+             patch.object(actions_summary, "head", return_value="a" * 40):
+            return "\n".join(getattr(actions_summary, renderer)())
+
+    def test_preview_reports_cache_coverage_and_individual_download(self):
+        text = self.render(
+            {"collect": {"outcome": "success"}, "cache_upload": {"outcome": "success"},
+             "raw_html": {"outcome": "success", "outputs": {"artifact-id": "123"}}},
+            {"SUMMARY_STATUS": "success", "BUILD_PRODUCTION": "false", "BUILD_PR": "39", "BUILD_MODE": "incremental"},
+            {"summary.json": {"selection": {"selected_appids": 1602, "cached_selected_appids": 1602},
+                              "success": 1600, "api_success_false": ["1", "2"], "request_errors": [], "missing_appids": []},
+             "catalogue-cache-metrics.json": {"origin": "PR artifact", "previous_run": "321"},
+             "catalogue-html-metrics.json": {"html_bytes": 1048576, "compact_json_bytes": 524288}})
+        self.assertIn("1,602 / 100.0%", text)
+        self.assertIn("PR artifact", text)
+        self.assertIn("Download HTML", text)
+        self.assertIn("1.00 MiB", text)
+        self.assertIn("Trusted PR-branch output writer", text)
+        self.assertNotIn("Production files persisted", text)
+
+    def test_failed_build_does_not_claim_validation_or_publish(self):
+        text = self.render(
+            {"prepare": {"outcome": "success"}, "collect": {"outcome": "failure"}, "partial": {"outcome": "success"}},
+            {"SUMMARY_STATUS": "failure", "BUILD_PRODUCTION": "true", "BUILD_PR": "0", "BUILD_MODE": "refresh_prices"})
+        self.assertIn("Failed stage:", text)
+        self.assertIn("Not fully validated", text)
+        self.assertIn("Refresh intent remains outstanding", text)
+        self.assertIn("No eligible publication", text)
+
+    def test_html_only_reports_no_collection(self):
+        text = self.render({"collect": {"outcome": "success"}},
+                           {"SUMMARY_STATUS": "success", "BUILD_PRODUCTION": "false", "BUILD_PR": "0", "BUILD_MODE": "html_only"})
+        self.assertIn("no Steam collection requested", text)
+        self.assertIn("Existing curated inputs", text)
+        self.assertNotIn("Already cached / coverage", text)
+
+    def test_pages_reports_freshness_skip(self):
+        text = self.render(
+            {"provenance": {"outcome": "success", "outputs": {"decision": "publish"}},
+             "fresh": {"outcome": "success", "outputs": {"decision": "skip", "reason": "Source advanced"}}},
+            {"SUMMARY_STATUS": "success"}, renderer="pages")
+        self.assertIn("Public catalogue — skipped", text)
+        self.assertIn("Source advanced", text)
+        self.assertNotIn("published and verified", text)
+
+    def test_preview_reports_committed_snapshot_not_deployment(self):
+        sha = "a" * 40
+        text = self.render(
+            {"preview": {"outcome": "success", "outputs": {"decision": "committed", "pr": "39", "commit": sha}}},
+            {"SUMMARY_STATUS": "success"}, renderer="preview")
+        self.assertIn(f"/tree/{sha}/data/output-test", text)
+        self.assertIn("No public deployment", text)
 
 
 class FailureExcerptTests(unittest.TestCase):

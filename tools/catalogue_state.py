@@ -282,7 +282,8 @@ def prepare():
         "appdetails_entries": sum(p.is_file() for p in (ROOT / "cache/steam-appdetails/raw").glob("[0-9]*.json")),
         "tag_entries": sum(p.is_file() for p in (ROOT / "cache/steam-tags").glob("[0-9]*.json")),
     }
-    json_write(Path(os.environ["RUNNER_TEMP"]) / "catalogue-cache-metrics.json", cache_info) if os.environ.get("RUNNER_TEMP") else None
+    if os.environ.get("RUNNER_TEMP"):
+        json_write(Path(os.environ["RUNNER_TEMP"]) / "catalogue-cache-metrics.json", cache_info)
     baseline = {name: digest(ROOT / "output" / name) for name in PAIR}
     manifest = {
         "mode": mode, "pr": pr, "production": production,
@@ -384,6 +385,9 @@ def persist():
     for offset in range(0, len(allowed), 200):
         git(SNAPSHOT, "add", "-A", "-f", "--", *sorted(allowed)[offset:offset+200])
     commit_main(SNAPSHOT, allowed, f"Persist catalogue run {os.environ['GITHUB_RUN_ID']}")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+            print("commit=" + git(SNAPSHOT, "rev-parse", "HEAD").decode().strip(), file=stream)
 
 if __name__ == "__main__":
     commands = {"prepare": prepare, "finish": finish, "pack-cache": pack_cache, "persist": persist}
