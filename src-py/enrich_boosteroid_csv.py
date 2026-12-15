@@ -11,7 +11,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from catalogue_model import missing, safe_cover
-from game_identity import assign_groups
+from game_identity import assign_groups, identity_decision
+from steam_identity import load_registry, resolve_source
 from steam_playtests import PLAYTEST_SUFFIX, playtest_name, read_playtest_ids
 from steam_price_history import load_state
 
@@ -31,7 +32,6 @@ LEGACY_FIELDS = FIELDS.copy()
 FIELDS = LEGACY_FIELDS + ['game_group_id']
 assert len(FIELDS) == 43
 TRIAL_SUFFIX = re.compile(r'\b(?:(free)\s+)?trial\s*[)\]]*\s*$', re.I)
-APP_URL = re.compile(r'https?://store\.steampowered\.com/(?:agecheck/)?app/(\d+)', re.I)
 
 
 class PlainText(HTMLParser):
@@ -448,7 +448,7 @@ def fill_playtest_display_fallback(record, playtest, parents, folder, cache, aud
     record['long_description'] = description
 
 
-def enrich(row, folder, cache, audit=None, playtest_ids=None, steam_prices=None):
+def enrich(row, folder, cache, audit=None, playtest_ids=None, steam_prices=None, registry=None):
     result = dict.fromkeys(FIELDS, '')
     result.update({
         'boosteroid_id': row.get('id', ''),
@@ -462,28 +462,31 @@ def enrich(row, folder, cache, audit=None, playtest_ids=None, steam_prices=None)
         'is_free': boolean(row.get('is_free', '')),
         'availability': 'unknown_not_steam',
     })
-    if not has_steam(row.get('platforms', '')):
+    steam, appid, provenance = resolve_source(row, registry or {})
+    if not steam:
         result['api_status'] = 'not_steam'
         return result
     variant = steam_variant(result['title'], result['is_free'])
     result['content_type'] = variant
-    match = APP_URL.search(row.get('store_urls', ''))
-    if not match:
+    if not appid:
         result['api_status'] = 'missing_appid'
         result['availability'] = 'unknown_missing_appid'
         return result
-    appid = match.group(1)
     playtest = (playtest_ids or {}).get(result['boosteroid_id'], {})
     verified_playtest = (variant == 'beta' and playtest.get('source_appid') == appid
                          and str(playtest.get('appid', '')).isdigit())
     if verified_playtest:
         appid = str(playtest['appid'])
     result['steam_appid'] = appid
-    result['store_url'] = f'https://store.steampowered.com/app/{appid}/'
+    if provenance != 'recovered_registry':
+        result['store_url'] = f'https://store.steampowered.com/app/{appid}/'
     status, data, stamp = load_response(folder, appid, cache)
     kind = data.get('type', '')
     # Appdetails can report a declared playtest as a game with is_free=false.
     steam_title = text(data.get('name'))
+    if (status == 'ok' and provenance == 'recovered_registry'
+            and (kind != 'game' or identity_decision(registry[row['id']]['steam_title'], steam_title)[0] != 'same_game')):
+        status = 'variant_appid'
     if verified_playtest and playtest_name(steam_title) != playtest_name(result['title']):
         verified_playtest = False
         if status == 'ok':
@@ -662,10 +665,11 @@ def main():
         tags = load_user_tags(args.tags_csv)
         playtest_ids = read_playtest_ids(folder, args.input)
         steam_prices = load_state(args.steam_price_state)['apps']
-        enriched = [enrich(row, folder, cache, audit, playtest_ids, steam_prices) for row in rows]
+        registry = load_registry()
+        enriched = [enrich(row, folder, cache, audit, playtest_ids, steam_prices, registry) for row in rows]
         assign_groups(enriched)
         if args.steam_only:
-            pairs = [(row, record) for row, record in zip(rows, enriched) if has_steam(row['platforms'])]
+            pairs = [(row, record) for row, record in zip(rows, enriched) if record['api_status'] != 'not_steam']
             rows = [row for row, _ in pairs]
             enriched = [record for _, record in pairs]
         if (args.fetch_tags or args.cached_tags_only) and not args.dry_run:
@@ -687,7 +691,7 @@ def main():
             playtest = playtest_ids.get(record['boosteroid_id'])
             if playtest:
                 fill_playtest_display_fallback(record, playtest, parents, folder, cache, audit, tags)
-        steam_enriched = [record for row, record in zip(rows, enriched) if has_steam(row['platforms'])]
+        steam_enriched = [record for record in enriched if record['api_status'] != 'not_steam']
         if args.stable_timestamps:
             stable_catalogue_rows(enriched, args.output)
             # The full export is authoritative; share its timestamps and order with the Steam subset.

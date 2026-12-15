@@ -30,6 +30,48 @@ class PipelineSmokeTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn('usage:', self.run_script(name, '--help'))
 
+    def test_reviewed_appid_crosses_pipeline_without_replacing_source_link(self):
+        sys.path.insert(0, str(SCRIPTS))
+        from generate_catalogue_html import build, load_catalogue
+        from refresh_steam_prices import source_apps
+        from validate_catalogue_publish import validate
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / 'source.csv'
+            raw_bytes = (b'id;title;platforms;store_urls;is_free;collection\n'
+                         b"1150;Assassin's Creed Valhalla (Steam);;;false;Install\n")
+            source.write_bytes(raw_bytes)
+            plan = json.loads(self.run_script('fetch_steam_appdetails.py', '-i', source,
+                                             '-o', root / 'empty-cache', '--plan'))
+            self.assertEqual((plan['selected_appids'], plan['cached_selected_appids']), (1, 0))
+            self.assertEqual(set(source_apps(source)[0]), {'2208920'})
+
+            cache = root / 'raw'
+            cache.mkdir()
+            cached_app = cache / '2208920.json'
+            def cache_title(title):
+                cached_app.write_text(json.dumps({'2208920': {'success': True, 'data': {
+                    'steam_appid': 2208920, 'name': title, 'type': 'game', 'is_free': False,
+                    'short_description': 'Recovered Steam metadata'}}}), encoding='utf-8')
+            cache_title("Assassin's Creed Valhalla")
+            output = root / 'boosteroid-curated.csv'
+            self.run_script('enrich_boosteroid_csv.py', '-i', source, '-j', cache, '-o', output)
+            records = load_catalogue(root)
+            record, = records
+            self.assertTrue(record['steam_member'])
+            self.assertEqual((record['steam_appid'], record['store_url'], record['short_description']),
+                             ('2208920', '', 'Recovered Steam metadata'))
+            html, _, payload = build(records, include_payload=True)
+            self.assertEqual(json.loads(payload)['recovered_steam'], {'1150': '2208920'})
+            validate(html)
+            self.assertEqual(source.read_bytes(), raw_bytes)
+
+            cache_title("Assassin's Creed Odyssey")
+            self.run_script('enrich_boosteroid_csv.py', '-i', source, '-j', cache, '-o', output, '--force')
+            rejected, = load_catalogue(root)
+            self.assertEqual(rejected['api_status'], 'variant_appid')
+            self.assertNotIn('recovered_steam', json.loads(build([rejected], include_payload=True)[2]))
+
     def test_english_source_pipeline(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

@@ -13,7 +13,8 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from steam_price_history import APP_ID, STATE_FILE, STEAM_APP, append_quote, load_state, valid_amounts
+from steam_price_history import APP_ID, STATE_FILE, append_quote, load_state, valid_amounts
+from steam_identity import load_registry, resolve_source
 
 
 STORE = "https://store.steampowered.com/api/appdetails"
@@ -27,19 +28,19 @@ REPORT_FIELDS = (
 
 
 def source_apps(path):
+    registry = load_registry()
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, delimiter=";", strict=True)
         if not {"platforms", "store_urls", "title", "is_free"} <= set(reader.fieldnames or ()):
             raise ValueError("Expected the raw Boosteroid CSV fields for Steam price refresh.")
         apps, free, unlinked = {}, set(), 0
         for row in reader:
-            if "steam" not in row["platforms"].lower():
+            steam, appid, _ = resolve_source(row, registry)
+            if not steam:
                 continue
-            match = STEAM_APP.search(row["store_urls"])
-            if not match:
+            if not appid:
                 unlinked += 1
                 continue
-            appid = match[1]
             apps.setdefault(appid, row["title"])
             if row["is_free"].strip().lower() == "true":
                 free.add(appid)

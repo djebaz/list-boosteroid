@@ -3,7 +3,6 @@ import csv
 import hashlib
 import json
 import math
-import re
 import time
 import urllib.error
 import urllib.request
@@ -12,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from steam_playtests import discover_playtests
+from steam_identity import APP_ID, load_registry, resolve_source
 
 
 def now():
@@ -66,21 +66,23 @@ def main():
     elif raw_dir.exists() and any(raw_dir.glob('*.json')):
         parser.error('Existing cache has no English/France locale marker; use a new folder with -o. French cache cannot be reused.')
     with args.input.open(encoding='utf-8-sig', newline='') as handle:
-        rows = [r for r in csv.DictReader(handle, delimiter=';') if 'steam' in (r['platforms'] or '').lower()]
-    if not rows:
-        parser.error('No rows with platforms=steam found in the source CSV.')
+        rows = list(csv.DictReader(handle, delimiter=';'))
     # Never guess Steam IDs from titles. Missing links are reported in summary.json.
     resolved = {}
     if args.appid_map:
         supplied = json.loads(args.appid_map.read_text(encoding='utf-8-sig'))
-        if not isinstance(supplied, dict) or any(not str(value).isdigit() for value in supplied.values()):
+        if not isinstance(supplied, dict) or any(not APP_ID.fullmatch(str(value)) for value in supplied.values()):
             parser.error('--appid-map must contain a JSON object of Boosteroid IDs to numeric Steam app IDs.')
         resolved = {str(key): str(value) for key, value in supplied.items()}
+    registry = load_registry()
+    source_rows = []
     for row in rows:
-        match = re.search(r'store\.steampowered\.com/(?:agecheck/)?app/(\d+)', row['store_urls'])
-        row['steam_appid_requested'] = match.group(1) if match else resolved.get(row['id'], '')
-        row['steam_id_source'] = 'source_csv_url' if match else ('user_appid_map' if row['id'] in resolved else 'unresolved')
-    source_rows = rows
+        steam, appid, provenance = resolve_source(row, registry, resolved)
+        if steam:
+            row.update(steam_appid_requested=appid, steam_id_source=provenance)
+            source_rows.append(row)
+    if not source_rows:
+        parser.error('No Steam entries found in the source CSV.')
     all_appids = list(dict.fromkeys(row['steam_appid_requested'] for row in rows if row['steam_appid_requested']))
     appids = all_appids[args.skip:None if args.limit is None else args.skip + args.limit]
     partial = args.skip != 0 or args.limit is not None
