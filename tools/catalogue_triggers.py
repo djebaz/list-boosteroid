@@ -14,7 +14,7 @@ CATALOGUE = RAW + (
     ".github/workflows/refresh-steam-prices.yml",
     ".github/workflows/generate-catalogue-html.yml",
     "tools/actions_summary.py", "tools/catalogue_pages.py",
-    "tools/catalogue_triggers.py",
+    "tools/catalogue_triggers.py", "tools/catalogue_ci.py",
 )
 ORION = ("src-ext/**", ".github/workflows/build-orion-extension.yml")
 OFFLINE = CATALOGUE + ORION + (
