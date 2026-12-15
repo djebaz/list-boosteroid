@@ -12,9 +12,9 @@ from fetch_steam_appdetails import write_json
 
 
 def eligible(row, registry):
+    platform = row["platforms"].lower()
     return (row["id"] not in registry and not row["store_urls"].strip()
-            and STEAM_SUFFIX.search(row["title"])
-            and (not row["platforms"] or "steam" in row["platforms"].lower())
+            and ("steam" in platform or (not platform and STEAM_SUFFIX.search(row["title"])))
             and not variant(row["title"]))
 
 

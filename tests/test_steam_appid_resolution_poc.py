@@ -15,6 +15,7 @@ from steam_appid_resolution_poc import (
     projected_details, trusted_resolution,
 )
 from benchmark_steam_appid_resolution import replay
+from recover_steam_appids import recover
 
 
 def target(title, developer="Studio", publisher="Publishing"):
@@ -27,6 +28,20 @@ def details(title, appid="12", product_type="game", developers=("Studio",), publ
 
 
 class ResolverTest(unittest.TestCase):
+    def test_automatic_recovery_reuses_recorded_identity_despite_company_conflict(self):
+        root = Path(__file__).resolve().parents[1] / "devdocs/research/steam-appid-resolution"
+        capture = json.loads((root / "extended-capture.json").read_text(encoding="utf-8"))
+        row = dict(next(t for t in capture["targets"] if t["id"] == "2196"), platforms="", store_urls="")
+        api = Steam(30, 12)
+        api.searches.update(capture["search"])
+        api.details.update(capture["details"])
+        registry = {}
+        with patch.object(api, "request", side_effect=AssertionError("network in replay")):
+            results = recover([row], registry, api)
+            self.assertEqual(recover([row], registry, api), {})
+        self.assertEqual(registry["2196"]["appid"], "3265250")
+        self.assertEqual(results["2196"]["decision"]["status"], "automatic")
+
     def test_published_benchmark_replays_without_steam(self):
         root = Path(__file__).resolve().parents[1] / "devdocs/research/steam-appid-resolution"
         capture = root / "extended-capture.json"
