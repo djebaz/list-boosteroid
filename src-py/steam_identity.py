@@ -10,6 +10,7 @@ APP_ID = re.compile(r"[1-9][0-9]*")
 STEAM_PATH = re.compile(r"^/(?:agecheck/)?app/([1-9][0-9]*)(?:/|$)")
 STEAM_SUFFIX = re.compile(r"\s*[([]steam[)\]]\s*$", re.I)
 REGISTRY = Path(__file__).with_name("steam_appid_registry.json")
+RECOVERY_STATE = Path("output/steam-appid-recovery.json")
 
 
 def steam_appids(row):
@@ -27,7 +28,7 @@ def steam_appids(row):
     return ids
 
 
-def load_registry(path=REGISTRY):
+def read_registry(path):
     value = json.loads(path.read_text(encoding="utf-8"))
     entries = value["entries"]
     if value["version"] != 1 or not isinstance(entries, dict):
@@ -38,6 +39,12 @@ def load_registry(path=REGISTRY):
                            for k in ("boosteroid_title", "steam_title", "evidence", "source"))):
             raise ValueError(f"Invalid Steam AppID registry entry: {key}")
     return entries
+
+
+def load_registry():
+    state = Path(__file__).resolve().parents[1] / "data" / RECOVERY_STATE
+    recovered = read_registry(state) if state.exists() else {}
+    return recovered | read_registry(REGISTRY)
 
 
 def reviewed_entry(row, registry):

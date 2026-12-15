@@ -39,7 +39,8 @@ class PipelineSmokeTests(unittest.TestCase):
             root = Path(temporary)
             source = root / 'source.csv'
             raw_bytes = (b'id;title;platforms;store_urls;is_free;collection\n'
-                         b"1150;Assassin's Creed Valhalla (Steam);;;false;Install\n")
+                         b"1150;Assassin's Creed Valhalla (Steam);;;false;Install\n"
+                         b"30001;Assassin's Creed Valhalla (Xbox);xbox;;false;Install\n")
             source.write_bytes(raw_bytes)
             plan = json.loads(self.run_script('fetch_steam_appdetails.py', '-i', source,
                                              '-o', root / 'empty-cache', '--plan'))
@@ -57,20 +58,23 @@ class PipelineSmokeTests(unittest.TestCase):
             output = root / 'boosteroid-curated.csv'
             self.run_script('enrich_boosteroid_csv.py', '-i', source, '-j', cache, '-o', output)
             records = load_catalogue(root)
-            record, = records
+            record, sibling = records
             self.assertTrue(record['steam_member'])
+            self.assertFalse(sibling['steam_member'])
             self.assertEqual((record['steam_appid'], record['store_url'], record['short_description']),
                              ('2208920', '', 'Recovered Steam metadata'))
             html, _, payload = build(records, include_payload=True)
-            self.assertEqual(json.loads(payload)['recovered_steam'], {'1150': '2208920'})
+            encoded = json.loads(payload)
+            self.assertEqual(encoded['recovered_steam'], {'1150': '2208920'})
+            self.assertEqual(encoded['games'][0][2][encoded['shared_fields'].index('short_description')], 0)
             validate(html)
             self.assertEqual(source.read_bytes(), raw_bytes)
 
             cache_title("Assassin's Creed Odyssey")
             self.run_script('enrich_boosteroid_csv.py', '-i', source, '-j', cache, '-o', output, '--force')
-            rejected, = load_catalogue(root)
+            rejected, sibling = load_catalogue(root)
             self.assertEqual(rejected['api_status'], 'variant_appid')
-            self.assertNotIn('recovered_steam', json.loads(build([rejected], include_payload=True)[2]))
+            self.assertNotIn('recovered_steam', json.loads(build([rejected, sibling], include_payload=True)[2]))
 
     def test_english_source_pipeline(self):
         with tempfile.TemporaryDirectory() as temporary:

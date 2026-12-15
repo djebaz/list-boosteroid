@@ -144,12 +144,13 @@ def encode_catalogue(records: list, preview: bool = False, *, with_metrics=False
         if not isinstance(row["steam_member"], bool) or any(not isinstance(row[k], str) for k in VIEWER_FIELDS if k != "steam_member"):
             raise ValueError("Unexpected viewer field type")
         rows.append([row[k] for k in VIEWER_FIELDS])
-    games, metrics = resolve_games(records)
-    payload = {"version": 3, "preview": preview, "fields": list(VIEWER_FIELDS),
-               "entries": rows, "shared_fields": list(SHARED_FIELDS), "games": games}
     registry = load_registry()
     recovered = {row["boosteroid_id"]: appid for row in records
                  if (appid := recovered_offer(row, registry))}
+    games, metrics = resolve_games([dict(row, recovered_appid=recovered.get(row["boosteroid_id"], ""))
+                                   for row in records])
+    payload = {"version": 3, "preview": preview, "fields": list(VIEWER_FIELDS),
+               "entries": rows, "shared_fields": list(SHARED_FIELDS), "games": games}
     if recovered:
         payload["recovered_steam"] = recovered
     return (payload, metrics) if with_metrics else payload

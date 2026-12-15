@@ -7,15 +7,22 @@ from steam_appid_resolution_poc import (
     STORE, Steam, api_evidence, decide, discovery, variant, write_new,
 )
 from audit_cross_store_matches import source_rows
-from steam_identity import STEAM_SUFFIX, load_registry
+from steam_identity import RECOVERY_STATE, STEAM_SUFFIX, load_registry, read_registry
+from fetch_steam_appdetails import write_json
+
+
+def eligible(row, registry):
+    return (row["id"] not in registry and not row["store_urls"].strip()
+            and STEAM_SUFFIX.search(row["title"])
+            and (not row["platforms"] or "steam" in row["platforms"].lower())
+            and not variant(row["title"]))
 
 
 def recover(rows, registry, api):
     results = {}
     for row in rows:
         key = row["id"]
-        if (key in registry or row["store_urls"].strip() or not STEAM_SUFFIX.search(row["title"])
-                or (row["platforms"] and "steam" not in row["platforms"].lower()) or variant(row["title"])):
+        if not eligible(row, registry):
             continue
         terms = discovery(row, api)
         candidates, incomplete = api_evidence(row, terms, api.searches, api.details)
@@ -33,6 +40,28 @@ def recover(rows, registry, api):
 
 
 def main():
+    import sys
+    if sys.argv[1:] == ["--incremental"]:
+        state = Path("data") / RECOVERY_STATE
+        previous = read_registry(state) if state.exists() else {}
+        cursor = json.loads(state.read_text(encoding="utf-8")).get("cursor", 0) if state.exists() else 0
+        registry = load_registry()
+        rows = [r for r in source_rows(Path("data/input/boosteroid-catalogue.csv")).values()
+                if eligible(r, registry)]
+        rows.sort(key=lambda r: (int(r["id"]) <= cursor, int(r["id"])))
+        if rows:
+            api = Steam(rate=30, budget=12)
+            for row in rows[:8]:
+                if api.stop or sum(api.calls.values()) >= api.budget:
+                    break
+                recover([row], registry, api)
+                cursor = int(row["id"])
+                if row["id"] in registry:
+                    previous[row["id"]] = registry[row["id"]]
+            state.parent.mkdir(parents=True, exist_ok=True)
+            write_json(state, {"version": 1, "cursor": cursor, "entries": previous})
+            print(json.dumps({"steam_recovery_requests": api.calls, "errors": api.errors}))
+        return
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("output", type=Path, help="New registry file to review before promoting")

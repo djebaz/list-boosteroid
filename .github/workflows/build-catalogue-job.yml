@@ -74,6 +74,7 @@ jobs:
           timeout --kill-after=5s "$remaining"s bash -eo pipefail -s <<'BASH'
           price_state=data/steam-price-watch/state.json
           if [ "$BUILD_MODE" != html_only ]; then
+            python tools/recover_steam_appids.py --incremental
             python src-py/fetch_steam_appdetails.py --plan
             rm -f data/cache/steam-appdetails/summary.json
             set +e
