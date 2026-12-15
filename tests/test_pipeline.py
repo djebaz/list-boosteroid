@@ -76,6 +76,35 @@ class PipelineSmokeTests(unittest.TestCase):
             self.assertEqual(rejected['api_status'], 'variant_appid')
             self.assertNotIn('recovered_steam', json.loads(build([rejected, sibling], include_payload=True)[2]))
 
+    def test_launch_platforms_without_store_links(self):
+        sys.path.insert(0, str(SCRIPTS))
+        from generate_catalogue_html import build, load_catalogue
+        from steam_identity import resolve_source
+        from validate_catalogue_publish import validate
+        self.assertEqual(resolve_source(dict(id='1', title='Example', platforms='',
+            launch_platforms='Steam', store_urls=''), {}), (True, '', 'unresolved'))
+        self.assertEqual(resolve_source(dict(id='2', title='Example', platforms='steam',
+            launch_platforms='Xbox', store_urls=''), {}), (False, '', 'unresolved'))
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / 'input.csv'
+            source.write_text(
+                'id;title;platforms;store_urls;is_free;collection;launch_platforms\n'
+                '2501;1000xRESIST;;;false;Catalogue;Xbox\n'
+                '1150;Assassin\'s Creed Valhalla;;;false;Install;Steam\n'
+                '999;Unknown;;;false;Catalogue;\n', encoding='utf-8')
+            output = root / 'boosteroid-curated.csv'
+            self.run_script('enrich_boosteroid_csv.py', '-i', source, '-j', root, '-o', output)
+            records = load_catalogue(root)
+            by_id = {r['boosteroid_id']: r for r in records}
+            self.assertEqual(by_id['2501']['launch_platforms'], 'Xbox')
+            self.assertEqual(by_id['2501']['store_url'], '')
+            self.assertFalse(by_id['2501']['steam_member'])
+            self.assertTrue(by_id['1150']['steam_member'])
+            html, _, payload = build(records, include_payload=True)
+            self.assertEqual(json.loads(payload)['launch_platforms'], {'2501': 'Xbox', '1150': 'Steam'})
+            validate(html)
+
     def test_english_source_pipeline(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -113,7 +142,7 @@ class PipelineSmokeTests(unittest.TestCase):
             summary = json.loads(self.run_script('enrich_boosteroid_csv.py', '-i', source,
                                                 '-j', raw, '-o', output))
             self.assertEqual(summary['rows'], 2)
-            self.assertEqual(summary['columns'], 43)
+            self.assertEqual(summary['columns'], 44)
             with output.open(encoding='utf-8-sig', newline='') as handle:
                 records = list(csv.DictReader(handle, delimiter=';'))
             self.assertEqual(records[0]['title'], 'Example')

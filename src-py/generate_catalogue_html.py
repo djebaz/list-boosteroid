@@ -9,7 +9,7 @@ import re
 import tempfile
 import time
 
-from enrich_boosteroid_csv import FIELDS, LEGACY_FIELDS
+from enrich_boosteroid_csv import FIELDS, LEGACY_FIELDS, PREVIOUS_FIELDS
 from game_identity import assign_groups, group_ids
 from catalogue_model import SHARED_FIELDS, resolve_games
 from steam_price_history import load_state, public_history
@@ -85,9 +85,9 @@ def read_curated(path: Path, *, include_schema=False):
         raise ValueError(f"Expected a regular CSV: {path}")
     with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle, delimiter=";", strict=True)
-        if reader.fieldnames not in (FIELDS, LEGACY_FIELDS):
+        if reader.fieldnames not in (FIELDS, PREVIOUS_FIELDS, LEGACY_FIELDS):
             raise ValueError(f"Unexpected curated headers: {path}")
-        legacy = reader.fieldnames == LEGACY_FIELDS
+        schema = len(reader.fieldnames)
         for row in reader:
             if None in row or None in row.values():
                 raise ValueError(f"Malformed CSV row {reader.line_num}: {path}")
@@ -97,10 +97,11 @@ def read_curated(path: Path, *, include_schema=False):
             if key in records:
                 raise ValueError(f"Duplicate Boosteroid ID {key}: {path}")
             row.setdefault('game_group_id', '')
+            row.setdefault('launch_platforms', '')
             records[key] = row
     if not records:
         raise ValueError(f"Empty curated CSV: {path}")
-    return (records, legacy) if include_schema else records
+    return (records, schema) if include_schema else records
 
 
 def load_catalogue(directory: Path) -> list:
@@ -113,7 +114,7 @@ def load_catalogue(directory: Path) -> list:
         if key not in full or row != full[key]:
             raise ValueError(f"Steam row {key} does not match the full catalogue")
     expected = group_ids(full.values())
-    if not full_legacy and any(row['game_group_id'] != expected.get(key, '')
+    if full_legacy != len(LEGACY_FIELDS) and any(row['game_group_id'] != expected.get(key, '')
                                for key, row in full.items()):
         raise ValueError('Curated group identifier does not match the current identity rules')
     records = [dict(row, steam_member=key in steam) for key, row in full.items()]
@@ -126,6 +127,8 @@ def load_fixture() -> list:
     records = json.loads(read_text(FIXTURE))
     if not isinstance(records, list) or not records:
         raise ValueError("Catalogue fixture must be a non-empty array")
+    for row in records:
+        row.setdefault('launch_platforms', '')
     assign_groups(records)
     return records
 
@@ -153,6 +156,10 @@ def encode_catalogue(records: list, preview: bool = False, *, with_metrics=False
                "entries": rows, "shared_fields": list(SHARED_FIELDS), "games": games}
     if recovered:
         payload["recovered_steam"] = recovered
+    platforms = {row["boosteroid_id"]: row["launch_platforms"] for row in records
+                 if row.get("launch_platforms")}
+    if platforms:
+        payload["launch_platforms"] = platforms
     return (payload, metrics) if with_metrics else payload
 
 

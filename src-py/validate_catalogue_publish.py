@@ -53,7 +53,7 @@ def validate(raw):
     expected = ({"version", "preview", "fields", "rows"} if version == 2 else
                 {"version", "preview", "fields", "entries", "shared_fields", "games"})
     rows = payload.get("rows" if version == 2 else "entries")
-    optional = {"recovered_steam"} if version == 3 else set()
+    optional = {"recovered_steam", "launch_platforms"} if version == 3 else set()
     if (version not in (2, 3) or not expected <= set(payload) <= expected | optional
             or payload["preview"] is not False
             or payload["fields"] != list(VIEWER_FIELDS)
@@ -82,6 +82,13 @@ def validate(raw):
             raise ValueError("Invalid entry identities.")
         recovered = payload.get("recovered_steam", {})
         by_id = dict(zip(ids, records))
+        platforms = payload.get("launch_platforms", {})
+        if not isinstance(platforms, dict) or any(
+                key not in by_id or not isinstance(names, str) or not names
+                for key, names in platforms.items()):
+            raise ValueError("Invalid launch-platform metadata.")
+        for names in platforms.values():
+            scan(names)
         if not isinstance(recovered, dict) or any(
                 key not in by_id or not isinstance(appid, str) or not APP_ID.fullmatch(appid)
                 or not by_id[key]["steam_member"]
