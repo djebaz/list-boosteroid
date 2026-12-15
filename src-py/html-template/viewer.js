@@ -14,8 +14,12 @@ const payload=JSON.parse($('catalogue-data').textContent);
 const steamHistoryNode=$('steam-price-history');
 const steamPriceHistory=steamHistoryNode?.textContent?JSON.parse(steamHistoryNode.textContent):{};
 if(steamHistoryNode)steamHistoryNode.textContent='';
+function recoveredSteam(row){
+ const appid=payload.recovered_steam?.[row.boosteroid_id];
+ return row.steam_member&&typeof appid==='string'&&/^[1-9][0-9]*$/.test(appid)?appid:'';
+}
 function historyForEntry(row){
- const appid=row.steam_member&&!['beta','demo','playtest'].includes(row.content_type)&&row.store_url.match(/^https:\/\/store\.steampowered\.com\/app\/([1-9][0-9]*)\/?$/)?.[1];
+ const appid=row.steam_member&&!['beta','demo','playtest'].includes(row.content_type)&&(row.store_url.match(/^https:\/\/store\.steampowered\.com\/app\/([1-9][0-9]*)\/?$/)?.[1]||recoveredSteam(row));
  return appid?steamPriceHistory[appid]:null;
 }
 function recentPriceUpdate(row){
@@ -424,6 +428,8 @@ function storeOffers(g){
  const offers=split(g.raw.store_url).map(safeUrl).filter(Boolean).map(url=>{
   const [label,kind]=storeIdentity(url);return {entry:g,label,kind,url};
  });
+ const recovered=recoveredSteam(g.raw);
+ if(recovered)offers.push({entry:g,label:'Steam (recovered link)',kind:'steam',url:'https://store.steampowered.com/app/'+recovered+'/'});
  if(offers.length)return offers;
  const suffix=g.name.match(/[([]([^()[\]]+)[)\]]\s*$/)?.[1]?.toLowerCase().trim();
  const known={'xbox':['Xbox / Microsoft Store','xbox'],'microsoft store':['Xbox / Microsoft Store','xbox'],'windows store':['Xbox / Microsoft Store','xbox'],'epic':['Epic Games Store','epic'],'epic games':['Epic Games Store','epic'],'epic games store':['Epic Games Store','epic'],'steam':['Steam','steam'],'gog':['GOG','gog'],'ubisoft':['Ubisoft','ubi'],'ubisoft connect':['Ubisoft','ubi'],'uplay':['Ubisoft','ubi'],'ea':['EA','ea'],'ea app':['EA','ea'],'origin':['EA','ea'],'battle.net':['Battle.net','bnet'],'battlenet':['Battle.net','bnet'],'rockstar':['Rockstar Games','rstar'],'rockstar games':['Rockstar Games','rstar'],'playstation':['PlayStation Store','ps'],'fanatical':['Fanatical','external']};

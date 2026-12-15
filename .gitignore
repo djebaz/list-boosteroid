@@ -30,6 +30,7 @@
 !/data/output/boosteroid-catalogue.html
 !/data/output/boosteroid-catalogue.json
 !/data/output/run-provenance.json
+!/data/output/steam-appid-recovery.json
 !/data/output-test/
 /data/output-test/*
 !/data/output-test/boosteroid-curated.csv

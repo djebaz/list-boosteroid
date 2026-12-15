@@ -66,6 +66,7 @@ OUTPUTS = ("boosteroid-curated.csv", "boosteroid-only_steam_curated.csv",
            "boosteroid-catalogue.html", "boosteroid-catalogue.json", "run-provenance.json")
 PAIR = OUTPUTS[:2]
 PRICE = Path("steam-price-watch/state.json")
+RECOVERY = Path("output/steam-appid-recovery.json")
 RAW_PATH = Path("input/boosteroid-catalogue.csv")
 HEADERS = "id,title,is_free,price_status,collection,developer,publisher,genres,genre_ids,unavailable,store_urls,maintenance,controller_support,platforms,price_type,url".split(",")
 
@@ -197,6 +198,8 @@ def prepare():
             shutil.rmtree(path)
     source = SNAPSHOT / "data"
     raw = source / RAW_PATH
+    if (source / RECOVERY).is_file():
+        copy(source / RECOVERY, ROOT / RECOVERY)
     if production:
         previous_manifest = source / "output/run-provenance.json"
         if previous_manifest.is_file():
@@ -233,6 +236,10 @@ def prepare():
                 if (artifact / PRICE).exists():
                     price_check(artifact / PRICE)
                     copy(artifact / PRICE, ROOT / PRICE)
+                if (artifact / RECOVERY).exists():
+                    if digest(artifact / RECOVERY) != restored_meta.get("steam_recovery_sha256"):
+                        raise ValueError("PR Steam recovery state fingerprint mismatch")
+                    copy(artifact / RECOVERY, ROOT / RECOVERY)
                 restored = True
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
             fallback_reason = type(exc).__name__
@@ -259,6 +266,8 @@ def prepare():
                         raise ValueError("Previous curated CSV fingerprint mismatch")
                 if mode == "html_only" and previous.get("steam_price_state_sha256") != digest(ROOT / PRICE):
                     raise ValueError("PR price state changed since the previous successful output")
+                if mode == "html_only" and previous.get("steam_recovery_sha256") != digest(ROOT / RECOVERY):
+                    raise ValueError("PR Steam recovery state changed since the previous successful output")
                 for name in PAIR:
                     copy(artifact / name, ROOT / "output" / name)
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
@@ -327,6 +336,7 @@ def finish():
         raise ValueError("Incomplete output set")
     meta["html_sha256"] = meta["files"]["boosteroid-catalogue.html"]
     meta["steam_price_state_sha256"] = digest(ROOT / PRICE)
+    meta["steam_recovery_sha256"] = digest(ROOT / RECOVERY)
     meta["steam_prices_refreshed"] = meta["mode"] == "refresh_prices"
     if meta["steam_prices_refreshed"]:
         summary = read_json(ROOT / "steam-price-watch/summary.json")
@@ -346,8 +356,12 @@ def pack_cache():
         price_check(ROOT / PRICE)
         copy(ROOT / PRICE, target / PRICE)
     meta = read_json(ROOT / "output/run-provenance.json")
-    json_write(target / "state-provenance.json", {k: meta[k] for k in
-               ("pr", "pipeline_commit", "workflow_run_id", "workflow_run_number", "workflow_run_attempt")})
+    state_meta = {k: meta[k] for k in
+                  ("pr", "pipeline_commit", "workflow_run_id", "workflow_run_number", "workflow_run_attempt")}
+    if (ROOT / RECOVERY).exists():
+        copy(ROOT / RECOVERY, target / RECOVERY)
+        state_meta["steam_recovery_sha256"] = digest(ROOT / RECOVERY)
+    json_write(target / "state-provenance.json", state_meta)
 
 def verify_staged_bytes(root, expected):
     """Fail before committing if Git filters alter validated artifact bytes."""
@@ -394,6 +408,11 @@ def persist():
                 (destination / "cache" / rel).unlink()
         allowed.update(str(Path("data/cache") / rel) for rel in selected | existing)
     if not partial:
+        if (ROOT / RECOVERY).exists():
+            if digest(ROOT / RECOVERY) != meta["steam_recovery_sha256"]:
+                raise ValueError("Steam recovery fingerprint mismatch")
+            copy(ROOT / RECOVERY, destination / RECOVERY)
+            allowed.add(str(Path("data") / RECOVERY))
         for name in OUTPUTS:
             if name != "run-provenance.json" and digest(ROOT / "output" / name) != meta["files"][name]:
                 raise ValueError("Output fingerprint mismatch")
@@ -412,6 +431,8 @@ def persist():
     if not partial:
         expected = {"data/output/" + name: digest(ROOT / "output" / name)
                     for name in OUTPUTS}
+        if (ROOT / RECOVERY).exists():
+            expected[str(Path("data") / RECOVERY)] = meta["steam_recovery_sha256"]
         if meta["mode"] == "refresh_prices":
             expected.update({"data/steam-price-watch/" + name: digest(ROOT / "steam-price-watch" / name)
                              for name in ("state.json", "changes.csv", "summary.json")})

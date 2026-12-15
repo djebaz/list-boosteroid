@@ -13,6 +13,7 @@ from urllib.request import Request, urlopen
 from generate_catalogue_html import VIEWER_FIELDS, assemble, compact_json
 from steam_price_history import history_appid, validate_public_history
 from catalogue_model import SHARED_FIELDS, validate_games
+from steam_identity import APP_ID, steam_appids
 
 
 SITE = "https://djebaz.github.io/boosteroid-catalogue/"
@@ -52,7 +53,8 @@ def validate(raw):
     expected = ({"version", "preview", "fields", "rows"} if version == 2 else
                 {"version", "preview", "fields", "entries", "shared_fields", "games"})
     rows = payload.get("rows" if version == 2 else "entries")
-    if (version not in (2, 3) or set(payload) != expected
+    optional = {"recovered_steam"} if version == 3 else set()
+    if (version not in (2, 3) or not expected <= set(payload) <= expected | optional
             or payload["preview"] is not False
             or payload["fields"] != list(VIEWER_FIELDS)
             or not isinstance(rows, list) or not rows
@@ -78,6 +80,17 @@ def validate(raw):
         if (any(not key.isascii() or not key.isdecimal() or int(key) <= 0
                 or str(int(key)) != key for key in ids) or len(set(ids)) != len(ids)):
             raise ValueError("Invalid entry identities.")
+        recovered = payload.get("recovered_steam", {})
+        by_id = dict(zip(ids, records))
+        if not isinstance(recovered, dict) or any(
+                key not in by_id or not isinstance(appid, str) or not APP_ID.fullmatch(appid)
+                or not by_id[key]["steam_member"]
+                or steam_appids({"store_urls": by_id[key]["store_url"]})
+                or by_id[key]["content_type"] in {"beta", "demo", "playtest", "dlc"}
+                for key, appid in recovered.items()):
+            raise ValueError("Invalid recovered Steam storefront reference.")
+        for key, appid in recovered.items():
+            by_id[key]["recovered_appid"] = appid
         validate_games(records, payload["games"])
 
     history_matches = PRICE_HISTORY.findall(text)

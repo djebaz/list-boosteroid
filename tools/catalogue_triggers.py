@@ -14,6 +14,7 @@ CATALOGUE = RAW + (
     "tools/actions_summary.py", ".gitignore",
     "tools/catalogue_triggers.py", "tools/catalogue_ci.py",
     "tools/catalogue_state.py", "tools/catalogue_publish.py",
+    "tools/recover_steam_appids.py", "tools/steam_appid_resolution_poc.py",
 )
 ORION = ("src-ext/**", ".github/workflows/build-orion-extension.yml")
 OFFLINE = CATALOGUE + ORION + (

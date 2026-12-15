@@ -71,10 +71,12 @@ def append_quote(apps, appid, observed, values):
 def history_appid(row):
     """Track only the exact Steam offer, never a sibling storefront's price."""
     match = STEAM_APP.fullmatch(str(row.get("store_url", "")).rstrip("/"))
-    if (not row.get("steam_member") or row.get("content_type") in {"beta", "demo", "playtest"}
-            or not match):
+    if not row.get("steam_member") or row.get("content_type") in {"beta", "demo", "playtest"}:
         return None
-    return match[1]
+    if match:
+        return match[1]
+    recovered = row.get("recovered_appid", "")
+    return recovered if APP_ID.fullmatch(recovered) else None
 
 
 def public_history(records, state):

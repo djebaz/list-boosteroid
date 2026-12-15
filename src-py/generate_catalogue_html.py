@@ -13,6 +13,7 @@ from enrich_boosteroid_csv import FIELDS, LEGACY_FIELDS
 from game_identity import assign_groups, group_ids
 from catalogue_model import SHARED_FIELDS, resolve_games
 from steam_price_history import load_state, public_history
+from steam_identity import load_registry, recovered_offer
 
 ROOT = Path(__file__).resolve().parent
 ASSET_ROOT = ROOT / "html-template"
@@ -143,9 +144,15 @@ def encode_catalogue(records: list, preview: bool = False, *, with_metrics=False
         if not isinstance(row["steam_member"], bool) or any(not isinstance(row[k], str) for k in VIEWER_FIELDS if k != "steam_member"):
             raise ValueError("Unexpected viewer field type")
         rows.append([row[k] for k in VIEWER_FIELDS])
-    games, metrics = resolve_games(records)
+    registry = load_registry()
+    recovered = {row["boosteroid_id"]: appid for row in records
+                 if (appid := recovered_offer(row, registry))}
+    games, metrics = resolve_games([dict(row, recovered_appid=recovered.get(row["boosteroid_id"], ""))
+                                   for row in records])
     payload = {"version": 3, "preview": preview, "fields": list(VIEWER_FIELDS),
                "entries": rows, "shared_fields": list(SHARED_FIELDS), "games": games}
+    if recovered:
+        payload["recovered_steam"] = recovered
     return (payload, metrics) if with_metrics else payload
 
 
@@ -172,7 +179,9 @@ def build(records: list, preview: bool = False, *, include_payload=False, steam_
                                 "fields": encoded["fields"], "rows": encoded["entries"]}).encode("utf-8"))
     legacy_bytes = len(compact_json(records).encode("utf-8"))
     payload_bytes = len(payload.encode("utf-8"))
-    history = {} if preview or steam_price_state is None else public_history(records, steam_price_state)
+    recovered = encoded.get("recovered_steam", {})
+    history_records = [dict(row, recovered_appid=recovered.get(row["boosteroid_id"], "")) for row in records]
+    history = {} if preview or steam_price_state is None else public_history(history_records, steam_price_state)
     history_json = compact_json(history)
     html = assemble(payload, history_json)
     metrics = {
