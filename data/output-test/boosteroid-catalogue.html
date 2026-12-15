@@ -1129,22 +1129,27 @@ function storeSymbol(kind){
  const labels={epic:'EP',gog:'GOG',ubi:'U',ea:'EA',bnet:'BN',ps:'PS',rstar:'R★'};
  return labels[kind]?'<span class="store-monogram" aria-hidden="true">'+labels[kind]+'</span>':icon('external');
 }
-// An explicit title suffix or Steam membership can identify a store without a URL.
+// Launch-platform metadata is independent of purchase offers; legacy data retains its fallback.
 function storeOffers(g){
  const offers=split(g.raw.store_url).map(safeUrl).filter(Boolean).map(url=>{
   const [label,kind]=storeIdentity(url);return {entry:g,label,kind,url};
  });
  const recovered=recoveredSteam(g.raw);
  if(recovered)offers.push({entry:g,label:'Steam (recovered link)',kind:'steam',url:'https://store.steampowered.com/app/'+recovered+'/'});
- if(offers.length)return offers;
  const suffix=g.name.match(/[([]([^()[\]]+)[)\]]\s*$/)?.[1]?.toLowerCase().trim();
- const known={'xbox':['Xbox / Microsoft Store','xbox'],'microsoft store':['Xbox / Microsoft Store','xbox'],'windows store':['Xbox / Microsoft Store','xbox'],'epic':['Epic Games Store','epic'],'epic games':['Epic Games Store','epic'],'epic games store':['Epic Games Store','epic'],'steam':['Steam','steam'],'gog':['GOG','gog'],'ubisoft':['Ubisoft','ubi'],'ubisoft connect':['Ubisoft','ubi'],'uplay':['Ubisoft','ubi'],'ea':['EA','ea'],'ea app':['EA','ea'],'origin':['EA','ea'],'battle.net':['Battle.net','bnet'],'battlenet':['Battle.net','bnet'],'rockstar':['Rockstar Games','rstar'],'rockstar games':['Rockstar Games','rstar'],'playstation':['PlayStation Store','ps'],'fanatical':['Fanatical','external']};
+ const known={'xbox':['Xbox / Microsoft Store','xbox'],'microsoft store':['Xbox / Microsoft Store','xbox'],'windows store':['Xbox / Microsoft Store','xbox'],'epic':['Epic Games Store','epic'],'epic games':['Epic Games Store','epic'],'epic games store':['Epic Games Store','epic'],'steam':['Steam','steam'],'gog':['GOG','gog'],'ubisoft':['Ubisoft','ubi'],'ubisoft connect':['Ubisoft','ubi'],'uplay':['Ubisoft','ubi'],'ea':['EA','ea'],'ea app':['EA','ea'],'origin':['EA','ea'],'battle.net':['Battle.net','bnet'],'battlenet':['Battle.net','bnet'],'rockstar':['Rockstar Games','rstar'],'rockstar games':['Rockstar Games','rstar'],'playstation':['PlayStation Store','ps'],'fanatical':['Fanatical','external'],'wargaming.net':['Wargaming.net','wargaming'],'wargaming':['Wargaming.net','wargaming']};
+ const platforms=split(Object.hasOwn(payload.launch_platforms||{},g.raw.boosteroid_id)?payload.launch_platforms[g.raw.boosteroid_id]:'');
+ for(const name of platforms){
+  const [label,kind]=Object.hasOwn(known,name.toLowerCase())?known[name.toLowerCase()]:[name,'external'];
+  if(!offers.some(o=>kind==='external'?o.label===label:o.kind===kind))offers.push({entry:g,label,kind,url:''});
+ }
+ if(offers.length)return offers;
  const [label,kind]=g.raw.steam_member?['Steam','steam']:(Object.hasOwn(known,suffix)?known[suffix]:['Store unknown','external']);
  return [{entry:g,label,kind,url:''}];
 }
 // Store filters use the same source-backed identity as the icons. Steam membership
 // stays authoritative for the Steam-only selection; no inferred Steam membership.
-const storeLabels={steam:'Steam',epic:'Epic Games Store',xbox:'Xbox / Microsoft Store',bnet:'Battle.net',rstar:'Rockstar Games',ubi:'Ubisoft',gog:'GOG',ea:'EA',ps:'PlayStation Store',other:'Other / Unknown'};
+const storeLabels={steam:'Steam',epic:'Epic Games Store',xbox:'Xbox / Microsoft Store',bnet:'Battle.net',rstar:'Rockstar Games',ubi:'Ubisoft',gog:'GOG',ea:'EA',ps:'PlayStation Store',wargaming:'Wargaming.net',other:'Other / Unknown'};
 for(const g of data){
  g.offers=storeOffers(g);
  const keys=g.offers.map(o=>o.kind==='external'?'other':o.kind).filter(k=>k!=='steam'||g.raw.steam_member);
