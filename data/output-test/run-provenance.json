@@ -1,0 +1,34 @@
+{
+  "mode": "incremental",
+  "pr": 40,
+  "production": false,
+  "pipeline_commit": "98424a5a8735aec921952f670b9f14754f4e572a",
+  "data_commit": "f350b13f5d2e2ed984844451717b8e98526baad0",
+  "workflow_run_id": "49597499035",
+  "workflow_run_number": 18,
+  "workflow_run_attempt": 1,
+  "trigger_event": "pull_request",
+  "trigger_ref": "refs/pull/40/merge",
+  "trigger_sha": "396cea03953e8574ff2dac08e4780cbab60a9300",
+  "input_filename": "input/boosteroid-catalogue.csv",
+  "input_sha256": "13c04a3db2510f14ac1a8a2152db24180a8a1e668d6958b9659f6b31cfacca9f",
+  "rows": 2307,
+  "unique_ids": 2307,
+  "source_fingerprint": "4f4652c65b324b50aac1278ec5c73dd79496d28d0f227eca3ee6cf287bc5e6ca",
+  "production_state": "efa7f496ce38e22d0e75753c8efaae18079db481c725bbf1caa3655d1d28b29a",
+  "baseline_csv": {
+    "boosteroid-curated.csv": "8d140c64e4ce2f1a0bac684780ab8f22d9231539332e2c24fdb5ffa558b27c71",
+    "boosteroid-only_steam_curated.csv": "8eb0377cce7b4772797d4dbe6cae781d9513a66514e6cf0060e5424ed254e820"
+  },
+  "baseline_price": "0af9d2dd321df203090ef2be1a434939cb409e4a8f4128dc3056d583383827a8",
+  "built_at": "2026-12-15T17:04:28.305894+00:00",
+  "files": {
+    "boosteroid-curated.csv": "8d140c64e4ce2f1a0bac684780ab8f22d9231539332e2c24fdb5ffa558b27c71",
+    "boosteroid-only_steam_curated.csv": "8eb0377cce7b4772797d4dbe6cae781d9513a66514e6cf0060e5424ed254e820",
+    "boosteroid-catalogue.html": "9db542a59cd8c2b292f56b903d5aa7da1a33b63d3bc2bf7ac55875285145b266",
+    "boosteroid-catalogue.json": "dc3dd823bf6cc115692948184a05e1b2a0852866c219c361f8050a82a4ba5898"
+  },
+  "html_sha256": "9db542a59cd8c2b292f56b903d5aa7da1a33b63d3bc2bf7ac55875285145b266",
+  "steam_price_state_sha256": "0af9d2dd321df203090ef2be1a434939cb409e4a8f4128dc3056d583383827a8",
+  "steam_prices_refreshed": false
+}

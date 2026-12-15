@@ -92,7 +92,7 @@ def copy(source, destination):
 
 def json_write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 def cache_copy(source, destination):
     selected = list(entries(source))
@@ -335,6 +335,15 @@ def pack_cache():
     json_write(target / "state-provenance.json", {k: meta[k] for k in
                ("pr", "pipeline_commit", "workflow_run_id", "workflow_run_number", "workflow_run_attempt")})
 
+def verify_staged_bytes(root, expected):
+    """Fail before committing if Git filters alter validated artifact bytes."""
+    for relative, expected_hash in expected.items():
+        actual = hashlib.sha256(git(root, "show", ":" + relative)).hexdigest()
+        if actual != expected_hash:
+            raise ValueError(f"Staged file differs from validated bytes: {relative} "
+                             f"(expected {expected_hash}, got {actual})")
+
+
 def commit_main(root, allowed, message):
     """Commit only explicit paths; never force-push or overwrite a raced update."""
     staged = git(root, "diff", "--cached", "--name-only", "-z").split(b"\0")
@@ -384,6 +393,15 @@ def persist():
                 allowed.add(str(Path("data") / rel))
     for offset in range(0, len(allowed), 200):
         git(SNAPSHOT, "add", "-A", "-f", "--", *sorted(allowed)[offset:offset+200])
+    # Verify index bytes, not just the pre-staging working tree. Git text
+    # normalization or a future clean filter must never change published bytes.
+    if not partial:
+        expected = {"data/output/" + name: digest(ROOT / "output" / name)
+                    for name in OUTPUTS}
+        if meta["mode"] == "refresh_prices":
+            expected.update({"data/steam-price-watch/" + name: digest(ROOT / "steam-price-watch" / name)
+                             for name in ("state.json", "changes.csv", "summary.json")})
+        verify_staged_bytes(SNAPSHOT, expected)
     commit_main(SNAPSHOT, allowed, f"Persist catalogue run {os.environ['GITHUB_RUN_ID']}")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:

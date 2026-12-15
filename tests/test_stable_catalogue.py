@@ -53,6 +53,10 @@ class StableCatalogueTests(unittest.TestCase):
             write_source([('1', 'One'), ('2', 'Two'), ('3', 'Three')])
             run()
             initial = (output.read_bytes(), steam.read_bytes())
+            for content in initial:
+                self.assertTrue(content.startswith(b'\xef\xbb\xbf'))
+                self.assertTrue(content.endswith(b'\n'))
+                self.assertNotIn(b'\r', content)
             old = read(output)
             self.assertEqual(list(old), ['3', '2', '1'])
             for identifier in ('1', '2', '3'):
@@ -77,6 +81,14 @@ class StableCatalogueTests(unittest.TestCase):
             default = read(output)
             self.assertEqual(list(default), ['2', '4', '1'])
             self.assertNotEqual(default['1']['collected_at'], new['1']['collected_at'])
+
+            # CRLF input remains accepted, including embedded quoted newlines.
+            write_source([('1', 'One\r\ncontinued'), ('2', 'Two\rcontinued')])
+            run()
+            for path in (output, steam):
+                self.assertNotIn(b'\r', path.read_bytes())
+                self.assertEqual(read(path)['1']['title'], 'One\ncontinued')
+                self.assertEqual(read(path)['2']['title'], 'Two\ncontinued')
 
 
 if __name__ == '__main__':

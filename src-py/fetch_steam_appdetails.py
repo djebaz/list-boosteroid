@@ -20,7 +20,7 @@ def now():
 
 def write_json(path, value):
     temporary = path.with_suffix(path.suffix + '.tmp')
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8', newline='\n')
     temporary.replace(path)
 
 
@@ -169,7 +169,7 @@ def main():
     write_json(output / ('steam-appdetails' + suffix + '.json'), results)
     columns = list(rows[0]) + ['steam_api_status', 'steam_appid_returned', 'steam_name', 'steam_type', 'steam_is_free', 'steam_genres', 'steam_categories', 'steam_price_currency', 'steam_price_final', 'steam_price_formatted', 'steam_release_date', 'steam_raw_file']
     with (output / ('boosteroid-steam-enriched' + suffix + '.csv')).open('w', encoding='utf-8-sig', newline='') as handle:
-        writer = csv.DictWriter(handle, fieldnames=columns, delimiter=';')
+        writer = csv.DictWriter(handle, fieldnames=columns, delimiter=';', lineterminator='\n')
         writer.writeheader()
         for row in rows:
             playtest = playtest_ids.get(row['id'])
@@ -181,7 +181,8 @@ def main():
             data = result.get('data') or {}
             price = data.get('price_overview') or {}
             row.update({'steam_api_status': 'ok' if result.get('success') is True else ('api_success_false' if result.get('success') is False else ('request_error' if appid else 'missing_appid')), 'steam_appid_returned': data.get('steam_appid', ''), 'steam_name': data.get('name', ''), 'steam_type': data.get('type', ''), 'steam_is_free': data.get('is_free', ''), 'steam_genres': '|'.join(g.get('description', '') for g in data.get('genres', [])), 'steam_categories': '|'.join(c.get('description', '') for c in data.get('categories', [])), 'steam_price_currency': price.get('currency', ''), 'steam_price_final': price.get('final', ''), 'steam_price_formatted': price.get('final_formatted', ''), 'steam_release_date': (data.get('release_date') or {}).get('date', ''), 'steam_raw_file': ('raw/' + appid + '.json') if appid in results else ''})
-            writer.writerow(row)
+            writer.writerow({key: value.replace('\r\n', '\n').replace('\r', '\n')
+                             if isinstance(value, str) else value for key, value in row.items()})
     summary = {'selection': selection, 'finished_at': now(), 'steam_rows': len(rows), 'unique_appids': len(appids), 'responses_saved': len(results), 'success': sum(v.get('success') is True for v in results.values()), 'api_success_false': [k for k, v in results.items() if v.get('success') is False], 'request_errors': errors, 'missing_appids': [r['id'] for r in rows if not r['steam_appid_requested']], 'row_status_counts': dict(Counter(r['steam_api_status'] for r in rows)), 'elapsed_seconds': round(time.monotonic() - started), 'country': 'fr', 'language': 'english'}
     write_json(output / ('summary' + suffix + '.json'), summary)
     print(json.dumps({'event': 'complete', **summary}, ensure_ascii=False), flush=True)
