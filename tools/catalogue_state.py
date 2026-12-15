@@ -109,8 +109,7 @@ def restore_artifact(name, destination):
     artifacts = api(query)
     if artifacts["total_count"] > 100:
         raise ValueError("Too many retained artifacts to establish latest state")
-    available = [a for a in artifacts["artifacts"] if not a["expired"]
-                 and a.get("workflow_run") and a["workflow_run"]["id"] != int(os.environ["GITHUB_RUN_ID"])]
+    available = [a for a in artifacts["artifacts"] if not a["expired"] and a.get("workflow_run")]
     if not available:
         raise ValueError("No previous retained PR artifact")
     latest = max(available, key=lambda a: (a["workflow_run"]["id"], a["created_at"], a["id"]))
@@ -127,11 +126,16 @@ def restore_artifact(name, destination):
                      else destination / "run-provenance.json")
     if (int(meta["pr"]) != int(os.environ["BUILD_PR"]) or
             int(meta["workflow_run_id"]) != run_id or meta["pipeline_commit"] != run["head_sha"] or
-            int(meta["workflow_run_attempt"]) != run["run_attempt"] or
+            not 1 <= int(meta["workflow_run_attempt"]) <= run["run_attempt"] or
             int(meta["workflow_run_number"]) != run["run_number"]):
         raise ValueError("Artifact provenance does not match its originating PR run")
-    if name.startswith("pr-output-") and run["conclusion"] != "success":
-        raise ValueError("Previous output run was not successful")
+    attempt = int(meta["workflow_run_attempt"])
+    if run_id == int(os.environ["GITHUB_RUN_ID"]) and attempt >= int(os.environ["GITHUB_RUN_ATTEMPT"]):
+        raise ValueError("Artifact does not predate this attempt")
+    if name.startswith("pr-output-"):
+        previous = api(f"repos/{repository}/actions/runs/{run_id}/attempts/{attempt}")
+        if previous["conclusion"] != "success":
+            raise ValueError("Previous output attempt was not successful")
     return meta
 
 def price_check(path):
@@ -349,8 +353,9 @@ def persist():
         existing = set(entries(destination / "cache"))
         for rel in selected:
             copy(ROOT / "cache" / rel, destination / "cache" / rel)
-        for rel in existing - selected:
-            (destination / "cache" / rel).unlink()
+        if not partial:
+            for rel in existing - selected:
+                (destination / "cache" / rel).unlink()
         allowed.update(str(Path("data/cache") / rel) for rel in selected | existing)
     if not partial:
         for name in OUTPUTS:

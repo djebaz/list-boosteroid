@@ -78,7 +78,7 @@ class ProductionArtifactTests(unittest.TestCase):
         self.run = {"id": 123, "run_number": 8, "run_attempt": 1,
                     "head_sha": "1" * 40, "head_branch": "main", "event": "push",
                     "conclusion": "success", "head_repository": {"full_name": publisher.REPOSITORY},
-                    "path": publisher.WORKFLOW, "name": "Build Boosteroid catalogue"}
+                    "path": publisher.WORKFLOW, "name": "Catalogue incremental (main)"}
         for name in state.OUTPUTS[:-1]:
             (self.snapshot / name).write_bytes(name.encode())
             (self.saved / name).write_bytes(name.encode())

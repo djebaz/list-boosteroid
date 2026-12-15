@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 import re
 import subprocess
-import tempfile
 
 if __package__:
     from .catalogue_ci import api, emit, pr_for_branch
@@ -180,7 +179,7 @@ def main():
     require(run is not None, "A verified build event is required")
     require(os.environ["GITHUB_REPOSITORY"] == REPOSITORY and
             run["head_repository"]["full_name"] == REPOSITORY and
-            run["path"] == WORKFLOW and run["name"] == "Build Boosteroid catalogue",
+            run["path"] == WORKFLOW,
             "Untrusted workflow origin")
     route = os.environ["PUBLISH_ROUTE"]
     if route == "production":

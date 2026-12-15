@@ -86,7 +86,7 @@ archive branch into main or import a preview output as production.
 1. Record the current main SHA, last known-good production data snapshot SHA,
    catalogue-data head SHA and public deployment SHA. Retain catalogue-data as a
    read-only historical/rollback reference. Do not upload new data to it.
-2. After the reviewed implementation is merged, create a local detached worktree
+2. Create a local detached worktree
    at the verified production data snapshot. Copy the newest validated raw CSV
    to data/input/boosteroid-catalogue.csv on main, and copy only the existing
    allowlisted English/France cache entries and private price history. Inspect
@@ -94,8 +94,12 @@ archive branch into main or import a preview output as production.
    outputs, diagnostics or PR test outputs. The historical shared cache had
    legacy PR contributions; treat the reviewed snapshot as the initial baseline,
    with strict PR isolation starting at cutover.
-3. Commit the verified data transfer directly to main using normal Git, then
-   run the new build (automatically triggered by raw upload). Verify source counts,
+3. Commit the verified data transfer directly to main using normal Git. This
+   can be done before merging the reviewed implementation to seed private PR
+   testing; the legacy main .gitignore requires explicit force-add of only the
+   reviewed files, and the old trigger does not watch the fixed-name input.
+   After merge, the relevant workflow update triggers the new production build;
+   if transferring after merge, the raw upload triggers it instead. Verify source counts,
    output hashes, both locale markers, price history and the private output set.
    The first build may have no previous curated CSV timestamps to reuse; subsequent
    incremental builds preserve stable timestamps.

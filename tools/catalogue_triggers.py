@@ -10,7 +10,7 @@ CATALOGUE = RAW + (
     "src-py/**", ".github/workflows/build-catalogue.yml",
     ".github/workflows/build-catalogue-job.yml",
     ".github/workflows/publish-catalogue-pages.yml",
-    "tools/actions_summary.py", "tools/catalogue_pages.py",
+    "tools/actions_summary.py", ".gitignore",
     "tools/catalogue_triggers.py", "tools/catalogue_ci.py",
     "tools/catalogue_state.py", "tools/catalogue_publish.py",
 )
