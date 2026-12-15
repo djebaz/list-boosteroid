@@ -2,27 +2,29 @@ name: Offline enrichment review checks
 on:
   pull_request:
     branches: [main]
-    paths:
-      - 'src-js/**'
-      - 'src-ext/**'
-      - 'src-py/audit_cross_store_matches.py'
-      - 'src-py/discover_cross_store_groups.py'
-      - 'src-py/game_identity.py'
-      - 'src-py/enrich_boosteroid_csv.py'
-      - 'src-py/refresh_steam_prices.py'
-      - 'src-py/steam_price_history.py'
-      - 'src-py/generate_catalogue_html.py'
-      - 'src-py/validate_catalogue_publish.py'
-      - 'src-py/html-template/**'
-      - 'tests/**'
-      - '.github/workflows/check-enrichment-review.yml'
-      - 'tools/actions_summary.py'
-      - 'tools/catalogue_pages.py'
+    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft]
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  classify:
+    name: Classify offline checks
+    runs-on: ubuntu-latest
+    outputs:
+      offline: ${{ steps.paths.outputs.offline }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Evaluate changed paths
+        id: paths
+        run: python tools/catalogue_triggers.py
   checks:
+    needs: classify
+    if: needs.classify.outputs.offline == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -36,15 +38,16 @@ jobs:
         id: python
         shell: bash
         run: |
+          set -o pipefail
           python -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/offline-python.log"
       - name: Offline exporter inventory checks
         id: inventory
         shell: bash
-        run: node tests/check_native_inventory.js 2>&1 | tee "$RUNNER_TEMP/offline-inventory.log"
+        run: set -o pipefail; node tests/check_native_inventory.js 2>&1 | tee "$RUNNER_TEMP/offline-inventory.log"
       - name: Offline grouped viewer checks
         id: viewer
         shell: bash
-        run: node tests/check_grouped_viewer.js 2>&1 | tee "$RUNNER_TEMP/offline-viewer.log"
+        run: set -o pipefail; node tests/check_grouped_viewer.js 2>&1 | tee "$RUNNER_TEMP/offline-viewer.log"
       - name: Summarize offline review checks
         if: always()
         env:
