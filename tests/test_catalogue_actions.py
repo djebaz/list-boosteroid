@@ -152,6 +152,21 @@ class ProductionArtifactTests(unittest.TestCase):
 
 
 class PreviewRoutingTests(unittest.TestCase):
+    def test_artifact_download_specifies_repository_outside_checkout(self):
+        with tempfile.TemporaryDirectory() as area:
+            old = Path.cwd()
+            os.chdir(area)
+            try:
+                with patch.object(publisher, "artifacts", return_value=[{"name": "bundle"}]), \
+                     patch.object(publisher.subprocess, "run") as download:
+                    with self.assertRaisesRegex(ValueError, "Unexpected output bundle files"):
+                        publisher.load_bundle({"id": 123}, "bundle")
+                    download.assert_called_once_with(
+                        ["gh", "run", "download", "123", "--repo", publisher.REPOSITORY,
+                         "--name", "bundle", "--dir", "snapshot"], check=True)
+            finally:
+                os.chdir(old)
+
     def test_failed_preview_updates_status_without_branch_write(self):
         with patch.object(publisher, "preview_pr", return_value={"number": 38}), \
              patch.object(publisher, "update_status") as status, \

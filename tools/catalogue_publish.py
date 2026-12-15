@@ -40,7 +40,7 @@ def load_bundle(run, name):
     target = Path("snapshot")
     if not target.exists():
         target.mkdir(exist_ok=False)
-        subprocess.run(["gh", "run", "download", str(run["id"]), "--name", name,
+        subprocess.run(["gh", "run", "download", str(run["id"]), "--repo", REPOSITORY, "--name", name,
                         "--dir", str(target)], check=True)
     require(set(p.name for p in target.iterdir()) == set(OUTPUTS), "Unexpected output bundle files")
     meta = read_json(target / "run-provenance.json")
