@@ -23,7 +23,7 @@ const payload={version:2,preview:false,fields,rows:[
 function load(payload,preferences=null){
  const element={textContent:JSON.stringify(payload)};
  const context=vm.createContext({document:{getElementById:()=>element},localStorage:{getItem:()=>preferences===null?null:JSON.stringify(preferences)},URL,Intl,console});
- vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail,steamDescriptors,warningSymbol,warningClass,pillClass,activeFilterChip,activeStoreChip,descriptionRuns};',context);
+ vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail,steamDescriptors,warningSymbol,warningClass,pillClass,activeFilterChip,activeStoreChip,descriptionRuns,detailMarkup(g){renderDetail(g);return $("detailBody").innerHTML;}};',context);
  return context.viewer;
 }
 const defaults={cards:50,compact:100,table:200,dense:400};
@@ -439,6 +439,56 @@ v.state.stores.clear();v.state.ranges.price={min:null,max:5};assert.deepEqual(id
 v.state.filters.controller=new Set(['full']);assert.deepEqual(ids(),[]); // don't combine different store offers
 v.state.filters={};v.state.ranges={};v.state.query='';v.state.sort='price';v.state.dir=1;
 assert.deepEqual(ids(),[5,1,4]); // representative offer price, unknown last
+// v3: shared metadata is independent of the selected storefront; explicit
+// false/zero and original offer values must not be overwritten.
+const sharedFields=["short_description","long_description","cover_image","developer","publisher","steam_genres","steam_tags","content_warnings","metacritic_score","recommendations_count","release_date","content_type","dlc_count","coming_soon","steam_categories","age_rating","controller_support","single_player","multiplayer","coop","pvp","local_multiplayer","online_multiplayer","split_screen"];
+const steamValues={cover_image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/10/abcdef/header_alt_assets_25.jpg?t=123',content_type:'game',release_date:'August 2016',dlc_count:'0',coming_soon:'false',steam_categories:'Single-player|Online Co-op',age_rating:'PEGI 12',controller_support:'full',single_player:'true',multiplayer:'true',coop:'true',pvp:'true',local_multiplayer:'false',online_multiplayer:'true',split_screen:'false',availability:'true'};
+const steamRow=payload.rows[0].map((x,i)=>steamValues[fields[i]]??x);
+const xboxRow=payload.rows[2].map((x,i)=>fields[i]==='single_player'?'false':fields[i]==='availability'?'unknown_not_steam':x);
+const grouped=load({version:3,preview:false,fields,entries:[steamRow,xboxRow],shared_fields:sharedFields,games:[[[0,1],0,sharedFields.map(k=>Object.hasOwn(steamValues,k)?0:-1)]]});
+grouped.setStoreSelected('xbox',true);
+assert.deepEqual(Array.from(grouped.filtered(),g=>g.id),[9]);
+const xbox=grouped.filtered()[0];
+assert.equal(xbox.year,'2016');
+assert.equal(xbox.dlc,0);
+assert.equal(xbox.type,'game');
+assert.equal(xbox.soon,false);
+assert.equal(xbox.controller,'full');
+assert.equal(xbox.single,false);
+assert.equal(xbox.multi,true);
+assert.equal(xbox.coop,true);
+assert.equal(xbox.pvp,true);
+assert.equal(xbox.local,false);
+assert.equal(xbox.online,true);
+assert.equal(xbox.split,false);
+assert.equal(xbox.age,'PEGI 12');
+assert.deepEqual(Array.from(xbox.categories),['Single-player','Online Co-op']);
+assert.equal(xbox.price,null);
+assert.equal(xbox.raw.currency,'');
+assert.equal(xbox.availability,'unknown_not_steam');
+assert.equal(xbox.free,null);
+assert.equal(xbox.raw.cover_image,'');
+const detail=grouped.detailMarkup(xbox);
+assert.match(detail,/header_alt_assets_25\.jpg/);
+assert.match(detail,/August 2016/);
+assert.match(detail,/Online Co-op/);
+assert.match(detail,/Price unavailable/);
+assert.match(detail,/Shared Steam metadata:/);
+for(const mode of ['cards','compact','table','dense']){
+ grouped.state.mode=mode;
+ const markup=mode==='cards'||mode==='compact'?grouped.card(xbox):grouped.table([xbox]);
+ assert.doesNotMatch(markup,/€9\.99/);
+ if(mode==='cards'||mode==='compact')assert.match(markup,/header_alt_assets_25\.jpg/);
+}
+grouped.state.filters.controller=new Set(['full']);
+assert.deepEqual(Array.from(grouped.filtered(),g=>g.id),[9]);
+grouped.state.ranges.price={min:null,max:10};
+assert.equal(grouped.filtered().length,0);
+grouped.state.ranges={};grouped.state.filters={};
+grouped.setStoreSelected('steam',true);
+assert.deepEqual(Array.from(grouped.filtered(),g=>g.id),[1]);
+assert.equal(grouped.filtered()[0].price,9.99);
+
 if(process.argv[2]){
  const full=load(JSON.parse(fs.readFileSync(process.argv[2],'utf8')));
  const expected=new Set(full.data.map(full.gameKey)).size;

@@ -11,7 +11,10 @@ SAFE_COVER_HOSTS = {'shared.akamai.steamstatic.com', 'shared.fastly.steamstatic.
 SHARED_FIELDS = (
     "short_description", "long_description", "cover_image", "developer", "publisher",
     "steam_genres", "steam_tags", "content_warnings", "metacritic_score",
-    "recommendations_count",
+    "recommendations_count", "release_date", "content_type", "dlc_count",
+    "coming_soon", "steam_categories", "age_rating", "controller_support",
+    "single_player", "multiplayer", "coop", "pvp", "local_multiplayer",
+    "online_multiplayer", "split_screen",
 )
 UNKNOWN = {"", "unknown", "n/a", "none", "-"}
 APP_PATH = re.compile(r"^/app/([1-9][0-9]*)/?$")
@@ -25,7 +28,7 @@ def safe_cover(url, appid):
                 p.username is None and p.password is None and p.port is None and
                 not p.fragment and
                 bool(re.fullmatch(r'/(?:store_item_assets/)?steam/apps/' +
-                                  re.escape(appid) + r'/(?:[a-fA-F0-9]+/)?header\.(?:jpg|jpeg|png)', p.path)) and
+                                  re.escape(appid) + r'/(?:[a-fA-F0-9]+/)?header(?:_alt_assets_[0-9]+)?\.(?:jpg|jpeg|png)', p.path)) and
                 bool(re.fullmatch(r'(?:t=[0-9]+)?', p.query)))
     except ValueError:
         return False
@@ -61,9 +64,12 @@ def usable(row, field):
     if field == "cover_image":
         appid = source_appid(row)
         return bool(appid and safe_cover(value, appid))
-    if field in {"metacritic_score", "recommendations_count"}:
+    if field in {"metacritic_score", "recommendations_count", "dlc_count"}:
         return (value.isascii() and value.isdecimal()
                 and (field != "metacritic_score" or int(value) <= 100))
+    if field in {"coming_soon", "single_player", "multiplayer", "coop", "pvp",
+                 "local_multiplayer", "online_multiplayer", "split_screen"}:
+        return value in {"true", "false"}
     return True
 
 
