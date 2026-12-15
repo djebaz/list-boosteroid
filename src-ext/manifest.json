@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Boosteroid Catalogue Export",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Export the signed-in Boosteroid catalogue to a local CSV or inspect metadata fields.",
   "permissions": [
     "scripting"

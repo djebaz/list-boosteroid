@@ -28,3 +28,5 @@ Boosteroid genres are used as returned. Current imported genre labels are Englis
 The script was reconstructed from this chat's actual extraction and syntax/mock
 checked. No new end-to-end live run was performed for the project reorganization.
 Boosteroid's private API or authentication can change. No Steam requests are made.
+
+Launch platforms are fetched once per export from Boosteroid's platform lookup and resolved from each listing's platform IDs. The appended `launch_platforms` field is independent of the original paired `platforms` and `store_urls` fields. Unknown IDs or an unavailable lookup leave unresolved names blank; no purchase URL is inferred. Collection summaries distinguish missing links, resolved platform names and names resolved without links.

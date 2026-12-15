@@ -215,7 +215,7 @@ def prepare():
             raise ValueError("Upload the fixed-name raw CSV to main before building")
         data = raw.read_bytes()
         reader = csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline=""), delimiter=";", strict=True)
-        if reader.fieldnames != HEADERS:
+        if reader.fieldnames not in (HEADERS, HEADERS + ['launch_platforms']):
             raise ValueError("Unexpected raw catalogue headers")
         rows = list(reader)
         if not rows or any(None in row or None in row.values() or not row["id"] or not row["title"] for row in rows):

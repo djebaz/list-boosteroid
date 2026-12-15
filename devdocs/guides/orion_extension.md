@@ -4,7 +4,7 @@ The extension lives in `src-ext/` and adapts the existing Brave DevTools exporte
 No Boosteroid password, token, GitHub token, storage permission or server is required.
 Sign in to Boosteroid normally; the exporter uses the current tab's session and only
 makes same-origin catalogue requests. Authentication values are never stored or sent
-to the extension background worker. The original snippet and Python pipeline remain unchanged.
+to the extension background worker. The snippet and Python pipeline use the same launch-platform contract.
 
 ## Package and install
 
@@ -48,7 +48,7 @@ manifest.json from the extracted folder where the browser permits it.
    Python enrichment workflow.
 
 The separate save tap supplies a fresh user gesture for mobile downloads. The CSV
-uses the same 16-column schema, UTF-8 BOM, semicolon delimiter, quoting and collection
+uses the same 17-column schema, UTF-8 BOM, semicolon delimiter, quoting and collection
 semantics as the Brave snippet. A cancelled, failed or incomplete export is not saved.
 The panel exposes progress, cancellation, retry and completion. A new export
 discards the previous in-memory CSV.
@@ -73,3 +73,5 @@ Manual physical-device acceptance checks (not yet performed):
 No live browser/API checks have been performed by this implementation.
 See https://help.kagi.com/orion/browser-extensions/ios-ipados-extensions.html for
 Orion's extension support information.
+
+`launch_platforms` is appended independently of the existing store-key/URL pairs. A single lookup per export serves both collections. Unknown platform IDs do not drop rows or generate URLs. Older 16-column exports remain readable.

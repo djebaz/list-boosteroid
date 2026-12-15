@@ -13,15 +13,15 @@ The reviewed audit CSV is a separate input, not automatically generated evidence
 ## Contracts
 
 - Source CSV: id,title,is_free,price_status,collection,developer,publisher,genres,
-  genre_ids,unavailable,store_urls,maintenance,controller_support,platforms,price_type,url.
+  genre_ids,unavailable,store_urls,maintenance,controller_support,platforms,price_type,url,launch_platforms (legacy exports omit the last field).
 - UTF-8 BOM; semicolon-delimited CSV; quoted cells; compact | multi-value lists.
-- Steam detection: platforms contains steam, case-insensitive.
-- Join by Steam App ID from a unique upstream Steam app URL or, for a missing store URL, from the reviewed seed registry plus persisted recovery state. Collection, curation, the Steam subset and price refresh share that resolution. Explicit Steam-labelled rows with a blank platform can enter the Steam subset when recovered; broader platform recovery remains in #42. Curation preserves the empty upstream URL and validates recovered metadata against the recorded Steam title and Game type. The v3 viewer labels recovered links separately, and validated recovered entries can contribute fields within their existing groups under the same metadata and artwork safeguards as upstream entries.
+- Steam detection: explicit launch_platforms contains steam, case-insensitive; fall back to legacy platforms when absent or blank. Original store keys and URLs stay aligned in the raw export.
+- Join by Steam App ID from a unique upstream Steam app URL or, for a missing store URL, from the reviewed seed registry plus persisted recovery state. Collection, curation, the Steam subset and price refresh share that resolution. Explicit Steam-labelled rows with a blank platform can enter the Steam subset when recovered; launch platform names are collected independently in #42. Curation preserves the empty upstream URL and validates recovered metadata against the recorded Steam title and Game type. The v3 viewer labels recovered links separately, and validated recovered entries can contribute fields within their existing groups under the same metadata and artwork safeguards as upstream entries.
 - Incremental and price-refresh builds run identity-first discovery before collection, with at most eight candidates and 12 requests per run at the existing request pace. The cursor rotates through unresolved entries; conflicts and missing evidence never become mappings. Successful production builds persist recovery under `data/output/steam-appid-recovery.json`, separate from the Steam metadata cache; PR runs use isolated state and never write production mappings. HTML-only builds do not discover. The tracked seed registry takes precedence over automatic state, and an upstream link wins over both.
 - English descriptions, localized genres/categories and community tags; cc=fr prices. Long descriptions retain paragraph and line breaks and unordered/ordered list markers; recognized heading and emphasis runs use the versioned string format documented in the viewer build notes. Unformatted descriptions remain plain text and short descriptions remain compact. Quoted CSV and JSON retain newlines.
 - Preserve original game titles, names, URLs and numeric IDs.
 - Genre/category pairs and tag/weight pairs remain aligned; classification is important.
-- Curated output has 43 fields; game_group_id is derived from shared generic identity rules. All-platform export preserves source order and rows;
+- Curated output has 44 fields (append launch_platforms; 42/43-field snapshots remain readable); game_group_id is derived from shared generic identity rules. All-platform export preserves source order and rows;
   Steam-only export retains Steam rows even when metadata or IDs are missing.
 - Demo variants and redirect mismatches must not silently receive a parent game's data.
 - Availability is a reason-coded heuristic or reviewed evidence, not guaranteed checkout.

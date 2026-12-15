@@ -21,7 +21,7 @@
   const columns = ['id', 'title', 'is_free', 'price_status', 'collection',
     'developer', 'publisher', 'genres', 'genre_ids', 'unavailable',
     'store_urls', 'maintenance', 'controller_support', 'platforms',
-    'price_type', 'url'];
+    'price_type', 'url', 'launch_platforms'];
 
   function restore() {
     if (window.fetch === wrappedFetch) window.fetch = originalFetch;
@@ -75,6 +75,27 @@
 
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
   const cell = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
+  // Use the API's platform names, not purchase-store keys or guessed IDs.
+  function platformLookup(payload) {
+    const data = payload?.data ?? payload;
+    const items = Array.isArray(data) ? data : data && typeof data === 'object'
+      ? Object.entries(data).map(([id, value]) => typeof value === 'string'
+        ? {id, name: value} : {id, name: value?.name}) : [];
+    const names = new Map(), conflicts = new Set();
+    for (const item of items) {
+      const id = String(item?.id ?? '');
+      const name = typeof item?.name === 'string' ? item.name.trim() : '';
+      if (!/^[1-9]\d*$/.test(id) || !name || /[|\r\n]/.test(name)) continue;
+      if (names.has(id) && names.get(id) !== name) conflicts.add(id);
+      names.set(id, name);
+    }
+    for (const id of conflicts) names.delete(id);
+    return names;
+  }
+  function launchPlatforms(game, names) {
+    const ids = Array.isArray(game.platform) ? game.platform : [];
+    return [...new Set(ids.map(id => names.get(String(id))).filter(Boolean))].join('|');
+  }
   function makeCsv(rows) {
     return '\uFEFF' + [columns, ...rows.map(row => columns.map(key => row[key]))]
       .map(row => row.map(cell).join(';')).join('\r\n');
@@ -136,6 +157,13 @@
       const genrePayload = await getJson('/api/v1/boostore/applications/genres', headers);
       if (!Array.isArray(genrePayload.data)) throw new Error('Unexpected genres response. No CSV exported.');
       const genreNames = new Map(genrePayload.data.map(g => [String(g.id), g.name]));
+      let platformNames = new Map();
+      try {
+        platformNames = platformLookup(await getJson('/api/v1/boostore/applications/platforms', headers));
+      } catch {
+        console.info('Platform lookup unavailable; launch-platform names will remain blank.');
+      }
+      if (!platformNames.size) console.info('No platform names resolved from lookup.');
       const rows = [];
       const summaries = [];
       for (const [collection, label] of [[1, 'Catalogue'], [5, 'Install']]) {
@@ -163,13 +191,19 @@
               store_urls: stores.map(([, url]) => url).join('|'),
               maintenance: game.maintenance, controller_support: game.controller,
               platforms: stores.map(([platform]) => platform).join('|'),
+              launch_platforms: launchPlatforms(game, platformNames),
               price_type: game.monetizeType,
               url: 'https://cloud.boosteroid.com/application/' + game.id});
           }
           console.info(label + ': page ' + page + '/' + last + ', ' + count + '/' + total + ' rows');
         }
         if (count !== total) throw new Error('Incomplete ' + label + ': ' + count + '/' + total + '. No CSV exported.');
-        summaries.push({collection: label, rows: count});
+        const collectionRows = rows.filter(row => row.collection === label);
+        const missingLinks = collectionRows.filter(row => !row.store_urls).length;
+        const resolvedPlatforms = collectionRows.filter(row => row.launch_platforms).length;
+        const recoveredWithoutLinks = collectionRows.filter(row => !row.store_urls && row.launch_platforms).length;
+        summaries.push({collection: label, rows: count, missing_links: missingLinks,
+          resolved_platforms: resolvedPlatforms, resolved_without_links: recoveredWithoutLinks});
       }
       const date = new Date().toLocaleDateString('en-CA', {timeZone: 'Europe/Paris'});
       const filename = 'boosteroid-catalogue-' + date + '.csv';

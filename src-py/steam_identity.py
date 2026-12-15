@@ -47,9 +47,14 @@ def load_registry():
     return recovered | read_registry(REGISTRY)
 
 
+def source_platforms(row):
+    """Prefer explicit launch platforms; retain legacy store-key fallback."""
+    return (row.get("launch_platforms") or row.get("platforms") or "").strip()
+
+
 def reviewed_entry(row, registry):
     entry = registry.get(row.get("id", row.get("boosteroid_id", "")))
-    platform = (row.get("platforms") or "").lower()
+    platform = source_platforms(row).lower()
     if (entry and not steam_appids({"store_urls": row.get("store_urls", row.get("store_url", ""))})
             and (not platform or "steam" in platform)
             and ("steam" in platform or row.get("steam_member") or STEAM_SUFFIX.search(row["title"]))
@@ -60,7 +65,7 @@ def reviewed_entry(row, registry):
 
 def resolve_source(row, registry, supplied=None):
     """Return membership, AppID, and provenance. Never choose between URLs."""
-    steam = "steam" in (row.get("platforms") or "").lower()
+    steam = "steam" in source_platforms(row).lower()
     ids = steam_appids(row)
     if ids:
         return (steam, next(iter(ids)), "source_csv_url") if steam and len(ids) == 1 else (

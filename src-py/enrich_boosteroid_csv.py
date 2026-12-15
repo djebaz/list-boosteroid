@@ -29,8 +29,9 @@ FIELDS = [
     'dlc_count', 'cover_image', 'api_status', 'collected_at',
 ]
 LEGACY_FIELDS = FIELDS.copy()
-FIELDS = LEGACY_FIELDS + ['game_group_id']
-assert len(FIELDS) == 43
+PREVIOUS_FIELDS = LEGACY_FIELDS + ['game_group_id']
+FIELDS = PREVIOUS_FIELDS + ['launch_platforms']
+assert len(FIELDS) == 44
 TRIAL_SUFFIX = re.compile(r'\b(?:(free)\s+)?trial\s*[)\]]*\s*$', re.I)
 
 
@@ -455,6 +456,7 @@ def enrich(row, folder, cache, audit=None, playtest_ids=None, steam_prices=None,
         'boosteroid_collection': row.get('collection', ''),
         'title': row.get('title', ''),
         'store_url': row.get('store_urls', ''),
+        'launch_platforms': row.get('launch_platforms', ''),
         'developer': row.get('developer', ''),
         'publisher': row.get('publisher', ''),
         'boosteroid_genres': row.get('genres', ''),
@@ -589,10 +591,12 @@ def stable_catalogue_rows(records, previous_path):
     if previous_path.exists():
         with previous_path.open(encoding='utf-8-sig', newline='') as handle:
             reader = csv.DictReader(handle, delimiter=';', strict=True)
-            if reader.fieldnames not in (FIELDS, LEGACY_FIELDS):
+            if reader.fieldnames not in (FIELDS, PREVIOUS_FIELDS, LEGACY_FIELDS):
                 raise ValueError(f'Unexpected previous CSV columns: {previous_path}')
             if reader.fieldnames == LEGACY_FIELDS:
-                comparison_fields = LEGACY_FIELDS
+                comparison_fields = LEGACY_FIELDS + ['launch_platforms']
+            elif reader.fieldnames == PREVIOUS_FIELDS:
+                comparison_fields = FIELDS
             for row in reader:
                 identifier = row['boosteroid_id']
                 if not identifier or identifier in previous or None in row or None in row.values():
@@ -607,7 +611,7 @@ def stable_catalogue_rows(records, previous_path):
         seen.add(identifier)
         old = previous.get(identifier)
         if old is not None and all(
-            old[field] == ('' if record[field] is None else str(record[field]))
+            old.get(field, '') == ('' if record[field] is None else str(record[field]))
             for field in comparison_fields if field != 'collected_at'
         ):
             record['collected_at'] = old['collected_at']
@@ -622,7 +626,7 @@ def stable_catalogue_rows(records, previous_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Build the curated 43-column CSV from cached appdetails. Exports all source rows plus boosteroid-only_steam_curated.csv; enriches Steam rows only. Optional batched tag fetching with -f.')
+    parser = argparse.ArgumentParser(description='Build the curated 44-column CSV from cached appdetails. Exports all source rows plus boosteroid-only_steam_curated.csv; enriches Steam rows only. Optional batched tag fetching with -f.')
     parser.add_argument('-i', '--input', type=Path, default=Path(__file__).resolve().parents[1] / 'data/input/boosteroid-catalogue.csv', help='Original Boosteroid CSV, semicolon-delimited UTF-8.')
     parser.add_argument('-j', '--json-folder', type=Path, default=Path(__file__).resolve().parents[1] / 'data/cache/steam-appdetails/raw', help='Folder of <appid>.json files, or parent containing raw/.')
     parser.add_argument('-o', '--output', type=Path, default=Path(__file__).resolve().parents[1] / 'data/output/boosteroid-curated.csv', help='Destination CSV (UTF-8 BOM, semicolon-delimited).')
