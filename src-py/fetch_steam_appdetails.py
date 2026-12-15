@@ -83,7 +83,7 @@ def main():
             source_rows.append(row)
     if not source_rows:
         parser.error('No Steam entries found in the source CSV.')
-    all_appids = list(dict.fromkeys(row['steam_appid_requested'] for row in rows if row['steam_appid_requested']))
+    all_appids = list(dict.fromkeys(row['steam_appid_requested'] for row in source_rows if row['steam_appid_requested']))
     appids = all_appids[args.skip:None if args.limit is None else args.skip + args.limit]
     partial = args.skip != 0 or args.limit is not None
     selected = set(appids)
