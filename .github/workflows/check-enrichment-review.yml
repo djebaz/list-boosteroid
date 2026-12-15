@@ -40,6 +40,7 @@ jobs:
         id: guard
         run: python tools/catalogue_triggers.py
       - name: Report trusted guard on exact PR head
+        id: report
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,6 +53,17 @@ jobs:
             -f "state=$state" -f context=catalogue/protected-paths \
             -f "description=Trusted protected-path guard: $state" \
             -f "target_url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      - name: Summarize trusted protected-path guard
+        if: always()
+        env:
+          SUMMARY_STEPS: ${{ toJSON(steps) }}
+          SUMMARY_STATUS: ${{ job.status }}
+        run: |
+          if [ -f tools/actions_summary.py ]; then
+            python tools/actions_summary.py guard
+          else
+            echo "## Trusted guard — base checkout unavailable; see job log" >> "$GITHUB_STEP_SUMMARY"
+          fi
   classify:
     if: github.event_name != 'pull_request_target'
     name: Classify offline checks
@@ -66,6 +78,17 @@ jobs:
       - name: Evaluate changed paths
         id: paths
         run: python tools/catalogue_triggers.py
+      - name: Summarize offline routing
+        if: always()
+        env:
+          SUMMARY_STEPS: ${{ toJSON(steps) }}
+          SUMMARY_STATUS: ${{ job.status }}
+        run: |
+          if [ -f tools/actions_summary.py ]; then
+            python tools/actions_summary.py routing
+          else
+            echo "## Offline routing — source checkout unavailable; see job log" >> "$GITHUB_STEP_SUMMARY"
+          fi
   checks:
     needs: classify
     if: needs.classify.outputs.offline == 'true'

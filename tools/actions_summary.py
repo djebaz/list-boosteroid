@@ -197,12 +197,135 @@ def extension():
                    ("Download", f"{artifact('upload', archive.name)} · {archive.stat().st_size:,} bytes" if ok and archive.is_file() else "Unavailable"))]
 
 
+TEST_START = re.compile(r"^(test_[A-Za-z0-9_]+) \(([A-Za-z0-9_.]+)\) \.\.\.\s*(.*)$")
+TEST_RESULT = re.compile(r"^(ok|FAIL|ERROR|skipped(?: .*)?|expected failure|unexpected success)$")
+TEST_TOTAL = re.compile(r"^Ran (\d+) tests? in ([\d.]+)s$")
+TEST_END = re.compile(r"^(OK|FAILED)(?: \(([^)]*)\))?$")
+
+
+def python_test_metrics(path):
+    """Read bounded unittest output; never infer pass counts from a truncated log."""
+    try:
+        if path.stat().st_size > 2 * 1024 * 1024:
+            return {}
+        raw = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return {}
+    suites = {}
+    pending = None
+    total = duration = result = None
+    counts = {}
+    for raw_line in raw.splitlines():
+        line = TERMINAL.sub("", raw_line).strip()
+        match = TEST_START.fullmatch(line)
+        if match:
+            pending = match[2].split(".")[0]
+            line = match[3]
+        if pending and (match := TEST_RESULT.fullmatch(line)):
+            key = "skipped" if line.startswith("skipped") else line
+            row = suites.setdefault(pending, {})
+            row[key] = row.get(key, 0) + 1
+            pending = None
+        if match := TEST_TOTAL.fullmatch(line):
+            total, duration = int(match[1]), float(match[2])
+            result, counts = None, {}
+        elif total is not None and (match := TEST_END.fullmatch(line)):
+            result = match[1]
+            counts = {key: int(value) for key, value in re.findall(r"([a-z ]+)=(\d+)", match[2] or "")}
+    if result is None:
+        return {}
+    failures, errors = counts.get("failures", 0), counts.get("errors", 0)
+    skipped, expected = counts.get("skipped", 0), counts.get("expected failures", 0)
+    unexpected = counts.get("unexpected successes", 0)
+    # Subtest/fixture errors can outnumber executed tests. Report incidents,
+    # not a fabricated count of successful test cases, when logs disagree.
+    observed = sum(sum(row.values()) for row in suites.values())
+    observed_failures = sum(row.get("FAIL", 0) for row in suites.values())
+    observed_errors = sum(row.get("ERROR", 0) for row in suites.values())
+    complete = (observed == total and observed_failures == failures and observed_errors == errors
+                and all(sum(row.get(key, 0) for row in suites.values()) == count
+                        for key, count in (("skipped", skipped), ("expected failure", expected),
+                                           ("unexpected success", unexpected))))
+    return {"total": total, "duration": duration, "failures": failures, "errors": errors,
+            "skipped": skipped, "expected": expected, "unexpected": unexpected,
+            "passed": sum(row.get("ok", 0) for row in suites.values()) if complete else None,
+            "suites": suites if complete else {}, "result": result}
+
+
+def offline_context():
+    event = info(os.environ.get("GITHUB_EVENT_PATH", ""))
+    pr = event.get("pull_request", {})
+    return (
+        ("Context", trigger()),
+        ("Event / action", f"{md(os.environ.get('GITHUB_EVENT_NAME'))} / {md(event.get('action') or 'None')}"),
+        ("PR status", "Draft" if pr.get("draft") else "Ready for review" if pr else "Not a PR event"),
+        ("PR head", commit(pr.get("head", {}).get("sha"))),
+        ("Base revision", commit(pr.get("base", {}).get("sha"))),
+    )
+
+
+def routing():
+    decision = output("paths", "offline")
+    reason = output("paths", "reason")
+    disposition = ("Full offline suite scheduled" if decision == "true" else "Full offline suite skipped") if outcome("paths") == "success" else "Classification failed; suite not scheduled"
+    return ["## Offline check routing", "", disposition, "", *table(
+        *offline_context(),
+        ("Changed paths", md(output("paths", "changed_count") or "Not applicable")),
+        ("Protected production paths", md(output("paths", "protected_count"))),
+        ("Decision reason", md(reason or "See classifier log")),
+        ("Classification", state("paths")),
+    ), "", "The trusted PR guard runs independently of the full offline suite."]
+
+
+def guard():
+    """Summarize trusted-base verification, not a claim of repository enforcement."""
+    return [f"## Trusted protected-path guard — {md(job_status())}", "",
+            "Only trusted base code was checked out. The PR commit was fetched for diff inspection, not execution.", "",
+            *table(*offline_context(),
+                   ("Trusted checkout", state("checkout")),
+                   ("Exact PR head fetched", state("fetch")),
+                   ("Changed paths inspected", md(output("guard", "changed_count"))),
+                   ("Rejected production paths", md(output("guard", "protected_count"))),
+                   ("Protected-path decision", state("guard")),
+                   ("Commit status reported", state("report")),
+                   ("Status context", "catalogue/protected-paths")),
+            "", "Protected: raw input, production cache, price state and production output. PR test outputs are mergeable.",
+            "", "A successful status does not establish that repository rules require or independently enforce it."]
+
+
 def checks():
     status = job_status()
-    pr_head = info(os.environ.get("GITHUB_EVENT_PATH", "")).get("pull_request", {}).get("head", {}).get("sha")
-    lines = [f"## Offline review checks — {md(status)}", "", "Offline validation only; no live collection, browser smoke, or deployment.", "",
-             *table(("Context", trigger()), ("Tested commit", commit(head())), ("PR head", commit(pr_head)) if pr_head else ("Run", f"[Job log]({RUN})"),
-                    ("Python suite", state("python")), ("Exporter inventory (Node)", state("inventory")), ("Grouped viewer (Node)", state("viewer")))]
+    metrics = python_test_metrics(TEMP / "offline-python.log") if outcome("python") in ("success", "failure") else {}
+    lines = [f"## Offline review checks — {md(status)}", "",
+             "Offline validation only; no live collection, browser smoke, or deployment.", "",
+             "### Execution context", "", *table(*offline_context(),
+                 ("Tested commit", commit(head())), ("Run", f"[Full job log]({RUN})")),
+             "", "### Check results", "", *table(
+                 ("Python suite", state("python")),
+                 ("Exporter inventory (Node)", state("inventory")),
+                 ("Grouped viewer (Node)", state("viewer")))]
+    if metrics:
+        lines += ["", "### Python test totals", "", *table(
+            ("Executed", number(metrics["total"])),
+            ("Passed", number(metrics["passed"])),
+            ("Failures / errors", f"{number(metrics['failures'])} / {number(metrics['errors'])}"),
+            ("Skipped / expected failures", f"{number(metrics['skipped'])} / {number(metrics['expected'])}"),
+            ("Unexpected successes", number(metrics["unexpected"])),
+            ("Duration", f"{metrics['duration']:.3f} s"),
+        )]
+        if metrics["suites"]:
+            lines += ["", "### Test suites", "",
+                      "| Suite | Passed | Failures / errors | Skipped | Other |",
+                      "| --- | ---: | ---: | ---: | ---: |"]
+            for name, row in sorted(metrics["suites"].items())[:50]:
+                lines.append(f"| {md(name)} | {row.get('ok', 0)} | {row.get('FAIL', 0)} / {row.get('ERROR', 0)} | "
+                             f"{row.get('skipped', 0)} | {row.get('expected failure', 0) + row.get('unexpected success', 0)} |")
+            if len(metrics["suites"]) > 50:
+                lines += ["", "Additional suites: see the full log."]
+        else:
+            lines += ["", "Per-suite counts unavailable: verbose results do not reconcile with the unittest totals."]
+    else:
+        lines += ["", "Python totals unavailable (not run, interrupted or incomplete log)."]
     if status == "failed":
         lines += ["", f"[Full job log]({RUN})"]
     excerpts = []
@@ -391,7 +514,7 @@ def preview():
 
 def main():
     render = {"enrich": enrich, "pages": pages, "extension": extension, "checks": checks,
-              "html-build": html_build, "steam-prices": steam_prices, "build": build, "preview": preview}
+              "html-build": html_build, "steam-prices": steam_prices, "build": build, "preview": preview, "routing": routing, "guard": guard}
     lines = render[sys.argv[1]]()
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as file:
         file.write("\n".join(lines) + "\n")
