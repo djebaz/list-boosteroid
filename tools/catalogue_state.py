@@ -285,11 +285,18 @@ def prepare():
         for name in PAIR:
             if (ROOT / "output" / name).is_file():
                 copy(ROOT / "output" / name, report_dir / "catalogue-before" / name)
-        previous_meta = previous or (read_json(source / "output/run-provenance.json")
-                                     if (source / "output/run-provenance.json").is_file() else {})
+        previous_meta = previous or {}
+        if not previous_meta and (source / "output/run-provenance.json").is_file():
+            try:
+                previous_meta = read_json(source / "output/run-provenance.json")
+            except (OSError, ValueError):
+                previous_meta = {}  # Optional historical reporting metadata.
         cache_info["curated_baseline_run"] = previous_meta.get("workflow_run_id")
         cache_info["curated_baseline_source"] = previous_meta.get("pipeline_commit")
         cache_info["baseline_recorded"] = True
+        if production:
+            cache_info["previous_output_hashes"] = {name: digest(source / "output" / name) for name in OUTPUTS[:-1]}
+            cache_info["production_price_summary"] = {key: (summary or {}).get(key) for key in ("status", "completed_at")}
         json_write(report_dir / "catalogue-cache-metrics.json", cache_info)
     baseline = {name: digest(ROOT / "output" / name) for name in PAIR}
     manifest = {

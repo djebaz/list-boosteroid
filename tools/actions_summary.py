@@ -147,10 +147,12 @@ def enrich():
 
 def steam_prices():
     summary = info("data/steam-price-watch/summary.json")
+    if not summary:
+        return ["## French Steam price refresh — not confirmed", "", "No scan summary was written. No price-scan counts are available; see the run log."]
     counts = summary.get("counts", {})
     ok = summary.get("status") == "complete"
     if ok and os.environ.get("BUILD_PRODUCTION", os.environ.get("SUMMARY_PUBLISH_DATA")) == "false":
-        detail = "Preview only: no private baseline was changed and no public deployment was requested."
+        detail = "Preview only: production price history was not changed and no public deployment was requested."
     elif ok and (outcome("persist") == "success" or outcome("private") == "success"):
         detail = "Verified observations were saved with the private catalogue. Public Pages has its own deployment result."
     elif ok:
@@ -186,11 +188,12 @@ def pages():
         heading = "failed — public commit not confirmed" if outcome("push") == "failure" else "failed — no new public commit"
         detail = failure(stage)
     return [f"## Public catalogue — {heading}", "", detail, "", *table(
-        ("Source build", f"{run_link} · attempt {md(event.get('run_attempt'))} · {md(event.get('head_branch'))}"),
+        ("Source build", f"{run_link} · attempt {md(event.get('run_attempt'))} · {md(event.get('event'))} · {md(event.get('head_branch'))}"),
         ("Mode / source", f"{md(meta.get('mode'))} · {commit(meta.get('pipeline_commit') or event.get('head_sha'))}"),
-        ("Input / data snapshot", f"{md(meta.get('input_filename'))} · {commit(meta.get('data_commit'))}"),
+        ("Input / data snapshot", f"{md(meta.get('input_filename'))} · {commit(meta.get('data_commit'))}" if meta.get("mode") != "html_only" else f"Pinned curated inputs · {commit(meta.get('data_commit'))}"),
+        ("Trigger revision", commit(meta.get("trigger_sha") or event.get("head_sha"))),
         ("HTML SHA-256", md(meta.get("html_sha256"))),
-        ("Persisted artifact verification", state("provenance")),
+        ("Persisted artifact verification", "Passed" if output("provenance", "decision") == "publish" else "Skipped — not eligible" if output("provenance", "decision") == "skip" else state("provenance")),
         ("HTML safety / freshness recheck", f"{state('validate')} / {state('fresh')}"),
         ("Public push / live HTTPS", f"{state('push')} / {state('live')}"),
         ("Verification", "Served HTML matches the validated build artifact" if outcome("live") == "success" else "Not confirmed"),
@@ -296,7 +299,7 @@ def routing():
 def guard():
     """Summarize trusted-base verification, not a claim of repository enforcement."""
     return [f"## Trusted protected-path guard — {md(job_status())}", "",
-            "Only trusted base code was checked out. The PR commit was fetched for diff inspection, not execution.", "",
+            "The guard uses trusted base code and fetches the PR commit only for diff inspection, not execution.", "",
             *table(*offline_context(),
                    ("Trusted checkout", state("checkout")),
                    ("Exact PR head fetched", state("fetch")),
@@ -455,14 +458,17 @@ def record_count(value):
 def file_link(sha, filename, label=None, directory="data/output"):
     if not isinstance(sha, str) or not re.fullmatch(r"[a-f0-9]{40}", sha):
         return "Not confirmed"
-    return f"[{label or filename}]({ROOT}/blob/{sha}/{directory}/{filename})"
+    return f"[{md(label or filename)}]({ROOT}/blob/{sha}/{directory}/{filename})"
 
 
-def price_schedule(production, persisted, mode):
+def price_schedule(production, persisted, mode, cache):
     """Show only recorded successful production refreshes, not a local scan's intent."""
     if not production:
         return ["", "### Production price refresh", "", "Not applicable to private previews."]
-    data = info("catalogue-snapshot/data/steam-price-watch/summary.json")
+    data = (info("data/steam-price-watch/summary.json") if persisted and mode == "refresh_prices"
+            else cache.get("production_price_summary"))
+    if data is None:
+        return ["", "### Production price refresh", "", "Schedule status not confirmed; production snapshot metadata was unavailable."]
     now = datetime.now(timezone.utc)
     slot = latest_scheduled_slot(now)
     def local(value):
@@ -474,12 +480,15 @@ def price_schedule(production, persisted, mode):
         except (ValueError, TypeError):
             return "Not recorded"
     last = data.get("completed_at") if data.get("status") == "complete" else None
-    due = refresh_outstanding(data, now)
+    try:
+        due = refresh_outstanding(data, now)
+    except (TypeError, ValueError):
+        due = None
     lines = ["", "### Production price refresh", "", *table(
         ("Last recorded successful refresh", local(last)),
         ("Latest scheduled slot", local(slot.isoformat())),
         ("Schedule", "Monday / Thursday · 21:00 Europe/Paris"),
-        ("Status", "Outstanding — run refresh_prices" if due else "Current"),
+        ("Status", "Outstanding — run refresh_prices" if due else "Current" if due is False else "Not confirmed"),
     )]
     if due:
         lines += ["", "Ordinary incremental and HTML-only builds do not discharge this refresh."]
@@ -488,11 +497,12 @@ def price_schedule(production, persisted, mode):
 
 def build():
     """Summarize the unified build without confusing artifacts with deployment."""
-    meta = info("data/output/run-provenance.json")
-    cache = info(TEMP / "catalogue-cache-metrics.json")
-    scan = info("data/cache/steam-appdetails/summary.json")
+    prepared = outcome("prepare") == "success" or outcome("collect") == "success"
+    meta = info("data/output/run-provenance.json") if prepared else {}
+    cache = info(TEMP / "catalogue-cache-metrics.json") if prepared else {}
+    scan = info("data/cache/steam-appdetails/summary.json") if prepared else {}
     selected = scan.get("selection", {})
-    metrics = info(TEMP / "catalogue-html-metrics.json")
+    metrics = info(TEMP / "catalogue-html-metrics.json") if prepared else {}
     # Derive display counts from validated output files, not mixed stdout.
     mode = os.environ.get("BUILD_MODE", "incremental")
     production = os.environ.get("BUILD_PRODUCTION") == "true"
@@ -513,6 +523,9 @@ def build():
     labels = {"incremental": "Incremental", "refresh_prices": "Steam price refresh", "html_only": "HTML only"}
     scope = "Production" if production else f"Private PR #{pr}" if pr.isdecimal() and int(pr) else "Private branch"
     eligible = production and persisted and outcome("upload") == "success" and status == "succeeded"
+    previous_hashes = cache.get("previous_output_hashes")
+    output_hashes = meta.get("files")
+    private_result = ("Updated" if previous_hashes != output_hashes else "Unchanged content — provenance recorded") if persisted and previous_hashes and output_hashes else "Persisted" if persisted else "Not confirmed" if production else "Not requested"
     detail = ("Private production catalogue persisted. Public Pages: eligible for publishing; deployment is reported separately."
               if eligible else "Production files persisted; public publication is not eligible." if persisted else
               "Private preview; no production files or public site changed." if status == "succeeded" and not production else
@@ -573,6 +586,7 @@ def build():
     lines += ["", "### Catalogue output and viewer metrics", ""]
     lines += table(
         ("Curated baseline", md(cache.get("curated_baseline")) + " · " + commit(cache.get("curated_baseline_source"))),
+        ("Baseline build", f"[Source run]({ROOT}/actions/runs/{cache['curated_baseline_run']})" if str(cache.get("curated_baseline_run", "")).isdigit() else "Not recorded"),
         ("All-platform / Steam rows", f"{number(len(full['records']) if full is not None else None)} / {number(len(steam['records']) if steam is not None else None)}"),
         ("Rows with Steam tags", number(sum(bool(row["steam_tags"]) for row in full["records"].values()) if full is not None else None)),
         ("Curated columns", number(len(full["fields"]) if full is not None else None)),
@@ -585,6 +599,7 @@ def build():
     )
     lines += ["", "### Persistence and downloads", "", *table(
         ("Production Git persistence", f"{state('persist')} · {commit(output('persist', 'commit'))}" if production else "Not requested"),
+        ("Private output result", private_result),
         ("Partial cache persistence", state("partial") if production and mode != "html_only" else "Not applicable"),
         ("Validated bundle", artifact("upload", "HTML, JSON, both CSVs and provenance")),
         ("HTML", file_link(output("persist", "commit"), "boosteroid-catalogue.html", "Committed HTML") if production and persisted else artifact("raw_html", "Download HTML") if not production else "Not confirmed"),
@@ -594,7 +609,7 @@ def build():
         ("Retention", "30 days (bundle)" if production else "1 day (preview artifacts)"),
         ("Next step", "Independent public publisher" if status == "succeeded" and persisted and outcome("upload") == "success" else "Trusted PR-branch output writer" if pr.isdecimal() and int(pr) and status == "succeeded" else "No eligible publication"),
     )]
-    lines += price_schedule(production, persisted, mode)
+    lines += price_schedule(production, persisted, mode, cache)
     if mode == "refresh_prices":
         lines += [""] + steam_prices()
         if info("data/steam-price-watch/summary.json").get("status") != "complete" or (production and not persisted):

@@ -88,11 +88,39 @@ Curated CSV exports use LF line endings, including quoted multiline fields, with
 
 ## Actions job summaries
 
-The unified build summary reports source/input provenance, Steam cache origin and
-coverage, curated counts, viewer metrics, price refresh details, persistence and
-individual artifact links. The independent publisher reports artifact verification,
-freshness, public commit and live HTTPS verification. The trusted PR output writer
-reports the tested source and generated-only commit separately.
+The reporting contract originates in PR #35 / issue #34. It applies to the
+consolidated workflows rather than resurrecting the retired catalogue-data or
+standalone HTML workflow. A successful main HTML-only build is now eligible for
+the independent publisher; a preview is never eligible.
+
+The unified build summary starts with the actual private persistence result
+and Pages eligibility, not deployment. It distinguishes the trigger, pipeline
+revision and pinned input snapshot, then reports cache inventory/coverage,
+collector outcomes, the actual all-platform and Steam CSV row and column
+counts, Steam tag counts, grouping, HTML/JSON size, generation and validation.
+The Catalogue changes table compares the exact saved pre-build curated baseline
+with each validated CSV by Boosteroid ID. It counts added, changed, removed and
+unchanged entries, excluding collected_at, row order and line-ending differences;
+schema additions compare absent fields as empty and are explicitly noted.
+Missing/malformed/duplicate-ID baselines are unavailable, never inferred as zero.
+Production links identify immutable committed files; preview links identify the
+one-day raw artifacts. The price schedule reports the last recorded successful
+production refresh and latest scheduled slot; ordinary runs do not complete it.
+
+The independent publisher reports the source run and attempt, snapshot,
+verified hash, private integrity/freshness checks, public push or unchanged
+result, destination commit and live HTTPS verification separately. It never
+claims a successful deployment after a failed HTTPS check. The trusted PR
+output writer reports the tested source and generated-only commit separately.
+Orion reports the manifest name/version, actual packaged commit, ZIP checks,
+size and direct download, without claiming physical browser validation.
+
+Every summary renderer writes the exact bounded Markdown to the step summary
+and a prefixed copy to the job log under Rendered job summary. Review the
+actual emitted Markdown against the input metrics, not just the successful
+summary-step conclusion. No raw CSV contents, credentials or diagnostic dumps
+are included. Missing files and skipped stages must not be reported as zero
+or passed.
 
 Offline checks report test execution totals and duration, a reconciled per-module
 breakdown, JavaScript check outcomes and bounded failure excerpts. Incomplete or
