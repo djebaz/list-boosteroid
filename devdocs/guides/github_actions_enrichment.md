@@ -69,12 +69,23 @@ the exact source, committed snapshot and raw links. Failed or stale runs leave
 that PR's last successful output intact. Different PRs never overwrite one
 another. The test-output directory can be included in an ordinary squash merge;
 on main it is inert, not a production input or public publication source.
-Test-only commits do not trigger the heavy catalogue build or offline suite,
-even if the full PR diff also contains source changes. The protected-path guard
-still inspects the full PR diff. The source run identifies the source commit
-before the generated-only commit; required checks on the final mergeable HEAD
-must be verified separately (do not present a previous HEAD's check as a new
-execution).
+The trusted preview writer adds `[skip ci]` only to its generated-only commit,
+after validating the exact output-path allowlist. This suppresses GitHub
+`push` and `pull_request` workflow runs at event creation, including the
+approval-required runs otherwise created for bot PR updates using
+`GITHUB_TOKEN`. A PR path filter alone would consider the cumulative PR diff,
+not just the generated commit. Existing changed-path classifiers remain a
+second line of defense. The trusted `pull_request_target` protected-path guard
+is unchanged and is not disabled by the commit-message directive; do not
+assume that GitHub delivers every bot-generated event. Human source updates,
+manual dispatches and production publishing retain their existing behavior.
+The source run identifies the source commit before the generated-only commit;
+required checks on the final mergeable HEAD must be verified separately.
+GitHub can leave required checks pending when workflows are skipped; do not
+configure intentionally skipped workflows as required without a separately
+verified final-head check contract. Do not present a previous HEAD's check as
+a new execution. The writer runs trusted main code, so live confirmation of
+the new behavior requires a subsequent preview after this change lands.
 
 Production and preview builds have independent concurrency groups; production builds and the public publisher share a queued main-writer group.
 Each PR output writer has its own queued branch group and verifies the exact

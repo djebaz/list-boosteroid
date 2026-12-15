@@ -181,8 +181,13 @@ def commit_preview(pr, run, meta):
         if not paths:
             return head
         tree = index_git("write-tree").decode().strip()
+        # Suppress push/pull_request CI at event creation, not merely inside jobs.
+        # GitHub requests approval for PR updates made with GITHUB_TOKEN before
+        # the existing changed-path classifier can run. This marker is safe only
+        # here, after the exact generated-path allowlist has been checked.
         commit = index_git("commit-tree", tree, "-p", head, "-m",
-                           f"Update catalogue test outputs (PR #{pr['number']}, run {run['id']})").decode().strip()
+                           f"Update catalogue test outputs (PR #{pr['number']}, run {run['id']})",
+                           "-m", "[skip ci]").decode().strip()
     # Revalidate the live PR and push only a normal fast-forward to its own branch.
     current_main()
     current_pr(pr, run)
