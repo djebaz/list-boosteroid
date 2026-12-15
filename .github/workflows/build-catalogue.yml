@@ -1,0 +1,83 @@
+name: Build Boosteroid catalogue
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+  schedule:
+    - cron: '0 21 * * 1,4'
+      timezone: Europe/Paris
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Catalogue build mode
+        options: [incremental, refresh_prices, html_only]
+        default: incremental
+      max_minutes:
+        type: choice
+        description: Maximum duration in minutes
+        options: ['3', '5', '10', '15', '30']
+        default: '5'
+      batch_size:
+        type: choice
+        description: Steam price batch size
+        options: ['200', '100']
+        default: '200'
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.paths.outputs.build }}
+      production: ${{ steps.paths.outputs.production }}
+      pr: ${{ steps.paths.outputs.pr }}
+      head: ${{ steps.paths.outputs.head }}
+      branch: ${{ steps.paths.outputs.branch }}
+      mode: ${{ steps.paths.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_MODE: ${{ inputs.mode }}
+        run: python tools/catalogue_ci.py
+  production:
+    needs: classify
+    if: needs.classify.outputs.build == 'true' && needs.classify.outputs.production == 'true'
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/build-catalogue-job.yml
+    with:
+      production: true
+      pr: 0
+      head: ${{ needs.classify.outputs.head }}
+      branch: main
+      mode: ${{ needs.classify.outputs.mode }}
+      max_minutes: ${{ fromJSON(inputs.max_minutes || '5') }}
+      batch_size: ${{ fromJSON(inputs.batch_size || '200') }}
+  preview:
+    needs: classify
+    if: needs.classify.outputs.build == 'true' && needs.classify.outputs.production == 'false'
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/build-catalogue-job.yml
+    with:
+      production: false
+      pr: ${{ fromJSON(needs.classify.outputs.pr) }}
+      head: ${{ needs.classify.outputs.head }}
+      branch: ${{ needs.classify.outputs.branch }}
+      mode: ${{ needs.classify.outputs.mode }}
+      max_minutes: ${{ fromJSON(inputs.max_minutes || '5') }}
+      batch_size: ${{ fromJSON(inputs.batch_size || '200') }}

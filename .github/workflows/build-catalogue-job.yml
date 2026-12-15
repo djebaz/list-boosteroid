@@ -1,0 +1,180 @@
+name: Catalogue build implementation
+on:
+  workflow_call:
+    inputs:
+      production:
+        type: boolean
+        required: true
+      pr:
+        type: number
+        required: true
+      head:
+        type: string
+        required: true
+      branch:
+        type: string
+        required: true
+      mode:
+        type: string
+        required: true
+      max_minutes:
+        type: number
+        default: 5
+      batch_size:
+        type: number
+        default: 200
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.max_minutes }}
+    concurrency:
+      group: ${{ inputs.production && 'catalogue-main-writer' || format('catalogue-preview-{0}', inputs.branch) }}
+      queue: max
+    env:
+      BUILD_PRODUCTION: ${{ inputs.production }}
+      BUILD_PR: ${{ inputs.pr }}
+      BUILD_BRANCH: ${{ inputs.branch }}
+      BUILD_MODE: ${{ inputs.mode }}
+      MAX_MINUTES: ${{ inputs.max_minutes }}
+      STEAM_PRICE_BATCH_SIZE: ${{ inputs.batch_size }}
+    steps:
+      - name: Record budget start
+        run: echo "BUDGET_START=$(date +%s)" >> "$GITHUB_ENV"
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.head }}
+          persist-credentials: false
+      - name: Read current production snapshot
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: catalogue-snapshot
+          persist-credentials: ${{ inputs.production }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare isolated build workspace
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/catalogue_state.py prepare
+      - name: Collect, curate, render and validate
+        id: collect
+        shell: bash
+        run: |
+          remaining=$(( MAX_MINUTES * 60 - ($(date +%s) - BUDGET_START) - 90 ))
+          if [ "$remaining" -le 0 ]; then
+            echo "::error::Not enough time for build; increase the manual budget."
+            exit 1
+          fi
+          timeout --kill-after=5s "$remaining"s bash -e -s <<'BASH'
+          price_state=data/steam-price-watch/state.json
+          if [ "$BUILD_MODE" != html_only ]; then
+            python src-py/fetch_steam_appdetails.py --plan
+            rm -f data/cache/steam-appdetails/summary.json
+            set +e
+            python src-py/fetch_steam_appdetails.py -r 30
+            result=$?
+            set -e
+            if [ "$result" -gt 1 ]; then exit "$result"; fi
+            if [ "$result" -eq 1 ]; then
+              python - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path("data/cache/steam-appdetails/summary.json").read_text())
+          if summary["request_errors"] or not summary["missing_appids"]:
+              raise SystemExit("Collector failed; retain validated cache for retry.")
+          PY
+            fi
+            if [ "$BUILD_MODE" = refresh_prices ]; then
+              python src-py/refresh_steam_prices.py --input data/input/boosteroid-catalogue.csv \
+                --state "$price_state" --baseline data/output/boosteroid-only_steam_curated.csv \
+                --output-dir data/steam-price-watch --batch-size "$STEAM_PRICE_BATCH_SIZE"
+            fi
+            price_args=()
+            if [ -f "$price_state" ]; then price_args=(--steam-price-state "$price_state"); fi
+            python src-py/enrich_boosteroid_csv.py -f -S --force "${price_args[@]}"
+          fi
+          price_args=()
+          if [ -f "$price_state" ]; then price_args=(--steam-price-state "$price_state"); fi
+          python -m unittest discover -s tests -p test_catalogue_html.py -v
+          python src-py/generate_catalogue_html.py --metrics "$RUNNER_TEMP/catalogue-html-metrics.json" "${price_args[@]}"
+          python src-py/generate_catalogue_html.py --check "${price_args[@]}"
+          node tests/check_grouped_viewer.js data/output/boosteroid-catalogue.json
+          python src-py/validate_catalogue_publish.py data/output/boosteroid-catalogue.html
+          python tools/catalogue_state.py finish
+          BASH
+      - name: Preserve validated partial production cache
+        if: inputs.production && !cancelled() && steps.prepare.outcome == 'success' && steps.collect.outcome == 'failure' && inputs.mode != 'html_only'
+        run: python tools/catalogue_state.py persist partial
+      - name: Persist validated production outputs
+        if: inputs.production && success()
+        run: python tools/catalogue_state.py persist
+      - name: Package PR cache, including partial progress
+        id: cache
+        if: inputs.pr != 0 && !cancelled() && steps.prepare.outcome == 'success' && inputs.mode != 'html_only'
+        run: python tools/catalogue_state.py pack-cache
+      - name: Retain isolated PR cache
+        if: inputs.pr != 0 && !cancelled() && steps.cache.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: pr-state-${{ inputs.pr }}
+          path: pr-state/
+          retention-days: 1
+          overwrite: true
+          if-no-files-found: error
+      - name: Upload exact validated build bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.pr != 0 && format('pr-output-{0}', inputs.pr) || format('catalogue-{0}-attempt-{1}', github.run_id, github.run_attempt) }}
+          path: |
+            data/output/boosteroid-curated.csv
+            data/output/boosteroid-only_steam_curated.csv
+            data/output/boosteroid-catalogue.html
+            data/output/boosteroid-catalogue.json
+            data/output/run-provenance.json
+          retention-days: ${{ inputs.production && 30 || 1 }}
+          overwrite: true
+          if-no-files-found: error
+      - name: Upload raw catalogue HTML
+        if: "!inputs.production && success()"
+        uses: actions/upload-artifact@v7
+        with:
+          path: data/output/boosteroid-catalogue.html
+          archive: false
+          retention-days: 1
+          overwrite: true
+      - name: Upload raw catalogue CSV
+        if: "!inputs.production && success()"
+        uses: actions/upload-artifact@v7
+        with:
+          path: data/output/boosteroid-curated.csv
+          archive: false
+          retention-days: 1
+          overwrite: true
+      - name: Upload raw Steam CSV
+        if: "!inputs.production && success()"
+        uses: actions/upload-artifact@v7
+        with:
+          path: data/output/boosteroid-only_steam_curated.csv
+          archive: false
+          retention-days: 1
+          overwrite: true
+      - name: Upload raw catalogue JSON
+        if: "!inputs.production && success()"
+        uses: actions/upload-artifact@v7
+        with:
+          path: data/output/boosteroid-catalogue.json
+          archive: false
+          retention-days: 1
+          overwrite: true
+      - name: Summarize result
+        if: always()
+        run: |
+          echo "## Catalogue build" >> "$GITHUB_STEP_SUMMARY"
+          echo "Mode: $BUILD_MODE; production: $BUILD_PRODUCTION; PR: $BUILD_PR" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$BUILD_MODE" = refresh_prices ] && [ "${{ job.status }}" != success ]; then
+            echo "::warning::Price refresh did not complete; refresh intent remains outstanding. Retry the price-refresh mode."
+            echo "Price refresh remains outstanding." >> "$GITHUB_STEP_SUMMARY"
+          fi
