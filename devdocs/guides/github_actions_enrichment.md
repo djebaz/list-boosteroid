@@ -17,9 +17,9 @@ append cache entries and update the fixed-name curated CSVs, HTML, JSON and
 provenance on catalogue-data; no manual dispatch is needed after a relevant PR
 push. These runs share the existing write-enabled concurrency group and never
 force-push. The private output may reflect a PR pipeline commit; consult
-run-provenance.json for its identity. Fork PRs remain excluded. The public
-Pages publisher still consumes only the exact artifact of a successful Enrich
-run triggered by a push to main.
+run-provenance.json for its identity. Fork PRs remain excluded.
+
+On `catalogue-data`, a push touching a dated source CSV starts **Enrich catalogue-data uploads** using the trusted `main` pipeline. Public Pages can consume the exact validated build from that upload if it added or changed the selected snapshot, or from a successful **Enrich Boosteroid catalogue** run triggered by a push to `main`. PR and manual runs remain private. See the [publisher and Actions summaries](../boosteroid-viewer-build.md#publish-to-the-public-github-pages-site) for the public status and retry path.
 
 The job checks out the selected pipeline commit and the latest catalogue-data
 snapshot. It chooses the newest dated CSV from the pipeline checkout or
@@ -66,11 +66,9 @@ published outputs remain unchanged, while new validated cache entries can
 still be saved. A rejected push fails the run without force-pushing.
 The ZIP remains an Actions artifact only; it is not committed to the branch.
 
-Download `boosteroid-curated-<run ID>` from a successful run. It includes both
-43-column curated CSVs, standalone HTML and compact JSON, and run-provenance.json (input filename and hash,
-original data commit, pipeline commit, workflow run ID and attempt,
-row and unique-ID counts). Artifacts
-are retained for 30 days subject to repository settings.
+Download `boosteroid-curated-<run ID>-attempt-<attempt>` from a successful run. It includes both 43-column curated CSVs, standalone HTML, compact JSON, and `run-provenance.json` (input filename and hash, source and pipeline commits, trigger ref and commit, workflow run ID and attempt, source counts, and HTML hash). Artifacts are retained for 30 days subject to repository settings.
+
+The enrichment summary links the artifact and identifies the trigger, input, and private output status, with source rows and unique IDs separate from the two curated row counts. A successful eligible build is not itself a public deployment. The offline review summary reports the checked-out commit and check results, with short failure excerpts when available and a link to the full run. Neither summary is live browser validation.
 
 Offline checks run separately from enrichment. The first manual trial (run #9) validated the CSV
 and started Steam requests, then the owner cancelled to preserve quota.
