@@ -15,6 +15,9 @@ on:
       refresh_steam_prices:
         type: boolean
         default: false
+      preview_steam_prices:
+        type: boolean
+        default: false
       steam_price_batch_size:
         type: number
         default: 200
@@ -231,6 +234,7 @@ jobs:
         env:
           MAX_MINUTES: ${{ inputs.max_minutes }}
           STEAM_PRICE_BATCH_SIZE: ${{ inputs.steam_price_batch_size }}
+          PRICE_PREVIEW: ${{ inputs.preview_steam_prices && !inputs.publish_data && github.event_name == 'workflow_dispatch' && github.ref_type == 'branch' && github.ref != 'refs/heads/main' }}
           REFRESH_STEAM_PRICES: >-
             ${{ github.repository == 'djebaz/list-boosteroid' && inputs.publish_data &&
                 ((github.event_name == 'push' && github.ref == 'refs/heads/catalogue-data' &&
@@ -246,6 +250,10 @@ jobs:
           echo "Collection, curation and HTML generation budget: ${remaining}s (90s reserved for cache and output persistence and upload)"
           set +e
           timeout --kill-after=5s "${remaining}s" bash -e -s <<'BASH'
+          tag_args=(-f)
+          if [ "$PRICE_PREVIEW" = true ]; then
+            tag_args=(--cached-tags-only)
+          else
           python src-py/fetch_steam_appdetails.py --plan
           rm -f data/cache/steam-appdetails/summary.json
           set +e
@@ -265,8 +273,9 @@ jobs:
           print("Some source rows lack verified Steam App IDs; retaining those rows in the export.")
           PY
           fi
+          fi
           price_state=catalogue-snapshot/data/steam-price-watch/state.json
-          if [ "$REFRESH_STEAM_PRICES" = true ]; then
+          if [ "$REFRESH_STEAM_PRICES" = true ] || [ "$PRICE_PREVIEW" = true ]; then
             python src-py/refresh_steam_prices.py --input data/input/boosteroid-catalogue.csv \
               --state "$price_state" --baseline catalogue-snapshot/data/output/boosteroid-only_steam_curated.csv \
               --output-dir data/steam-price-watch --batch-size "$STEAM_PRICE_BATCH_SIZE"
@@ -277,9 +286,12 @@ jobs:
             price_args=(--steam-price-state "$price_state")
           fi
           export APPLIED_STEAM_PRICE_STATE="$price_state"
-          python src-py/enrich_boosteroid_csv.py -f -S --force "${price_args[@]}"
+          python src-py/enrich_boosteroid_csv.py "${tag_args[@]}" -S --force "${price_args[@]}"
           python src-py/generate_catalogue_html.py --metrics "$RUNNER_TEMP/catalogue-html-metrics.json" "${price_args[@]}"
           python src-py/generate_catalogue_html.py --check "${price_args[@]}"
+          if [ "$PRICE_PREVIEW" = true ]; then
+            python src-py/validate_catalogue_publish.py data/output/boosteroid-catalogue.html
+          fi
           python - <<'PY'
           import hashlib
           import json
@@ -412,4 +424,5 @@ jobs:
         if: ${{ !cancelled() && hashFiles('data/steam-price-watch/summary.json') != '' }}
         env:
           SUMMARY_STEPS: ${{ toJSON(steps) }}
+          SUMMARY_PUBLISH_DATA: ${{ inputs.publish_data }}
         run: python tools/actions_summary.py steam-prices

@@ -133,7 +133,9 @@ def steam_prices():
     summary = info("data/steam-price-watch/summary.json")
     counts = summary.get("counts", {})
     ok = summary.get("status") == "complete"
-    if ok and outcome("private") == "success":
+    if ok and os.environ.get("SUMMARY_PUBLISH_DATA") == "false":
+        detail = "Preview only: no private baseline was changed and no public deployment was requested."
+    elif ok and outcome("private") == "success":
         detail = "Verified observations were saved with the private catalogue. Public Pages has its own deployment result."
     elif ok:
         detail = "The scan completed, but a private catalogue update was not confirmed."

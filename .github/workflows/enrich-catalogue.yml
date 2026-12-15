@@ -47,6 +47,10 @@ on:
       - 'tools/catalogue_pages.py'
   workflow_dispatch:
     inputs:
+      preview_steam_prices:
+        description: 'Fetch live Steam prices on this feature branch; upload preview artifacts only'
+        type: boolean
+        default: false
       max_minutes:
         description: 'Maximum job duration (minutes)'
         type: choice
@@ -67,7 +71,7 @@ jobs:
     if: >-
       (github.event_name == 'pull_request' &&
        github.event.pull_request.head.repo.full_name == github.repository) ||
-      (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
+      (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' && !inputs.preview_steam_prices)
     uses: ./.github/workflows/enrich-catalogue-job.yml
     # Same-repository PRs reuse the normal private enrichment output path.
     # The independent Pages publisher excludes every preview.
@@ -79,7 +83,7 @@ jobs:
       publish_data: true
 
   enrich:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.preview_steam_prices
     uses: ./.github/workflows/enrich-catalogue-job.yml
     permissions:
       contents: write
@@ -87,3 +91,15 @@ jobs:
       pipeline_ref: ${{ github.sha }}
       max_minutes: ${{ fromJSON(inputs.max_minutes || '5') }}
       publish_data: true
+
+  price_preview:
+    if: >-
+      github.repository == 'djebaz/list-boosteroid' && github.event_name == 'workflow_dispatch' &&
+      github.ref_type == 'branch' && github.ref != 'refs/heads/main' && inputs.preview_steam_prices
+    uses: ./.github/workflows/enrich-catalogue-job.yml
+    permissions:
+      contents: read
+    with:
+      pipeline_ref: ${{ github.sha }}
+      max_minutes: ${{ fromJSON(inputs.max_minutes || '5') }}
+      preview_steam_prices: true

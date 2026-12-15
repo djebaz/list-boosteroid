@@ -625,6 +625,7 @@ def main():
     parser.add_argument('-o', '--output', type=Path, default=Path(__file__).resolve().parents[1] / 'data/output/boosteroid-curated.csv', help='Destination CSV (UTF-8 BOM, semicolon-delimited).')
     tag_source = parser.add_mutually_exclusive_group()
     tag_source.add_argument('-f', '--fetch-tags', action='store_true', help='Fetch English community tags in batches, with a resumable cache (network).')
+    tag_source.add_argument('--cached-tags-only', action='store_true', help='Use saved Steam tags without contacting Steam.')
     parser.add_argument('--tags-cache', type=Path, help='Tags cache folder (default: data/cache/steam-tags).')
     parser.add_argument('--tags-batch', type=int, default=100, help='App IDs per tags request, 1..100 (default: 100).')
     tag_source.add_argument('-t', '--tags-csv', type=Path, help='Optional English Steam user-tags CSV; retains all supplied tag/weight pairs, joined by App ID.')
@@ -667,12 +668,13 @@ def main():
             pairs = [(row, record) for row, record in zip(rows, enriched) if has_steam(row['platforms'])]
             rows = [row for row, _ in pairs]
             enriched = [record for _, record in pairs]
-        if args.fetch_tags and not args.dry_run:
+        if (args.fetch_tags or args.cached_tags_only) and not args.dry_run:
             from fetch_steam_tags import collect_user_tags
             ids = [r['steam_appid'] for r in enriched if r['steam_appid'] and can_use_steam_tags(r)]
             ids.extend(parent_appid for playtest in playtest_ids.values()
                        if (parent_appid := playtest_parent_id(playtest)))
-            tags = collect_user_tags(ids, args.tags_cache or Path(__file__).resolve().parents[1] / 'data/cache/steam-tags', args.tags_batch)
+            tags = collect_user_tags(ids, args.tags_cache or Path(__file__).resolve().parents[1] / 'data/cache/steam-tags',
+                                     args.tags_batch, cached_only=args.cached_tags_only)
         # Normalize source lists too, but never prose such as descriptions/warnings.
         for record in enriched:
             apply_user_tags(record, tags)
