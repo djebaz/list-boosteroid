@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import sys
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -22,16 +22,22 @@ FIELDS = ("steam_appid", "title", "status", "currency", "initial_minor", "final_
 
 
 def sample(stream, limit):
+    """None selects the whole verified-ID inventory, even without cached prices."""
     reader = csv.DictReader(stream, delimiter=";", strict=True)
     if not {"steam_appid", "title", "price_current", "currency"} <= set(reader.fieldnames or ()):
         raise ValueError("Expected a curated Steam CSV with App IDs, titles and prices.")
     items = {}
     for row in reader:
         # Drain stdin so a piped git show can finish after the sample fills.
-        if len(items) == limit:
+        if limit is not None and len(items) == limit:
             continue
         key = (row["steam_appid"] or "").strip()
-        if not key.isascii() or not key.isdecimal() or not int(key) or row["currency"] != "EUR":
+        if not key.isascii() or not key.isdecimal() or not int(key):
+            continue
+        if limit is None:
+            items.setdefault(key, row["title"] or "")
+            continue
+        if row["currency"] != "EUR":
             continue
         try:
             paid = float(row["price_current"] or "") > 0
@@ -40,7 +46,7 @@ def sample(stream, limit):
         if paid:
             items.setdefault(key, row["title"] or "")
     if not items:
-        raise ValueError("No previously priced EUR Steam entries with verified App IDs were found.")
+        raise ValueError("No Steam entries matched the requested selection.")
     return items
 
 
@@ -89,16 +95,33 @@ def run(args, items):
         return request_prices(chunk)
 
     batches = 0
+    error = None
+    attempted = 0
     for first in range(0, len(ids), args.batch_size):
         chunk = ids[first:first + args.batch_size]
-        payload = fetch(chunk)
+        attempted += 1
+        try:
+            payload = fetch(chunk)
+        except HTTPError as exc:
+            reason = " (rate limited)" if exc.code == 429 else ""
+            retry_after = exc.headers.get("Retry-After")
+            error = f"HTTP {exc.code}{reason}" + (f"; Retry-After: {retry_after}" if retry_after else "")
+        except (URLError, TimeoutError, ValueError) as exc:
+            error = str(exc)
+        if error is not None:
+            quotes.update((appid, ("request_failed", ())) for appid in chunk)
+            break
         quotes.update((appid, quote(payload, appid)) for appid in chunk)
         batches += 1
     batch_seconds = time.monotonic() - started
 
+    for appid in ids[len(quotes):]:
+        quotes[appid] = "not_checked", ()
     counts = Counter(status for status, _ in quotes.values())
-    print(f"FR/EUR: {len(ids)} unique App IDs in {batches} batch request(s), {batch_seconds:.2f} s.")
+    print(f"FR/EUR: {len(ids)} unique App IDs; {batches}/{attempted} batch requests completed in {batch_seconds:.2f} s.")
     print(", ".join(f"{key}={value}" for key, value in sorted(counts.items())))
+    if error is not None:
+        print(f"Stopped after batch {attempted}: {error}. No retry.", file=sys.stderr)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("x", encoding="utf-8", newline="") as stream:
@@ -109,6 +132,8 @@ def run(args, items):
                 writer.writerow((appid, title, status, *(price or ("",) * 4)))
         print(f"Report: {args.output}")
 
+    if error is not None:
+        return 2
     checks = Counter()
     n = min(args.spot_check, len(ids))
     for i in range(n):
@@ -131,7 +156,9 @@ def run(args, items):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("input", help="Curated Steam CSV path, or - for stdin.")
-    parser.add_argument("--limit", type=int, default=100, help="Maximum unique previously paid EUR IDs (default: 100).")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--limit", type=int, default=100, help="Maximum unique previously paid EUR IDs (default: 100).")
+    selection.add_argument("--all", action="store_true", help="Probe every unique verified App ID, even without a cached price.")
     parser.add_argument("--batch-size", type=int, default=100, help="IDs per batch (default: 100).")
     parser.add_argument("--spot-check", type=int, default=0, help="Optional individual comparisons, 0 to 5.")
     parser.add_argument("--output", type=Path, help="Optional new report file; refuses to overwrite an existing file.")
@@ -141,12 +168,13 @@ def main():
     if args.output and args.output.exists():
         parser.error("--output already exists")
     try:
+        limit = None if args.all else args.limit
         if args.input == "-":
             sys.stdin.reconfigure(encoding="utf-8-sig", newline="")
-            items = sample(sys.stdin, args.limit)
+            items = sample(sys.stdin, limit)
         else:
             with Path(args.input).open(encoding="utf-8-sig", newline="") as stream:
-                items = sample(stream, args.limit)
+                items = sample(stream, limit)
         return run(args, items)
     except (OSError, ValueError, csv.Error) as exc:
         print(f"Price probe failed: {exc}", file=sys.stderr)
