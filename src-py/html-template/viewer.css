@@ -697,3 +697,8 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
  .tablebox tbody .col-year,.tablebox tbody .col-rating,.tablebox tbody .col-availability,
  .tablebox tbody .col-metadata,.tablebox tbody .col-capabilities{display:none}
 }
+
+/* Prevent iOS input-focus zoom while preserving user-controlled page zoom. */
+@media (max-width:900px), (pointer:coarse){
+ .search input,.facet-search,.range-inputs input{font-size:16px}
+}
