@@ -6,7 +6,10 @@ import os
 import tempfile
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
-from catalogue_triggers import CATALOGUE, RAW, matches
+if __package__:
+    from .catalogue_triggers import CATALOGUE, RAW, matches
+else:
+    from catalogue_triggers import CATALOGUE, RAW, matches
 
 import json
 import re
@@ -70,9 +73,11 @@ def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args])
 
 def digest(path):
+    if any(p.is_symlink() for p in (path, *path.parents)):
+        raise ValueError(f"Unsafe file: {path}")
     if not path.exists():
         return None
-    if not path.is_file() or any(p.is_symlink() for p in (path, *path.parents)):
+    if not path.is_file():
         raise ValueError(f"Unsafe file: {path}")
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -108,7 +113,7 @@ def restore_artifact(name, destination):
                  and a.get("workflow_run") and a["workflow_run"]["id"] != int(os.environ["GITHUB_RUN_ID"])]
     if not available:
         raise ValueError("No previous retained PR artifact")
-    latest = max(available, key=lambda a: (a["created_at"], a["id"]))
+    latest = max(available, key=lambda a: (a["workflow_run"]["id"], a["created_at"], a["id"]))
     run_id = latest["workflow_run"]["id"]
     run = api(f"repos/{repository}/actions/runs/{run_id}")
     if (run["path"] != ".github/workflows/build-catalogue.yml"
@@ -121,8 +126,12 @@ def restore_artifact(name, destination):
     meta = read_json(destination / "state-provenance.json" if name.startswith("pr-state-")
                      else destination / "run-provenance.json")
     if (int(meta["pr"]) != int(os.environ["BUILD_PR"]) or
-            int(meta["workflow_run_id"]) != run_id or meta["pipeline_commit"] != run["head_sha"]):
+            int(meta["workflow_run_id"]) != run_id or meta["pipeline_commit"] != run["head_sha"] or
+            int(meta["workflow_run_attempt"]) != run["run_attempt"] or
+            int(meta["workflow_run_number"]) != run["run_number"]):
         raise ValueError("Artifact provenance does not match its originating PR run")
+    if name.startswith("pr-output-") and run["conclusion"] != "success":
+        raise ValueError("Previous output run was not successful")
     return meta
 
 def price_check(path):
@@ -149,6 +158,28 @@ def production_state(root):
                   "data/steam-price-watch").split(b"\0")
     return hashlib.sha256(b"\0".join(records)).hexdigest()
 
+def order(meta):
+    """Workflow run numbers are monotonic within the unified build workflow."""
+    return int(meta["workflow_run_number"]), int(meta["workflow_run_attempt"])
+
+def latest_scheduled_slot(now):
+    """Return the most recent Monday or Thursday at 21:00 Paris time."""
+    local = now.astimezone(ZoneInfo("Europe/Paris"))
+    for offset in range(8):
+        day = local - timedelta(days=offset)
+        slot = day.replace(hour=21, minute=0, second=0, microsecond=0)
+        if slot.weekday() in (0, 3) and slot <= local:
+            return slot.astimezone(timezone.utc)
+    raise AssertionError("Expected a scheduled slot within the previous week")
+
+def refresh_outstanding(summary, now):
+    if not summary or summary.get("status") != "complete" or not summary.get("completed_at"):
+        return True
+    completed = datetime.fromisoformat(summary["completed_at"])
+    if completed.tzinfo is None:
+        raise ValueError("Price refresh timestamp must include a timezone")
+    return completed < latest_scheduled_slot(now)
+
 def prepare():
     mode = os.environ["BUILD_MODE"]
     production = os.environ["BUILD_PRODUCTION"] == "true"
@@ -162,6 +193,19 @@ def prepare():
             shutil.rmtree(path)
     source = SNAPSHOT / "data"
     raw = source / RAW_PATH
+    if production:
+        previous_manifest = source / "output/run-provenance.json"
+        if previous_manifest.is_file():
+            previous_meta = read_json(previous_manifest)
+            if "workflow_run_number" in previous_meta and order(previous_meta) > (int(os.environ["GITHUB_RUN_NUMBER"]), int(os.environ["GITHUB_RUN_ATTEMPT"])):
+                raise ValueError("A newer production run already persisted outputs")
+        summary_path = source / "steam-price-watch/summary.json"
+        summary = read_json(summary_path) if summary_path.is_file() else None
+        if mode != "refresh_prices" and refresh_outstanding(summary, datetime.now(timezone.utc)):
+            print("::warning::Scheduled price refresh remains outstanding; dispatch refresh_prices. Ordinary builds do not discharge it.")
+            if os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
+                    print("Scheduled price refresh remains outstanding; run refresh_prices.", file=stream)
     if mode != "html_only":
         if not raw.is_file():
             raise ValueError("Upload the fixed-name raw CSV to main before building")
@@ -229,6 +273,7 @@ def prepare():
         "pipeline_commit": git(".", "rev-parse", "HEAD").decode().strip(),
         "data_commit": git(SNAPSHOT, "rev-parse", "HEAD").decode().strip(),
         "workflow_run_id": os.environ["GITHUB_RUN_ID"],
+        "workflow_run_number": int(os.environ["GITHUB_RUN_NUMBER"]),
         "workflow_run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
         "trigger_event": os.environ["GITHUB_EVENT_NAME"],
         "trigger_ref": os.environ["GITHUB_REF"], "trigger_sha": os.environ["GITHUB_SHA"],
@@ -256,6 +301,8 @@ def finish():
         summary = read_json(ROOT / "steam-price-watch/summary.json")
         if summary["status"] != "complete":
             raise ValueError("Price refresh did not complete")
+        summary["completed_at"] = datetime.now(timezone.utc).isoformat()
+        json_write(ROOT / "steam-price-watch/summary.json", summary)
     json_write(root / "run-provenance.json", meta)
 
 def pack_cache():
@@ -269,10 +316,10 @@ def pack_cache():
         copy(ROOT / PRICE, target / PRICE)
     meta = read_json(ROOT / "output/run-provenance.json")
     json_write(target / "state-provenance.json", {k: meta[k] for k in
-               ("pr", "pipeline_commit", "workflow_run_id", "workflow_run_attempt")})
+               ("pr", "pipeline_commit", "workflow_run_id", "workflow_run_number", "workflow_run_attempt")})
 
 def commit_main(root, allowed, message):
-    """Commit only explicit paths; retry only unrelated non-fast-forward races."""
+    """Commit only explicit paths; never force-push or overwrite a raced update."""
     staged = git(root, "diff", "--cached", "--name-only", "-z").split(b"\0")
     if any(os.fsdecode(p) not in allowed for p in staged if p):
         raise ValueError("Unexpected staged path")

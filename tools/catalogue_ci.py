@@ -5,7 +5,10 @@ import os
 from pathlib import Path
 import subprocess
 
-from catalogue_triggers import classify
+if __package__:
+    from .catalogue_triggers import classify
+else:
+    from catalogue_triggers import classify
 
 
 def git(*args):

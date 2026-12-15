@@ -1,4 +1,5 @@
 name: Build Boosteroid catalogue
+run-name: Catalogue ${{ github.event_name == 'schedule' && 'refresh_prices' || inputs.mode || 'incremental' }} (${{ github.head_ref || github.ref_name }})
 on:
   push:
     branches: [main]

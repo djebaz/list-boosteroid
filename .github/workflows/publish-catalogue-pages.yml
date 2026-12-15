@@ -67,9 +67,17 @@ jobs:
           path: public
           token: ${{ secrets.PAGES_PUBLISH_TOKEN }}
 
+      - name: Recheck production freshness before writing
+        id: fresh
+        if: steps.provenance.outputs.decision == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_ROUTE: production
+        run: python pipeline/tools/catalogue_publish.py
+
       - name: Push only index.html if it changed
         id: push
-        if: steps.provenance.outputs.decision == 'publish'
+        if: steps.fresh.outputs.decision == 'publish'
         shell: bash
         run: |
           set -euo pipefail
@@ -93,7 +101,7 @@ jobs:
 
       - name: Verify the deployed Pages bytes over HTTPS
         id: live
-        if: steps.provenance.outputs.decision == 'publish'
+        if: steps.fresh.outputs.decision == 'publish'
         run: python pipeline/src-py/validate_catalogue_publish.py "$RUNNER_TEMP/catalogue.html" --verify-live
 
       - name: Summarize public catalogue result

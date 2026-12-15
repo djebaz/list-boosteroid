@@ -7,9 +7,14 @@ import re
 import subprocess
 import tempfile
 
-from catalogue_ci import api, emit, pr_for_branch
-from catalogue_state import OUTPUTS, RAW_PATH, PRICE, PAIR, copy, digest, read_json, source_fingerprint, commit_main, git
-from catalogue_triggers import classify
+if __package__:
+    from .catalogue_ci import api, emit, pr_for_branch
+    from .catalogue_state import OUTPUTS, RAW_PATH, PRICE, PAIR, copy, digest, read_json, source_fingerprint, commit_main, git, order
+    from .catalogue_triggers import classify
+else:
+    from catalogue_ci import api, emit, pr_for_branch
+    from catalogue_state import OUTPUTS, RAW_PATH, PRICE, PAIR, copy, digest, read_json, source_fingerprint, commit_main, git, order
+    from catalogue_triggers import classify
 
 REPOSITORY = "djebaz/list-boosteroid"
 WORKFLOW = ".github/workflows/build-catalogue.yml"
@@ -20,10 +25,6 @@ ROOT = Path("pipeline")
 def require(ok, message):
     if not ok:
         raise ValueError(message)
-
-
-def order(meta):
-    return int(meta["workflow_run_id"]), int(meta["workflow_run_attempt"])
 
 
 def artifacts(run_id):
@@ -37,12 +38,13 @@ def load_bundle(run, name):
     items = [a for a in artifacts(run["id"]) if a["name"] == name]
     require(len(items) == 1, "Expected exactly one validated bundle")
     target = Path("snapshot")
-    target.mkdir(exist_ok=False)
-    subprocess.run(["gh", "run", "download", str(run["id"]), "--name", name,
-                    "--dir", str(target)], check=True)
+    if not target.exists():
+        target.mkdir(exist_ok=False)
+        subprocess.run(["gh", "run", "download", str(run["id"]), "--name", name,
+                        "--dir", str(target)], check=True)
     require(set(p.name for p in target.iterdir()) == set(OUTPUTS), "Unexpected output bundle files")
     meta = read_json(target / "run-provenance.json")
-    require(order(meta) == (run["id"], run["run_attempt"]), "Wrong run or attempt")
+    require(order(meta) == (run["run_number"], run["run_attempt"]) and int(meta["workflow_run_id"]) == run["id"], "Wrong run or attempt")
     require(meta["pipeline_commit"] == run["head_sha"], "Wrong source commit")
     require(set(meta["files"]) == set(OUTPUTS[:-1]), "Incomplete output fingerprints")
     for filename in OUTPUTS[:-1]:
@@ -120,7 +122,7 @@ def update_status(pr, run, message):
     pages = json.loads(subprocess.check_output(["gh", "api", "--paginate", "--slurp", endpoint + "?per_page=100"]))
     comments = [c for page in pages for c in page
                 if c["user"]["login"] == "github-actions[bot]" and c["body"].startswith(MARKER)]
-    key = (run["id"], run["run_attempt"])
+    key = (run["run_number"], run["run_attempt"])
     for c in comments:
         match = re.search(r"<!-- run:(\d+):(\d+) -->", c["body"])
         if match and tuple(map(int, match.groups())) > key:
