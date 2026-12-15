@@ -2,9 +2,8 @@ name: Publish Boosteroid catalogue to Pages
 
 on:
   workflow_run:
-    workflows: ['Enrich Boosteroid catalogue', 'Enrich catalogue-data uploads', 'Refresh Steam prices']
+    workflows: ['Build Boosteroid catalogue']
     types: [completed]
-    branches: [main, catalogue-data]
 
 permissions:
   actions: read
@@ -16,16 +15,13 @@ jobs:
       github.repository == 'djebaz/list-boosteroid' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
-      ((github.event.workflow_run.event == 'push' &&
-        ((github.event.workflow_run.name == 'Enrich Boosteroid catalogue' && github.event.workflow_run.head_branch == 'main') ||
-         (github.event.workflow_run.name == 'Enrich catalogue-data uploads' && github.event.workflow_run.head_branch == 'catalogue-data'))) ||
-       (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.name == 'Refresh Steam prices' &&
-        github.event.workflow_run.head_branch == 'main'))
+      github.event.workflow_run.head_branch == 'main' &&
+      contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event.workflow_run.event)
     runs-on: ubuntu-latest
     timeout-minutes: 12
     concurrency:
-      group: publish-boosteroid-catalogue-pages
-      cancel-in-progress: false
+      group: catalogue-main-writer
+      queue: max
     steps:
       - name: Check out trusted main, never the upload or artifact
         id: checkout
@@ -33,21 +29,14 @@ jobs:
         with:
           ref: main
           path: pipeline
+          fetch-depth: 0
 
-      - name: Download the exact build from that Enrich run
-        id: download
-        uses: actions/download-artifact@v4
-        with:
-          name: boosteroid-curated-${{ github.event.workflow_run.id }}-attempt-${{ github.event.workflow_run.run_attempt }}
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ github.token }}
-          path: snapshot
-
-      - name: Verify production provenance and freshness
+      - name: Verify persisted production artifact and freshness
         id: provenance
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python pipeline/tools/catalogue_pages.py
+          PUBLISH_ROUTE: production
+        run: python pipeline/tools/catalogue_publish.py
 
       - name: Validate the exact HTML artifact
         id: validate
@@ -78,9 +67,17 @@ jobs:
           path: public
           token: ${{ secrets.PAGES_PUBLISH_TOKEN }}
 
+      - name: Recheck production freshness before writing
+        id: fresh
+        if: steps.provenance.outputs.decision == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_ROUTE: production
+        run: python pipeline/tools/catalogue_publish.py
+
       - name: Push only index.html if it changed
         id: push
-        if: steps.provenance.outputs.decision == 'publish'
+        if: steps.fresh.outputs.decision == 'publish'
         shell: bash
         run: |
           set -euo pipefail
@@ -104,7 +101,7 @@ jobs:
 
       - name: Verify the deployed Pages bytes over HTTPS
         id: live
-        if: steps.provenance.outputs.decision == 'publish'
+        if: steps.fresh.outputs.decision == 'publish'
         run: python pipeline/src-py/validate_catalogue_publish.py "$RUNNER_TEMP/catalogue.html" --verify-live
 
       - name: Summarize public catalogue result
@@ -117,3 +114,32 @@ jobs:
           else
             echo "## Public catalogue — trusted pipeline checkout did not complete" >> "$GITHUB_STEP_SUMMARY"
           fi
+
+  persist-preview:
+    if: >-
+      github.repository == 'djebaz/list-boosteroid' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch != 'main' &&
+      contains(fromJSON('["pull_request","workflow_dispatch"]'), github.event.workflow_run.event)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: catalogue-pr-output-${{ github.event.workflow_run.head_branch }}
+      queue: max
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Check out trusted main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: pipeline
+          fetch-depth: 0
+      - name: Commit test outputs to the PR branch and update status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_ROUTE: preview
+        run: python pipeline/tools/catalogue_publish.py

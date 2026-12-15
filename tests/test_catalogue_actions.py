@@ -1,138 +1,221 @@
-"""Offline tests for production artifact routing and job-summary failure excerpts."""
+"""Offline contracts for the unified catalogue publisher and state boundary."""
 
-import datetime as dt
+from datetime import datetime, timezone
 import json
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools import actions_summary, catalogue_pages
+from tools import actions_summary, catalogue_publish as publisher, catalogue_state as state
+
+
+class StateTests(unittest.TestCase):
+    def test_scheduled_refresh_tracks_paris_dst(self):
+        for now, expected in (
+            ("2026-12-15T12:00:00+00:00", "2026-12-14T20:00:00+00:00"),
+            ("2026-07-14T12:00:00+00:00", "2026-07-13T19:00:00+00:00"),
+            ("2026-07-13T18:59:00+00:00", "2026-07-09T19:00:00+00:00"),
+        ):
+            with self.subTest(now=now):
+                self.assertEqual(state.latest_scheduled_slot(datetime.fromisoformat(now)).isoformat(), expected)
+
+    def test_failed_or_old_refresh_remains_due(self):
+        now = datetime.fromisoformat("2026-12-15T12:00:00+00:00")
+        self.assertTrue(state.refresh_outstanding(None, now))
+        self.assertTrue(state.refresh_outstanding({"status": "failed"}, now))
+        self.assertTrue(state.refresh_outstanding({"status": "complete", "completed_at": "2026-12-14T19:00:00+00:00"}, now))
+        self.assertFalse(state.refresh_outstanding({"status": "complete", "completed_at": "2026-12-14T20:02:00+00:00"}, now))
+
+    def test_cache_allowlist_excludes_diagnostics(self):
+        with tempfile.TemporaryDirectory() as area:
+            source, dest = Path(area) / "source", Path(area) / "dest"
+            for rel, value in state.MARKERS.items():
+                state.json_write(source / rel, value)
+            state.json_write(source / "steam-appdetails/raw/10.json", {"10": {"success": True}})
+            state.json_write(source / "steam-appdetails/raw/diagnostics.json", {"ignore": True})
+            state.json_write(source / "steam-appdetails/summary.json", {"ignore": True})
+            state.json_write(source / "steam-tags/10.json", {"appid": "10", "pairs": [["Action", 5]]})
+            state.cache_copy(source, dest)
+            actual = {p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()}
+            expected = {p.as_posix() for p in state.MARKERS} | {
+                "steam-appdetails/raw/10.json", "steam-tags/10.json"
+            }
+            self.assertEqual(actual, expected)
+
+    def test_cache_rejects_mismatched_appid(self):
+        with tempfile.TemporaryDirectory() as area:
+            root = Path(area)
+            for rel, value in state.MARKERS.items():
+                state.json_write(root / rel, value)
+            state.json_write(root / "steam-appdetails/raw/10.json", {"11": {"success": True}})
+            with self.assertRaisesRegex(ValueError, "Invalid cache entry"):
+                list(state.entries(root))
+
+    def test_staged_path_guard_precedes_push(self):
+        with patch.object(state, "git", return_value=b"data/output/boosteroid-catalogue.html\0README.md\0"), \
+             patch.object(state.subprocess, "run") as push:
+            with self.assertRaisesRegex(ValueError, "Unexpected staged path"):
+                state.commit_main(".", {"data/output/boosteroid-catalogue.html"}, "test")
+            push.assert_not_called()
 
 
 class ProductionArtifactTests(unittest.TestCase):
-    pipeline = "1" * 40
-    upload = "2" * 40
-    before = "3" * 40
-    current_data = "4" * 40
-    name = "data/boosteroid-catalogue-2026-12-15.csv"
-    raw = b"catalogue fixture bytes"
-    html = b"HTML fixture bytes"
-
     def setUp(self):
         area = tempfile.TemporaryDirectory()
         self.addCleanup(area.cleanup)
         root = Path(area.name)
-        original_dir = Path.cwd()
+        original = Path.cwd()
         os.chdir(root)
-        self.addCleanup(os.chdir, original_dir)
+        self.addCleanup(os.chdir, original)
         self.output = root / "step-output"
         self.event = root / "event.json"
         self.snapshot = root / "snapshot"
+        self.saved = root / "pipeline/data/output"
         self.snapshot.mkdir()
-        (self.snapshot / "boosteroid-catalogue.html").write_bytes(self.html)
-        env = patch.dict(os.environ, GITHUB_EVENT_PATH=str(self.event), GITHUB_OUTPUT=str(self.output), GITHUB_REPOSITORY="djebaz/list-boosteroid")
+        self.saved.mkdir(parents=True)
+        self.run = {"id": 123, "run_number": 8, "run_attempt": 1,
+                    "head_sha": "1" * 40, "head_branch": "main", "event": "push",
+                    "conclusion": "success", "head_repository": {"full_name": publisher.REPOSITORY},
+                    "path": publisher.WORKFLOW, "name": "Catalogue incremental (main)"}
+        for name in state.OUTPUTS[:-1]:
+            (self.snapshot / name).write_bytes(name.encode())
+            (self.saved / name).write_bytes(name.encode())
+        self.raw = root / "pipeline/data" / state.RAW_PATH
+        self.raw.parent.mkdir(parents=True)
+        self.raw.write_bytes(b"raw")
+        files = {name: state.digest(self.snapshot / name) for name in state.OUTPUTS[:-1]}
+        self.meta = {"production": True, "pr": 0, "mode": "incremental",
+                     "trigger_ref": "refs/heads/main", "trigger_event": "push",
+                     "pipeline_commit": self.run["head_sha"], "workflow_run_id": "123",
+                     "workflow_run_number": 8, "workflow_run_attempt": 1,
+                     "source_fingerprint": "source", "input_sha256": state.digest(self.raw),
+                     "steam_price_state_sha256": None, "files": files,
+                     "baseline_csv": {name: files[name] for name in state.PAIR}, "baseline_price": None}
+        env = patch.dict(os.environ, GITHUB_EVENT_PATH=str(self.event), GITHUB_OUTPUT=str(self.output),
+                         GITHUB_REPOSITORY=publisher.REPOSITORY, PUBLISH_ROUTE="production")
         env.start()
         self.addCleanup(env.stop)
-        self.branch = "catalogue-data"
-        self.changed = True
-        self.caller = b"trusted caller"
-        self.current_bytes = self.raw
-        self.newer = False
-        self.trigger_event = "push"
-        self.manifest_attempt = 1
-        for name, effect in {
-            "git": self.git,
-            "fetch": self.fetch,
-            "blob": self.blob,
-            "snapshots": self.snapshots,
-            "newer_success": lambda _: self.newer,
-        }.items():
-            override = patch.object(catalogue_pages, name, side_effect=effect)
-            override.start()
-            self.addCleanup(override.stop)
+        for name, value in (("current_main", None), ("source_fingerprint", "source")):
+            mock = patch.object(publisher, name, return_value=value)
+            mock.start()
+            self.addCleanup(mock.stop)
+        mock = patch.object(publisher, "artifacts", return_value=[{"name": "catalogue-123-attempt-1"}])
+        mock.start()
+        self.addCleanup(mock.stop)
 
-    def write_fixture(self):
-        branch = self.branch
-        workflow, path = catalogue_pages.WORKFLOWS[branch]
-        head = self.pipeline if branch == "main" else self.upload
-        self.event.write_text(json.dumps({"workflow_run": {
-            "name": workflow, "path": path, "event": self.trigger_event, "conclusion": "success",
-            "head_branch": branch, "head_sha": head, "head_repository": {"full_name": "djebaz/list-boosteroid"},
-            "id": 123, "run_attempt": 1,
-        }}), encoding="utf-8")
-        (self.snapshot / "run-provenance.json").write_text(json.dumps({
-            "workflow_run_id": "123", "workflow_run_attempt": self.manifest_attempt,
-            "trigger_sha": head, "trigger_ref": f"refs/heads/{branch}", "trigger_event": "push",
-            "trigger_before": self.before, "pipeline_commit": self.pipeline, "data_commit": self.upload,
-            "input_commit": self.upload, "input_source": "catalogue-data", "input_filename": Path(self.name).name,
-            "html_sha256": catalogue_pages.digest(self.html), "input_sha256": catalogue_pages.digest(self.raw),
-        }), encoding="utf-8")
+    def result(self, *, persisted=True):
+        self.event.write_text(json.dumps({"workflow_run": self.run}))
+        state.json_write(self.snapshot / "run-provenance.json", self.meta)
+        if persisted:
+            state.json_write(self.saved / "run-provenance.json", self.meta)
+        publisher.main()
+        return self.output.read_text()
 
-    def git(self, *args):
-        if args == ("rev-parse", "HEAD"):
-            return self.pipeline.encode()
-        if args == ("show", f"{self.current_data}:{self.name}"):
-            return self.current_bytes
-        if args == ("show", f"{self.pipeline}:.github/workflows/enrich-catalogue-upload.yml"):
-            return b"trusted caller"
-        raise AssertionError(args)
-
-    def fetch(self, ref):
-        return self.current_data if ref == "refs/heads/catalogue-data" else ref
-
-    def blob(self, ref, name):
-        if ref == self.upload and name == self.name:
-            return self.raw
-        if ref == self.before and name == self.name:
-            return b"previous snapshot" if self.changed else self.raw
-        if ref == self.upload and name == ".github/workflows/enrich-catalogue-upload.yml":
-            return self.caller
-        raise AssertionError((ref, name))
-
-    def snapshots(self, ref, priority):
-        if ref == self.current_data:
-            yield dt.date(2026, 12, 15), priority, self.name
-
-    def result(self):
-        self.write_fixture()
-        catalogue_pages.main()
-        return self.output.read_text(encoding="utf-8")
-
-    def test_exact_upload_is_eligible(self):
+    def test_validated_persisted_production_can_publish(self):
         self.assertIn("decision=publish", self.result())
 
-    def test_main_push_remains_eligible(self):
-        self.branch = "main"
+    def test_missing_persistence_cannot_publish(self):
+        self.assertIn("decision=skip", self.result(persisted=False))
+
+    def test_newer_persisted_run_supersedes_artifact(self):
+        state.json_write(self.saved / "run-provenance.json", {"workflow_run_number": 9})
+        self.assertIn("decision=skip", self.result(persisted=False))
+
+    def test_raw_change_blocks_incremental_publication(self):
+        self.raw.write_bytes(b"new")
+        self.assertIn("decision=skip", self.result())
+
+    def test_raw_change_does_not_block_html_only_publication(self):
+        self.run["event"] = "workflow_dispatch"
+        self.meta["trigger_event"] = "workflow_dispatch"
+        self.meta["mode"] = "html_only"
+        self.raw.write_bytes(b"new")
         self.assertIn("decision=publish", self.result())
 
-    def test_wrong_attempt_is_rejected(self):
-        self.manifest_attempt = 2
-        with self.assertRaisesRegex(SystemExit, "does not match"):
+    def test_changed_persisted_csv_rejects_publication(self):
+        (self.saved / state.PAIR[0]).write_bytes(b"wrong")
+        with self.assertRaisesRegex(ValueError, "Persisted output differs"):
             self.result()
 
-    def test_untrusted_caller_is_rejected(self):
-        self.caller = b"unexpected workflow"
-        with self.assertRaisesRegex(SystemExit, "trusted workflow"):
+    def test_wrong_attempt_rejected(self):
+        self.meta["workflow_run_attempt"] = 2
+        with self.assertRaisesRegex(ValueError, "Wrong run or attempt"):
             self.result()
 
-    def test_unrelated_push_is_skipped(self):
-        self.changed = False
-        self.assertIn("was not added or changed", self.result())
-
-    def test_private_preview_is_rejected(self):
-        self.trigger_event = "workflow_dispatch"
-        with self.assertRaisesRegex(SystemExit, "not an eligible"):
+    def test_preview_cannot_publish(self):
+        self.run["head_branch"] = "feature"
+        with self.assertRaisesRegex(ValueError, "Ineligible production run"):
             self.result()
 
-    def test_changed_source_is_skipped(self):
-        self.current_bytes = b"newer snapshot"
-        self.assertIn("A different source snapshot", self.result())
 
-    def test_newer_success_supersedes_a_rerun(self):
-        self.newer = True
-        self.assertIn("supersedes this one", self.result())
+class PreviewRoutingTests(unittest.TestCase):
+    def test_failed_preview_updates_status_without_branch_write(self):
+        with patch.object(publisher, "preview_pr", return_value={"number": 38}), \
+             patch.object(publisher, "update_status") as status, \
+             patch.object(publisher, "commit_preview") as commit:
+            publisher.persist_preview({"conclusion": "failure"})
+            status.assert_called_once()
+            commit.assert_not_called()
+
+
+    def test_preview_commit_preserves_source_and_only_updates_test_outputs(self):
+        with tempfile.TemporaryDirectory() as area:
+            root = Path(area)
+            checkout = root / "pipeline"
+            checkout.mkdir()
+            remote = root / "remote.git"
+
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(checkout), *args]).decode().strip()
+
+            git("init", "-b", "main")
+            git("config", "user.name", "Test")
+            git("config", "user.email", "test@example.invalid")
+            (checkout / "README.md").write_text("unchanged", encoding="utf-8")
+            git("add", "README.md")
+            git("commit", "-m", "base")
+            main = git("rev-parse", "HEAD")
+            git("checkout", "-b", "feature")
+            (checkout / "source.py").write_text("source", encoding="utf-8")
+            git("add", "source.py")
+            git("commit", "-m", "source")
+            head = git("rev-parse", "HEAD")
+            git("init", "--bare", str(remote))
+            git("remote", "add", "origin", str(remote))
+            git("push", "origin", "main", "feature")
+            git("checkout", "main")
+            snapshot = root / "snapshot"
+            snapshot.mkdir()
+            for filename in state.OUTPUTS:
+                (snapshot / filename).write_bytes(filename.encode())
+            old = Path.cwd()
+            os.chdir(root)
+            try:
+                with patch.object(publisher, "ROOT", checkout), \
+                     patch.object(publisher, "current_main"), \
+                     patch.object(publisher, "current_pr", return_value={"head": {"ref": "feature"}}):
+                    commit = publisher.commit_preview({"number": 38}, {
+                        "head_sha": head, "head_branch": "feature", "id": 123
+                    }, {"pr": 38, "workflow_run_number": 1, "workflow_run_attempt": 1})
+            finally:
+                os.chdir(old)
+            self.assertEqual(git("rev-parse", commit + "^"), head)
+            self.assertEqual(set(git("diff", "--name-only", head, commit).splitlines()),
+                             {"data/output-test/" + name for name in state.OUTPUTS})
+            self.assertEqual(git("ls-remote", "origin", "refs/heads/feature").split()[0], commit)
+            self.assertEqual(git("ls-remote", "origin", "refs/heads/main").split()[0], main)
+            self.assertEqual(git("rev-parse", "HEAD"), main)
+
+    def test_preview_commit_targets_pr_branch_only(self):
+        with patch.object(publisher, "current_main"), \
+             patch.object(publisher, "current_pr", return_value={"head": {"ref": "main"}}), \
+             patch.object(publisher.subprocess, "run") as push:
+            with self.assertRaisesRegex(ValueError, "Unsafe preview destination"):
+                publisher.commit_preview({"number": 38}, {"head_sha": "1" * 40, "head_branch": "main"}, {})
+            push.assert_not_called()
 
 
 class FailureExcerptTests(unittest.TestCase):

@@ -25,6 +25,11 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
+
+      - name: Reject protected paths in a PR
+        if: github.event_name == 'pull_request'
+        run: python tools/catalogue_triggers.py
 
       - name: Package and verify extension
         id: package
