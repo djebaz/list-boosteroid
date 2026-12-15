@@ -12,6 +12,7 @@ import time
 from enrich_boosteroid_csv import FIELDS, LEGACY_FIELDS
 from game_identity import assign_groups, group_ids
 from catalogue_model import SHARED_FIELDS, resolve_games
+from steam_price_history import load_state, public_history
 
 ROOT = Path(__file__).resolve().parent
 ASSET_ROOT = ROOT / "html-template"
@@ -66,6 +67,7 @@ assert len(VIEWER_FIELDS) == 37
 ASSETS = {
     "@@VIEWER_CSS@@": "viewer.css",
     "@@CATALOGUE_JSON@@": None,
+    "@@STEAM_PRICE_HISTORY@@": None,
     "@@VIEWER_JS@@": "viewer.js",
 }
 
@@ -147,10 +149,11 @@ def encode_catalogue(records: list, preview: bool = False, *, with_metrics=False
     return (payload, metrics) if with_metrics else payload
 
 
-def assemble(payload: str) -> bytes:
+def assemble(payload: str, history: str = "{}") -> bytes:
     """Embed the payload and assets in the single deterministic HTML document."""
     template = read_text(ASSET_ROOT / "template.html")
-    values = {marker: payload if name is None else read_text(ASSET_ROOT / name) for marker, name in ASSETS.items()}
+    values = {marker: read_text(ASSET_ROOT / name) for marker, name in ASSETS.items() if name is not None}
+    values.update({"@@CATALOGUE_JSON@@": payload, "@@STEAM_PRICE_HISTORY@@": history})
     for marker in ASSETS:
         if template.count(marker) != 1:
             raise ValueError(f"Expected exactly one occurrence of {marker}")
@@ -161,7 +164,7 @@ def assemble(payload: str) -> bytes:
     return re.sub(pattern, lambda match: values[match.group()], template).encode("utf-8")
 
 
-def build(records: list, preview: bool = False, *, include_payload=False) -> tuple:
+def build(records: list, preview: bool = False, *, include_payload=False, steam_price_state=None) -> tuple:
     """Return HTML bytes and reproducible payload-size measurements."""
     encoded, coverage = encode_catalogue(records, preview, with_metrics=True)
     payload = compact_json(encoded)
@@ -169,7 +172,9 @@ def build(records: list, preview: bool = False, *, include_payload=False) -> tup
                                 "fields": encoded["fields"], "rows": encoded["entries"]}).encode("utf-8"))
     legacy_bytes = len(compact_json(records).encode("utf-8"))
     payload_bytes = len(payload.encode("utf-8"))
-    html = assemble(payload)
+    history = {} if preview or steam_price_state is None else public_history(records, steam_price_state)
+    history_json = compact_json(history)
+    html = assemble(payload, history_json)
     metrics = {
         "rows": len(records),
         "steam_rows": sum(row["steam_member"] for row in records),
@@ -182,6 +187,8 @@ def build(records: list, preview: bool = False, *, include_payload=False) -> tup
         **coverage,
         "json_reduction_percent": round(100 * (1 - payload_bytes / legacy_bytes), 2),
         "html_bytes": len(html),
+        "steam_price_history_apps": len(history),
+        "steam_price_history_bytes": len(history_json.encode("utf-8")),
         "sha256": hashlib.sha256(html).hexdigest(),
     }
     return (html, metrics, payload.encode("utf-8")) if include_payload else (html, metrics)
@@ -212,16 +219,19 @@ def main() -> int:
     parser.add_argument("--json-output", type=Path, help="Override the standalone compact JSON destination (default: HTML sibling)")
     parser.add_argument("--check", action="store_true", help="Verify existing HTML and JSON without writing")
     parser.add_argument("--metrics", type=Path, help="Write separate JSON build metrics (not embedded in HTML)")
+    parser.add_argument("--steam-price-state", type=Path, help="Embed verified Steam price observations in the HTML only")
     args = parser.parse_args()
     preview = args.preview
     output = args.output or (PREVIEW_OUTPUT if preview else OUTPUT)
     json_output = args.json_output or output.with_suffix(".json")
     destinations = [output, json_output] + ([args.metrics] if args.metrics else [])
-    if len({path.resolve() for path in destinations}) != len(destinations):
-        parser.error("HTML, JSON and metrics must use different paths")
+    paths = destinations + ([args.steam_price_state] if args.steam_price_state else [])
+    if len({path.resolve() for path in paths}) != len(paths):
+        parser.error("HTML, JSON, metrics and Steam price state must use different paths")
     started = time.perf_counter()
     records = load_fixture() if preview else load_catalogue(args.input_dir)
-    result, metrics, json_bytes = build(records, preview, include_payload=True)
+    price_state = None if preview or args.steam_price_state is None else load_state(args.steam_price_state)
+    result, metrics, json_bytes = build(records, preview, include_payload=True, steam_price_state=price_state)
     metrics["json_sha256"] = hashlib.sha256(json_bytes).hexdigest()
     metrics["generation_seconds"] = round(time.perf_counter() - started, 4)
     if args.check:

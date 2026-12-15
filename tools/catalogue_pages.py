@@ -15,6 +15,8 @@ WORKFLOWS = {
     "main": ("Enrich Boosteroid catalogue", ".github/workflows/enrich-catalogue.yml"),
     "catalogue-data": ("Enrich catalogue-data uploads", ".github/workflows/enrich-catalogue-upload.yml"),
 }
+PRICE_WORKFLOW = ("Refresh Steam prices", ".github/workflows/refresh-steam-prices.yml")
+PRICE_STATE = "data/steam-price-watch/state.json"
 SHA = re.compile(r"[0-9a-f]{40}")
 SNAPSHOT = re.compile(r"data/boosteroid-catalogue-(\d{4}-\d{2}-\d{2})\.csv")
 
@@ -77,8 +79,10 @@ def newer_success(run):
     # newer production build even when that build found no HTML changes.
     repository = os.environ["GITHUB_REPOSITORY"]
     key = lambda item: (item["created_at"], item["id"])
-    for branch, (_, path) in WORKFLOWS.items():
-        query = urlencode({"branch": branch, "event": "push", "status": "success", "per_page": 1})
+    routes = [(branch, "push", path) for branch, (_, path) in WORKFLOWS.items()]
+    routes.append(("main", "workflow_dispatch", PRICE_WORKFLOW[1]))
+    for branch, event, path in routes:
+        query = urlencode({"branch": branch, "event": event, "status": "success", "per_page": 1})
         url = f"https://api.github.com/repos/{repository}/actions/workflows/{Path(path).name}/runs?{query}"
         request = Request(url, headers={
             "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
@@ -96,13 +100,15 @@ def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
     run = event["workflow_run"]
     branch = run["head_branch"]
-    name, path = WORKFLOWS[branch]
+    trigger = run["event"]
+    manual_refresh = branch == "main" and trigger == "workflow_dispatch"
+    name, path = PRICE_WORKFLOW if manual_refresh else WORKFLOWS.get(branch, ("", ""))
     head = sha(run["head_sha"])
     require(
-        run["name"] == name and run["path"] == path and run["event"] == "push"
+        run["name"] == name and run["path"] == path and (trigger == "push" or manual_refresh)
         and run["conclusion"] == "success"
         and run["head_repository"]["full_name"] == os.environ["GITHUB_REPOSITORY"] == "djebaz/list-boosteroid",
-        "Trigger is not an eligible production enrichment push.",
+        "Trigger is not an eligible production enrichment or price refresh.",
     )
     root = Path("snapshot")
     manifest_path = root / "run-provenance.json"
@@ -112,7 +118,7 @@ def main():
     require(
         meta["workflow_run_id"] == str(run["id"]) and meta["workflow_run_attempt"] == run["run_attempt"]
         and meta["trigger_sha"] == head and meta["trigger_ref"] == f"refs/heads/{branch}"
-        and meta["trigger_event"] == "push" and digest(html.read_bytes()) == meta["html_sha256"],
+        and meta["trigger_event"] == trigger and digest(html.read_bytes()) == meta["html_sha256"],
         "Artifact does not match the triggering build or HTML fingerprint.",
     )
     pipeline = sha(meta["pipeline_commit"])
@@ -126,6 +132,16 @@ def main():
     input_path = f"data/{meta['input_filename']}"
     require(SNAPSHOT.fullmatch(input_path), "Unexpected catalogue input path.")
     current_data = fetch("refs/heads/catalogue-data")
+    price_hash = meta.get("steam_price_state_sha256")
+    if manual_refresh:
+        require(meta.get("steam_prices_refreshed") is True
+                and isinstance(price_hash, str) and re.fullmatch(r"[a-f0-9]{64}", price_hash),
+                "Manual publishing requires a verified Steam price refresh.")
+    if "steam_price_state_sha256" in meta:
+        saved = blob(current_data, PRICE_STATE)
+        if price_hash != (digest(saved) if saved is not None else None):
+            result("skip", "The private Steam price state has advanced; this build will not replace it.")
+            return
     selected = max([*snapshots(current_data, 0), *snapshots(pipeline, 1)], default=None)
     require(selected is not None, "No current production catalogue snapshot.")
     _, priority, current_path = selected

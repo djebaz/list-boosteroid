@@ -12,6 +12,15 @@ on:
       publish_data:
         type: boolean
         default: false
+      refresh_steam_prices:
+        type: boolean
+        default: false
+      preview_steam_prices:
+        type: boolean
+        default: false
+      steam_price_batch_size:
+        type: number
+        default: 200
 
 jobs:
   enrich:
@@ -40,6 +49,7 @@ jobs:
             /data/boosteroid-catalogue-*.csv
             /data/cache/steam-appdetails/
             /data/cache/steam-tags/
+            /data/steam-price-watch/
             /data/output/
           sparse-checkout-cone-mode: false
           persist-credentials: ${{ inputs.publish_data }}
@@ -223,6 +233,14 @@ jobs:
         id: collect
         env:
           MAX_MINUTES: ${{ inputs.max_minutes }}
+          STEAM_PRICE_BATCH_SIZE: ${{ inputs.steam_price_batch_size }}
+          PRICE_PREVIEW: ${{ inputs.preview_steam_prices && !inputs.publish_data && github.event_name == 'workflow_dispatch' && github.ref_type == 'branch' && github.ref != 'refs/heads/main' }}
+          REFRESH_STEAM_PRICES: >-
+            ${{ github.repository == 'djebaz/list-boosteroid' && inputs.publish_data &&
+                ((github.event_name == 'push' && github.ref == 'refs/heads/catalogue-data' &&
+                  github.workflow == 'Enrich catalogue-data uploads') ||
+                 (inputs.refresh_steam_prices && github.event_name == 'workflow_dispatch' &&
+                  github.ref == 'refs/heads/main' && github.workflow == 'Refresh Steam prices')) }}
         run: |
           remaining=$(( MAX_MINUTES * 60 - ($(date +%s) - BUDGET_START) - 90 ))
           if [ "$remaining" -le 0 ]; then
@@ -232,6 +250,10 @@ jobs:
           echo "Collection, curation and HTML generation budget: ${remaining}s (90s reserved for cache and output persistence and upload)"
           set +e
           timeout --kill-after=5s "${remaining}s" bash -e -s <<'BASH'
+          tag_args=(-f)
+          if [ "$PRICE_PREVIEW" = true ]; then
+            tag_args=(--cached-tags-only)
+          else
           python src-py/fetch_steam_appdetails.py --plan
           rm -f data/cache/steam-appdetails/summary.json
           set +e
@@ -251,18 +273,38 @@ jobs:
           print("Some source rows lack verified Steam App IDs; retaining those rows in the export.")
           PY
           fi
-          python src-py/enrich_boosteroid_csv.py -f -S --force
-          python src-py/generate_catalogue_html.py --metrics "$RUNNER_TEMP/catalogue-html-metrics.json"
-          python src-py/generate_catalogue_html.py --check
+          fi
+          price_state=catalogue-snapshot/data/steam-price-watch/state.json
+          if [ "$REFRESH_STEAM_PRICES" = true ] || [ "$PRICE_PREVIEW" = true ]; then
+            python src-py/refresh_steam_prices.py --input data/input/boosteroid-catalogue.csv \
+              --state "$price_state" --baseline catalogue-snapshot/data/output/boosteroid-only_steam_curated.csv \
+              --output-dir data/steam-price-watch --batch-size "$STEAM_PRICE_BATCH_SIZE"
+            price_state=data/steam-price-watch/state.json
+          fi
+          price_args=()
+          if [ -e "$price_state" ] || [ -L "$price_state" ]; then
+            price_args=(--steam-price-state "$price_state")
+          fi
+          export APPLIED_STEAM_PRICE_STATE="$price_state"
+          python src-py/enrich_boosteroid_csv.py "${tag_args[@]}" -S --force "${price_args[@]}"
+          python src-py/generate_catalogue_html.py --metrics "$RUNNER_TEMP/catalogue-html-metrics.json" "${price_args[@]}"
+          python src-py/generate_catalogue_html.py --check "${price_args[@]}"
+          if [ "$PRICE_PREVIEW" = true ]; then
+            python src-py/validate_catalogue_publish.py data/output/boosteroid-catalogue.html
+          fi
           python - <<'PY'
           import hashlib
           import json
+          import os
           from pathlib import Path
 
           root = Path("data/output")
           manifest = root / "run-provenance.json"
           meta = json.loads(manifest.read_text(encoding="utf-8"))
           meta["html_sha256"] = hashlib.sha256((root / "boosteroid-catalogue.html").read_bytes()).hexdigest()
+          state = Path(os.environ["APPLIED_STEAM_PRICE_STATE"])
+          meta["steam_price_state_sha256"] = hashlib.sha256(state.read_bytes()).hexdigest() if state.is_file() else None
+          meta["steam_prices_refreshed"] = os.environ["REFRESH_STEAM_PRICES"] == "true"
           manifest.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
           PY
           BASH
@@ -310,8 +352,21 @@ jobs:
           target.mkdir(parents=True, exist_ok=True)
           for name in names:
               shutil.copyfile(source / name, target / name)
+          price_source = Path("data/steam-price-watch")
+          if (price_source / "state.json").is_file():
+              price_target = Path("catalogue-snapshot/data/steam-price-watch")
+              for name in ("state.json", "changes.csv", "summary.json"):
+                  source_file, target_file = price_source / name, price_target / name
+                  if (not source_file.is_file() or source_file.is_symlink()
+                      or any(p.is_symlink() for p in (target_file, *target_file.parents))):
+                      raise SystemExit("Missing or unsafe private Steam price report.")
+                  price_target.mkdir(parents=True, exist_ok=True)
+                  shutil.copyfile(source_file, target_file)
           PY
           git -C catalogue-snapshot add -f -- data/output/boosteroid-curated.csv data/output/boosteroid-only_steam_curated.csv data/output/boosteroid-catalogue.html data/output/boosteroid-catalogue.json data/output/run-provenance.json
+          if [ -f data/steam-price-watch/state.json ]; then
+            git -C catalogue-snapshot add -f -- data/steam-price-watch/state.json data/steam-price-watch/changes.csv data/steam-price-watch/summary.json
+          fi
           if git -C catalogue-snapshot diff --cached --quiet; then
             echo "No output changes."
             echo "result=Unchanged" >> "$GITHUB_OUTPUT"
@@ -351,3 +406,23 @@ jobs:
           else
             echo "## Catalogue enrichment — pipeline summary unavailable; see job log" >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Upload private Steam price change report
+        id: price_report
+        if: ${{ !cancelled() && hashFiles('data/steam-price-watch/summary.json') != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: steam-price-changes-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            data/steam-price-watch/summary.json
+            data/steam-price-watch/changes.csv
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Summarize private Steam price refresh
+        if: ${{ !cancelled() && hashFiles('data/steam-price-watch/summary.json') != '' }}
+        env:
+          SUMMARY_STEPS: ${{ toJSON(steps) }}
+          SUMMARY_PUBLISH_DATA: ${{ inputs.publish_data }}
+        run: python tools/actions_summary.py steam-prices

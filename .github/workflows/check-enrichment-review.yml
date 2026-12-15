@@ -9,6 +9,8 @@ on:
       - 'src-py/discover_cross_store_groups.py'
       - 'src-py/game_identity.py'
       - 'src-py/enrich_boosteroid_csv.py'
+      - 'src-py/refresh_steam_prices.py'
+      - 'src-py/steam_price_history.py'
       - 'src-py/generate_catalogue_html.py'
       - 'src-py/validate_catalogue_publish.py'
       - 'src-py/html-template/**'

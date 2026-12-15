@@ -57,9 +57,11 @@ def fetch_batch(ids):
     return items
 
 
-def collect_user_tags(appids, folder, batch=100):
+def collect_user_tags(appids, folder, batch=100, *, cached_only=False):
     """Return {appid: (pipe names, pipe weights)}. Cache only validated items."""
     folder = Path(folder)
+    if cached_only and not folder.exists():
+        return {}
     folder.mkdir(parents=True, exist_ok=True)
     context = {'language': 'english', 'country': 'FR', 'top': TOP, 'version': 1}
     marker = folder / 'context.json'
@@ -68,7 +70,7 @@ def collect_user_tags(appids, folder, batch=100):
             raise ValueError('Tags cache locale/format mismatch; select a new --tags-cache folder')
     elif any(folder.glob('*.json')):
         raise ValueError('Unmarked tags cache; select a new --tags-cache folder')
-    else:
+    elif not cached_only:
         save(marker, context)
     ids = list(dict.fromkeys(str(a) for a in appids))
     if any(not a.isdigit() or int(a) <= 0 for a in ids) or not 1 <= batch <= 100:
@@ -83,9 +85,10 @@ def collect_user_tags(appids, folder, batch=100):
             pairs = item['pairs']
             result[a] = ('|'.join(p[0] for p in pairs), '|'.join(str(p[1]) for p in pairs))
     todo = [a for a in ids if a not in result]
+    to_fetch = 0 if cached_only else len(todo)
     print(json.dumps({'event': 'tags_selection', 'appids': len(ids), 'cached': len(result),
-                      'to_fetch': len(todo), 'batches': (len(todo)+batch-1)//batch}), flush=True)
-    if not todo:
+                      'to_fetch': to_fetch, 'batches': (to_fetch+batch-1)//batch}), flush=True)
+    if not todo or cached_only:
         return result
     names_file = folder / 'tag_names.json'
     if names_file.exists():

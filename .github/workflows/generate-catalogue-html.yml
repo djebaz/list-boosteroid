@@ -50,6 +50,7 @@ jobs:
           sparse-checkout: |
             /data/output/boosteroid-curated.csv
             /data/output/boosteroid-only_steam_curated.csv
+            /data/steam-price-watch/state.json
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
@@ -67,8 +68,11 @@ jobs:
           SOURCE_BRANCH: ${{ github.ref_name }}
           MAIN_AVAILABLE: ${{ steps.pipeline.outputs.available }}
         run: |
-          python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --metrics data/output/html-build-metrics.json
-          python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --check
+          price_args=()
+          state=catalogue-snapshot/data/steam-price-watch/state.json
+          if [ -e "$state" ] || [ -L "$state" ]; then price_args=(--steam-price-state "$state"); fi
+          python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --metrics data/output/html-build-metrics.json "${price_args[@]}"
+          python src-py/generate_catalogue_html.py --input-dir catalogue-snapshot/data/output --check "${price_args[@]}"
           node tests/check_grouped_viewer.js data/output/boosteroid-catalogue.json
           python src-py/validate_catalogue_publish.py data/output/boosteroid-catalogue.html
           python - <<'PY'

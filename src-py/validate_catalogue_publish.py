@@ -11,12 +11,14 @@ from urllib.parse import unquote
 from urllib.request import Request, urlopen
 
 from generate_catalogue_html import VIEWER_FIELDS, assemble, compact_json
+from steam_price_history import history_appid, validate_public_history
 from catalogue_model import SHARED_FIELDS, validate_games
 
 
 SITE = "https://djebaz.github.io/boosteroid-catalogue/"
 MAX_BYTES = 32 * 1024 * 1024
 PAYLOAD = re.compile(r'<script id="catalogue-data" type="application/json">(.*?)</script>', re.S)
+PRICE_HISTORY = re.compile(r'<script id="steam-price-history" type="application/json">(.*?)</script>', re.S)
 PRIVATE_MARKERS = {
     "email address": r"(?<![\w.+-])[\w.+-]{1,64}@[\w.-]{1,253}\.[a-z]{2,24}",
     "local user path": r"(?:[a-z]:)?[\\/]+users[\\/]+[\w.-]+|/home/[\w.-]+|file://",
@@ -70,15 +72,31 @@ def validate(raw):
             else:
                 raise ValueError("Unexpected catalogue field type.")
 
+    records = [dict(zip(VIEWER_FIELDS, row)) for row in rows]
     if version == 3:
-        records = [dict(zip(VIEWER_FIELDS, row)) for row in rows]
         ids = [row["boosteroid_id"] for row in records]
         if (any(not key.isascii() or not key.isdecimal() or int(key) <= 0
                 or str(int(key)) != key for key in ids) or len(set(ids)) != len(ids)):
             raise ValueError("Invalid entry identities.")
         validate_games(records, payload["games"])
 
-    if assemble(compact_json(payload)) != raw:
+    history_matches = PRICE_HISTORY.findall(text)
+    if len(history_matches) != 1:
+        raise ValueError("Expected one embedded Steam price history block.")
+    history = json.loads(history_matches[0])
+    validate_public_history(history, {history_appid(record) for record in records})
+    for record in records:
+        appid = history_appid(record)
+        if appid in history and record["price_current"] and record["currency"] == "EUR":
+            # The history block must be for the same offer, not an unrelated price.
+            point = history[appid][-1]
+            initial, final, discount, permanent_free = point[1:]
+            if (record["price_current"] != f"{final // 100}.{final % 100:02d}"
+                    or record["price_original"] != f"{initial // 100}.{initial % 100:02d}"
+                    or record["discount_percent"] != str(discount)
+                    or record["is_free"] != str(permanent_free).lower()):
+                raise ValueError("Latest Steam history price differs from the catalogue offer.")
+    if assemble(compact_json(payload), compact_json(history)) != raw:
         raise ValueError("HTML does not match the current trusted viewer template.")
     scan(PAYLOAD.sub("", text))
 

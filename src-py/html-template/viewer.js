@@ -11,6 +11,17 @@ function decodeCatalogue(payload){
   });
 }
 const payload=JSON.parse($('catalogue-data').textContent);
+const steamHistoryNode=$('steam-price-history');
+const steamPriceHistory=steamHistoryNode?.textContent?JSON.parse(steamHistoryNode.textContent):{};
+if(steamHistoryNode)steamHistoryNode.textContent='';
+function historyForEntry(row){
+ const appid=row.steam_member&&!['beta','demo','playtest'].includes(row.content_type)&&row.store_url.match(/^https:\/\/store\.steampowered\.com\/app\/([1-9][0-9]*)\/?$/)?.[1];
+ return appid?steamPriceHistory[appid]:null;
+}
+function recentPriceUpdate(row){
+ const points=historyForEntry(row);
+ return points?.length>1?points[points.length-1][0]:null;
+}
 const isPreview=payload.preview===true,raw=decodeCatalogue(payload);
 $('catalogue-data').textContent=''; // Release the serialized DOM text after decoding.
 payload.rows=null;payload.entries=null;
@@ -261,8 +272,8 @@ const modes=[['cards','Cards','cards',50],['compact','Compact cards','compact',1
 const demoSizes=isPreview?{cards:4,compact:6,table:6,dense:10}:Object.fromEntries(modes.map(([k,,,size])=>[k,size]));state.size=demoSizes[state.mode];let manualSize=false;let currentDetail=null;let lastFocus=null;
 const preferenceKey='boosteroid-viewer-preferences-v1';
 const rangeFields={price:['Price (EUR)',0.01],year:['Release year',1],rating:['Steam-sourced Metacritic score',1]};
-const pageSizes=[4,6,10,24,48,50,100,200,400],sortKeys=['name','id','year','rating','price','type','collection','recommendations','dlc','warningScore'];
-function loadPreferences(){try{const p=JSON.parse(localStorage.getItem(preferenceKey)||'{}');if(modes.some(([k])=>k===p.mode))state.mode=p.mode;if(sortKeys.includes(p.sort)){state.sort=p.sort;state.dir=state.sort==='id'?-1:(p.dir===1||p.dir===-1)?p.dir:['year','rating','recommendations','dlc','warningScore'].includes(state.sort)?-1:1;}if(p.manualSize===true&&pageSizes.includes(p.size)&&(isPreview||![4,6].includes(p.size))){state.size=p.size;manualSize=true;}else{state.size=demoSizes[state.mode];manualSize=false;}}catch{}}
+const pageSizes=[4,6,10,24,48,50,100,200,400],sortKeys=['name','id','year','rating','price','priceUpdated','type','collection','recommendations','dlc','warningScore'];
+function loadPreferences(){try{const p=JSON.parse(localStorage.getItem(preferenceKey)||'{}');if(modes.some(([k])=>k===p.mode))state.mode=p.mode;if(sortKeys.includes(p.sort)){state.sort=p.sort;state.dir=state.sort==='id'?-1:(p.dir===1||p.dir===-1)?p.dir:['year','rating','recommendations','dlc','warningScore','priceUpdated'].includes(state.sort)?-1:1;}if(p.manualSize===true&&pageSizes.includes(p.size)&&(isPreview||![4,6].includes(p.size))){state.size=p.size;manualSize=true;}else{state.size=demoSizes[state.mode];manualSize=false;}}catch{}}
 function changeViewMode(mode){if(!modes.some(([k])=>k===mode)||state.mode===mode)return false;state.mode=mode;if(!manualSize)state.size=demoSizes[mode];state.page=1;return true;}
 function savePreferences(){try{localStorage.setItem(preferenceKey,JSON.stringify({mode:state.mode,sort:state.sort,dir:state.dir,size:state.size,manualSize}));}catch{}}
 loadPreferences();
@@ -361,7 +372,7 @@ function filtersVisible(){return $('filterToggle').getAttribute('aria-expanded')
 function filtered(){
  const terms=searchTerms(),active=activeFacets();
  return matchingGames(g=>baseMatch(g,terms)&&active.every(([k,s])=>facetMatches(g,k,s))).sort((a,b)=>{
-  const g=a.representative,h=b.representative,x=state.sort==='id'?a.newest:g[state.sort],y=state.sort==='id'?b.newest:h[state.sort],tie=g.name.localeCompare(h.name)||g.id-h.id;
+  const g=a.representative,h=b.representative,x=state.sort==='id'?a.newest:state.sort==='priceUpdated'?recentPriceUpdate(g.raw):g[state.sort],y=state.sort==='id'?b.newest:state.sort==='priceUpdated'?recentPriceUpdate(h.raw):h[state.sort],tie=g.name.localeCompare(h.name)||g.id-h.id;
   if(x===null||x==='')return y===null||y===''?tie:1;if(y===null||y==='')return -1;
   return state.dir*(typeof x==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true}))||tie;
  }).map(group=>group.representative);
@@ -663,8 +674,24 @@ function restoreControl(desc){if(!desc)return;let el=[...document.querySelectorA
 function render(){hidePreview();let focused=document.activeElement;const pageNav=focused?.closest?.('#paginationTop,#pagination')?.id;let f=focused?.dataset?.filter?{k:focused.dataset.filter,v:focused.dataset.value,zone:focused.closest('#detail')?'#detail':focused.closest('#sidebar')?'#sidebar':'#results'}:null;const items=filtered(),total=Math.max(1,Math.ceil(items.length/state.size));state.page=Math.max(1,Math.min(state.page,total));const start=(state.page-1)*state.size, visible=items.slice(start,start+state.size);$('resultCount').textContent=`${items.length} of ${games.filter(game=>game.members.some(storeMatches)).length} games${items.length?` · ${start+1}–${start+visible.length}`:''}`;$('results').innerHTML=visible.length?(state.mode==='table'||state.mode==='dense'?table(visible):`<div class="grid ${state.mode==='compact'?'compact':''}">${visible.map(card).join('')}</div>`):'<div class="empty"><h2>No matching games</h2><p class="muted">Try removing a filter or changing your search.</p><button data-reset>Reset filters</button></div>';refreshFacets();updateStoreHeader();$('pagination').innerHTML=pages(items.length);$('paginationTop').innerHTML=$('pagination').innerHTML;$('activeFilters').innerHTML=Object.entries(state.filters).flatMap(([k,s])=>[...s].map(v=>activeFilterChip(k,v))).join('')+rangeChips()+[...state.stores].map(activeStoreChip).join('')+((state.stores.size||Object.values(state.filters).some(s=>s.size)||Object.keys(state.ranges).length)?'<button data-reset>Clear all</button>':'');$('direction').textContent=state.dir===1?'↑':'↓';$('direction').disabled=state.sort==='id';$('direction').title=state.sort==='id'?'New first always uses descending Boosteroid IDs':'Toggle sort direction';$('sort').value=state.sort;$('pageSize').value=String(state.size);$('views').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===state.mode));$('applyDrawer').textContent=`Show ${items.length} games`;if(currentDetail&&$('detail').open)renderDetail(currentDetail);restoreControl(f);if(pageNav){const activePage=$(pageNav).querySelector('[aria-current="page"]');if(activePage)activePage.focus({preventScroll:true});}savePreferences()}
 function toggleFilter(k,v){let s=state.filters[k]??=new Set();let add=!s.has(v);add?s.add(v):s.delete(v);state.page=1;schedule(`${add?'Added':'Removed'} filter: ${groups[k]} · ${stateLabel(v,k)}`)}
 function reset(){state.stores.clear();state.filters={};state.ranges={};state.query='';$('search').value='';state.page=1;syncRanges();schedule('Filters cleared')}
-function setSort(k){if(k==='id'){state.sort=k;state.dir=-1}else if(state.sort===k)state.dir*=-1;else{state.sort=k;state.dir=['rating','year','recommendations','dlc','warningScore'].includes(k)?-1:1}state.page=1;schedule()}
+function setSort(k){if(k==='id'){state.sort=k;state.dir=-1}else if(state.sort===k)state.dir*=-1;else{state.sort=k;state.dir=['rating','year','recommendations','dlc','warningScore','priceUpdated'].includes(k)?-1:1}state.page=1;schedule()}
 function relatedEntries(g){return '<div class="related-entries">'+groupMembers(g).map(other=>`<div class="related-entry"><button class="name" data-game="${other.id}" ${other.id===g.id?'aria-current="true"':''}>${esc(entryStoreLabel(other))} · #${other.id}</button><span class="muted">${esc(other.name)}</span><span>${esc(other.free===true?'FREE':other.price===null?'Price unavailable':money(other,other.price))}</span>${storeLink(other)}</div>`).join('')+'</div>';}
+const historyMoney=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'});
+const historyDate=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+function steamHistory(g,fact){
+ const points=historyForEntry(g.raw);
+ if(!Array.isArray(points)||!points.length)return '';
+ const label=p=>p[4]?'Free to play':historyMoney.format(p[2]/100);
+ const date=p=>historyDate.format(new Date(p[0]*1000));
+ const at=p=>`${label(p)} · ${date(p)}`;
+ const current=points[points.length-1],prev=points[points.length-2];
+ const low=points.reduce((best,p)=>p[2]<=best[2]?p:best),high=points.reduce((best,p)=>p[2]>=best[2]?p:best);
+ const timeline=points.slice().reverse().map(p=>{
+  const qualifier=p[4]?'Free to play':p[1]>0&&p[2]===0?'€0 offer; terms may vary':p[3]?`${p[3]}% off · base ${historyMoney.format(p[1]/100)}`:'';
+  return `<li><time datetime="${new Date(p[0]*1000).toISOString()}">${esc(date(p))}</time> · ${esc(label(p))}${qualifier?' · '+esc(qualifier):''}</li>`;
+ }).join('');
+ return `<div class="facts">${fact('Latest recorded price',at(current))}${fact('Previous',prev?at(prev):'No earlier observation')}${fact('Lowest observed',at(low))}${fact('Highest observed',at(high))}</div><details><summary>Full price timeline (${points.length})</summary><ol>${timeline}</ol></details><p class="detail-note">French Steam prices in EUR, since tracking began. Dates are observations, not the exact time a price changed. Check Steam for the live offer.</p>`;
+}
 function renderDetail(g){
  $('detailTitle').textContent=g.name;
  const r=g.raw,u=safeUrl(value(g,'cover_image'));
@@ -677,8 +704,9 @@ function renderDetail(g){
  const coverLabel=parentCover?'Base game cover':g.name+' cover';
  const coverHtml=u?`<div class="detail-art"><span class="detail-cover-fallback">Cover unavailable</span><img class="detail-cover" src="${esc(u)}" alt="${esc(coverLabel)}" decoding="async"></div>`:'<div class="detail-art"><span class="detail-cover-fallback">Cover unavailable</span></div>';
  const short=value(g,'short_description')?`<p class="detail-description detail-intro">${esc(value(g,'short_description'))}</p>`:'';
+  const priceHistory=steamHistory(g,fact);
  const summary=fact('Release',release(g))+fact('Steam-sourced Metacritic',g.rating===null?'—':g.rating+'/100')+fact('Age rating',r.age_rating||'Unknown')+fact('Warning score',warningScoreDetail(g))+fact('Steam recommendations',g.recommendations)+fact('DLC count',g.dlc)+fact('Coming soon',g.soon===null?'Unknown':g.soon?'Yes':'No')+fact('Developer',value(g,'developer'))+fact('Publisher',value(g,'publisher'))+fact('Free game',g.free===null?'Unknown':g.free?'Yes':'No')+fact('Currency',r.currency);
- $('detailBody').innerHTML=`<div class="detail-hero"><div class="detail-primary">${coverHtml}${parentCover?'<p class="muted offer-source">Base game cover</p>':''}<div class="heading detail-price">${price(g,true)}${storeLink(g)}</div>${siblings(g).length?'<p class="muted offer-source">Details for '+esc(entryStoreLabel(g))+'</p>':''}${status(g,true)}${short}</div><div class="detail-summary"><div class="facts">${summary}</div>${section('Capabilities',flags(g,true))}</div></div><div class="detail-secondary">${section('Boosteroid genres',pillList('genres'))}${section('Steam genres',pillList('steamGenres'))}${section('Steam tags',pillList('tags'))}${section('Steam categories',`<div class="pills">${g.categories.length?g.categories.map(v=>`<span class="pill">${esc(v)}</span>`).join(''):'—'}</div>`)}${section('Content warnings',warn(g,true))}</div>${siblings(g).length?section('Other storefront entries',relatedEntries(g)):''}${section('Description',`<p class="detail-description">${value(g,'long_description')?descriptionRuns(value(g,'long_description'),true):esc(value(g,'short_description')||'—')}</p>`)}${sharedNote(g)?`<p class="detail-note">${esc(sharedNote(g))}</p>`:''}<p class="detail-note">Curated snapshot; shared metadata is sourced from the same game group. Missing values without a source remain unknown. Warning categories are derived from supplied wording, not official ratings. Offer availability is not a live service or checkout guarantee.</p>`;
+  $('detailBody').innerHTML=`<div class="detail-hero"><div class="detail-primary">${coverHtml}${parentCover?'<p class="muted offer-source">Base game cover</p>':''}<div class="heading detail-price">${price(g,true)}${storeLink(g)}</div>${siblings(g).length?'<p class="muted offer-source">Details for '+esc(entryStoreLabel(g))+'</p>':''}${status(g,true)}${short}</div><div class="detail-summary"><div class="facts">${summary}</div>${section('Capabilities',flags(g,true))}</div></div><div class="detail-secondary">${section('Boosteroid genres',pillList('genres'))}${section('Steam genres',pillList('steamGenres'))}${section('Steam tags',pillList('tags'))}${section('Steam categories',`<div class="pills">${g.categories.length?g.categories.map(v=>`<span class="pill">${esc(v)}</span>`).join(''):'—'}</div>`)}${section('Content warnings',warn(g,true))}</div>${siblings(g).length?section('Other storefront entries',relatedEntries(g)):''}${priceHistory?section('Steam price history · France',priceHistory):''}${section('Description',`<p class="detail-description">${value(g,'long_description')?descriptionRuns(value(g,'long_description'),true):esc(value(g,'short_description')||'—')}</p>`)}${sharedNote(g)?`<p class="detail-note">${esc(sharedNote(g))}</p>`:''}<p class="detail-note">Curated snapshot; shared metadata is sourced from the same game group. Missing values without a source remain unknown. Warning categories are derived from supplied wording, not official ratings. Offer availability is not a live service or checkout guarantee.</p>`;
 }
 function showDetail(id){const g=dataById.get(Number(id));if(!g)return;if(!$('detail').open){lastFocus=document.activeElement;currentDetail=g;renderDetail(g);$('detail').showModal();$('detail').scrollTop=0;}else if(currentDetail?.id!==g.id){currentDetail=g;renderDetail(g);$('detail').scrollTop=0;$('detailTitle').setAttribute('tabindex','-1');$('detailTitle').focus({preventScroll:true});} }
 function openDrawer(open){if(open)setStoreDropdown(false);const mobile=matchMedia('(max-width:900px)').matches;if(mobile){$('layout').classList.toggle('drawer-open',open);$('shade').hidden=!open;$('filterToggle').setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':'';if(open)$('closeDrawer').focus();else $('filterToggle').focus()}else{state.desktopOpen=open;$('layout').classList.toggle('closed',!open);$('filterToggle').setAttribute('aria-expanded',String(open))}if(open)refreshFacets()}
