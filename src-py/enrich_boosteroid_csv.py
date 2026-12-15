@@ -702,9 +702,15 @@ def main():
                 path.parent.mkdir(parents=True, exist_ok=True)
                 temporary = path.with_suffix('.csv.tmp')
                 with temporary.open('w', encoding='utf-8-sig', newline='') as handle:
-                    writer = csv.DictWriter(handle, fieldnames=FIELDS, delimiter=';')
+                    # Canonical LF bytes, including newlines inside quoted fields,
+                    # so Git checkout and the validated artifact remain identical.
+                    writer = csv.DictWriter(handle, fieldnames=FIELDS, delimiter=';', lineterminator='\n')
                     writer.writeheader()
-                    writer.writerows(records)
+                    writer.writerows({
+                        key: value.replace('\r\n', '\n').replace('\r', '\n')
+                        if isinstance(value, str) else value
+                        for key, value in record.items()
+                    } for record in records)
                 temporary.replace(path)
         print(json.dumps(summary, ensure_ascii=True, indent=2))
     except (OSError, ValueError, csv.Error) as exc:

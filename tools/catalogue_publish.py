@@ -72,7 +72,10 @@ def verify_production(run):
         print("Production persistence is absent or a newer build supersedes this artifact")
         return
     for name in OUTPUTS[:-1]:
-        require(digest(saved / name) == meta["files"][name], "Persisted output differs from validated artifact")
+        actual = digest(saved / name)
+        require(actual == meta["files"][name],
+                f"Persisted output differs from validated artifact: {name} "
+                f"(expected {meta['files'][name]}, got {actual})")
     html_only = meta["mode"] == "html_only"
     if source_fingerprint(ROOT, html_only=html_only) != meta["source_fingerprint"]:
         emit({"decision": "skip", "reason": "Relevant production source advanced"})

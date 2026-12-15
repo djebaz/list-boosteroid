@@ -210,7 +210,7 @@ def refresh(apps, free, baseline, state, *, batch_size, free_checks, summary):
 
 def write_json(path, value):
     temporary = path.with_suffix(".tmp")
-    temporary.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    temporary.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     temporary.replace(path)
 
 

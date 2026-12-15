@@ -62,6 +62,25 @@ class StateTests(unittest.TestCase):
             push.assert_not_called()
 
 
+class GitByteIntegrityTests(unittest.TestCase):
+    def test_git_lf_index_matches_canonical_artifact_and_rejects_crlf(self):
+        with tempfile.TemporaryDirectory() as area:
+            root = Path(area)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            state.git(root, "config", "core.autocrlf", "false")
+            (root / ".gitattributes").write_bytes(b"* text=auto eol=lf\n")
+            relative = "data/output/boosteroid-curated.csv"
+            target = root / relative
+            target.parent.mkdir(parents=True)
+            target.write_bytes(b"\xef\xbb\xbfid;title\n1;Example\n")
+            state.git(root, "add", ".gitattributes", relative)
+            state.verify_staged_bytes(root, {relative: state.digest(target)})
+            target.write_bytes(b"\xef\xbb\xbfid;title\r\n1;Example\r\n")
+            state.git(root, "add", relative)
+            with self.assertRaisesRegex(ValueError, "Staged file differs from validated bytes"):
+                state.verify_staged_bytes(root, {relative: state.digest(target)})
+
+
 class ProductionArtifactTests(unittest.TestCase):
     def setUp(self):
         area = tempfile.TemporaryDirectory()
