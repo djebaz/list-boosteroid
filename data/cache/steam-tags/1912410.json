@@ -1,0 +1,86 @@
+{
+  "appid": "1912410",
+  "pairs": [
+    [
+      "Action",
+      849
+    ],
+    [
+      "Adventure",
+      771
+    ],
+    [
+      "RPG",
+      761
+    ],
+    [
+      "Dungeon Crawler",
+      650
+    ],
+    [
+      "Action RPG",
+      640
+    ],
+    [
+      "Hack and Slash",
+      601
+    ],
+    [
+      "Action-Adventure",
+      533
+    ],
+    [
+      "Exploration",
+      509
+    ],
+    [
+      "Co-op",
+      490
+    ],
+    [
+      "Arcade",
+      470
+    ],
+    [
+      "Colorful",
+      431
+    ],
+    [
+      "Top-Down",
+      417
+    ],
+    [
+      "Isometric",
+      412
+    ],
+    [
+      "Multiplayer",
+      383
+    ],
+    [
+      "Loot",
+      368
+    ],
+    [
+      "Cute",
+      363
+    ],
+    [
+      "Voxel",
+      344
+    ],
+    [
+      "Atmospheric",
+      344
+    ],
+    [
+      "Family Friendly",
+      334
+    ],
+    [
+      "Fantasy",
+      320
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.827757+00:00"
+}

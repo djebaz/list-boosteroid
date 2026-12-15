@@ -1,0 +1,86 @@
+{
+  "appid": "1570750",
+  "pairs": [
+    [
+      "Puzzle",
+      715
+    ],
+    [
+      "Solitaire",
+      686
+    ],
+    [
+      "Strategy",
+      664
+    ],
+    [
+      "Difficult",
+      641
+    ],
+    [
+      "Board Game",
+      613
+    ],
+    [
+      "Tabletop",
+      579
+    ],
+    [
+      "Hex Grid",
+      568
+    ],
+    [
+      "Point & Click",
+      557
+    ],
+    [
+      "Relaxing",
+      534
+    ],
+    [
+      "Choices Matter",
+      512
+    ],
+    [
+      "Casual",
+      489
+    ],
+    [
+      "Minimalist",
+      484
+    ],
+    [
+      "Colorful",
+      450
+    ],
+    [
+      "Space",
+      416
+    ],
+    [
+      "Sci-fi",
+      394
+    ],
+    [
+      "Family Friendly",
+      382
+    ],
+    [
+      "Logic",
+      365
+    ],
+    [
+      "Time Travel",
+      343
+    ],
+    [
+      "Futuristic",
+      304
+    ],
+    [
+      "Singleplayer",
+      292
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.124820+00:00"
+}

@@ -1,0 +1,54 @@
+{
+  "appid": "400430",
+  "pairs": [
+    [
+      "Adventure",
+      3286
+    ],
+    [
+      "Indie",
+      3033
+    ],
+    [
+      "Walking Simulator",
+      674
+    ],
+    [
+      "Story Rich",
+      449
+    ],
+    [
+      "Horror",
+      421
+    ],
+    [
+      "Detective",
+      421
+    ],
+    [
+      "Atmospheric",
+      393
+    ],
+    [
+      "Mystery",
+      365
+    ],
+    [
+      "Puzzle",
+      337
+    ],
+    [
+      "Exploration",
+      280
+    ],
+    [
+      "First-Person",
+      168
+    ],
+    [
+      "Lovecraftian",
+      168
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.831067+00:00"
+}

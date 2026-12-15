@@ -1,0 +1,86 @@
+{
+  "appid": "4459590",
+  "pairs": [
+    [
+      "Strategy",
+      1164
+    ],
+    [
+      "Artificial Intelligence",
+      1084
+    ],
+    [
+      "Auto Battler",
+      899
+    ],
+    [
+      "Roguelike",
+      820
+    ],
+    [
+      "Pixel Graphics",
+      648
+    ],
+    [
+      "Roguelite",
+      621
+    ],
+    [
+      "Tower Defense",
+      595
+    ],
+    [
+      "Real Time Tactics",
+      582
+    ],
+    [
+      "2D",
+      476
+    ],
+    [
+      "Fantasy",
+      383
+    ],
+    [
+      "Magic",
+      357
+    ],
+    [
+      "Indie",
+      330
+    ],
+    [
+      "Management",
+      317
+    ],
+    [
+      "Class-Based",
+      304
+    ],
+    [
+      "Tactical",
+      291
+    ],
+    [
+      "Procedural Generation",
+      277
+    ],
+    [
+      "Perma Death",
+      251
+    ],
+    [
+      "Resource Management",
+      211
+    ],
+    [
+      "PvE",
+      198
+    ],
+    [
+      "Singleplayer",
+      185
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.521025+00:00"
+}

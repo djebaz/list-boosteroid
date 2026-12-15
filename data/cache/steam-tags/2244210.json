@@ -1,0 +1,86 @@
+{
+  "appid": "2244210",
+  "pairs": [
+    [
+      "Anime",
+      695
+    ],
+    [
+      "Singleplayer",
+      682
+    ],
+    [
+      "JRPG",
+      669
+    ],
+    [
+      "Action RPG",
+      643
+    ],
+    [
+      "Souls-like",
+      605
+    ],
+    [
+      "Fantasy",
+      600
+    ],
+    [
+      "Hack and Slash",
+      587
+    ],
+    [
+      "RPG",
+      577
+    ],
+    [
+      "3D",
+      577
+    ],
+    [
+      "Character Customization",
+      569
+    ],
+    [
+      "Action",
+      507
+    ],
+    [
+      "Dark",
+      453
+    ],
+    [
+      "Futuristic",
+      430
+    ],
+    [
+      "Adventure",
+      420
+    ],
+    [
+      "Realistic",
+      394
+    ],
+    [
+      "Dungeon Crawler",
+      384
+    ],
+    [
+      "Walking Simulator",
+      323
+    ],
+    [
+      "VR",
+      312
+    ],
+    [
+      "Mystery",
+      305
+    ],
+    [
+      "Female Protagonist",
+      259
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.946192+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "3672400",
+  "pairs": [
+    [
+      "RPG",
+      671
+    ],
+    [
+      "Action",
+      669
+    ],
+    [
+      "Online Co-Op",
+      661
+    ],
+    [
+      "Action RPG",
+      649
+    ],
+    [
+      "Adventure",
+      630
+    ],
+    [
+      "Action-Adventure",
+      571
+    ],
+    [
+      "Massively Multiplayer",
+      561
+    ],
+    [
+      "Open World",
+      561
+    ],
+    [
+      "Combat",
+      557
+    ],
+    [
+      "Exploration",
+      546
+    ],
+    [
+      "Platformer",
+      488
+    ],
+    [
+      "Sandbox",
+      461
+    ],
+    [
+      "Puzzle Platformer",
+      430
+    ],
+    [
+      "Crafting",
+      422
+    ],
+    [
+      "Loot",
+      407
+    ],
+    [
+      "Character Customization",
+      396
+    ],
+    [
+      "Fantasy",
+      380
+    ],
+    [
+      "Multiplayer",
+      374
+    ],
+    [
+      "Singleplayer",
+      290
+    ],
+    [
+      "Co-op",
+      265
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.729964+00:00"
+}

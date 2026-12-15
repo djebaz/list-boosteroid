@@ -1,0 +1,86 @@
+{
+  "appid": "102840",
+  "pairs": [
+    [
+      "Action",
+      1465
+    ],
+    [
+      "Beat 'em up",
+      1208
+    ],
+    [
+      "Indie",
+      865
+    ],
+    [
+      "2D",
+      818
+    ],
+    [
+      "Local Co-Op",
+      694
+    ],
+    [
+      "Adventure",
+      685
+    ],
+    [
+      "Side Scroller",
+      599
+    ],
+    [
+      "Co-op",
+      561
+    ],
+    [
+      "Platformer",
+      551
+    ],
+    [
+      "Gore",
+      513
+    ],
+    [
+      "Hack and Slash",
+      371
+    ],
+    [
+      "Shooter",
+      247
+    ],
+    [
+      "Multiplayer",
+      237
+    ],
+    [
+      "Controller",
+      237
+    ],
+    [
+      "Singleplayer",
+      218
+    ],
+    [
+      "Stylized",
+      209
+    ],
+    [
+      "Violent",
+      180
+    ],
+    [
+      "Difficult",
+      152
+    ],
+    [
+      "Cartoon",
+      104
+    ],
+    [
+      "Local Multiplayer",
+      76
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.831067+00:00"
+}

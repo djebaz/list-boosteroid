@@ -1,0 +1,86 @@
+{
+  "appid": "2402680",
+  "pairs": [
+    [
+      "RPG",
+      544
+    ],
+    [
+      "Action RPG",
+      535
+    ],
+    [
+      "Pixel Graphics",
+      529
+    ],
+    [
+      "Open World",
+      528
+    ],
+    [
+      "Exploration",
+      525
+    ],
+    [
+      "Souls-like",
+      524
+    ],
+    [
+      "Online Co-Op",
+      521
+    ],
+    [
+      "PvE",
+      506
+    ],
+    [
+      "Hack and Slash",
+      502
+    ],
+    [
+      "Isometric",
+      497
+    ],
+    [
+      "Action-Adventure",
+      495
+    ],
+    [
+      "Story Rich",
+      488
+    ],
+    [
+      "Action",
+      487
+    ],
+    [
+      "Fantasy",
+      484
+    ],
+    [
+      "Loot",
+      480
+    ],
+    [
+      "Multiplayer",
+      480
+    ],
+    [
+      "Class-Based",
+      476
+    ],
+    [
+      "Crafting",
+      472
+    ],
+    [
+      "Combat",
+      466
+    ],
+    [
+      "Singleplayer",
+      451
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.796505+00:00"
+}

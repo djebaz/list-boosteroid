@@ -1,0 +1,86 @@
+{
+  "appid": "2140020",
+  "pairs": [
+    [
+      "City Builder",
+      721
+    ],
+    [
+      "Strategy",
+      689
+    ],
+    [
+      "Real Time Tactics",
+      655
+    ],
+    [
+      "Medieval",
+      610
+    ],
+    [
+      "Building",
+      542
+    ],
+    [
+      "RTS",
+      542
+    ],
+    [
+      "Sandbox",
+      540
+    ],
+    [
+      "Economy",
+      525
+    ],
+    [
+      "Colony Sim",
+      525
+    ],
+    [
+      "Base Building",
+      512
+    ],
+    [
+      "Tower Defense",
+      491
+    ],
+    [
+      "2D",
+      469
+    ],
+    [
+      "Isometric",
+      465
+    ],
+    [
+      "Historical",
+      457
+    ],
+    [
+      "Simulation",
+      429
+    ],
+    [
+      "Resource Management",
+      422
+    ],
+    [
+      "Atmospheric",
+      407
+    ],
+    [
+      "Open World",
+      395
+    ],
+    [
+      "Multiplayer",
+      307
+    ],
+    [
+      "Funny",
+      286
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.468507+00:00"
+}

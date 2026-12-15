@@ -1,0 +1,86 @@
+{
+  "appid": "380600",
+  "pairs": [
+    [
+      "Fishing",
+      1454
+    ],
+    [
+      "Free to Play",
+      1335
+    ],
+    [
+      "Multiplayer",
+      966
+    ],
+    [
+      "Simulation",
+      826
+    ],
+    [
+      "Relaxing",
+      530
+    ],
+    [
+      "Sports",
+      509
+    ],
+    [
+      "Realistic",
+      500
+    ],
+    [
+      "Massively Multiplayer",
+      450
+    ],
+    [
+      "Co-op",
+      441
+    ],
+    [
+      "First-Person",
+      397
+    ],
+    [
+      "Open World",
+      390
+    ],
+    [
+      "Online Co-Op",
+      330
+    ],
+    [
+      "Singleplayer",
+      330
+    ],
+    [
+      "VR",
+      263
+    ],
+    [
+      "Adventure",
+      228
+    ],
+    [
+      "Family Friendly",
+      226
+    ],
+    [
+      "Casual",
+      221
+    ],
+    [
+      "Action",
+      203
+    ],
+    [
+      "MMORPG",
+      198
+    ],
+    [
+      "Farming Sim",
+      195
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.624691+00:00"
+}

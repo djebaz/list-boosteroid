@@ -1,0 +1,86 @@
+{
+  "appid": "2050650",
+  "pairs": [
+    [
+      "Horror",
+      861
+    ],
+    [
+      "Action",
+      819
+    ],
+    [
+      "Survival Horror",
+      764
+    ],
+    [
+      "Third-Person Shooter",
+      763
+    ],
+    [
+      "Singleplayer",
+      714
+    ],
+    [
+      "Zombies",
+      656
+    ],
+    [
+      "Story Rich",
+      618
+    ],
+    [
+      "Survival",
+      489
+    ],
+    [
+      "Remake",
+      422
+    ],
+    [
+      "Dark",
+      410
+    ],
+    [
+      "Cinematic",
+      398
+    ],
+    [
+      "Gore",
+      365
+    ],
+    [
+      "Third Person",
+      363
+    ],
+    [
+      "VR",
+      355
+    ],
+    [
+      "Realistic",
+      354
+    ],
+    [
+      "Resource Management",
+      345
+    ],
+    [
+      "Adventure",
+      339
+    ],
+    [
+      "Action-Adventure",
+      327
+    ],
+    [
+      "Violent",
+      324
+    ],
+    [
+      "Psychological Horror",
+      304
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.052343+00:00"
+}

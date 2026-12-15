@@ -1,0 +1,86 @@
+{
+  "appid": "2651280",
+  "pairs": [
+    [
+      "Action",
+      1182
+    ],
+    [
+      "Open World",
+      1080
+    ],
+    [
+      "Singleplayer",
+      1024
+    ],
+    [
+      "Superhero",
+      1017
+    ],
+    [
+      "Adventure",
+      782
+    ],
+    [
+      "Action-Adventure",
+      720
+    ],
+    [
+      "Story Rich",
+      642
+    ],
+    [
+      "Third Person",
+      562
+    ],
+    [
+      "Comic Book",
+      389
+    ],
+    [
+      "Stealth",
+      367
+    ],
+    [
+      "Controller",
+      356
+    ],
+    [
+      "LGBTQ+",
+      349
+    ],
+    [
+      "Great Soundtrack",
+      271
+    ],
+    [
+      "Combat",
+      264
+    ],
+    [
+      "Atmospheric",
+      260
+    ],
+    [
+      "Exploration",
+      231
+    ],
+    [
+      "Multiplayer",
+      194
+    ],
+    [
+      "Beat 'em up",
+      187
+    ],
+    [
+      "Sexual Content",
+      58
+    ],
+    [
+      "Co-op",
+      55
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.872897+00:00"
+}

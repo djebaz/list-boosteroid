@@ -1,0 +1,86 @@
+{
+  "appid": "3017860",
+  "pairs": [
+    [
+      "Action",
+      820
+    ],
+    [
+      "FPS",
+      792
+    ],
+    [
+      "Demons",
+      713
+    ],
+    [
+      "Dark Fantasy",
+      698
+    ],
+    [
+      "Singleplayer",
+      681
+    ],
+    [
+      "Gore",
+      621
+    ],
+    [
+      "Sci-fi",
+      559
+    ],
+    [
+      "First-Person",
+      548
+    ],
+    [
+      "Cinematic",
+      542
+    ],
+    [
+      "Shooter",
+      533
+    ],
+    [
+      "Story Rich",
+      516
+    ],
+    [
+      "Atmospheric",
+      494
+    ],
+    [
+      "Lore-Rich",
+      445
+    ],
+    [
+      "Dragons",
+      426
+    ],
+    [
+      "Mechs",
+      336
+    ],
+    [
+      "Adventure",
+      326
+    ],
+    [
+      "Fast-Paced",
+      323
+    ],
+    [
+      "Boomer Shooter",
+      309
+    ],
+    [
+      "Great Soundtrack",
+      178
+    ],
+    [
+      "Violent",
+      127
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.159054+00:00"
+}

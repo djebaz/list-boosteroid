@@ -1,0 +1,86 @@
+{
+  "appid": "4244510",
+  "pairs": [
+    [
+      "Multiplayer",
+      607
+    ],
+    [
+      "Online Co-Op",
+      591
+    ],
+    [
+      "Comedy",
+      551
+    ],
+    [
+      "Physics",
+      549
+    ],
+    [
+      "Roguelike",
+      546
+    ],
+    [
+      "Procedural Generation",
+      539
+    ],
+    [
+      "Co-op",
+      532
+    ],
+    [
+      "Dogs",
+      518
+    ],
+    [
+      "Exploration",
+      505
+    ],
+    [
+      "Parkour",
+      505
+    ],
+    [
+      "FPS",
+      500
+    ],
+    [
+      "Action",
+      495
+    ],
+    [
+      "First-Person",
+      490
+    ],
+    [
+      "Funny",
+      484
+    ],
+    [
+      "Character Customization",
+      470
+    ],
+    [
+      "Adventure",
+      446
+    ],
+    [
+      "Survival",
+      427
+    ],
+    [
+      "Atmospheric",
+      423
+    ],
+    [
+      "Action Roguelike",
+      416
+    ],
+    [
+      "Platformer",
+      397
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.780881+00:00"
+}

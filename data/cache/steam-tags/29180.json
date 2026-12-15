@@ -1,0 +1,86 @@
+{
+  "appid": "29180",
+  "pairs": [
+    [
+      "Indie",
+      1503
+    ],
+    [
+      "Casual",
+      1405
+    ],
+    [
+      "Puzzle",
+      1185
+    ],
+    [
+      "Relaxing",
+      855
+    ],
+    [
+      "Singleplayer",
+      709
+    ],
+    [
+      "Physics",
+      684
+    ],
+    [
+      "Great Soundtrack",
+      525
+    ],
+    [
+      "Atmospheric",
+      452
+    ],
+    [
+      "2D",
+      391
+    ],
+    [
+      "Difficult",
+      317
+    ],
+    [
+      "Minimalist",
+      281
+    ],
+    [
+      "Space",
+      268
+    ],
+    [
+      "Procedural Generation",
+      232
+    ],
+    [
+      "Arcade",
+      232
+    ],
+    [
+      "Strategy",
+      171
+    ],
+    [
+      "Sci-fi",
+      171
+    ],
+    [
+      "Science",
+      171
+    ],
+    [
+      "Simulation",
+      158
+    ],
+    [
+      "Education",
+      146
+    ],
+    [
+      "Space Sim",
+      134
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.768568+00:00"
+}

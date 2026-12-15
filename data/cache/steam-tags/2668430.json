@@ -1,0 +1,86 @@
+{
+  "appid": "2668430",
+  "pairs": [
+    [
+      "RPG",
+      850
+    ],
+    [
+      "Action",
+      815
+    ],
+    [
+      "Adventure",
+      800
+    ],
+    [
+      "JRPG",
+      733
+    ],
+    [
+      "Action RPG",
+      698
+    ],
+    [
+      "Party-Based RPG",
+      659
+    ],
+    [
+      "3D",
+      642
+    ],
+    [
+      "Anime",
+      638
+    ],
+    [
+      "Third Person",
+      561
+    ],
+    [
+      "Fantasy",
+      539
+    ],
+    [
+      "Magic",
+      501
+    ],
+    [
+      "Mechs",
+      458
+    ],
+    [
+      "Robots",
+      444
+    ],
+    [
+      "Sci-fi",
+      398
+    ],
+    [
+      "Combat",
+      338
+    ],
+    [
+      "Controller",
+      282
+    ],
+    [
+      "PvE",
+      222
+    ],
+    [
+      "Time Manipulation",
+      158
+    ],
+    [
+      "Turn-Based Combat",
+      134
+    ],
+    [
+      "Singleplayer",
+      119
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.116766+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1581880",
+  "pairs": [
+    [
+      "Side Scroller",
+      595
+    ],
+    [
+      "Precision Platformer",
+      584
+    ],
+    [
+      "On-Rails Shooter",
+      573
+    ],
+    [
+      "Shoot 'Em Up",
+      564
+    ],
+    [
+      "2D Platformer",
+      555
+    ],
+    [
+      "Puzzle Platformer",
+      538
+    ],
+    [
+      "Puzzle",
+      533
+    ],
+    [
+      "Difficult",
+      525
+    ],
+    [
+      "Platformer",
+      514
+    ],
+    [
+      "Shooter",
+      505
+    ],
+    [
+      "2D",
+      496
+    ],
+    [
+      "Controller",
+      489
+    ],
+    [
+      "Action",
+      485
+    ],
+    [
+      "Pixel Graphics",
+      474
+    ],
+    [
+      "Building",
+      445
+    ],
+    [
+      "Adventure",
+      441
+    ],
+    [
+      "Retro",
+      434
+    ],
+    [
+      "Singleplayer",
+      421
+    ],
+    [
+      "Replay Value",
+      413
+    ],
+    [
+      "Indie",
+      406
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.751833+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "42960",
+  "pairs": [
+    [
+      "Grand Strategy",
+      1301
+    ],
+    [
+      "Strategy",
+      1065
+    ],
+    [
+      "Historical",
+      935
+    ],
+    [
+      "Political Sim",
+      804
+    ],
+    [
+      "Economy",
+      691
+    ],
+    [
+      "Simulation",
+      612
+    ],
+    [
+      "Real-Time with Pause",
+      540
+    ],
+    [
+      "Military",
+      469
+    ],
+    [
+      "World War I",
+      402
+    ],
+    [
+      "War",
+      388
+    ],
+    [
+      "Sandbox",
+      372
+    ],
+    [
+      "Singleplayer",
+      355
+    ],
+    [
+      "RTS",
+      307
+    ],
+    [
+      "Management",
+      305
+    ],
+    [
+      "Alternate History",
+      298
+    ],
+    [
+      "Multiplayer",
+      291
+    ],
+    [
+      "Moddable",
+      286
+    ],
+    [
+      "Diplomacy",
+      281
+    ],
+    [
+      "Great Soundtrack",
+      196
+    ],
+    [
+      "Education",
+      94
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.451354+00:00"
+}

@@ -1,0 +1,62 @@
+{
+  "appid": "3393070",
+  "pairs": [
+    [
+      "RPG",
+      1532
+    ],
+    [
+      "Turn-Based Tactics",
+      1137
+    ],
+    [
+      "Party-Based RPG",
+      1112
+    ],
+    [
+      "Singleplayer",
+      1038
+    ],
+    [
+      "Anime",
+      988
+    ],
+    [
+      "3D",
+      902
+    ],
+    [
+      "Free to Play",
+      791
+    ],
+    [
+      "Fantasy",
+      457
+    ],
+    [
+      "Sci-fi",
+      420
+    ],
+    [
+      "Military",
+      420
+    ],
+    [
+      "PvE",
+      358
+    ],
+    [
+      "War",
+      346
+    ],
+    [
+      "Story Rich",
+      346
+    ],
+    [
+      "Gambling",
+      148
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.263855+00:00"
+}

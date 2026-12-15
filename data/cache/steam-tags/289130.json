@@ -1,0 +1,86 @@
+{
+  "appid": "289130",
+  "pairs": [
+    [
+      "Strategy",
+      1754
+    ],
+    [
+      "4X",
+      1090
+    ],
+    [
+      "Turn-Based",
+      991
+    ],
+    [
+      "Turn-Based Strategy",
+      977
+    ],
+    [
+      "Fantasy",
+      926
+    ],
+    [
+      "Hex Grid",
+      580
+    ],
+    [
+      "Multiplayer",
+      556
+    ],
+    [
+      "RPG",
+      500
+    ],
+    [
+      "Singleplayer",
+      495
+    ],
+    [
+      "Great Soundtrack",
+      341
+    ],
+    [
+      "Sci-fi",
+      310
+    ],
+    [
+      "Indie",
+      250
+    ],
+    [
+      "Tactical",
+      231
+    ],
+    [
+      "Grand Strategy",
+      228
+    ],
+    [
+      "Adventure",
+      182
+    ],
+    [
+      "Medieval",
+      144
+    ],
+    [
+      "Atmospheric",
+      127
+    ],
+    [
+      "Exploration",
+      120
+    ],
+    [
+      "Open World",
+      98
+    ],
+    [
+      "Sandbox",
+      89
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.044772+00:00"
+}

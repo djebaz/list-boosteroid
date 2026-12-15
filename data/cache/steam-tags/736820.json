@@ -1,0 +1,58 @@
+{
+  "appid": "736820",
+  "pairs": [
+    [
+      "Strategy",
+      2090
+    ],
+    [
+      "Simulation",
+      1355
+    ],
+    [
+      "Medieval",
+      1280
+    ],
+    [
+      "Grand Strategy",
+      1261
+    ],
+    [
+      "RTS",
+      1092
+    ],
+    [
+      "Historical",
+      696
+    ],
+    [
+      "Multiplayer",
+      546
+    ],
+    [
+      "Singleplayer",
+      489
+    ],
+    [
+      "4X",
+      357
+    ],
+    [
+      "Sandbox",
+      244
+    ],
+    [
+      "City Builder",
+      244
+    ],
+    [
+      "Open World",
+      169
+    ],
+    [
+      "Management",
+      169
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.067968+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "495420",
+  "pairs": [
+    [
+      "Survival",
+      1215
+    ],
+    [
+      "Open World",
+      1091
+    ],
+    [
+      "Zombies",
+      1044
+    ],
+    [
+      "Base Building",
+      981
+    ],
+    [
+      "Multiplayer",
+      858
+    ],
+    [
+      "Co-op",
+      657
+    ],
+    [
+      "Online Co-Op",
+      535
+    ],
+    [
+      "Post-apocalyptic",
+      480
+    ],
+    [
+      "Simulation",
+      380
+    ],
+    [
+      "Action",
+      372
+    ],
+    [
+      "RPG",
+      368
+    ],
+    [
+      "Sandbox",
+      344
+    ],
+    [
+      "Third Person",
+      309
+    ],
+    [
+      "Singleplayer",
+      267
+    ],
+    [
+      "Gore",
+      211
+    ],
+    [
+      "Horror",
+      201
+    ],
+    [
+      "Perma Death",
+      197
+    ],
+    [
+      "Violent",
+      185
+    ],
+    [
+      "Replay Value",
+      156
+    ],
+    [
+      "Atmospheric",
+      139
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.577883+00:00"
+}

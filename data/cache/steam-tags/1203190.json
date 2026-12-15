@@ -1,0 +1,78 @@
+{
+  "appid": "1203190",
+  "pairs": [
+    [
+      "Racing",
+      1200
+    ],
+    [
+      "Simulation",
+      845
+    ],
+    [
+      "Combat Racing",
+      735
+    ],
+    [
+      "Destruction",
+      735
+    ],
+    [
+      "Multiplayer",
+      698
+    ],
+    [
+      "Automobile Sim",
+      698
+    ],
+    [
+      "3D",
+      649
+    ],
+    [
+      "Realistic",
+      637
+    ],
+    [
+      "Driving",
+      551
+    ],
+    [
+      "First-Person",
+      514
+    ],
+    [
+      "Physics",
+      477
+    ],
+    [
+      "Third Person",
+      416
+    ],
+    [
+      "Vehicular Combat",
+      404
+    ],
+    [
+      "Singleplayer",
+      392
+    ],
+    [
+      "Early Access",
+      392
+    ],
+    [
+      "PvP",
+      355
+    ],
+    [
+      "VR",
+      208
+    ],
+    [
+      "Open World",
+      85
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.667463+00:00"
+}

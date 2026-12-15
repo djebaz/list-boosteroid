@@ -1,0 +1,86 @@
+{
+  "appid": "2542020",
+  "pairs": [
+    [
+      "Action-Adventure",
+      695
+    ],
+    [
+      "3D Platformer",
+      671
+    ],
+    [
+      "Action",
+      651
+    ],
+    [
+      "Exploration",
+      603
+    ],
+    [
+      "Hack and Slash",
+      563
+    ],
+    [
+      "Collectathon",
+      563
+    ],
+    [
+      "Souls-like",
+      563
+    ],
+    [
+      "Combat",
+      526
+    ],
+    [
+      "Colorful",
+      506
+    ],
+    [
+      "Cartoony",
+      494
+    ],
+    [
+      "Story Rich",
+      486
+    ],
+    [
+      "Emotional",
+      458
+    ],
+    [
+      "Platformer",
+      454
+    ],
+    [
+      "3D",
+      426
+    ],
+    [
+      "Third Person",
+      410
+    ],
+    [
+      "Controller",
+      402
+    ],
+    [
+      "Family Friendly",
+      394
+    ],
+    [
+      "Atmospheric",
+      390
+    ],
+    [
+      "Adventure",
+      374
+    ],
+    [
+      "Singleplayer",
+      362
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.827757+00:00"
+}

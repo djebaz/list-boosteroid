@@ -1,0 +1,86 @@
+{
+  "appid": "1575990",
+  "pairs": [
+    [
+      "Shooter",
+      629
+    ],
+    [
+      "First-Person",
+      618
+    ],
+    [
+      "Horror",
+      604
+    ],
+    [
+      "Exploration",
+      601
+    ],
+    [
+      "FPS",
+      593
+    ],
+    [
+      "Singleplayer",
+      530
+    ],
+    [
+      "Action-Adventure",
+      528
+    ],
+    [
+      "Immersive Sim",
+      519
+    ],
+    [
+      "3D",
+      511
+    ],
+    [
+      "Story Rich",
+      494
+    ],
+    [
+      "Action",
+      488
+    ],
+    [
+      "Stylized",
+      468
+    ],
+    [
+      "Atmospheric",
+      463
+    ],
+    [
+      "Emotional",
+      446
+    ],
+    [
+      "Dark",
+      437
+    ],
+    [
+      "Adventure",
+      437
+    ],
+    [
+      "Survival Horror",
+      417
+    ],
+    [
+      "3D Platformer",
+      409
+    ],
+    [
+      "Platformer",
+      401
+    ],
+    [
+      "Indie",
+      398
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.890257+00:00"
+}

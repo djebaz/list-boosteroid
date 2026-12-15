@@ -1,0 +1,86 @@
+{
+  "appid": "538030",
+  "pairs": [
+    [
+      "Strategy",
+      545
+    ],
+    [
+      "RPG",
+      539
+    ],
+    [
+      "Turn-Based Strategy",
+      536
+    ],
+    [
+      "Turn-Based Tactics",
+      533
+    ],
+    [
+      "Tactical",
+      527
+    ],
+    [
+      "War",
+      521
+    ],
+    [
+      "Military",
+      516
+    ],
+    [
+      "Sci-fi",
+      511
+    ],
+    [
+      "Turn-Based Combat",
+      509
+    ],
+    [
+      "Turn-Based",
+      505
+    ],
+    [
+      "Grand Strategy",
+      502
+    ],
+    [
+      "4X",
+      500
+    ],
+    [
+      "Historical",
+      496
+    ],
+    [
+      "CRPG",
+      493
+    ],
+    [
+      "Singleplayer",
+      485
+    ],
+    [
+      "Character Customization",
+      470
+    ],
+    [
+      "Tactical RPG",
+      467
+    ],
+    [
+      "Strategy RPG",
+      455
+    ],
+    [
+      "Moddable",
+      448
+    ],
+    [
+      "Alternate History",
+      434
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.823714+00:00"
+}

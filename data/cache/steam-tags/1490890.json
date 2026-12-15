@@ -1,0 +1,86 @@
+{
+  "appid": "1490890",
+  "pairs": [
+    [
+      "Anime",
+      978
+    ],
+    [
+      "Action",
+      831
+    ],
+    [
+      "3D Fighter",
+      721
+    ],
+    [
+      "Adventure",
+      709
+    ],
+    [
+      "Action-Adventure",
+      597
+    ],
+    [
+      "Demons",
+      593
+    ],
+    [
+      "3D",
+      591
+    ],
+    [
+      "2D Fighter",
+      509
+    ],
+    [
+      "Colorful",
+      502
+    ],
+    [
+      "Cartoon",
+      500
+    ],
+    [
+      "Cinematic",
+      496
+    ],
+    [
+      "Multiplayer",
+      473
+    ],
+    [
+      "PvP",
+      471
+    ],
+    [
+      "Comic Book",
+      443
+    ],
+    [
+      "Combat",
+      408
+    ],
+    [
+      "Emotional",
+      376
+    ],
+    [
+      "Controller",
+      345
+    ],
+    [
+      "Quick-Time Events",
+      201
+    ],
+    [
+      "Fighting",
+      153
+    ],
+    [
+      "Singleplayer",
+      94
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.904147+00:00"
+}

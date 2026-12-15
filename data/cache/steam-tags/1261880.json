@@ -1,0 +1,86 @@
+{
+  "appid": "1261880",
+  "pairs": [
+    [
+      "Adventure",
+      1107
+    ],
+    [
+      "Horror",
+      735
+    ],
+    [
+      "Puzzle",
+      667
+    ],
+    [
+      "Gore",
+      642
+    ],
+    [
+      "First-Person",
+      625
+    ],
+    [
+      "Violent",
+      608
+    ],
+    [
+      "Exploration",
+      591
+    ],
+    [
+      "Nudity",
+      566
+    ],
+    [
+      "Atmospheric",
+      557
+    ],
+    [
+      "Dark",
+      507
+    ],
+    [
+      "Mystery",
+      481
+    ],
+    [
+      "Psychological Horror",
+      464
+    ],
+    [
+      "Singleplayer",
+      405
+    ],
+    [
+      "Short",
+      363
+    ],
+    [
+      "Indie",
+      321
+    ],
+    [
+      "Walking Simulator",
+      304
+    ],
+    [
+      "Hidden Object",
+      287
+    ],
+    [
+      "3D",
+      270
+    ],
+    [
+      "Realistic",
+      253
+    ],
+    [
+      "Multiplayer",
+      236
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.718440+00:00"
+}

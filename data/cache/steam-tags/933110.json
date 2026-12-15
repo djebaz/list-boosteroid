@@ -1,0 +1,86 @@
+{
+  "appid": "933110",
+  "pairs": [
+    [
+      "Strategy",
+      1297
+    ],
+    [
+      "Base Building",
+      979
+    ],
+    [
+      "RTS",
+      897
+    ],
+    [
+      "Multiplayer",
+      707
+    ],
+    [
+      "Military",
+      699
+    ],
+    [
+      "City Builder",
+      674
+    ],
+    [
+      "Historical",
+      587
+    ],
+    [
+      "War",
+      587
+    ],
+    [
+      "Singleplayer",
+      523
+    ],
+    [
+      "Free to Play",
+      497
+    ],
+    [
+      "Resource Management",
+      455
+    ],
+    [
+      "PvP",
+      313
+    ],
+    [
+      "Combat",
+      302
+    ],
+    [
+      "3D",
+      276
+    ],
+    [
+      "Online Co-Op",
+      246
+    ],
+    [
+      "Co-op",
+      229
+    ],
+    [
+      "Medieval",
+      198
+    ],
+    [
+      "Moddable",
+      184
+    ],
+    [
+      "Story Rich",
+      173
+    ],
+    [
+      "Level Editor",
+      167
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.639454+00:00"
+}

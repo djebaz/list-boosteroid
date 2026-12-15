@@ -1,0 +1,86 @@
+{
+  "appid": "310560",
+  "pairs": [
+    [
+      "Racing",
+      1764
+    ],
+    [
+      "Simulation",
+      1128
+    ],
+    [
+      "Automobile Sim",
+      1017
+    ],
+    [
+      "Driving",
+      817
+    ],
+    [
+      "Multiplayer",
+      750
+    ],
+    [
+      "Realistic",
+      703
+    ],
+    [
+      "Offroad",
+      703
+    ],
+    [
+      "Difficult",
+      514
+    ],
+    [
+      "VR",
+      501
+    ],
+    [
+      "Singleplayer",
+      495
+    ],
+    [
+      "Sports",
+      411
+    ],
+    [
+      "First-Person",
+      260
+    ],
+    [
+      "Action",
+      175
+    ],
+    [
+      "Atmospheric",
+      168
+    ],
+    [
+      "Fast-Paced",
+      138
+    ],
+    [
+      "Co-op",
+      108
+    ],
+    [
+      "TrackIR",
+      95
+    ],
+    [
+      "Open World",
+      86
+    ],
+    [
+      "Family Friendly",
+      84
+    ],
+    [
+      "Early Access",
+      72
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.999489+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2059170",
+  "pairs": [
+    [
+      "RPG",
+      563
+    ],
+    [
+      "Turn-Based Combat",
+      555
+    ],
+    [
+      "Strategy",
+      549
+    ],
+    [
+      "Turn-Based Strategy",
+      547
+    ],
+    [
+      "Singleplayer",
+      541
+    ],
+    [
+      "Choices Matter",
+      530
+    ],
+    [
+      "Roguelike",
+      517
+    ],
+    [
+      "Extraction Shooter",
+      512
+    ],
+    [
+      "Turn-Based",
+      494
+    ],
+    [
+      "Transhumanism",
+      494
+    ],
+    [
+      "Tactical",
+      490
+    ],
+    [
+      "Pixel Graphics",
+      490
+    ],
+    [
+      "Cyberpunk",
+      486
+    ],
+    [
+      "Dystopian",
+      483
+    ],
+    [
+      "Action",
+      470
+    ],
+    [
+      "Sci-fi",
+      469
+    ],
+    [
+      "Difficult",
+      461
+    ],
+    [
+      "Procedural Generation",
+      456
+    ],
+    [
+      "Space",
+      451
+    ],
+    [
+      "4X",
+      434
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.937132+00:00"
+}

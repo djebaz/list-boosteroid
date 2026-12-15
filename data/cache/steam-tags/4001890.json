@@ -1,0 +1,86 @@
+{
+  "appid": "4001890",
+  "pairs": [
+    [
+      "Multiplayer",
+      958
+    ],
+    [
+      "Online Co-Op",
+      837
+    ],
+    [
+      "Co-op",
+      705
+    ],
+    [
+      "Fishing",
+      693
+    ],
+    [
+      "Indie",
+      650
+    ],
+    [
+      "Shooter",
+      604
+    ],
+    [
+      "First-Person",
+      580
+    ],
+    [
+      "Physics",
+      551
+    ],
+    [
+      "Adventure",
+      496
+    ],
+    [
+      "FPS",
+      455
+    ],
+    [
+      "Nature",
+      426
+    ],
+    [
+      "Action",
+      399
+    ],
+    [
+      "PvE",
+      380
+    ],
+    [
+      "3D",
+      375
+    ],
+    [
+      "Psychological Horror",
+      353
+    ],
+    [
+      "Cartoony",
+      346
+    ],
+    [
+      "Singleplayer",
+      317
+    ],
+    [
+      "Combat",
+      308
+    ],
+    [
+      "Colorful",
+      288
+    ],
+    [
+      "Stylized",
+      269
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.859008+00:00"
+}

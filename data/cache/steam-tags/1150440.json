@@ -1,0 +1,86 @@
+{
+  "appid": "1150440",
+  "pairs": [
+    [
+      "Strategy",
+      993
+    ],
+    [
+      "Tactical",
+      833
+    ],
+    [
+      "Action",
+      783
+    ],
+    [
+      "RTS",
+      722
+    ],
+    [
+      "Real Time Tactics",
+      684
+    ],
+    [
+      "Singleplayer",
+      618
+    ],
+    [
+      "Sci-fi",
+      618
+    ],
+    [
+      "Aliens",
+      474
+    ],
+    [
+      "Top-Down",
+      435
+    ],
+    [
+      "Dark",
+      424
+    ],
+    [
+      "Horror",
+      419
+    ],
+    [
+      "Survival",
+      397
+    ],
+    [
+      "Action-Adventure",
+      386
+    ],
+    [
+      "Space",
+      375
+    ],
+    [
+      "Violent",
+      342
+    ],
+    [
+      "3D",
+      331
+    ],
+    [
+      "Stealth",
+      320
+    ],
+    [
+      "Isometric",
+      320
+    ],
+    [
+      "Combat",
+      286
+    ],
+    [
+      "Top-Down Shooter",
+      231
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.036719+00:00"
+}

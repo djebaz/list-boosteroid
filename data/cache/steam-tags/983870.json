@@ -1,0 +1,86 @@
+{
+  "appid": "983870",
+  "pairs": [
+    [
+      "Base Building",
+      527
+    ],
+    [
+      "Automation",
+      525
+    ],
+    [
+      "Open World",
+      520
+    ],
+    [
+      "Multiplayer",
+      519
+    ],
+    [
+      "Crafting",
+      513
+    ],
+    [
+      "Co-op",
+      508
+    ],
+    [
+      "Building",
+      507
+    ],
+    [
+      "Resource Management",
+      503
+    ],
+    [
+      "Sandbox",
+      502
+    ],
+    [
+      "Exploration",
+      499
+    ],
+    [
+      "Robots",
+      497
+    ],
+    [
+      "Strategy",
+      494
+    ],
+    [
+      "Simulation",
+      490
+    ],
+    [
+      "Adventure",
+      488
+    ],
+    [
+      "Voxel",
+      487
+    ],
+    [
+      "Procedural Generation",
+      487
+    ],
+    [
+      "Online Co-Op",
+      486
+    ],
+    [
+      "Sci-fi",
+      481
+    ],
+    [
+      "Singleplayer",
+      480
+    ],
+    [
+      "Early Access",
+      478
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.390335+00:00"
+}

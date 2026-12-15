@@ -1,0 +1,82 @@
+{
+  "appid": "2916430",
+  "pairs": [
+    [
+      "Simulation",
+      1580
+    ],
+    [
+      "Online Co-Op",
+      1216
+    ],
+    [
+      "Cooking",
+      1055
+    ],
+    [
+      "Multiplayer",
+      1013
+    ],
+    [
+      "Management",
+      997
+    ],
+    [
+      "Co-op",
+      701
+    ],
+    [
+      "Indie",
+      426
+    ],
+    [
+      "First-Person",
+      400
+    ],
+    [
+      "Singleplayer",
+      363
+    ],
+    [
+      "3D",
+      327
+    ],
+    [
+      "Artificial Intelligence",
+      311
+    ],
+    [
+      "Job Simulator",
+      311
+    ],
+    [
+      "Realistic",
+      285
+    ],
+    [
+      "Early Access",
+      275
+    ],
+    [
+      "Immersive Sim",
+      275
+    ],
+    [
+      "Character Customization",
+      213
+    ],
+    [
+      "Psychological Horror",
+      155
+    ],
+    [
+      "Funny",
+      57
+    ],
+    [
+      "VR",
+      31
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.248233+00:00"
+}

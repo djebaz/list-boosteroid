@@ -1,0 +1,86 @@
+{
+  "appid": "268500",
+  "pairs": [
+    [
+      "Strategy",
+      525
+    ],
+    [
+      "Turn-Based Combat",
+      525
+    ],
+    [
+      "Tactical",
+      522
+    ],
+    [
+      "Character Customization",
+      518
+    ],
+    [
+      "RPG",
+      514
+    ],
+    [
+      "Turn-Based Tactics",
+      512
+    ],
+    [
+      "Singleplayer",
+      511
+    ],
+    [
+      "Sci-fi",
+      504
+    ],
+    [
+      "War",
+      503
+    ],
+    [
+      "Military",
+      502
+    ],
+    [
+      "PvE",
+      500
+    ],
+    [
+      "Isometric",
+      498
+    ],
+    [
+      "Perma Death",
+      497
+    ],
+    [
+      "Post-apocalyptic",
+      497
+    ],
+    [
+      "Turn-Based Strategy",
+      486
+    ],
+    [
+      "Turn-Based",
+      481
+    ],
+    [
+      "Grid-Based Movement",
+      477
+    ],
+    [
+      "Alternate History",
+      477
+    ],
+    [
+      "Top-Down",
+      475
+    ],
+    [
+      "Logic",
+      467
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.872897+00:00"
+}

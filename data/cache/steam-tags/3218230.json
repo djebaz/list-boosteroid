@@ -1,0 +1,86 @@
+{
+  "appid": "3218230",
+  "pairs": [
+    [
+      "Open World",
+      753
+    ],
+    [
+      "MMORPG",
+      741
+    ],
+    [
+      "Action RPG",
+      740
+    ],
+    [
+      "Exploration",
+      726
+    ],
+    [
+      "PvE",
+      718
+    ],
+    [
+      "Controller",
+      710
+    ],
+    [
+      "PvP",
+      500
+    ],
+    [
+      "RPG",
+      475
+    ],
+    [
+      "Action",
+      452
+    ],
+    [
+      "Adventure",
+      449
+    ],
+    [
+      "Action-Adventure",
+      407
+    ],
+    [
+      "Choose Your Own Adventure",
+      397
+    ],
+    [
+      "3D",
+      392
+    ],
+    [
+      "Third Person",
+      382
+    ],
+    [
+      "Realistic",
+      379
+    ],
+    [
+      "Historical",
+      365
+    ],
+    [
+      "Lore-Rich",
+      362
+    ],
+    [
+      "Nature",
+      350
+    ],
+    [
+      "Medieval",
+      349
+    ],
+    [
+      "Multiplayer",
+      344
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.522005+00:00"
+}

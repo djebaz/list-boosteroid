@@ -1,0 +1,86 @@
+{
+  "appid": "4225980",
+  "pairs": [
+    [
+      "RPG",
+      1100
+    ],
+    [
+      "JRPG",
+      927
+    ],
+    [
+      "Story Rich",
+      692
+    ],
+    [
+      "Turn-Based Tactics",
+      692
+    ],
+    [
+      "Female Protagonist",
+      679
+    ],
+    [
+      "Adventure",
+      667
+    ],
+    [
+      "Party-Based RPG",
+      630
+    ],
+    [
+      "Action RPG",
+      605
+    ],
+    [
+      "Anime",
+      531
+    ],
+    [
+      "Romance",
+      519
+    ],
+    [
+      "3D",
+      469
+    ],
+    [
+      "Singleplayer",
+      469
+    ],
+    [
+      "Turn-Based Combat",
+      358
+    ],
+    [
+      "Magic",
+      346
+    ],
+    [
+      "Action",
+      296
+    ],
+    [
+      "Remake",
+      259
+    ],
+    [
+      "Fantasy",
+      222
+    ],
+    [
+      "Interactive Fiction",
+      210
+    ],
+    [
+      "Cute",
+      197
+    ],
+    [
+      "Sequel",
+      123
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.780881+00:00"
+}

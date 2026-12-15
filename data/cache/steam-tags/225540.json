@@ -1,0 +1,86 @@
+{
+  "appid": "225540",
+  "pairs": [
+    [
+      "Open World",
+      1230
+    ],
+    [
+      "Action",
+      956
+    ],
+    [
+      "Destruction",
+      792
+    ],
+    [
+      "Multiplayer",
+      701
+    ],
+    [
+      "Third-Person Shooter",
+      685
+    ],
+    [
+      "Singleplayer",
+      644
+    ],
+    [
+      "Shooter",
+      612
+    ],
+    [
+      "Adventure",
+      609
+    ],
+    [
+      "Sandbox",
+      574
+    ],
+    [
+      "Third Person",
+      551
+    ],
+    [
+      "Exploration",
+      452
+    ],
+    [
+      "Physics",
+      386
+    ],
+    [
+      "Funny",
+      344
+    ],
+    [
+      "Atmospheric",
+      248
+    ],
+    [
+      "Co-op",
+      243
+    ],
+    [
+      "Parkour",
+      230
+    ],
+    [
+      "Comedy",
+      226
+    ],
+    [
+      "Great Soundtrack",
+      213
+    ],
+    [
+      "Moddable",
+      167
+    ],
+    [
+      "RPG",
+      127
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.883691+00:00"
+}

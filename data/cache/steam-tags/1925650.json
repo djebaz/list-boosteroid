@@ -1,0 +1,86 @@
+{
+  "appid": "1925650",
+  "pairs": [
+    [
+      "MMORPG",
+      674
+    ],
+    [
+      "Sci-fi",
+      654
+    ],
+    [
+      "Crafting",
+      638
+    ],
+    [
+      "Base Building",
+      623
+    ],
+    [
+      "PvE",
+      595
+    ],
+    [
+      "Physics",
+      571
+    ],
+    [
+      "Sandbox",
+      571
+    ],
+    [
+      "Massively Multiplayer",
+      559
+    ],
+    [
+      "Open World",
+      536
+    ],
+    [
+      "Procedural Generation",
+      528
+    ],
+    [
+      "Futuristic",
+      516
+    ],
+    [
+      "Fantasy",
+      508
+    ],
+    [
+      "Stylized",
+      496
+    ],
+    [
+      "Cartoony",
+      477
+    ],
+    [
+      "RPG",
+      437
+    ],
+    [
+      "Trading",
+      354
+    ],
+    [
+      "Building",
+      335
+    ],
+    [
+      "3D",
+      315
+    ],
+    [
+      "Third Person",
+      311
+    ],
+    [
+      "Multiplayer",
+      291
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.890257+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1230530",
+  "pairs": [
+    [
+      "Action",
+      815
+    ],
+    [
+      "Adventure",
+      792
+    ],
+    [
+      "Action RPG",
+      726
+    ],
+    [
+      "Action-Adventure",
+      683
+    ],
+    [
+      "Exploration",
+      674
+    ],
+    [
+      "Online Co-Op",
+      631
+    ],
+    [
+      "3D",
+      611
+    ],
+    [
+      "Fantasy",
+      605
+    ],
+    [
+      "Cinematic",
+      574
+    ],
+    [
+      "Demons",
+      565
+    ],
+    [
+      "Loot",
+      496
+    ],
+    [
+      "Magic",
+      470
+    ],
+    [
+      "Singleplayer",
+      439
+    ],
+    [
+      "Mystery",
+      427
+    ],
+    [
+      "Supernatural",
+      404
+    ],
+    [
+      "Combat",
+      335
+    ],
+    [
+      "Female Protagonist",
+      258
+    ],
+    [
+      "RPG",
+      172
+    ],
+    [
+      "Story Rich",
+      157
+    ],
+    [
+      "Open World",
+      155
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.021094+00:00"
+}

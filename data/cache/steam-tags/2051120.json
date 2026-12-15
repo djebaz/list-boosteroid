@@ -1,0 +1,78 @@
+{
+  "appid": "2051120",
+  "pairs": [
+    [
+      "Arcade",
+      739
+    ],
+    [
+      "Family Friendly",
+      716
+    ],
+    [
+      "Driving",
+      707
+    ],
+    [
+      "Split Screen",
+      689
+    ],
+    [
+      "Local Multiplayer",
+      684
+    ],
+    [
+      "PvP",
+      684
+    ],
+    [
+      "Multiplayer",
+      666
+    ],
+    [
+      "Racing",
+      607
+    ],
+    [
+      "Controller",
+      602
+    ],
+    [
+      "Singleplayer",
+      589
+    ],
+    [
+      "Motorbike",
+      520
+    ],
+    [
+      "Bikes",
+      470
+    ],
+    [
+      "Action",
+      456
+    ],
+    [
+      "Adventure",
+      452
+    ],
+    [
+      "Third Person",
+      420
+    ],
+    [
+      "Funny",
+      383
+    ],
+    [
+      "Simulation",
+      305
+    ],
+    [
+      "Sports",
+      301
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.312210+00:00"
+}

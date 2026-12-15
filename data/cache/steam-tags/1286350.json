@@ -1,0 +1,86 @@
+{
+  "appid": "1286350",
+  "pairs": [
+    [
+      "FPS",
+      1101
+    ],
+    [
+      "Rhythm",
+      1056
+    ],
+    [
+      "Roguelike",
+      927
+    ],
+    [
+      "Action",
+      882
+    ],
+    [
+      "Indie",
+      728
+    ],
+    [
+      "Shooter",
+      612
+    ],
+    [
+      "Adventure",
+      567
+    ],
+    [
+      "Action Roguelike",
+      502
+    ],
+    [
+      "Great Soundtrack",
+      451
+    ],
+    [
+      "Music",
+      444
+    ],
+    [
+      "Rock Music",
+      444
+    ],
+    [
+      "Difficult",
+      386
+    ],
+    [
+      "Roguelite",
+      367
+    ],
+    [
+      "Singleplayer",
+      367
+    ],
+    [
+      "First-Person",
+      270
+    ],
+    [
+      "Female Protagonist",
+      219
+    ],
+    [
+      "Fast-Paced",
+      199
+    ],
+    [
+      "Bullet Hell",
+      186
+    ],
+    [
+      "Procedural Generation",
+      173
+    ],
+    [
+      "Boomer Shooter",
+      109
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.736208+00:00"
+}

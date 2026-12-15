@@ -1,0 +1,86 @@
+{
+  "appid": "4317790",
+  "pairs": [
+    [
+      "Online Co-Op",
+      785
+    ],
+    [
+      "Horror",
+      734
+    ],
+    [
+      "Funny",
+      717
+    ],
+    [
+      "Co-op",
+      695
+    ],
+    [
+      "First-Person",
+      661
+    ],
+    [
+      "3D",
+      616
+    ],
+    [
+      "Physics",
+      611
+    ],
+    [
+      "Action",
+      594
+    ],
+    [
+      "Exploration",
+      577
+    ],
+    [
+      "Procedural Generation",
+      549
+    ],
+    [
+      "Psychological Horror",
+      499
+    ],
+    [
+      "Multiplayer",
+      459
+    ],
+    [
+      "Action Roguelike",
+      398
+    ],
+    [
+      "Comedy",
+      370
+    ],
+    [
+      "Pirates",
+      364
+    ],
+    [
+      "Adventure",
+      314
+    ],
+    [
+      "Survival Horror",
+      308
+    ],
+    [
+      "Early Access",
+      308
+    ],
+    [
+      "Free to Play",
+      241
+    ],
+    [
+      "Cartoony",
+      190
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.683087+00:00"
+}

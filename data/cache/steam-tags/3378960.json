@@ -1,0 +1,86 @@
+{
+  "appid": "3378960",
+  "pairs": [
+    [
+      "Action",
+      904
+    ],
+    [
+      "Adventure",
+      858
+    ],
+    [
+      "RPG",
+      819
+    ],
+    [
+      "Hack and Slash",
+      780
+    ],
+    [
+      "Action RPG",
+      733
+    ],
+    [
+      "Action-Adventure",
+      702
+    ],
+    [
+      "JRPG",
+      659
+    ],
+    [
+      "Exploration",
+      616
+    ],
+    [
+      "3D",
+      538
+    ],
+    [
+      "Souls-like",
+      522
+    ],
+    [
+      "Third Person",
+      503
+    ],
+    [
+      "Fantasy",
+      491
+    ],
+    [
+      "Futuristic",
+      421
+    ],
+    [
+      "Sci-fi",
+      362
+    ],
+    [
+      "Superhero",
+      319
+    ],
+    [
+      "Combat",
+      261
+    ],
+    [
+      "Linear",
+      183
+    ],
+    [
+      "Singleplayer",
+      171
+    ],
+    [
+      "Spectacle fighter",
+      97
+    ],
+    [
+      "Character Action Game",
+      54
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.071193+00:00"
+}

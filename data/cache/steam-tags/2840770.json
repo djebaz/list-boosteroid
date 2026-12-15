@@ -1,0 +1,86 @@
+{
+  "appid": "2840770",
+  "pairs": [
+    [
+      "Open World",
+      924
+    ],
+    [
+      "Adventure",
+      846
+    ],
+    [
+      "Action",
+      829
+    ],
+    [
+      "Multiplayer",
+      773
+    ],
+    [
+      "Online Co-Op",
+      700
+    ],
+    [
+      "Singleplayer",
+      610
+    ],
+    [
+      "Exploration",
+      588
+    ],
+    [
+      "First-Person",
+      582
+    ],
+    [
+      "Shooter",
+      487
+    ],
+    [
+      "Character Customization",
+      470
+    ],
+    [
+      "Story Rich",
+      426
+    ],
+    [
+      "Sci-fi",
+      414
+    ],
+    [
+      "Atmospheric",
+      375
+    ],
+    [
+      "Co-op",
+      336
+    ],
+    [
+      "3D",
+      319
+    ],
+    [
+      "Third Person",
+      313
+    ],
+    [
+      "Beautiful",
+      274
+    ],
+    [
+      "RPG",
+      257
+    ],
+    [
+      "Immersive Sim",
+      252
+    ],
+    [
+      "FPS",
+      213
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.977444+00:00"
+}

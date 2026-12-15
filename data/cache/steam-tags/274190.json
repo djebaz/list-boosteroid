@@ -1,0 +1,86 @@
+{
+  "appid": "274190",
+  "pairs": [
+    [
+      "Action",
+      945
+    ],
+    [
+      "Pixel Graphics",
+      835
+    ],
+    [
+      "Co-op",
+      815
+    ],
+    [
+      "2D",
+      764
+    ],
+    [
+      "Local Co-Op",
+      719
+    ],
+    [
+      "Platformer",
+      670
+    ],
+    [
+      "Multiplayer",
+      638
+    ],
+    [
+      "Indie",
+      584
+    ],
+    [
+      "Shooter",
+      484
+    ],
+    [
+      "Side Scroller",
+      436
+    ],
+    [
+      "Local Multiplayer",
+      424
+    ],
+    [
+      "Gore",
+      410
+    ],
+    [
+      "Funny",
+      406
+    ],
+    [
+      "Retro",
+      392
+    ],
+    [
+      "Comedy",
+      340
+    ],
+    [
+      "Adventure",
+      317
+    ],
+    [
+      "Arcade",
+      308
+    ],
+    [
+      "Casual",
+      246
+    ],
+    [
+      "Epic",
+      150
+    ],
+    [
+      "4 Player Local",
+      108
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.831067+00:00"
+}

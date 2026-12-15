@@ -1,0 +1,86 @@
+{
+  "appid": "1104280",
+  "pairs": [
+    [
+      "Loot",
+      791
+    ],
+    [
+      "Hack and Slash",
+      774
+    ],
+    [
+      "Dungeon Crawler",
+      738
+    ],
+    [
+      "Action RPG",
+      731
+    ],
+    [
+      "Pixel Graphics",
+      715
+    ],
+    [
+      "RPG",
+      592
+    ],
+    [
+      "2D",
+      566
+    ],
+    [
+      "Action-Adventure",
+      529
+    ],
+    [
+      "Top-Down",
+      506
+    ],
+    [
+      "Indie",
+      476
+    ],
+    [
+      "Isometric",
+      453
+    ],
+    [
+      "Action",
+      427
+    ],
+    [
+      "Class-Based",
+      403
+    ],
+    [
+      "Fantasy",
+      394
+    ],
+    [
+      "Singleplayer",
+      370
+    ],
+    [
+      "Adventure",
+      367
+    ],
+    [
+      "Combat",
+      357
+    ],
+    [
+      "Early Access",
+      294
+    ],
+    [
+      "Controller",
+      264
+    ],
+    [
+      "Soundtrack",
+      241
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.127804+00:00"
+}

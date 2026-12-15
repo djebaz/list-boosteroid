@@ -1,0 +1,86 @@
+{
+  "appid": "1623880",
+  "pairs": [
+    [
+      "CRPG",
+      575
+    ],
+    [
+      "Turn-Based Tactics",
+      564
+    ],
+    [
+      "Tactical RPG",
+      559
+    ],
+    [
+      "Turn-Based Strategy",
+      553
+    ],
+    [
+      "Party-Based RPG",
+      548
+    ],
+    [
+      "Strategy RPG",
+      536
+    ],
+    [
+      "JRPG",
+      532
+    ],
+    [
+      "RPG",
+      518
+    ],
+    [
+      "3D",
+      507
+    ],
+    [
+      "Lore-Rich",
+      502
+    ],
+    [
+      "Story Rich",
+      495
+    ],
+    [
+      "Turn-Based Combat",
+      489
+    ],
+    [
+      "Anime",
+      484
+    ],
+    [
+      "Cartoony",
+      479
+    ],
+    [
+      "Colorful",
+      465
+    ],
+    [
+      "Hand-drawn",
+      449
+    ],
+    [
+      "Fantasy",
+      445
+    ],
+    [
+      "Tactical",
+      441
+    ],
+    [
+      "Magic",
+      436
+    ],
+    [
+      "Family Friendly",
+      415
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.608203+00:00"
+}

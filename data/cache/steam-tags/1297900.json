@@ -1,0 +1,86 @@
+{
+  "appid": "1297900",
+  "pairs": [
+    [
+      "RPG",
+      619
+    ],
+    [
+      "Adventure",
+      573
+    ],
+    [
+      "Exploration",
+      570
+    ],
+    [
+      "Action",
+      566
+    ],
+    [
+      "Third Person",
+      544
+    ],
+    [
+      "Atmospheric",
+      540
+    ],
+    [
+      "Dark Fantasy",
+      537
+    ],
+    [
+      "Action RPG",
+      532
+    ],
+    [
+      "Gothic",
+      524
+    ],
+    [
+      "Realistic",
+      521
+    ],
+    [
+      "Fantasy",
+      515
+    ],
+    [
+      "3D",
+      502
+    ],
+    [
+      "Medieval",
+      477
+    ],
+    [
+      "Magic",
+      469
+    ],
+    [
+      "Combat",
+      437
+    ],
+    [
+      "Singleplayer",
+      431
+    ],
+    [
+      "Story Rich",
+      416
+    ],
+    [
+      "Remake",
+      416
+    ],
+    [
+      "Crafting",
+      410
+    ],
+    [
+      "Choose Your Own Adventure",
+      391
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.667463+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2806640",
+  "pairs": [
+    [
+      "Puzzle",
+      791
+    ],
+    [
+      "First-Person",
+      712
+    ],
+    [
+      "Philosophical",
+      696
+    ],
+    [
+      "Adventure",
+      665
+    ],
+    [
+      "Atmospheric",
+      638
+    ],
+    [
+      "Lore-Rich",
+      601
+    ],
+    [
+      "Exploration",
+      601
+    ],
+    [
+      "Post-apocalyptic",
+      564
+    ],
+    [
+      "3D",
+      517
+    ],
+    [
+      "FPS",
+      512
+    ],
+    [
+      "Realistic",
+      485
+    ],
+    [
+      "Third Person",
+      432
+    ],
+    [
+      "Dystopian",
+      401
+    ],
+    [
+      "Futuristic",
+      390
+    ],
+    [
+      "Investigation",
+      369
+    ],
+    [
+      "Logic",
+      359
+    ],
+    [
+      "Robots",
+      353
+    ],
+    [
+      "Sci-fi",
+      327
+    ],
+    [
+      "Artificial Intelligence",
+      300
+    ],
+    [
+      "Controller",
+      274
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.205928+00:00"
+}

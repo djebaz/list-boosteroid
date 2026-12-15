@@ -1,0 +1,86 @@
+{
+  "appid": "2780980",
+  "pairs": [
+    [
+      "Multiplayer",
+      875
+    ],
+    [
+      "Social Deduction",
+      735
+    ],
+    [
+      "Dialogue Heavy",
+      650
+    ],
+    [
+      "Space",
+      576
+    ],
+    [
+      "Investigation",
+      564
+    ],
+    [
+      "Action",
+      544
+    ],
+    [
+      "First-Person",
+      525
+    ],
+    [
+      "Casual",
+      517
+    ],
+    [
+      "Sci-fi",
+      490
+    ],
+    [
+      "Team-Based",
+      474
+    ],
+    [
+      "Puzzle",
+      455
+    ],
+    [
+      "FPS",
+      447
+    ],
+    [
+      "3D",
+      447
+    ],
+    [
+      "PvP",
+      439
+    ],
+    [
+      "Real Time Tactics",
+      435
+    ],
+    [
+      "Strategy",
+      420
+    ],
+    [
+      "Perma Death",
+      397
+    ],
+    [
+      "Cute",
+      393
+    ],
+    [
+      "Stylized",
+      365
+    ],
+    [
+      "Time Management",
+      241
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.296701+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2333480",
+  "pairs": [
+    [
+      "RPG",
+      793
+    ],
+    [
+      "Turn-Based Combat",
+      731
+    ],
+    [
+      "Loot",
+      692
+    ],
+    [
+      "Dark Fantasy",
+      658
+    ],
+    [
+      "Party-Based RPG",
+      605
+    ],
+    [
+      "PvE",
+      596
+    ],
+    [
+      "Isometric",
+      589
+    ],
+    [
+      "PvP",
+      569
+    ],
+    [
+      "Turn-Based Strategy",
+      537
+    ],
+    [
+      "Asynchronous Multiplayer",
+      537
+    ],
+    [
+      "Tactical RPG",
+      493
+    ],
+    [
+      "Multiplayer",
+      466
+    ],
+    [
+      "3D",
+      450
+    ],
+    [
+      "Fantasy",
+      443
+    ],
+    [
+      "Singleplayer",
+      402
+    ],
+    [
+      "Creature Collector",
+      345
+    ],
+    [
+      "Mythology",
+      336
+    ],
+    [
+      "Free to Play",
+      267
+    ],
+    [
+      "Dragons",
+      262
+    ],
+    [
+      "Demons",
+      221
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.420105+00:00"
+}

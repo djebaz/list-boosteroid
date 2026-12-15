@@ -1,0 +1,86 @@
+{
+  "appid": "21690",
+  "pairs": [
+    [
+      "Co-op",
+      1023
+    ],
+    [
+      "Action",
+      915
+    ],
+    [
+      "Zombies",
+      890
+    ],
+    [
+      "Co-op Campaign",
+      745
+    ],
+    [
+      "Online Co-Op",
+      724
+    ],
+    [
+      "Horror",
+      689
+    ],
+    [
+      "Third-Person Shooter",
+      682
+    ],
+    [
+      "Multiplayer",
+      575
+    ],
+    [
+      "Adventure",
+      474
+    ],
+    [
+      "Local Co-Op",
+      424
+    ],
+    [
+      "Third Person",
+      409
+    ],
+    [
+      "Survival Horror",
+      404
+    ],
+    [
+      "Shooter",
+      374
+    ],
+    [
+      "Singleplayer",
+      352
+    ],
+    [
+      "Female Protagonist",
+      254
+    ],
+    [
+      "Split Screen",
+      239
+    ],
+    [
+      "Quick-Time Events",
+      229
+    ],
+    [
+      "Gore",
+      224
+    ],
+    [
+      "Survival",
+      221
+    ],
+    [
+      "Atmospheric",
+      143
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.013522+00:00"
+}

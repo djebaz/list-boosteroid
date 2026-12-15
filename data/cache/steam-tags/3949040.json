@@ -1,0 +1,86 @@
+{
+  "appid": "3949040",
+  "pairs": [
+    [
+      "Multiplayer",
+      1407
+    ],
+    [
+      "Co-op",
+      1230
+    ],
+    [
+      "Funny",
+      961
+    ],
+    [
+      "Online Co-Op",
+      907
+    ],
+    [
+      "Adventure",
+      698
+    ],
+    [
+      "Driving",
+      568
+    ],
+    [
+      "Physics",
+      538
+    ],
+    [
+      "First-Person",
+      485
+    ],
+    [
+      "Exploration",
+      480
+    ],
+    [
+      "Indie",
+      397
+    ],
+    [
+      "3D",
+      343
+    ],
+    [
+      "Atmospheric",
+      322
+    ],
+    [
+      "Offroad",
+      308
+    ],
+    [
+      "Casual",
+      241
+    ],
+    [
+      "Psychological Horror",
+      220
+    ],
+    [
+      "Singleplayer",
+      208
+    ],
+    [
+      "Controller",
+      188
+    ],
+    [
+      "Action",
+      169
+    ],
+    [
+      "Character Customization",
+      164
+    ],
+    [
+      "Stylized",
+      155
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.668641+00:00"
+}

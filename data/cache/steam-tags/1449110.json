@@ -1,0 +1,86 @@
+{
+  "appid": "1449110",
+  "pairs": [
+    [
+      "RPG",
+      1280
+    ],
+    [
+      "Singleplayer",
+      853
+    ],
+    [
+      "Action RPG",
+      795
+    ],
+    [
+      "Open World",
+      785
+    ],
+    [
+      "Exploration",
+      756
+    ],
+    [
+      "First-Person",
+      756
+    ],
+    [
+      "Sci-fi",
+      543
+    ],
+    [
+      "Adventure",
+      533
+    ],
+    [
+      "Character Customization",
+      514
+    ],
+    [
+      "Action",
+      484
+    ],
+    [
+      "Choices Matter",
+      446
+    ],
+    [
+      "Violent",
+      378
+    ],
+    [
+      "Story Rich",
+      358
+    ],
+    [
+      "Third Person",
+      300
+    ],
+    [
+      "Gore",
+      281
+    ],
+    [
+      "Capitalism",
+      281
+    ],
+    [
+      "Space",
+      203
+    ],
+    [
+      "Shooter",
+      193
+    ],
+    [
+      "Dystopian",
+      174
+    ],
+    [
+      "Funny",
+      77
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.662642+00:00"
+}

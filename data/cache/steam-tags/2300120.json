@@ -1,0 +1,86 @@
+{
+  "appid": "2300120",
+  "pairs": [
+    [
+      "Shooter",
+      701
+    ],
+    [
+      "Action",
+      658
+    ],
+    [
+      "Gore",
+      650
+    ],
+    [
+      "Fast-Paced",
+      622
+    ],
+    [
+      "FPS",
+      618
+    ],
+    [
+      "Gothic",
+      599
+    ],
+    [
+      "First-Person",
+      587
+    ],
+    [
+      "Horror",
+      548
+    ],
+    [
+      "Old School",
+      517
+    ],
+    [
+      "Demons",
+      513
+    ],
+    [
+      "Realistic",
+      462
+    ],
+    [
+      "Online Co-Op",
+      450
+    ],
+    [
+      "Violent",
+      446
+    ],
+    [
+      "Atmospheric",
+      426
+    ],
+    [
+      "Adventure",
+      383
+    ],
+    [
+      "Co-op",
+      379
+    ],
+    [
+      "Combat",
+      379
+    ],
+    [
+      "Multiplayer",
+      368
+    ],
+    [
+      "Boomer Shooter",
+      352
+    ],
+    [
+      "Singleplayer",
+      332
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.678014+00:00"
+}

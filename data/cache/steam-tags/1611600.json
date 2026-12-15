@@ -1,0 +1,86 @@
+{
+  "appid": "1611600",
+  "pairs": [
+    [
+      "Wargame",
+      754
+    ],
+    [
+      "Military",
+      714
+    ],
+    [
+      "Real Time Tactics",
+      689
+    ],
+    [
+      "RTS",
+      666
+    ],
+    [
+      "Strategy",
+      636
+    ],
+    [
+      "Cold War",
+      602
+    ],
+    [
+      "War",
+      565
+    ],
+    [
+      "Turn-Based Strategy",
+      528
+    ],
+    [
+      "Tanks",
+      503
+    ],
+    [
+      "PvP",
+      480
+    ],
+    [
+      "Historical",
+      471
+    ],
+    [
+      "Simulation",
+      468
+    ],
+    [
+      "Realistic",
+      464
+    ],
+    [
+      "Tactical",
+      427
+    ],
+    [
+      "Co-op",
+      383
+    ],
+    [
+      "1980s",
+      377
+    ],
+    [
+      "Multiplayer",
+      363
+    ],
+    [
+      "Massively Multiplayer",
+      317
+    ],
+    [
+      "Moddable",
+      303
+    ],
+    [
+      "Bullet Time",
+      280
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.359087+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1551980",
+  "pairs": [
+    [
+      "Gore",
+      873
+    ],
+    [
+      "Sexual Content",
+      854
+    ],
+    [
+      "Nudity",
+      769
+    ],
+    [
+      "Horror",
+      734
+    ],
+    [
+      "Action",
+      703
+    ],
+    [
+      "Atmospheric",
+      564
+    ],
+    [
+      "First-Person",
+      556
+    ],
+    [
+      "Violent",
+      537
+    ],
+    [
+      "Dark",
+      525
+    ],
+    [
+      "Psychological Horror",
+      494
+    ],
+    [
+      "Adventure",
+      467
+    ],
+    [
+      "Survival Horror",
+      429
+    ],
+    [
+      "Demons",
+      421
+    ],
+    [
+      "Singleplayer",
+      413
+    ],
+    [
+      "Puzzle",
+      351
+    ],
+    [
+      "Story Rich",
+      340
+    ],
+    [
+      "Surreal",
+      328
+    ],
+    [
+      "Survival",
+      270
+    ],
+    [
+      "FPS",
+      243
+    ],
+    [
+      "Walking Simulator",
+      119
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.528058+00:00"
+}

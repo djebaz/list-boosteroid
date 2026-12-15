@@ -1,0 +1,86 @@
+{
+  "appid": "238370",
+  "pairs": [
+    [
+      "Magic",
+      1251
+    ],
+    [
+      "Co-op",
+      1165
+    ],
+    [
+      "Adventure",
+      992
+    ],
+    [
+      "Multiplayer",
+      873
+    ],
+    [
+      "Comedy",
+      816
+    ],
+    [
+      "Action",
+      738
+    ],
+    [
+      "Online Co-Op",
+      654
+    ],
+    [
+      "Funny",
+      608
+    ],
+    [
+      "Local Co-Op",
+      398
+    ],
+    [
+      "RPG",
+      311
+    ],
+    [
+      "Team-Based",
+      297
+    ],
+    [
+      "Atmospheric",
+      285
+    ],
+    [
+      "PvP",
+      250
+    ],
+    [
+      "Fantasy",
+      250
+    ],
+    [
+      "Local Multiplayer",
+      245
+    ],
+    [
+      "Open World",
+      230
+    ],
+    [
+      "Singleplayer",
+      170
+    ],
+    [
+      "Gore",
+      167
+    ],
+    [
+      "Isometric",
+      147
+    ],
+    [
+      "Memes",
+      144
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.248233+00:00"
+}

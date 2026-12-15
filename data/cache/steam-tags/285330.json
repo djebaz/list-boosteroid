@@ -1,0 +1,86 @@
+{
+  "appid": "285330",
+  "pairs": [
+    [
+      "Simulation",
+      1404
+    ],
+    [
+      "Management",
+      1331
+    ],
+    [
+      "Classic",
+      987
+    ],
+    [
+      "Sandbox",
+      811
+    ],
+    [
+      "Strategy",
+      790
+    ],
+    [
+      "Singleplayer",
+      746
+    ],
+    [
+      "Building",
+      680
+    ],
+    [
+      "Economy",
+      431
+    ],
+    [
+      "Retro",
+      409
+    ],
+    [
+      "Isometric",
+      409
+    ],
+    [
+      "Multiplayer",
+      336
+    ],
+    [
+      "Pixel Graphics",
+      307
+    ],
+    [
+      "Nostalgia",
+      307
+    ],
+    [
+      "Casual",
+      241
+    ],
+    [
+      "Family Friendly",
+      204
+    ],
+    [
+      "Addictive",
+      168
+    ],
+    [
+      "2D",
+      160
+    ],
+    [
+      "Great Soundtrack",
+      95
+    ],
+    [
+      "Funny",
+      87
+    ],
+    [
+      "City Builder",
+      87
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.202950+00:00"
+}

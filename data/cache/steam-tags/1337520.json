@@ -1,0 +1,86 @@
+{
+  "appid": "1337520",
+  "pairs": [
+    [
+      "Action Roguelike",
+      722
+    ],
+    [
+      "Online Co-Op",
+      694
+    ],
+    [
+      "Multiplayer",
+      663
+    ],
+    [
+      "2D",
+      651
+    ],
+    [
+      "PvE",
+      651
+    ],
+    [
+      "Local Co-Op",
+      626
+    ],
+    [
+      "Looter Shooter",
+      552
+    ],
+    [
+      "Sci-fi",
+      531
+    ],
+    [
+      "Action",
+      521
+    ],
+    [
+      "Controller",
+      503
+    ],
+    [
+      "Roguelike",
+      481
+    ],
+    [
+      "Arcade",
+      478
+    ],
+    [
+      "Space",
+      475
+    ],
+    [
+      "Loot",
+      376
+    ],
+    [
+      "Class-Based",
+      364
+    ],
+    [
+      "Pixel Graphics",
+      361
+    ],
+    [
+      "Atmospheric",
+      342
+    ],
+    [
+      "Singleplayer",
+      339
+    ],
+    [
+      "Co-op",
+      336
+    ],
+    [
+      "Combat",
+      324
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.468507+00:00"
+}

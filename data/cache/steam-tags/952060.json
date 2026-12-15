@@ -1,0 +1,86 @@
+{
+  "appid": "952060",
+  "pairs": [
+    [
+      "Action",
+      1024
+    ],
+    [
+      "Zombies",
+      771
+    ],
+    [
+      "Horror",
+      755
+    ],
+    [
+      "Multiplayer",
+      747
+    ],
+    [
+      "Female Protagonist",
+      745
+    ],
+    [
+      "Survival Horror",
+      689
+    ],
+    [
+      "Singleplayer",
+      596
+    ],
+    [
+      "Remake",
+      589
+    ],
+    [
+      "Third Person",
+      535
+    ],
+    [
+      "Co-op",
+      474
+    ],
+    [
+      "Gore",
+      444
+    ],
+    [
+      "Third-Person Shooter",
+      427
+    ],
+    [
+      "Violent",
+      375
+    ],
+    [
+      "Story Rich",
+      370
+    ],
+    [
+      "Atmospheric",
+      310
+    ],
+    [
+      "Adventure",
+      269
+    ],
+    [
+      "Sexual Content",
+      264
+    ],
+    [
+      "Classic",
+      236
+    ],
+    [
+      "Great Soundtrack",
+      189
+    ],
+    [
+      "Difficult",
+      180
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.983863+00:00"
+}

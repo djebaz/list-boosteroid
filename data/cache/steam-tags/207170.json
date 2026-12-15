@@ -1,0 +1,86 @@
+{
+  "appid": "207170",
+  "pairs": [
+    [
+      "Dungeon Crawler",
+      1588
+    ],
+    [
+      "RPG",
+      1391
+    ],
+    [
+      "Grid-Based Movement",
+      884
+    ],
+    [
+      "Indie",
+      787
+    ],
+    [
+      "Fantasy",
+      717
+    ],
+    [
+      "Old School",
+      652
+    ],
+    [
+      "Adventure",
+      587
+    ],
+    [
+      "Party-Based RPG",
+      564
+    ],
+    [
+      "Singleplayer",
+      561
+    ],
+    [
+      "First-Person",
+      423
+    ],
+    [
+      "Puzzle",
+      397
+    ],
+    [
+      "Real-Time",
+      312
+    ],
+    [
+      "Atmospheric",
+      260
+    ],
+    [
+      "Moddable",
+      234
+    ],
+    [
+      "Retro",
+      143
+    ],
+    [
+      "Difficult",
+      114
+    ],
+    [
+      "Character Customization",
+      104
+    ],
+    [
+      "Action",
+      96
+    ],
+    [
+      "Tactical",
+      96
+    ],
+    [
+      "Level Editor",
+      83
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.815442+00:00"
+}

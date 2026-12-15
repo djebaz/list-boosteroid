@@ -1,0 +1,86 @@
+{
+  "appid": "1450900",
+  "pairs": [
+    [
+      "Strategy",
+      614
+    ],
+    [
+      "Automation",
+      611
+    ],
+    [
+      "Base Building",
+      603
+    ],
+    [
+      "Programming",
+      603
+    ],
+    [
+      "Sandbox",
+      579
+    ],
+    [
+      "City Builder",
+      572
+    ],
+    [
+      "Sci-fi",
+      557
+    ],
+    [
+      "RTS",
+      557
+    ],
+    [
+      "Multiplayer",
+      556
+    ],
+    [
+      "Simulation",
+      554
+    ],
+    [
+      "Survival",
+      537
+    ],
+    [
+      "Building",
+      534
+    ],
+    [
+      "Management",
+      522
+    ],
+    [
+      "Resource Management",
+      497
+    ],
+    [
+      "Singleplayer",
+      470
+    ],
+    [
+      "Online Co-Op",
+      346
+    ],
+    [
+      "Top-Down",
+      341
+    ],
+    [
+      "Co-op",
+      329
+    ],
+    [
+      "3D",
+      313
+    ],
+    [
+      "Exploration",
+      294
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.671632+00:00"
+}

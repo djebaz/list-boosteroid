@@ -1,0 +1,86 @@
+{
+  "appid": "1244950",
+  "pairs": [
+    [
+      "Action",
+      1417
+    ],
+    [
+      "Adventure",
+      1323
+    ],
+    [
+      "Co-op",
+      1254
+    ],
+    [
+      "Fighting",
+      1159
+    ],
+    [
+      "Beat 'em up",
+      575
+    ],
+    [
+      "Hand-drawn",
+      506
+    ],
+    [
+      "Cartoon",
+      438
+    ],
+    [
+      "2D Platformer",
+      386
+    ],
+    [
+      "Side Scroller",
+      378
+    ],
+    [
+      "Multiplayer",
+      369
+    ],
+    [
+      "Cartoony",
+      360
+    ],
+    [
+      "Combat",
+      352
+    ],
+    [
+      "Local Multiplayer",
+      352
+    ],
+    [
+      "Retro",
+      317
+    ],
+    [
+      "2D Fighter",
+      283
+    ],
+    [
+      "Arcade",
+      120
+    ],
+    [
+      "Local Co-Op",
+      120
+    ],
+    [
+      "Great Soundtrack",
+      103
+    ],
+    [
+      "Comedy",
+      103
+    ],
+    [
+      "Difficult",
+      77
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.862319+00:00"
+}

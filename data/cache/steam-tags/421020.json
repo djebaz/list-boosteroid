@@ -1,0 +1,86 @@
+{
+  "appid": "421020",
+  "pairs": [
+    [
+      "Racing",
+      1770
+    ],
+    [
+      "Simulation",
+      1070
+    ],
+    [
+      "Automobile Sim",
+      1070
+    ],
+    [
+      "Multiplayer",
+      1034
+    ],
+    [
+      "Driving",
+      1003
+    ],
+    [
+      "Offroad",
+      772
+    ],
+    [
+      "Sports",
+      766
+    ],
+    [
+      "Realistic",
+      504
+    ],
+    [
+      "Singleplayer",
+      419
+    ],
+    [
+      "Arcade",
+      316
+    ],
+    [
+      "Atmospheric",
+      231
+    ],
+    [
+      "Open World",
+      218
+    ],
+    [
+      "Action",
+      212
+    ],
+    [
+      "VR",
+      115
+    ],
+    [
+      "Controller",
+      97
+    ],
+    [
+      "Co-op",
+      91
+    ],
+    [
+      "Online Co-Op",
+      91
+    ],
+    [
+      "Difficult",
+      91
+    ],
+    [
+      "Great Soundtrack",
+      72
+    ],
+    [
+      "Adventure",
+      48
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:40.061989+00:00"
+}

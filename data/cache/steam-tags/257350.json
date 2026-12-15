@@ -1,0 +1,86 @@
+{
+  "appid": "257350",
+  "pairs": [
+    [
+      "RPG",
+      755
+    ],
+    [
+      "CRPG",
+      560
+    ],
+    [
+      "Story Rich",
+      552
+    ],
+    [
+      "Fantasy",
+      539
+    ],
+    [
+      "Party-Based RPG",
+      532
+    ],
+    [
+      "Real-Time with Pause",
+      503
+    ],
+    [
+      "Open World",
+      501
+    ],
+    [
+      "Character Customization",
+      500
+    ],
+    [
+      "Choices Matter",
+      498
+    ],
+    [
+      "Tabletop",
+      495
+    ],
+    [
+      "Multiplayer",
+      490
+    ],
+    [
+      "Adventure",
+      486
+    ],
+    [
+      "Magic",
+      467
+    ],
+    [
+      "Isometric",
+      465
+    ],
+    [
+      "Online Co-Op",
+      463
+    ],
+    [
+      "Singleplayer",
+      458
+    ],
+    [
+      "Atmospheric",
+      445
+    ],
+    [
+      "Action-Adventure",
+      440
+    ],
+    [
+      "Old School",
+      431
+    ],
+    [
+      "Dungeon Crawler",
+      410
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.624758+00:00"
+}

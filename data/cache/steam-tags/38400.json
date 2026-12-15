@@ -1,0 +1,86 @@
+{
+  "appid": "38400",
+  "pairs": [
+    [
+      "RPG",
+      1352
+    ],
+    [
+      "Post-apocalyptic",
+      1076
+    ],
+    [
+      "Classic",
+      848
+    ],
+    [
+      "Open World",
+      698
+    ],
+    [
+      "Isometric",
+      625
+    ],
+    [
+      "Turn-Based",
+      546
+    ],
+    [
+      "Turn-Based Combat",
+      534
+    ],
+    [
+      "Singleplayer",
+      513
+    ],
+    [
+      "Sci-fi",
+      492
+    ],
+    [
+      "Atmospheric",
+      375
+    ],
+    [
+      "CRPG",
+      367
+    ],
+    [
+      "Multiple Endings",
+      365
+    ],
+    [
+      "1990's",
+      359
+    ],
+    [
+      "Retro",
+      347
+    ],
+    [
+      "Adventure",
+      294
+    ],
+    [
+      "Exploration",
+      285
+    ],
+    [
+      "2D",
+      272
+    ],
+    [
+      "Difficult",
+      253
+    ],
+    [
+      "Tactical",
+      234
+    ],
+    [
+      "Sandbox",
+      154
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.523604+00:00"
+}

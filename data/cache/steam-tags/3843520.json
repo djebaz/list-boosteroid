@@ -1,0 +1,46 @@
+{
+  "appid": "3843520",
+  "pairs": [
+    [
+      "RPG",
+      2361
+    ],
+    [
+      "Turn-Based",
+      1224
+    ],
+    [
+      "Fantasy",
+      1107
+    ],
+    [
+      "Singleplayer",
+      1020
+    ],
+    [
+      "Isometric",
+      991
+    ],
+    [
+      "Story Rich",
+      787
+    ],
+    [
+      "Adventure",
+      758
+    ],
+    [
+      "Choices Matter",
+      670
+    ],
+    [
+      "Turn-Based Combat",
+      670
+    ],
+    [
+      "CRPG",
+      408
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.576746+00:00"
+}

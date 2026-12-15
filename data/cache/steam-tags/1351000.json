@@ -1,0 +1,86 @@
+{
+  "appid": "1351000",
+  "pairs": [
+    [
+      "Action",
+      822
+    ],
+    [
+      "Co-op",
+      786
+    ],
+    [
+      "Multiplayer",
+      749
+    ],
+    [
+      "PvE",
+      712
+    ],
+    [
+      "Online Co-Op",
+      698
+    ],
+    [
+      "Singleplayer",
+      646
+    ],
+    [
+      "Atmospheric",
+      624
+    ],
+    [
+      "Shooter",
+      602
+    ],
+    [
+      "Adventure",
+      580
+    ],
+    [
+      "Third Person",
+      543
+    ],
+    [
+      "RPG",
+      492
+    ],
+    [
+      "Character Customization",
+      426
+    ],
+    [
+      "Combat",
+      411
+    ],
+    [
+      "Sci-fi",
+      352
+    ],
+    [
+      "Fantasy",
+      315
+    ],
+    [
+      "Violent",
+      286
+    ],
+    [
+      "Looter Shooter",
+      257
+    ],
+    [
+      "Team-Based",
+      235
+    ],
+    [
+      "Female Protagonist",
+      227
+    ],
+    [
+      "Dystopian",
+      227
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.499711+00:00"
+}

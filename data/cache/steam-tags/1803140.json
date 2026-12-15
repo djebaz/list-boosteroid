@@ -1,0 +1,86 @@
+{
+  "appid": "1803140",
+  "pairs": [
+    [
+      "Adventure",
+      595
+    ],
+    [
+      "Cinematic",
+      586
+    ],
+    [
+      "Platformer",
+      578
+    ],
+    [
+      "Story Rich",
+      568
+    ],
+    [
+      "Stealth",
+      564
+    ],
+    [
+      "Puzzle Platformer",
+      551
+    ],
+    [
+      "Action-Adventure",
+      547
+    ],
+    [
+      "Puzzle",
+      543
+    ],
+    [
+      "Emotional",
+      535
+    ],
+    [
+      "Nature",
+      529
+    ],
+    [
+      "Singleplayer",
+      523
+    ],
+    [
+      "Atmospheric",
+      516
+    ],
+    [
+      "Stylized",
+      510
+    ],
+    [
+      "Side Scroller",
+      506
+    ],
+    [
+      "Cute",
+      496
+    ],
+    [
+      "2D Platformer",
+      407
+    ],
+    [
+      "Mystery",
+      362
+    ],
+    [
+      "2.5D",
+      362
+    ],
+    [
+      "Action",
+      359
+    ],
+    [
+      "Visual Novel",
+      353
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.060760+00:00"
+}

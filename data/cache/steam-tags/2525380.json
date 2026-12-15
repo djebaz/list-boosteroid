@@ -1,0 +1,86 @@
+{
+  "appid": "2525380",
+  "pairs": [
+    [
+      "Action",
+      670
+    ],
+    [
+      "Adventure",
+      665
+    ],
+    [
+      "Action-Adventure",
+      628
+    ],
+    [
+      "Platformer",
+      611
+    ],
+    [
+      "Puzzle",
+      598
+    ],
+    [
+      "3D Platformer",
+      588
+    ],
+    [
+      "Third Person",
+      575
+    ],
+    [
+      "Exploration",
+      565
+    ],
+    [
+      "Precision Platformer",
+      528
+    ],
+    [
+      "Puzzle Platformer",
+      516
+    ],
+    [
+      "Retro",
+      515
+    ],
+    [
+      "Parkour",
+      475
+    ],
+    [
+      "Third-Person Shooter",
+      463
+    ],
+    [
+      "Atmospheric",
+      443
+    ],
+    [
+      "3D",
+      411
+    ],
+    [
+      "Stylized",
+      401
+    ],
+    [
+      "Mystery",
+      381
+    ],
+    [
+      "Female Protagonist",
+      345
+    ],
+    [
+      "Old School",
+      331
+    ],
+    [
+      "Dark",
+      280
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.904147+00:00"
+}

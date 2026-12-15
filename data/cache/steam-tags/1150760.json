@@ -1,0 +1,86 @@
+{
+  "appid": "1150760",
+  "pairs": [
+    [
+      "Immersive Sim",
+      841
+    ],
+    [
+      "Stealth",
+      762
+    ],
+    [
+      "Survival Horror",
+      760
+    ],
+    [
+      "FPS",
+      633
+    ],
+    [
+      "Atmospheric",
+      585
+    ],
+    [
+      "First-Person",
+      575
+    ],
+    [
+      "Exploration",
+      552
+    ],
+    [
+      "Singleplayer",
+      504
+    ],
+    [
+      "Retro",
+      479
+    ],
+    [
+      "Steampunk",
+      477
+    ],
+    [
+      "Shooter",
+      452
+    ],
+    [
+      "Gothic",
+      444
+    ],
+    [
+      "Dark",
+      419
+    ],
+    [
+      "PvE",
+      419
+    ],
+    [
+      "Resource Management",
+      394
+    ],
+    [
+      "Lovecraftian",
+      392
+    ],
+    [
+      "Physics",
+      363
+    ],
+    [
+      "Action",
+      357
+    ],
+    [
+      "Mystery",
+      338
+    ],
+    [
+      "Indie",
+      241
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.704958+00:00"
+}

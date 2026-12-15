@@ -1,0 +1,86 @@
+{
+  "appid": "1331550",
+  "pairs": [
+    [
+      "Management",
+      1275
+    ],
+    [
+      "Economy",
+      992
+    ],
+    [
+      "Simulation",
+      855
+    ],
+    [
+      "Capitalism",
+      805
+    ],
+    [
+      "Life Sim",
+      706
+    ],
+    [
+      "Sandbox",
+      524
+    ],
+    [
+      "Singleplayer",
+      477
+    ],
+    [
+      "Resource Management",
+      469
+    ],
+    [
+      "Time Management",
+      454
+    ],
+    [
+      "Inventory Management",
+      446
+    ],
+    [
+      "Immersive Sim",
+      422
+    ],
+    [
+      "3D",
+      377
+    ],
+    [
+      "Top-Down",
+      370
+    ],
+    [
+      "Third Person",
+      367
+    ],
+    [
+      "Open World",
+      354
+    ],
+    [
+      "RPG",
+      325
+    ],
+    [
+      "Modern",
+      220
+    ],
+    [
+      "Stylized",
+      204
+    ],
+    [
+      "Isometric",
+      183
+    ],
+    [
+      "CRPG",
+      165
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.748829+00:00"
+}

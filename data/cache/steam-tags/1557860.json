@@ -1,0 +1,46 @@
+{
+  "appid": "1557860",
+  "pairs": [
+    [
+      "Racing",
+      1983
+    ],
+    [
+      "Split Screen",
+      1368
+    ],
+    [
+      "Action-Adventure",
+      1229
+    ],
+    [
+      "Third Person",
+      1145
+    ],
+    [
+      "Combat Racing",
+      1089
+    ],
+    [
+      "PvP",
+      810
+    ],
+    [
+      "Multiplayer",
+      810
+    ],
+    [
+      "Singleplayer",
+      726
+    ],
+    [
+      "Vehicular Combat",
+      670
+    ],
+    [
+      "Open World",
+      167
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.655079+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1574480",
+  "pairs": [
+    [
+      "FPS",
+      567
+    ],
+    [
+      "Retro",
+      560
+    ],
+    [
+      "Espionage",
+      545
+    ],
+    [
+      "Exploration",
+      545
+    ],
+    [
+      "Conspiracy",
+      536
+    ],
+    [
+      "Hacking",
+      522
+    ],
+    [
+      "Linear",
+      517
+    ],
+    [
+      "1990's",
+      517
+    ],
+    [
+      "Shooter",
+      514
+    ],
+    [
+      "Action",
+      513
+    ],
+    [
+      "Singleplayer",
+      506
+    ],
+    [
+      "Co-op",
+      500
+    ],
+    [
+      "First-Person",
+      500
+    ],
+    [
+      "Online Co-Op",
+      486
+    ],
+    [
+      "Multiplayer",
+      473
+    ],
+    [
+      "Local Multiplayer",
+      467
+    ],
+    [
+      "Action-Adventure",
+      445
+    ],
+    [
+      "Adventure",
+      429
+    ],
+    [
+      "Old School",
+      426
+    ],
+    [
+      "Boomer Shooter",
+      420
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.905882+00:00"
+}

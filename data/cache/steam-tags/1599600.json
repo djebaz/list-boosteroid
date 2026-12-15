@@ -1,0 +1,86 @@
+{
+  "appid": "1599600",
+  "pairs": [
+    [
+      "Co-op",
+      974
+    ],
+    [
+      "Management",
+      784
+    ],
+    [
+      "Cooking",
+      707
+    ],
+    [
+      "Local Co-Op",
+      641
+    ],
+    [
+      "Roguelite",
+      631
+    ],
+    [
+      "Building",
+      603
+    ],
+    [
+      "Roguelike",
+      550
+    ],
+    [
+      "Cute",
+      483
+    ],
+    [
+      "Online Co-Op",
+      440
+    ],
+    [
+      "Funny",
+      438
+    ],
+    [
+      "4 Player Local",
+      432
+    ],
+    [
+      "Procedural Generation",
+      432
+    ],
+    [
+      "Base Building",
+      420
+    ],
+    [
+      "Casual",
+      417
+    ],
+    [
+      "Controller",
+      397
+    ],
+    [
+      "Strategy",
+      380
+    ],
+    [
+      "Action Roguelike",
+      357
+    ],
+    [
+      "Top-Down",
+      346
+    ],
+    [
+      "Singleplayer",
+      314
+    ],
+    [
+      "Action",
+      244
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.484132+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "283640",
+  "pairs": [
+    [
+      "Souls-like",
+      1753
+    ],
+    [
+      "Metroidvania",
+      888
+    ],
+    [
+      "Dark Fantasy",
+      778
+    ],
+    [
+      "2D",
+      742
+    ],
+    [
+      "Difficult",
+      724
+    ],
+    [
+      "RPG",
+      672
+    ],
+    [
+      "Action",
+      552
+    ],
+    [
+      "Platformer",
+      514
+    ],
+    [
+      "Local Co-Op",
+      383
+    ],
+    [
+      "Indie",
+      383
+    ],
+    [
+      "Atmospheric",
+      329
+    ],
+    [
+      "Dark",
+      319
+    ],
+    [
+      "Action RPG",
+      300
+    ],
+    [
+      "Co-op",
+      284
+    ],
+    [
+      "Side Scroller",
+      272
+    ],
+    [
+      "Gore",
+      272
+    ],
+    [
+      "Singleplayer",
+      242
+    ],
+    [
+      "Adventure",
+      211
+    ],
+    [
+      "Horror",
+      197
+    ],
+    [
+      "Story Rich",
+      176
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.799817+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2989180",
+  "pairs": [
+    [
+      "Action",
+      908
+    ],
+    [
+      "Adventure",
+      844
+    ],
+    [
+      "Action-Adventure",
+      701
+    ],
+    [
+      "Platformer",
+      688
+    ],
+    [
+      "Puzzle",
+      651
+    ],
+    [
+      "Singleplayer",
+      568
+    ],
+    [
+      "Puzzle Platformer",
+      559
+    ],
+    [
+      "Colorful",
+      504
+    ],
+    [
+      "Funny",
+      504
+    ],
+    [
+      "Cute",
+      500
+    ],
+    [
+      "Exploration",
+      408
+    ],
+    [
+      "Arcade",
+      403
+    ],
+    [
+      "2D Platformer",
+      389
+    ],
+    [
+      "2.5D",
+      376
+    ],
+    [
+      "Cartoony",
+      353
+    ],
+    [
+      "Cinematic",
+      344
+    ],
+    [
+      "Comedy",
+      339
+    ],
+    [
+      "Atmospheric",
+      330
+    ],
+    [
+      "Stealth",
+      316
+    ],
+    [
+      "Nature",
+      307
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.977444+00:00"
+}

@@ -1,0 +1,82 @@
+{
+  "appid": "21980",
+  "pairs": [
+    [
+      "Western",
+      1603
+    ],
+    [
+      "Action",
+      1265
+    ],
+    [
+      "FPS",
+      1120
+    ],
+    [
+      "Singleplayer",
+      705
+    ],
+    [
+      "Multiplayer",
+      695
+    ],
+    [
+      "Shooter",
+      599
+    ],
+    [
+      "First-Person",
+      560
+    ],
+    [
+      "Open World",
+      512
+    ],
+    [
+      "Story Rich",
+      483
+    ],
+    [
+      "Adventure",
+      473
+    ],
+    [
+      "Atmospheric",
+      415
+    ],
+    [
+      "Historical",
+      318
+    ],
+    [
+      "Bullet Time",
+      280
+    ],
+    [
+      "Violent",
+      251
+    ],
+    [
+      "Gore",
+      222
+    ],
+    [
+      "Great Soundtrack",
+      154
+    ],
+    [
+      "Controller",
+      144
+    ],
+    [
+      "Co-op",
+      125
+    ],
+    [
+      "Classic",
+      67
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.568683+00:00"
+}

@@ -1,0 +1,78 @@
+{
+  "appid": "2492670",
+  "pairs": [
+    [
+      "Action",
+      953
+    ],
+    [
+      "Exploration",
+      892
+    ],
+    [
+      "Espionage",
+      876
+    ],
+    [
+      "Third-Person Shooter",
+      846
+    ],
+    [
+      "Stealth",
+      723
+    ],
+    [
+      "Action RPG",
+      630
+    ],
+    [
+      "3D",
+      615
+    ],
+    [
+      "Story Rich",
+      600
+    ],
+    [
+      "Third Person",
+      584
+    ],
+    [
+      "Adventure",
+      553
+    ],
+    [
+      "Tanks",
+      476
+    ],
+    [
+      "Tactical",
+      415
+    ],
+    [
+      "Cinematic",
+      353
+    ],
+    [
+      "Violent",
+      338
+    ],
+    [
+      "Singleplayer",
+      292
+    ],
+    [
+      "Survival",
+      292
+    ],
+    [
+      "War",
+      292
+    ],
+    [
+      "Mystery",
+      261
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.914942+00:00"
+}

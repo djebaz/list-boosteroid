@@ -1,0 +1,62 @@
+{
+  "appid": "769560",
+  "pairs": [
+    [
+      "Card Game",
+      1211
+    ],
+    [
+      "Free to Play",
+      1199
+    ],
+    [
+      "Strategy",
+      1140
+    ],
+    [
+      "Deckbuilding",
+      1021
+    ],
+    [
+      "Card Battler",
+      914
+    ],
+    [
+      "Indie",
+      914
+    ],
+    [
+      "Adventure",
+      831
+    ],
+    [
+      "Roguelite",
+      653
+    ],
+    [
+      "Singleplayer",
+      498
+    ],
+    [
+      "Roguelike Deckbuilder",
+      486
+    ],
+    [
+      "Roguelike",
+      403
+    ],
+    [
+      "Female Protagonist",
+      356
+    ],
+    [
+      "Turn-Based",
+      201
+    ],
+    [
+      "RPG",
+      166
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.421632+00:00"
+}

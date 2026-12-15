@@ -1,0 +1,86 @@
+{
+  "appid": "2881650",
+  "pairs": [
+    [
+      "Online Co-Op",
+      794
+    ],
+    [
+      "Horror",
+      792
+    ],
+    [
+      "Procedural Generation",
+      743
+    ],
+    [
+      "Exploration",
+      685
+    ],
+    [
+      "Action Roguelike",
+      663
+    ],
+    [
+      "Multiplayer",
+      637
+    ],
+    [
+      "Comedy",
+      614
+    ],
+    [
+      "Physics",
+      597
+    ],
+    [
+      "Co-op",
+      588
+    ],
+    [
+      "Funny",
+      574
+    ],
+    [
+      "First-Person",
+      535
+    ],
+    [
+      "Psychological Horror",
+      331
+    ],
+    [
+      "Survival Horror",
+      330
+    ],
+    [
+      "Atmospheric",
+      321
+    ],
+    [
+      "Adventure",
+      314
+    ],
+    [
+      "Post-apocalyptic",
+      313
+    ],
+    [
+      "3D",
+      311
+    ],
+    [
+      "Time Management",
+      295
+    ],
+    [
+      "Investigation",
+      280
+    ],
+    [
+      "Mystery",
+      273
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.421586+00:00"
+}

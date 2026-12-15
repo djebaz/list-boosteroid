@@ -1,0 +1,86 @@
+{
+  "appid": "2990",
+  "pairs": [
+    [
+      "Racing",
+      808
+    ],
+    [
+      "Combat Racing",
+      764
+    ],
+    [
+      "Multiplayer",
+      552
+    ],
+    [
+      "Destruction",
+      532
+    ],
+    [
+      "Automobile Sim",
+      518
+    ],
+    [
+      "Vehicular Combat",
+      516
+    ],
+    [
+      "Driving",
+      503
+    ],
+    [
+      "Action",
+      499
+    ],
+    [
+      "Singleplayer",
+      496
+    ],
+    [
+      "Arcade",
+      494
+    ],
+    [
+      "Local Multiplayer",
+      477
+    ],
+    [
+      "Physics",
+      477
+    ],
+    [
+      "Funny",
+      465
+    ],
+    [
+      "Casual",
+      440
+    ],
+    [
+      "3D",
+      431
+    ],
+    [
+      "Third Person",
+      429
+    ],
+    [
+      "Baseball",
+      409
+    ],
+    [
+      "Basketball",
+      404
+    ],
+    [
+      "Bowling",
+      394
+    ],
+    [
+      "Football (American)",
+      382
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.670704+00:00"
+}

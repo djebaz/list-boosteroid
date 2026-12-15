@@ -1,0 +1,86 @@
+{
+  "appid": "1426210",
+  "pairs": [
+    [
+      "Co-op",
+      1485
+    ],
+    [
+      "Multiplayer",
+      1080
+    ],
+    [
+      "Split Screen",
+      897
+    ],
+    [
+      "Local Co-Op",
+      873
+    ],
+    [
+      "Online Co-Op",
+      732
+    ],
+    [
+      "Puzzle",
+      679
+    ],
+    [
+      "Adventure",
+      561
+    ],
+    [
+      "Story Rich",
+      469
+    ],
+    [
+      "Co-op Campaign",
+      410
+    ],
+    [
+      "Local Multiplayer",
+      407
+    ],
+    [
+      "Puzzle Platformer",
+      308
+    ],
+    [
+      "Action-Adventure",
+      277
+    ],
+    [
+      "3D Platformer",
+      270
+    ],
+    [
+      "Emotional",
+      254
+    ],
+    [
+      "Platformer",
+      247
+    ],
+    [
+      "Exploration",
+      234
+    ],
+    [
+      "Action",
+      234
+    ],
+    [
+      "Atmospheric",
+      212
+    ],
+    [
+      "Minigames",
+      193
+    ],
+    [
+      "Female Protagonist",
+      168
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.197130+00:00"
+}

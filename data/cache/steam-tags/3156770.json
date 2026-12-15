@@ -1,0 +1,86 @@
+{
+  "appid": "3156770",
+  "pairs": [
+    [
+      "FPS",
+      709
+    ],
+    [
+      "Dark Fantasy",
+      614
+    ],
+    [
+      "Roguelite",
+      611
+    ],
+    [
+      "Shooter",
+      603
+    ],
+    [
+      "RPG",
+      600
+    ],
+    [
+      "Early Access",
+      563
+    ],
+    [
+      "Souls-like",
+      563
+    ],
+    [
+      "PvE",
+      551
+    ],
+    [
+      "Exploration",
+      546
+    ],
+    [
+      "First-Person",
+      540
+    ],
+    [
+      "Loot",
+      537
+    ],
+    [
+      "Action RPG",
+      531
+    ],
+    [
+      "Horror",
+      520
+    ],
+    [
+      "Character Customization",
+      514
+    ],
+    [
+      "Singleplayer",
+      511
+    ],
+    [
+      "Extraction Shooter",
+      434
+    ],
+    [
+      "Action",
+      297
+    ],
+    [
+      "Controller",
+      257
+    ],
+    [
+      "Roguelike",
+      251
+    ],
+    [
+      "Action Roguelike",
+      237
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.114766+00:00"
+}

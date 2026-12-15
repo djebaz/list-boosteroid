@@ -1,0 +1,86 @@
+{
+  "appid": "297000",
+  "pairs": [
+    [
+      "Strategy",
+      1563
+    ],
+    [
+      "Turn-Based Strategy",
+      1125
+    ],
+    [
+      "Classic",
+      1099
+    ],
+    [
+      "Multiplayer",
+      789
+    ],
+    [
+      "Fantasy",
+      753
+    ],
+    [
+      "RPG",
+      610
+    ],
+    [
+      "Great Soundtrack",
+      563
+    ],
+    [
+      "Turn-Based",
+      551
+    ],
+    [
+      "Atmospheric",
+      499
+    ],
+    [
+      "Singleplayer",
+      430
+    ],
+    [
+      "Co-op",
+      328
+    ],
+    [
+      "Remake",
+      289
+    ],
+    [
+      "Adventure",
+      261
+    ],
+    [
+      "Replay Value",
+      210
+    ],
+    [
+      "Local Multiplayer",
+      197
+    ],
+    [
+      "Retro",
+      197
+    ],
+    [
+      "Magic",
+      166
+    ],
+    [
+      "Local Co-Op",
+      161
+    ],
+    [
+      "Nostalgia",
+      112
+    ],
+    [
+      "Action",
+      87
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.239453+00:00"
+}

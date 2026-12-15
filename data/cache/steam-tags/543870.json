@@ -1,0 +1,50 @@
+{
+  "appid": "543870",
+  "pairs": [
+    [
+      "Action",
+      1707
+    ],
+    [
+      "Adventure",
+      1676
+    ],
+    [
+      "Anime",
+      1676
+    ],
+    [
+      "Strategy",
+      1189
+    ],
+    [
+      "Fighting",
+      1097
+    ],
+    [
+      "Multiplayer",
+      792
+    ],
+    [
+      "Ninja",
+      518
+    ],
+    [
+      "Story Rich",
+      487
+    ],
+    [
+      "3D Fighter",
+      304
+    ],
+    [
+      "Open World",
+      304
+    ],
+    [
+      "Singleplayer",
+      243
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.935397+00:00"
+}

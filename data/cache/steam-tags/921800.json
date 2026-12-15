@@ -1,0 +1,86 @@
+{
+  "appid": "921800",
+  "pairs": [
+    [
+      "CRPG",
+      831
+    ],
+    [
+      "Turn-Based Combat",
+      824
+    ],
+    [
+      "RPG",
+      807
+    ],
+    [
+      "Post-apocalyptic",
+      802
+    ],
+    [
+      "Strategy",
+      800
+    ],
+    [
+      "Isometric",
+      582
+    ],
+    [
+      "Sci-fi",
+      542
+    ],
+    [
+      "Adventure",
+      531
+    ],
+    [
+      "Exploration",
+      486
+    ],
+    [
+      "Story Rich",
+      406
+    ],
+    [
+      "Choices Matter",
+      382
+    ],
+    [
+      "Turn-Based",
+      371
+    ],
+    [
+      "Atmospheric",
+      366
+    ],
+    [
+      "Indie",
+      360
+    ],
+    [
+      "Singleplayer",
+      357
+    ],
+    [
+      "Open World",
+      355
+    ],
+    [
+      "Tactical",
+      324
+    ],
+    [
+      "Multiple Endings",
+      300
+    ],
+    [
+      "Survival",
+      291
+    ],
+    [
+      "Alternate History",
+      273
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.814333+00:00"
+}

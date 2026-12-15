@@ -1,0 +1,86 @@
+{
+  "appid": "2200",
+  "pairs": [
+    [
+      "FPS",
+      1325
+    ],
+    [
+      "Arena Shooter",
+      1022
+    ],
+    [
+      "Action",
+      955
+    ],
+    [
+      "Classic",
+      950
+    ],
+    [
+      "Multiplayer",
+      911
+    ],
+    [
+      "Shooter",
+      591
+    ],
+    [
+      "Competitive",
+      558
+    ],
+    [
+      "1990's",
+      541
+    ],
+    [
+      "First-Person",
+      458
+    ],
+    [
+      "Gore",
+      414
+    ],
+    [
+      "Fast-Paced",
+      381
+    ],
+    [
+      "Difficult",
+      314
+    ],
+    [
+      "Singleplayer",
+      270
+    ],
+    [
+      "Sci-fi",
+      254
+    ],
+    [
+      "Moddable",
+      243
+    ],
+    [
+      "eSports",
+      226
+    ],
+    [
+      "Old School",
+      215
+    ],
+    [
+      "Violent",
+      149
+    ],
+    [
+      "Atmospheric",
+      127
+    ],
+    [
+      "Retro",
+      88
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.592580+00:00"
+}

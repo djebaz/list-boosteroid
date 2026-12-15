@@ -1,0 +1,86 @@
+{
+  "appid": "3834090",
+  "pairs": [
+    [
+      "Online Co-Op",
+      1116
+    ],
+    [
+      "Multiplayer",
+      864
+    ],
+    [
+      "Horror",
+      723
+    ],
+    [
+      "Comedy",
+      716
+    ],
+    [
+      "Magic",
+      716
+    ],
+    [
+      "Physics",
+      544
+    ],
+    [
+      "Dark Fantasy",
+      537
+    ],
+    [
+      "Survival Horror",
+      481
+    ],
+    [
+      "Procedural Generation",
+      427
+    ],
+    [
+      "First-Person",
+      418
+    ],
+    [
+      "Dungeon Crawler",
+      411
+    ],
+    [
+      "Exploration",
+      405
+    ],
+    [
+      "Funny",
+      405
+    ],
+    [
+      "Co-op",
+      399
+    ],
+    [
+      "Action",
+      399
+    ],
+    [
+      "Stealth",
+      333
+    ],
+    [
+      "Stylized",
+      311
+    ],
+    [
+      "Fantasy",
+      289
+    ],
+    [
+      "Action Roguelike",
+      276
+    ],
+    [
+      "PvE",
+      220
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.886213+00:00"
+}

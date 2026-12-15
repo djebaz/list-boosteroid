@@ -1,0 +1,86 @@
+{
+  "appid": "2569760",
+  "pairs": [
+    [
+      "Co-op",
+      946
+    ],
+    [
+      "Psychological Horror",
+      809
+    ],
+    [
+      "Lovecraftian",
+      809
+    ],
+    [
+      "Roguelite",
+      752
+    ],
+    [
+      "Horror",
+      718
+    ],
+    [
+      "Action",
+      706
+    ],
+    [
+      "Adventure",
+      684
+    ],
+    [
+      "First-Person",
+      672
+    ],
+    [
+      "Exploration",
+      604
+    ],
+    [
+      "Violent",
+      581
+    ],
+    [
+      "Dark",
+      444
+    ],
+    [
+      "Gore",
+      387
+    ],
+    [
+      "Roguelike",
+      364
+    ],
+    [
+      "Multiplayer",
+      342
+    ],
+    [
+      "Extraction Shooter",
+      330
+    ],
+    [
+      "Online Co-Op",
+      285
+    ],
+    [
+      "Pirates",
+      159
+    ],
+    [
+      "Survival Horror",
+      148
+    ],
+    [
+      "Survival",
+      136
+    ],
+    [
+      "Open World",
+      114
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.015255+00:00"
+}

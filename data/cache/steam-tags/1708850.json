@@ -1,0 +1,86 @@
+{
+  "appid": "1708850",
+  "pairs": [
+    [
+      "Multiplayer",
+      596
+    ],
+    [
+      "Open World",
+      589
+    ],
+    [
+      "Simulation",
+      589
+    ],
+    [
+      "Crime",
+      582
+    ],
+    [
+      "Singleplayer",
+      524
+    ],
+    [
+      "First-Person",
+      521
+    ],
+    [
+      "Action",
+      514
+    ],
+    [
+      "RPG",
+      495
+    ],
+    [
+      "Sandbox",
+      495
+    ],
+    [
+      "Inventory Management",
+      495
+    ],
+    [
+      "Atmospheric",
+      476
+    ],
+    [
+      "Crafting",
+      476
+    ],
+    [
+      "Resource Management",
+      473
+    ],
+    [
+      "Adventure",
+      471
+    ],
+    [
+      "Management",
+      463
+    ],
+    [
+      "Co-op Campaign",
+      460
+    ],
+    [
+      "Trading",
+      453
+    ],
+    [
+      "Realistic",
+      443
+    ],
+    [
+      "3D",
+      443
+    ],
+    [
+      "Co-op",
+      433
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.296586+00:00"
+}

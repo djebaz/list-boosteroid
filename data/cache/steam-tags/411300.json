@@ -1,0 +1,86 @@
+{
+  "appid": "411300",
+  "pairs": [
+    [
+      "RPG",
+      1277
+    ],
+    [
+      "Open World",
+      1224
+    ],
+    [
+      "Singleplayer",
+      838
+    ],
+    [
+      "Post-apocalyptic",
+      701
+    ],
+    [
+      "Sci-fi",
+      618
+    ],
+    [
+      "Fantasy",
+      588
+    ],
+    [
+      "Adventure",
+      576
+    ],
+    [
+      "Action",
+      517
+    ],
+    [
+      "Third Person",
+      478
+    ],
+    [
+      "Gothic",
+      419
+    ],
+    [
+      "Story Rich",
+      416
+    ],
+    [
+      "Atmospheric",
+      392
+    ],
+    [
+      "Choices Matter",
+      383
+    ],
+    [
+      "Difficult",
+      297
+    ],
+    [
+      "War",
+      255
+    ],
+    [
+      "Futuristic",
+      246
+    ],
+    [
+      "Violent",
+      208
+    ],
+    [
+      "Dark Fantasy",
+      202
+    ],
+    [
+      "Base Building",
+      193
+    ],
+    [
+      "Third-Person Shooter",
+      166
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.146092+00:00"
+}

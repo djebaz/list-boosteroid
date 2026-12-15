@@ -1,0 +1,86 @@
+{
+  "appid": "3585800",
+  "pairs": [
+    [
+      "Simulation",
+      565
+    ],
+    [
+      "Exploration",
+      556
+    ],
+    [
+      "Mining",
+      541
+    ],
+    [
+      "Online Co-Op",
+      527
+    ],
+    [
+      "Co-op",
+      527
+    ],
+    [
+      "Multiplayer",
+      522
+    ],
+    [
+      "Sandbox",
+      522
+    ],
+    [
+      "Management",
+      517
+    ],
+    [
+      "Adventure",
+      512
+    ],
+    [
+      "Destruction",
+      507
+    ],
+    [
+      "Inventory Management",
+      505
+    ],
+    [
+      "Voxel",
+      503
+    ],
+    [
+      "Casual",
+      490
+    ],
+    [
+      "Crafting",
+      476
+    ],
+    [
+      "Economy",
+      476
+    ],
+    [
+      "First-Person",
+      464
+    ],
+    [
+      "Procedural Generation",
+      464
+    ],
+    [
+      "Realistic",
+      449
+    ],
+    [
+      "Singleplayer",
+      435
+    ],
+    [
+      "3D",
+      432
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.295105+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1113000",
+  "pairs": [
+    [
+      "JRPG",
+      1059
+    ],
+    [
+      "Great Soundtrack",
+      845
+    ],
+    [
+      "Story Rich",
+      804
+    ],
+    [
+      "Anime",
+      770
+    ],
+    [
+      "Turn-Based Combat",
+      715
+    ],
+    [
+      "RPG",
+      644
+    ],
+    [
+      "Singleplayer",
+      604
+    ],
+    [
+      "Party-Based RPG",
+      563
+    ],
+    [
+      "Mystery",
+      540
+    ],
+    [
+      "Emotional",
+      474
+    ],
+    [
+      "Multiple Endings",
+      473
+    ],
+    [
+      "Turn-Based Strategy",
+      457
+    ],
+    [
+      "Detective",
+      372
+    ],
+    [
+      "Dating Sim",
+      363
+    ],
+    [
+      "Colorful",
+      333
+    ],
+    [
+      "Adventure",
+      283
+    ],
+    [
+      "Strategy",
+      256
+    ],
+    [
+      "Visual Novel",
+      191
+    ],
+    [
+      "Violent",
+      132
+    ],
+    [
+      "Turn-Based",
+      113
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.919771+00:00"
+}

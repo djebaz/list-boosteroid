@@ -1,0 +1,86 @@
+{
+  "appid": "1602000",
+  "pairs": [
+    [
+      "Simulation",
+      619
+    ],
+    [
+      "Management",
+      607
+    ],
+    [
+      "Building",
+      593
+    ],
+    [
+      "City Builder",
+      589
+    ],
+    [
+      "Casual",
+      580
+    ],
+    [
+      "Sandbox",
+      573
+    ],
+    [
+      "Decorating",
+      550
+    ],
+    [
+      "Economy",
+      545
+    ],
+    [
+      "Strategy",
+      526
+    ],
+    [
+      "Relaxing",
+      522
+    ],
+    [
+      "Singleplayer",
+      506
+    ],
+    [
+      "3D",
+      496
+    ],
+    [
+      "Capitalism",
+      473
+    ],
+    [
+      "Family Friendly",
+      452
+    ],
+    [
+      "Funny",
+      443
+    ],
+    [
+      "Indie",
+      429
+    ],
+    [
+      "Top-Down",
+      415
+    ],
+    [
+      "Time Manipulation",
+      383
+    ],
+    [
+      "Character Customization",
+      348
+    ],
+    [
+      "Isometric",
+      339
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.714337+00:00"
+}

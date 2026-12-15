@@ -1,0 +1,86 @@
+{
+  "appid": "1538550",
+  "pairs": [
+    [
+      "Adventure",
+      730
+    ],
+    [
+      "Co-op Campaign",
+      693
+    ],
+    [
+      "Local Co-Op",
+      670
+    ],
+    [
+      "Online Co-Op",
+      670
+    ],
+    [
+      "Casual",
+      657
+    ],
+    [
+      "Puzzle",
+      607
+    ],
+    [
+      "3D Platformer",
+      588
+    ],
+    [
+      "Puzzle Platformer",
+      563
+    ],
+    [
+      "Abstract",
+      534
+    ],
+    [
+      "Cute",
+      532
+    ],
+    [
+      "Atmospheric",
+      496
+    ],
+    [
+      "Family Friendly",
+      478
+    ],
+    [
+      "Co-op",
+      457
+    ],
+    [
+      "Physics",
+      440
+    ],
+    [
+      "Cozy",
+      407
+    ],
+    [
+      "Colorful",
+      367
+    ],
+    [
+      "Exploration",
+      329
+    ],
+    [
+      "Local Multiplayer",
+      306
+    ],
+    [
+      "Multiplayer",
+      269
+    ],
+    [
+      "Building",
+      198
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.279479+00:00"
+}

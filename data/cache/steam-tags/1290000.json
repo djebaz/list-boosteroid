@@ -1,0 +1,86 @@
+{
+  "appid": "1290000",
+  "pairs": [
+    [
+      "Casual",
+      871
+    ],
+    [
+      "Cleaning",
+      690
+    ],
+    [
+      "Relaxing",
+      643
+    ],
+    [
+      "Simulation",
+      623
+    ],
+    [
+      "Multiplayer",
+      579
+    ],
+    [
+      "First-Person",
+      545
+    ],
+    [
+      "3D",
+      515
+    ],
+    [
+      "Sandbox",
+      503
+    ],
+    [
+      "Co-op",
+      498
+    ],
+    [
+      "Online Co-Op",
+      474
+    ],
+    [
+      "Funny",
+      472
+    ],
+    [
+      "Colorful",
+      437
+    ],
+    [
+      "Immersive Sim",
+      437
+    ],
+    [
+      "Family Friendly",
+      434
+    ],
+    [
+      "Singleplayer",
+      419
+    ],
+    [
+      "Wholesome",
+      419
+    ],
+    [
+      "Story Rich",
+      409
+    ],
+    [
+      "Realistic",
+      405
+    ],
+    [
+      "Indie",
+      350
+    ],
+    [
+      "Cozy",
+      269
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.658082+00:00"
+}

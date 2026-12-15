@@ -1,0 +1,86 @@
+{
+  "appid": "2205850",
+  "pairs": [
+    [
+      "Auto Battler",
+      1322
+    ],
+    [
+      "Dwarves",
+      1289
+    ],
+    [
+      "RPG",
+      544
+    ],
+    [
+      "Roguelike",
+      505
+    ],
+    [
+      "Character Customization",
+      501
+    ],
+    [
+      "Strategy",
+      472
+    ],
+    [
+      "Loot",
+      459
+    ],
+    [
+      "Party-Based RPG",
+      456
+    ],
+    [
+      "Tactical RPG",
+      439
+    ],
+    [
+      "Perma Death",
+      429
+    ],
+    [
+      "Pixel Graphics",
+      426
+    ],
+    [
+      "Inventory Management",
+      426
+    ],
+    [
+      "2D",
+      423
+    ],
+    [
+      "Roguelite",
+      400
+    ],
+    [
+      "Procedural Generation",
+      387
+    ],
+    [
+      "Fantasy",
+      367
+    ],
+    [
+      "Singleplayer",
+      341
+    ],
+    [
+      "Magic",
+      298
+    ],
+    [
+      "Strategy RPG",
+      298
+    ],
+    [
+      "Adventure",
+      209
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.624758+00:00"
+}

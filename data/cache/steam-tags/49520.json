@@ -1,0 +1,86 @@
+{
+  "appid": "49520",
+  "pairs": [
+    [
+      "Loot",
+      1009
+    ],
+    [
+      "Shooter",
+      957
+    ],
+    [
+      "Action",
+      943
+    ],
+    [
+      "Multiplayer",
+      787
+    ],
+    [
+      "Co-op",
+      773
+    ],
+    [
+      "Looter Shooter",
+      746
+    ],
+    [
+      "FPS",
+      714
+    ],
+    [
+      "RPG",
+      573
+    ],
+    [
+      "First-Person",
+      560
+    ],
+    [
+      "Funny",
+      525
+    ],
+    [
+      "Comedy",
+      501
+    ],
+    [
+      "Open World",
+      368
+    ],
+    [
+      "Combat",
+      308
+    ],
+    [
+      "Online Co-Op",
+      224
+    ],
+    [
+      "Adventure",
+      211
+    ],
+    [
+      "Action RPG",
+      186
+    ],
+    [
+      "Dark Humor",
+      178
+    ],
+    [
+      "Singleplayer",
+      147
+    ],
+    [
+      "Memes",
+      141
+    ],
+    [
+      "Sci-fi",
+      138
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:40.030741+00:00"
+}

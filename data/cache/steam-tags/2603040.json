@@ -1,0 +1,70 @@
+{
+  "appid": "2603040",
+  "pairs": [
+    [
+      "Racing",
+      1436
+    ],
+    [
+      "Simulation",
+      938
+    ],
+    [
+      "Motorbike",
+      900
+    ],
+    [
+      "Sports",
+      862
+    ],
+    [
+      "Realistic",
+      785
+    ],
+    [
+      "Physics",
+      727
+    ],
+    [
+      "Multiplayer",
+      613
+    ],
+    [
+      "eSports",
+      593
+    ],
+    [
+      "Driving",
+      574
+    ],
+    [
+      "Singleplayer",
+      536
+    ],
+    [
+      "Atmospheric",
+      459
+    ],
+    [
+      "Third Person",
+      402
+    ],
+    [
+      "First-Person",
+      383
+    ],
+    [
+      "Action",
+      325
+    ],
+    [
+      "PvP",
+      249
+    ],
+    [
+      "Automobile Sim",
+      210
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.080324+00:00"
+}

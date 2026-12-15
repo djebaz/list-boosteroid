@@ -1,0 +1,86 @@
+{
+  "appid": "312610",
+  "pairs": [
+    [
+      "Action",
+      1238
+    ],
+    [
+      "Arcade",
+      1096
+    ],
+    [
+      "Co-op",
+      786
+    ],
+    [
+      "Classic",
+      769
+    ],
+    [
+      "2D",
+      744
+    ],
+    [
+      "Shoot 'Em Up",
+      744
+    ],
+    [
+      "Retro",
+      702
+    ],
+    [
+      "Multiplayer",
+      619
+    ],
+    [
+      "Side Scroller",
+      577
+    ],
+    [
+      "Pixel Graphics",
+      468
+    ],
+    [
+      "Shooter",
+      401
+    ],
+    [
+      "Local Co-Op",
+      384
+    ],
+    [
+      "Great Soundtrack",
+      276
+    ],
+    [
+      "Difficult",
+      267
+    ],
+    [
+      "Singleplayer",
+      217
+    ],
+    [
+      "Old School",
+      192
+    ],
+    [
+      "Adventure",
+      175
+    ],
+    [
+      "Platformer",
+      125
+    ],
+    [
+      "Anime",
+      108
+    ],
+    [
+      "Local Multiplayer",
+      100
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.784192+00:00"
+}

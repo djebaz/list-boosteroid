@@ -1,0 +1,86 @@
+{
+  "appid": "1170950",
+  "pairs": [
+    [
+      "MMORPG",
+      672
+    ],
+    [
+      "Open World",
+      605
+    ],
+    [
+      "Sandbox",
+      605
+    ],
+    [
+      "PvP",
+      595
+    ],
+    [
+      "Character Customization",
+      571
+    ],
+    [
+      "RPG",
+      543
+    ],
+    [
+      "First-Person",
+      539
+    ],
+    [
+      "Exploration",
+      537
+    ],
+    [
+      "Swordplay",
+      533
+    ],
+    [
+      "Medieval",
+      522
+    ],
+    [
+      "Fantasy",
+      513
+    ],
+    [
+      "Magic",
+      496
+    ],
+    [
+      "Crafting",
+      468
+    ],
+    [
+      "Survival",
+      447
+    ],
+    [
+      "Adventure",
+      421
+    ],
+    [
+      "Massively Multiplayer",
+      404
+    ],
+    [
+      "Old School",
+      402
+    ],
+    [
+      "Multiplayer",
+      400
+    ],
+    [
+      "Combat",
+      389
+    ],
+    [
+      "Gore",
+      325
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.808087+00:00"
+}

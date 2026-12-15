@@ -1,0 +1,86 @@
+{
+  "appid": "573090",
+  "pairs": [
+    [
+      "Sandbox",
+      670
+    ],
+    [
+      "Building",
+      573
+    ],
+    [
+      "Open World",
+      567
+    ],
+    [
+      "Base Building",
+      546
+    ],
+    [
+      "Physics",
+      526
+    ],
+    [
+      "Immersive Sim",
+      523
+    ],
+    [
+      "Flight",
+      517
+    ],
+    [
+      "Automation",
+      516
+    ],
+    [
+      "Programming",
+      497
+    ],
+    [
+      "Sailing",
+      491
+    ],
+    [
+      "Exploration",
+      489
+    ],
+    [
+      "PvP",
+      479
+    ],
+    [
+      "Naval",
+      465
+    ],
+    [
+      "Trains",
+      460
+    ],
+    [
+      "Survival",
+      458
+    ],
+    [
+      "Tutorial",
+      452
+    ],
+    [
+      "First-Person",
+      447
+    ],
+    [
+      "Open World Survival Craft",
+      444
+    ],
+    [
+      "Third Person",
+      440
+    ],
+    [
+      "Multiplayer",
+      431
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.437211+00:00"
+}

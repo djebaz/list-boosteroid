@@ -1,0 +1,86 @@
+{
+  "appid": "2868840",
+  "pairs": [
+    [
+      "Roguelike",
+      994
+    ],
+    [
+      "Card Game",
+      907
+    ],
+    [
+      "Deckbuilding",
+      839
+    ],
+    [
+      "Co-op",
+      783
+    ],
+    [
+      "Strategy",
+      735
+    ],
+    [
+      "Roguelike Deckbuilder",
+      690
+    ],
+    [
+      "Multiplayer",
+      657
+    ],
+    [
+      "Turn-Based Combat",
+      582
+    ],
+    [
+      "Card Battler",
+      492
+    ],
+    [
+      "Indie",
+      459
+    ],
+    [
+      "Difficult",
+      378
+    ],
+    [
+      "Roguelite",
+      378
+    ],
+    [
+      "Early Access",
+      335
+    ],
+    [
+      "2D",
+      308
+    ],
+    [
+      "Singleplayer",
+      301
+    ],
+    [
+      "Replay Value",
+      285
+    ],
+    [
+      "Dungeon Crawler",
+      281
+    ],
+    [
+      "Fantasy",
+      243
+    ],
+    [
+      "Procedural Generation",
+      229
+    ],
+    [
+      "Mouse Only",
+      114
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.870587+00:00"
+}

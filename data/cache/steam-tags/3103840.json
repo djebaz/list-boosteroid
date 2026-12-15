@@ -1,0 +1,78 @@
+{
+  "appid": "3103840",
+  "pairs": [
+    [
+      "Simulation",
+      1180
+    ],
+    [
+      "Management",
+      949
+    ],
+    [
+      "Free to Play",
+      944
+    ],
+    [
+      "Economy",
+      765
+    ],
+    [
+      "Singleplayer",
+      748
+    ],
+    [
+      "Capitalism",
+      610
+    ],
+    [
+      "Collectathon",
+      575
+    ],
+    [
+      "Immersive Sim",
+      552
+    ],
+    [
+      "Life Sim",
+      552
+    ],
+    [
+      "First-Person",
+      535
+    ],
+    [
+      "3D",
+      506
+    ],
+    [
+      "Trading",
+      460
+    ],
+    [
+      "Co-op",
+      414
+    ],
+    [
+      "Online Co-Op",
+      356
+    ],
+    [
+      "Local Multiplayer",
+      287
+    ],
+    [
+      "Trading Card Game",
+      218
+    ],
+    [
+      "Card Game",
+      172
+    ],
+    [
+      "Relaxing",
+      166
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.265334+00:00"
+}

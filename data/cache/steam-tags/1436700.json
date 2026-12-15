@@ -1,0 +1,86 @@
+{
+  "appid": "1436700",
+  "pairs": [
+    [
+      "Action",
+      743
+    ],
+    [
+      "Adventure",
+      735
+    ],
+    [
+      "RPG",
+      694
+    ],
+    [
+      "Platformer",
+      656
+    ],
+    [
+      "Action-Adventure",
+      636
+    ],
+    [
+      "Puzzle Platformer",
+      633
+    ],
+    [
+      "2D Platformer",
+      615
+    ],
+    [
+      "2D",
+      547
+    ],
+    [
+      "3D",
+      534
+    ],
+    [
+      "Colorful",
+      501
+    ],
+    [
+      "Family Friendly",
+      478
+    ],
+    [
+      "Fantasy",
+      473
+    ],
+    [
+      "Co-op",
+      440
+    ],
+    [
+      "Combat",
+      404
+    ],
+    [
+      "Female Protagonist",
+      397
+    ],
+    [
+      "Local Co-Op",
+      394
+    ],
+    [
+      "Physics",
+      379
+    ],
+    [
+      "Local Multiplayer",
+      285
+    ],
+    [
+      "Multiplayer",
+      236
+    ],
+    [
+      "Online Co-Op",
+      211
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.091647+00:00"
+}

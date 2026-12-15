@@ -1,0 +1,86 @@
+{
+  "appid": "57300",
+  "pairs": [
+    [
+      "Horror",
+      1596
+    ],
+    [
+      "Gore",
+      647
+    ],
+    [
+      "Psychological Horror",
+      645
+    ],
+    [
+      "Survival Horror",
+      641
+    ],
+    [
+      "Atmospheric",
+      631
+    ],
+    [
+      "Puzzle",
+      629
+    ],
+    [
+      "First-Person",
+      620
+    ],
+    [
+      "Dark",
+      467
+    ],
+    [
+      "Nudity",
+      467
+    ],
+    [
+      "Lovecraftian",
+      460
+    ],
+    [
+      "Adventure",
+      451
+    ],
+    [
+      "Indie",
+      448
+    ],
+    [
+      "Singleplayer",
+      433
+    ],
+    [
+      "Stealth",
+      291
+    ],
+    [
+      "Exploration",
+      290
+    ],
+    [
+      "Action",
+      280
+    ],
+    [
+      "Story Rich",
+      252
+    ],
+    [
+      "Physics",
+      249
+    ],
+    [
+      "Walking Simulator",
+      249
+    ],
+    [
+      "Surreal",
+      244
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.799817+00:00"
+}

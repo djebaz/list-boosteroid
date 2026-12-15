@@ -1,0 +1,86 @@
+{
+  "appid": "1669000",
+  "pairs": [
+    [
+      "Strategy",
+      618
+    ],
+    [
+      "4X",
+      573
+    ],
+    [
+      "Turn-Based Strategy",
+      567
+    ],
+    [
+      "Fantasy",
+      561
+    ],
+    [
+      "Character Customization",
+      557
+    ],
+    [
+      "RPG",
+      523
+    ],
+    [
+      "Grand Strategy",
+      510
+    ],
+    [
+      "Turn-Based Combat",
+      500
+    ],
+    [
+      "Dark Fantasy",
+      500
+    ],
+    [
+      "War",
+      490
+    ],
+    [
+      "Tactical",
+      480
+    ],
+    [
+      "Tactical RPG",
+      476
+    ],
+    [
+      "Simulation",
+      474
+    ],
+    [
+      "Strategy RPG",
+      472
+    ],
+    [
+      "Multiplayer",
+      464
+    ],
+    [
+      "Exploration",
+      462
+    ],
+    [
+      "Singleplayer",
+      460
+    ],
+    [
+      "Choices Matter",
+      451
+    ],
+    [
+      "Co-op",
+      441
+    ],
+    [
+      "Moddable",
+      411
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.670704+00:00"
+}

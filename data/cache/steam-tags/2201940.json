@@ -1,0 +1,86 @@
+{
+  "appid": "2201940",
+  "pairs": [
+    [
+      "Simulation",
+      757
+    ],
+    [
+      "Destruction",
+      702
+    ],
+    [
+      "Multiplayer",
+      668
+    ],
+    [
+      "Online Co-Op",
+      648
+    ],
+    [
+      "Exploration",
+      589
+    ],
+    [
+      "Management",
+      569
+    ],
+    [
+      "Building",
+      564
+    ],
+    [
+      "Realistic",
+      549
+    ],
+    [
+      "First-Person",
+      539
+    ],
+    [
+      "Indie",
+      490
+    ],
+    [
+      "Relaxing",
+      490
+    ],
+    [
+      "Action",
+      470
+    ],
+    [
+      "Casual",
+      465
+    ],
+    [
+      "Sandbox",
+      450
+    ],
+    [
+      "Inventory Management",
+      386
+    ],
+    [
+      "Atmospheric",
+      371
+    ],
+    [
+      "Family Friendly",
+      346
+    ],
+    [
+      "Crafting",
+      336
+    ],
+    [
+      "Adventure",
+      321
+    ],
+    [
+      "Education",
+      282
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.640383+00:00"
+}

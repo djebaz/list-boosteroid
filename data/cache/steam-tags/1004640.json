@@ -1,0 +1,86 @@
+{
+  "appid": "1004640",
+  "pairs": [
+    [
+      "Turn-Based Strategy",
+      613
+    ],
+    [
+      "Turn-Based Tactics",
+      596
+    ],
+    [
+      "Tactical RPG",
+      587
+    ],
+    [
+      "Fantasy",
+      552
+    ],
+    [
+      "Medieval",
+      547
+    ],
+    [
+      "Story Rich",
+      535
+    ],
+    [
+      "JRPG",
+      534
+    ],
+    [
+      "Strategy RPG",
+      520
+    ],
+    [
+      "RPG",
+      509
+    ],
+    [
+      "Emotional",
+      509
+    ],
+    [
+      "Turn-Based Combat",
+      494
+    ],
+    [
+      "Pixel Graphics",
+      486
+    ],
+    [
+      "Top-Down",
+      485
+    ],
+    [
+      "Class-Based",
+      462
+    ],
+    [
+      "Magic",
+      457
+    ],
+    [
+      "Singleplayer",
+      453
+    ],
+    [
+      "Atmospheric",
+      445
+    ],
+    [
+      "Strategy",
+      422
+    ],
+    [
+      "Simulation",
+      399
+    ],
+    [
+      "Isometric",
+      386
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.263855+00:00"
+}

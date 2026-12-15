@@ -1,0 +1,86 @@
+{
+  "appid": "208650",
+  "pairs": [
+    [
+      "Action",
+      1086
+    ],
+    [
+      "Open World",
+      1031
+    ],
+    [
+      "Superhero",
+      881
+    ],
+    [
+      "Stealth",
+      784
+    ],
+    [
+      "Singleplayer",
+      705
+    ],
+    [
+      "Third Person",
+      699
+    ],
+    [
+      "Adventure",
+      677
+    ],
+    [
+      "Detective",
+      561
+    ],
+    [
+      "Story Rich",
+      538
+    ],
+    [
+      "Fighting",
+      499
+    ],
+    [
+      "Atmospheric",
+      444
+    ],
+    [
+      "Dark",
+      409
+    ],
+    [
+      "Comic Book",
+      367
+    ],
+    [
+      "Beat 'em up",
+      326
+    ],
+    [
+      "Puzzle",
+      259
+    ],
+    [
+      "Horror",
+      173
+    ],
+    [
+      "Sandbox",
+      150
+    ],
+    [
+      "Epic",
+      146
+    ],
+    [
+      "Strategy",
+      146
+    ],
+    [
+      "Multiplayer",
+      108
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:40.030741+00:00"
+}

@@ -1,0 +1,70 @@
+{
+  "appid": "2019810",
+  "pairs": [
+    [
+      "Puzzle",
+      1422
+    ],
+    [
+      "Mystery",
+      1044
+    ],
+    [
+      "Point & Click",
+      1000
+    ],
+    [
+      "Adventure",
+      974
+    ],
+    [
+      "Casual",
+      825
+    ],
+    [
+      "3D",
+      825
+    ],
+    [
+      "Atmospheric",
+      649
+    ],
+    [
+      "Hidden Object",
+      640
+    ],
+    [
+      "Indie",
+      544
+    ],
+    [
+      "Story Rich",
+      526
+    ],
+    [
+      "Incremental",
+      377
+    ],
+    [
+      "Singleplayer",
+      368
+    ],
+    [
+      "Cinematic",
+      289
+    ],
+    [
+      "Stylized",
+      280
+    ],
+    [
+      "Escape Room",
+      184
+    ],
+    [
+      "First-Person",
+      43
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.112765+00:00"
+}

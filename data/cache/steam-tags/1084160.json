@@ -1,0 +1,86 @@
+{
+  "appid": "1084160",
+  "pairs": [
+    [
+      "Strategy",
+      1169
+    ],
+    [
+      "Turn-Based Tactics",
+      1117
+    ],
+    [
+      "Tactical",
+      911
+    ],
+    [
+      "Turn-Based Strategy",
+      799
+    ],
+    [
+      "Turn-Based Combat",
+      791
+    ],
+    [
+      "RPG",
+      687
+    ],
+    [
+      "Tactical RPG",
+      619
+    ],
+    [
+      "Singleplayer",
+      490
+    ],
+    [
+      "Isometric",
+      438
+    ],
+    [
+      "Strategy RPG",
+      438
+    ],
+    [
+      "Co-op Campaign",
+      412
+    ],
+    [
+      "Loot",
+      352
+    ],
+    [
+      "Turn-Based",
+      309
+    ],
+    [
+      "Military",
+      309
+    ],
+    [
+      "Action",
+      309
+    ],
+    [
+      "3D",
+      266
+    ],
+    [
+      "Co-op",
+      223
+    ],
+    [
+      "Classic",
+      163
+    ],
+    [
+      "Online Co-Op",
+      120
+    ],
+    [
+      "Sexual Content",
+      68
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.546633+00:00"
+}

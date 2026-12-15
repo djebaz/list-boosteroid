@@ -1,0 +1,86 @@
+{
+  "appid": "2787320",
+  "pairs": [
+    [
+      "Co-op",
+      679
+    ],
+    [
+      "Adventure",
+      662
+    ],
+    [
+      "Split Screen",
+      632
+    ],
+    [
+      "Online Co-Op",
+      626
+    ],
+    [
+      "Action",
+      616
+    ],
+    [
+      "Third Person",
+      602
+    ],
+    [
+      "Platformer",
+      566
+    ],
+    [
+      "Sci-fi",
+      566
+    ],
+    [
+      "Space",
+      536
+    ],
+    [
+      "Exploration",
+      529
+    ],
+    [
+      "Multiplayer",
+      516
+    ],
+    [
+      "Metroidvania",
+      509
+    ],
+    [
+      "Action-Adventure",
+      493
+    ],
+    [
+      "Comedy",
+      483
+    ],
+    [
+      "Open World",
+      473
+    ],
+    [
+      "Colorful",
+      399
+    ],
+    [
+      "Survival",
+      339
+    ],
+    [
+      "Singleplayer",
+      289
+    ],
+    [
+      "Puzzle",
+      269
+    ],
+    [
+      "Co-op Campaign",
+      206
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.451354+00:00"
+}

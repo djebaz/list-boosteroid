@@ -1,0 +1,86 @@
+{
+  "appid": "673750",
+  "pairs": [
+    [
+      "Platformer",
+      639
+    ],
+    [
+      "Sandbox",
+      626
+    ],
+    [
+      "Multiplayer",
+      592
+    ],
+    [
+      "Co-op",
+      573
+    ],
+    [
+      "Singleplayer",
+      538
+    ],
+    [
+      "Funny",
+      525
+    ],
+    [
+      "Online Co-Op",
+      518
+    ],
+    [
+      "Local Co-Op",
+      510
+    ],
+    [
+      "Physics",
+      499
+    ],
+    [
+      "Comedy",
+      483
+    ],
+    [
+      "Party",
+      480
+    ],
+    [
+      "2D Platformer",
+      473
+    ],
+    [
+      "Casual",
+      473
+    ],
+    [
+      "Memes",
+      462
+    ],
+    [
+      "Puzzle Platformer",
+      462
+    ],
+    [
+      "Action",
+      459
+    ],
+    [
+      "Adventure",
+      454
+    ],
+    [
+      "PvP",
+      448
+    ],
+    [
+      "Local Multiplayer",
+      397
+    ],
+    [
+      "Party Game",
+      379
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.714337+00:00"
+}

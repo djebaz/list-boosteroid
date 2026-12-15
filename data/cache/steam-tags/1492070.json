@@ -1,0 +1,86 @@
+{
+  "appid": "1492070",
+  "pairs": [
+    [
+      "Adventure",
+      707
+    ],
+    [
+      "Co-op",
+      699
+    ],
+    [
+      "Atmospheric",
+      681
+    ],
+    [
+      "Action-Adventure",
+      658
+    ],
+    [
+      "Multiplayer",
+      475
+    ],
+    [
+      "FPS",
+      466
+    ],
+    [
+      "Story Rich",
+      465
+    ],
+    [
+      "Survival",
+      463
+    ],
+    [
+      "Zombies",
+      461
+    ],
+    [
+      "Third-Person Shooter",
+      460
+    ],
+    [
+      "Survival Horror",
+      458
+    ],
+    [
+      "3D",
+      457
+    ],
+    [
+      "Online Co-Op",
+      454
+    ],
+    [
+      "Shooter",
+      453
+    ],
+    [
+      "Singleplayer",
+      447
+    ],
+    [
+      "Horror",
+      446
+    ],
+    [
+      "First-Person",
+      443
+    ],
+    [
+      "Action",
+      440
+    ],
+    [
+      "PvE",
+      431
+    ],
+    [
+      "Realistic",
+      426
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.390335+00:00"
+}

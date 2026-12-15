@@ -1,0 +1,86 @@
+{
+  "appid": "373420",
+  "pairs": [
+    [
+      "RPG",
+      1634
+    ],
+    [
+      "Turn-Based",
+      842
+    ],
+    [
+      "Co-op",
+      738
+    ],
+    [
+      "Fantasy",
+      621
+    ],
+    [
+      "Adventure",
+      607
+    ],
+    [
+      "Party-Based RPG",
+      574
+    ],
+    [
+      "Strategy",
+      514
+    ],
+    [
+      "Turn-Based Combat",
+      488
+    ],
+    [
+      "Story Rich",
+      473
+    ],
+    [
+      "CRPG",
+      451
+    ],
+    [
+      "Character Customization",
+      415
+    ],
+    [
+      "Open World",
+      408
+    ],
+    [
+      "Local Co-Op",
+      347
+    ],
+    [
+      "Singleplayer",
+      345
+    ],
+    [
+      "Isometric",
+      318
+    ],
+    [
+      "Multiplayer",
+      288
+    ],
+    [
+      "Turn-Based Strategy",
+      248
+    ],
+    [
+      "Indie",
+      239
+    ],
+    [
+      "Great Soundtrack",
+      221
+    ],
+    [
+      "Split Screen",
+      218
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.687190+00:00"
+}

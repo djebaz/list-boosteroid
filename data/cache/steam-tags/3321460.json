@@ -1,0 +1,86 @@
+{
+  "appid": "3321460",
+  "pairs": [
+    [
+      "Open World",
+      1027
+    ],
+    [
+      "Singleplayer",
+      799
+    ],
+    [
+      "Action",
+      787
+    ],
+    [
+      "Exploration",
+      686
+    ],
+    [
+      "Adventure",
+      673
+    ],
+    [
+      "Combat",
+      559
+    ],
+    [
+      "Fantasy",
+      542
+    ],
+    [
+      "Medieval",
+      527
+    ],
+    [
+      "RPG",
+      515
+    ],
+    [
+      "Action-Adventure",
+      505
+    ],
+    [
+      "Third Person",
+      462
+    ],
+    [
+      "Dragons",
+      450
+    ],
+    [
+      "Choose Your Own Adventure",
+      368
+    ],
+    [
+      "Story Rich",
+      344
+    ],
+    [
+      "Horses",
+      340
+    ],
+    [
+      "PvE",
+      324
+    ],
+    [
+      "Artificial Intelligence",
+      306
+    ],
+    [
+      "3D",
+      306
+    ],
+    [
+      "Gore",
+      251
+    ],
+    [
+      "Souls-like",
+      218
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.854963+00:00"
+}

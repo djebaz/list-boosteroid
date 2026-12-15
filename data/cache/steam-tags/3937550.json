@@ -1,0 +1,86 @@
+{
+  "appid": "3937550",
+  "pairs": [
+    [
+      "Action",
+      1130
+    ],
+    [
+      "Adventure",
+      970
+    ],
+    [
+      "RPG",
+      933
+    ],
+    [
+      "Beat 'em up",
+      724
+    ],
+    [
+      "Action-Adventure",
+      700
+    ],
+    [
+      "Open World",
+      565
+    ],
+    [
+      "Crime",
+      528
+    ],
+    [
+      "Action RPG",
+      491
+    ],
+    [
+      "Combat",
+      479
+    ],
+    [
+      "Story Rich",
+      479
+    ],
+    [
+      "Martial Arts",
+      442
+    ],
+    [
+      "Singleplayer",
+      380
+    ],
+    [
+      "Funny",
+      368
+    ],
+    [
+      "Violent",
+      368
+    ],
+    [
+      "Atmospheric",
+      343
+    ],
+    [
+      "Dark",
+      294
+    ],
+    [
+      "Dating Sim",
+      233
+    ],
+    [
+      "JRPG",
+      221
+    ],
+    [
+      "Realistic",
+      184
+    ],
+    [
+      "Third Person",
+      159
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.993067+00:00"
+}

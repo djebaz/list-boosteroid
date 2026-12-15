@@ -1,0 +1,86 @@
+{
+  "appid": "207490",
+  "pairs": [
+    [
+      "Platformer",
+      1345
+    ],
+    [
+      "2D",
+      852
+    ],
+    [
+      "Local Co-Op",
+      817
+    ],
+    [
+      "Adventure",
+      692
+    ],
+    [
+      "Cartoony",
+      682
+    ],
+    [
+      "Great Soundtrack",
+      612
+    ],
+    [
+      "Action",
+      568
+    ],
+    [
+      "Colorful",
+      553
+    ],
+    [
+      "Funny",
+      478
+    ],
+    [
+      "Singleplayer",
+      393
+    ],
+    [
+      "Co-op",
+      368
+    ],
+    [
+      "Local Multiplayer",
+      363
+    ],
+    [
+      "Controller",
+      338
+    ],
+    [
+      "4 Player Local",
+      323
+    ],
+    [
+      "Comedy",
+      308
+    ],
+    [
+      "Multiplayer",
+      293
+    ],
+    [
+      "Family Friendly",
+      293
+    ],
+    [
+      "Side Scroller",
+      264
+    ],
+    [
+      "Difficult",
+      229
+    ],
+    [
+      "Fantasy",
+      219
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.768568+00:00"
+}

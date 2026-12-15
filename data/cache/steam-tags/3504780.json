@@ -1,0 +1,86 @@
+{
+  "appid": "3504780",
+  "pairs": [
+    [
+      "Multiplayer",
+      581
+    ],
+    [
+      "PvP",
+      563
+    ],
+    [
+      "Space",
+      557
+    ],
+    [
+      "Adventure",
+      554
+    ],
+    [
+      "FPS",
+      549
+    ],
+    [
+      "Co-op",
+      547
+    ],
+    [
+      "Extraction Shooter",
+      547
+    ],
+    [
+      "First-Person",
+      520
+    ],
+    [
+      "Shooter",
+      515
+    ],
+    [
+      "Looter Shooter",
+      504
+    ],
+    [
+      "Online Co-Op",
+      497
+    ],
+    [
+      "Team-Based",
+      496
+    ],
+    [
+      "Spaceships",
+      475
+    ],
+    [
+      "Action",
+      472
+    ],
+    [
+      "PvE",
+      459
+    ],
+    [
+      "Sci-fi",
+      454
+    ],
+    [
+      "RPG",
+      444
+    ],
+    [
+      "Battle Royale",
+      440
+    ],
+    [
+      "Space Sim",
+      409
+    ],
+    [
+      "Strategy",
+      406
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.420105+00:00"
+}

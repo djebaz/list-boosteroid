@@ -1,0 +1,86 @@
+{
+  "appid": "231430",
+  "pairs": [
+    [
+      "Strategy",
+      4385
+    ],
+    [
+      "World War II",
+      925
+    ],
+    [
+      "RTS",
+      860
+    ],
+    [
+      "Multiplayer",
+      468
+    ],
+    [
+      "Tactical",
+      444
+    ],
+    [
+      "War",
+      386
+    ],
+    [
+      "Historical",
+      373
+    ],
+    [
+      "Military",
+      356
+    ],
+    [
+      "Singleplayer",
+      340
+    ],
+    [
+      "Co-op",
+      206
+    ],
+    [
+      "Online Co-Op",
+      192
+    ],
+    [
+      "Base Building",
+      185
+    ],
+    [
+      "Tanks",
+      168
+    ],
+    [
+      "Real-Time",
+      165
+    ],
+    [
+      "Action",
+      153
+    ],
+    [
+      "Real-Time with Pause",
+      100
+    ],
+    [
+      "Simulation",
+      89
+    ],
+    [
+      "Atmospheric",
+      89
+    ],
+    [
+      "Great Soundtrack",
+      74
+    ],
+    [
+      "Adventure",
+      30
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.796566+00:00"
+}

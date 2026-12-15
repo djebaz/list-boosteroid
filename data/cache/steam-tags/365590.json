@@ -1,0 +1,86 @@
+{
+  "appid": "365590",
+  "pairs": [
+    [
+      "Open World",
+      982
+    ],
+    [
+      "Looter Shooter",
+      764
+    ],
+    [
+      "Multiplayer",
+      763
+    ],
+    [
+      "Third-Person Shooter",
+      761
+    ],
+    [
+      "Action",
+      652
+    ],
+    [
+      "Co-op",
+      639
+    ],
+    [
+      "Shooter",
+      631
+    ],
+    [
+      "RPG",
+      546
+    ],
+    [
+      "Online Co-Op",
+      538
+    ],
+    [
+      "Post-apocalyptic",
+      511
+    ],
+    [
+      "Survival",
+      483
+    ],
+    [
+      "Massively Multiplayer",
+      377
+    ],
+    [
+      "Tactical",
+      375
+    ],
+    [
+      "Third Person",
+      365
+    ],
+    [
+      "Singleplayer",
+      359
+    ],
+    [
+      "MMORPG",
+      319
+    ],
+    [
+      "Adventure",
+      299
+    ],
+    [
+      "Atmospheric",
+      281
+    ],
+    [
+      "FPS",
+      183
+    ],
+    [
+      "Stealth",
+      162
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:40.046362+00:00"
+}

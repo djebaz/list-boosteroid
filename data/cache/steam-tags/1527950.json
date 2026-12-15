@@ -1,0 +1,86 @@
+{
+  "appid": "1527950",
+  "pairs": [
+    [
+      "RPG",
+      952
+    ],
+    [
+      "Open World",
+      871
+    ],
+    [
+      "Turn-Based Strategy",
+      854
+    ],
+    [
+      "Medieval",
+      698
+    ],
+    [
+      "Party-Based RPG",
+      693
+    ],
+    [
+      "Turn-Based Combat",
+      574
+    ],
+    [
+      "Co-op",
+      536
+    ],
+    [
+      "Adventure",
+      502
+    ],
+    [
+      "Tactical RPG",
+      455
+    ],
+    [
+      "Strategy",
+      437
+    ],
+    [
+      "Multiplayer",
+      427
+    ],
+    [
+      "Singleplayer",
+      396
+    ],
+    [
+      "Sandbox",
+      380
+    ],
+    [
+      "Exploration",
+      380
+    ],
+    [
+      "Survival",
+      363
+    ],
+    [
+      "Turn-Based",
+      344
+    ],
+    [
+      "Online Co-Op",
+      305
+    ],
+    [
+      "Story Rich",
+      303
+    ],
+    [
+      "Indie",
+      261
+    ],
+    [
+      "Violent",
+      261
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.704958+00:00"
+}

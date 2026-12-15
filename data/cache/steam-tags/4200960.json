@@ -1,0 +1,86 @@
+{
+  "appid": "4200960",
+  "pairs": [
+    [
+      "Stealth",
+      1008
+    ],
+    [
+      "Atmospheric",
+      808
+    ],
+    [
+      "Story Rich",
+      750
+    ],
+    [
+      "Steampunk",
+      703
+    ],
+    [
+      "Medieval",
+      691
+    ],
+    [
+      "Adventure",
+      656
+    ],
+    [
+      "Immersive Sim",
+      644
+    ],
+    [
+      "Action",
+      621
+    ],
+    [
+      "Singleplayer",
+      621
+    ],
+    [
+      "First-Person",
+      562
+    ],
+    [
+      "Lore-Rich",
+      492
+    ],
+    [
+      "Exploration",
+      410
+    ],
+    [
+      "Action-Adventure",
+      386
+    ],
+    [
+      "3D",
+      293
+    ],
+    [
+      "1990's",
+      281
+    ],
+    [
+      "Retro",
+      246
+    ],
+    [
+      "Hand-drawn",
+      234
+    ],
+    [
+      "FMV",
+      234
+    ],
+    [
+      "Classic",
+      187
+    ],
+    [
+      "Combat",
+      164
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.518681+00:00"
+}

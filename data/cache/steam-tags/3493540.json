@@ -1,0 +1,86 @@
+{
+  "appid": "3493540",
+  "pairs": [
+    [
+      "Simulation",
+      872
+    ],
+    [
+      "Transportation",
+      792
+    ],
+    [
+      "Management",
+      767
+    ],
+    [
+      "City Builder",
+      744
+    ],
+    [
+      "Casual",
+      701
+    ],
+    [
+      "Strategy",
+      670
+    ],
+    [
+      "Economy",
+      659
+    ],
+    [
+      "Trains",
+      650
+    ],
+    [
+      "Realistic",
+      554
+    ],
+    [
+      "Sandbox",
+      542
+    ],
+    [
+      "Time Management",
+      454
+    ],
+    [
+      "Procedural Generation",
+      420
+    ],
+    [
+      "Resource Management",
+      406
+    ],
+    [
+      "3D",
+      343
+    ],
+    [
+      "Grand Strategy",
+      335
+    ],
+    [
+      "Level Editor",
+      298
+    ],
+    [
+      "Moddable",
+      275
+    ],
+    [
+      "Singleplayer",
+      221
+    ],
+    [
+      "Trading",
+      176
+    ],
+    [
+      "Building",
+      110
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.765258+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1637320",
+  "pairs": [
+    [
+      "Singleplayer",
+      687
+    ],
+    [
+      "Post-apocalyptic",
+      678
+    ],
+    [
+      "Roguelike",
+      675
+    ],
+    [
+      "Action",
+      665
+    ],
+    [
+      "Sci-fi",
+      543
+    ],
+    [
+      "Combat",
+      492
+    ],
+    [
+      "Resource Management",
+      458
+    ],
+    [
+      "Tower Defense",
+      454
+    ],
+    [
+      "Pixel Graphics",
+      451
+    ],
+    [
+      "Atmospheric",
+      447
+    ],
+    [
+      "Procedural Generation",
+      446
+    ],
+    [
+      "Space",
+      446
+    ],
+    [
+      "Replay Value",
+      446
+    ],
+    [
+      "Physics",
+      445
+    ],
+    [
+      "Exploration",
+      445
+    ],
+    [
+      "2D",
+      444
+    ],
+    [
+      "Retro",
+      444
+    ],
+    [
+      "Controller",
+      443
+    ],
+    [
+      "Tactical",
+      441
+    ],
+    [
+      "Adventure",
+      440
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.515382+00:00"
+}

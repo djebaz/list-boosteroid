@@ -1,0 +1,86 @@
+{
+  "appid": "1454370",
+  "pairs": [
+    [
+      "Action",
+      1022
+    ],
+    [
+      "Adventure",
+      988
+    ],
+    [
+      "Space",
+      827
+    ],
+    [
+      "Sci-fi",
+      701
+    ],
+    [
+      "Exploration",
+      666
+    ],
+    [
+      "Multiplayer",
+      632
+    ],
+    [
+      "Online Co-Op",
+      597
+    ],
+    [
+      "3D",
+      574
+    ],
+    [
+      "Third Person",
+      505
+    ],
+    [
+      "Sandbox",
+      482
+    ],
+    [
+      "Open World",
+      436
+    ],
+    [
+      "Stylized",
+      436
+    ],
+    [
+      "PvE",
+      425
+    ],
+    [
+      "Early Access",
+      402
+    ],
+    [
+      "Extraction Shooter",
+      390
+    ],
+    [
+      "Action-Adventure",
+      344
+    ],
+    [
+      "Co-op",
+      195
+    ],
+    [
+      "Massively Multiplayer",
+      137
+    ],
+    [
+      "MMORPG",
+      137
+    ],
+    [
+      "Survival",
+      91
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.636213+00:00"
+}

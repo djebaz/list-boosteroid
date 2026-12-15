@@ -1,0 +1,86 @@
+{
+  "appid": "1486920",
+  "pairs": [
+    [
+      "RTS",
+      2312
+    ],
+    [
+      "Strategy",
+      2198
+    ],
+    [
+      "Base Building",
+      778
+    ],
+    [
+      "Singleplayer",
+      695
+    ],
+    [
+      "Multiplayer",
+      554
+    ],
+    [
+      "Isometric",
+      353
+    ],
+    [
+      "3D",
+      334
+    ],
+    [
+      "Real-Time",
+      321
+    ],
+    [
+      "War",
+      311
+    ],
+    [
+      "Action",
+      250
+    ],
+    [
+      "PvP",
+      233
+    ],
+    [
+      "Action RTS",
+      230
+    ],
+    [
+      "Great Soundtrack",
+      209
+    ],
+    [
+      "Military",
+      208
+    ],
+    [
+      "Wargame",
+      199
+    ],
+    [
+      "Futuristic",
+      196
+    ],
+    [
+      "FMV",
+      185
+    ],
+    [
+      "Cinematic",
+      158
+    ],
+    [
+      "Top-Down",
+      146
+    ],
+    [
+      "Modern",
+      122
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.310731+00:00"
+}

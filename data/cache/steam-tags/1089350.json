@@ -1,0 +1,62 @@
+{
+  "appid": "1089350",
+  "pairs": [
+    [
+      "Basketball",
+      3165
+    ],
+    [
+      "Sports",
+      1989
+    ],
+    [
+      "Simulation",
+      1347
+    ],
+    [
+      "Multiplayer",
+      1208
+    ],
+    [
+      "Singleplayer",
+      545
+    ],
+    [
+      "Capitalism",
+      417
+    ],
+    [
+      "Loot",
+      235
+    ],
+    [
+      "Casual",
+      235
+    ],
+    [
+      "Local Multiplayer",
+      181
+    ],
+    [
+      "Controller",
+      160
+    ],
+    [
+      "Character Customization",
+      160
+    ],
+    [
+      "Massively Multiplayer",
+      160
+    ],
+    [
+      "Realistic",
+      139
+    ],
+    [
+      "Sandbox",
+      53
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.255077+00:00"
+}

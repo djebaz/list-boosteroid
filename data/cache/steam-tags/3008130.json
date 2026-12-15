@@ -1,0 +1,86 @@
+{
+  "appid": "3008130",
+  "pairs": [
+    [
+      "Zombies",
+      742
+    ],
+    [
+      "Open World",
+      701
+    ],
+    [
+      "Multiplayer",
+      657
+    ],
+    [
+      "Parkour",
+      641
+    ],
+    [
+      "Horror",
+      639
+    ],
+    [
+      "First-Person",
+      639
+    ],
+    [
+      "Action",
+      603
+    ],
+    [
+      "Co-op Campaign",
+      553
+    ],
+    [
+      "Singleplayer",
+      522
+    ],
+    [
+      "Gore",
+      522
+    ],
+    [
+      "Post-apocalyptic",
+      465
+    ],
+    [
+      "Exploration",
+      460
+    ],
+    [
+      "Story Rich",
+      434
+    ],
+    [
+      "RPG",
+      372
+    ],
+    [
+      "Action-Adventure",
+      372
+    ],
+    [
+      "Combat",
+      370
+    ],
+    [
+      "Violent",
+      354
+    ],
+    [
+      "Realistic",
+      320
+    ],
+    [
+      "Adventure",
+      315
+    ],
+    [
+      "Co-op",
+      305
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.295105+00:00"
+}

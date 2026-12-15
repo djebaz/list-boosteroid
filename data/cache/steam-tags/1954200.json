@@ -1,0 +1,86 @@
+{
+  "appid": "1954200",
+  "pairs": [
+    [
+      "Adventure",
+      784
+    ],
+    [
+      "Action",
+      775
+    ],
+    [
+      "Action-Adventure",
+      743
+    ],
+    [
+      "Female Protagonist",
+      734
+    ],
+    [
+      "Souls-like",
+      713
+    ],
+    [
+      "Exploration",
+      629
+    ],
+    [
+      "3D Platformer",
+      613
+    ],
+    [
+      "Third Person",
+      532
+    ],
+    [
+      "Fantasy",
+      529
+    ],
+    [
+      "Atmospheric",
+      509
+    ],
+    [
+      "Cinematic",
+      509
+    ],
+    [
+      "Magic",
+      491
+    ],
+    [
+      "3D",
+      463
+    ],
+    [
+      "Nature",
+      400
+    ],
+    [
+      "Story Rich",
+      354
+    ],
+    [
+      "Combat",
+      338
+    ],
+    [
+      "Singleplayer",
+      334
+    ],
+    [
+      "Controller",
+      266
+    ],
+    [
+      "Indie",
+      159
+    ],
+    [
+      "Mystery",
+      115
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.065298+00:00"
+}

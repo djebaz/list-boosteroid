@@ -1,0 +1,86 @@
+{
+  "appid": "5175310",
+  "pairs": [
+    [
+      "Online Co-Op",
+      590
+    ],
+    [
+      "Multiplayer",
+      576
+    ],
+    [
+      "Co-op",
+      573
+    ],
+    [
+      "Team-Based",
+      552
+    ],
+    [
+      "Social Deduction",
+      542
+    ],
+    [
+      "Party Game",
+      534
+    ],
+    [
+      "Funny",
+      534
+    ],
+    [
+      "First-Person",
+      519
+    ],
+    [
+      "PvP",
+      515
+    ],
+    [
+      "Stealth",
+      513
+    ],
+    [
+      "Action",
+      492
+    ],
+    [
+      "Comedy",
+      490
+    ],
+    [
+      "Simulation",
+      481
+    ],
+    [
+      "Physics",
+      477
+    ],
+    [
+      "3D",
+      471
+    ],
+    [
+      "Casual",
+      454
+    ],
+    [
+      "Indie",
+      444
+    ],
+    [
+      "Cartoony",
+      421
+    ],
+    [
+      "Dark Humor",
+      410
+    ],
+    [
+      "Colorful",
+      404
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.521290+00:00"
+}

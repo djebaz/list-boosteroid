@@ -1,0 +1,86 @@
+{
+  "appid": "606160",
+  "pairs": [
+    [
+      "Sci-fi",
+      576
+    ],
+    [
+      "Singleplayer",
+      576
+    ],
+    [
+      "Psychological Horror",
+      573
+    ],
+    [
+      "Atmospheric",
+      570
+    ],
+    [
+      "Cinematic",
+      566
+    ],
+    [
+      "Dark",
+      561
+    ],
+    [
+      "Adventure",
+      555
+    ],
+    [
+      "Horror",
+      489
+    ],
+    [
+      "Puzzle",
+      470
+    ],
+    [
+      "First-Person",
+      468
+    ],
+    [
+      "Walking Simulator",
+      467
+    ],
+    [
+      "Exploration",
+      464
+    ],
+    [
+      "Survival Horror",
+      464
+    ],
+    [
+      "Stealth",
+      462
+    ],
+    [
+      "Space",
+      462
+    ],
+    [
+      "Story Rich",
+      456
+    ],
+    [
+      "Thriller",
+      455
+    ],
+    [
+      "3D",
+      452
+    ],
+    [
+      "Action",
+      452
+    ],
+    [
+      "Aliens",
+      449
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.576746+00:00"
+}

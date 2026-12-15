@@ -1,0 +1,86 @@
+{
+  "appid": "1525700",
+  "pairs": [
+    [
+      "Management",
+      1318
+    ],
+    [
+      "Simulation",
+      1131
+    ],
+    [
+      "Building",
+      1039
+    ],
+    [
+      "Medieval",
+      809
+    ],
+    [
+      "Resource Management",
+      759
+    ],
+    [
+      "Strategy",
+      659
+    ],
+    [
+      "Indie",
+      454
+    ],
+    [
+      "Relaxing",
+      450
+    ],
+    [
+      "City Builder",
+      446
+    ],
+    [
+      "Singleplayer",
+      413
+    ],
+    [
+      "Top-Down",
+      392
+    ],
+    [
+      "Time Management",
+      367
+    ],
+    [
+      "Crafting",
+      342
+    ],
+    [
+      "Atmospheric",
+      317
+    ],
+    [
+      "Stylized",
+      275
+    ],
+    [
+      "Historical",
+      250
+    ],
+    [
+      "3D",
+      196
+    ],
+    [
+      "Adventure",
+      158
+    ],
+    [
+      "Casual",
+      133
+    ],
+    [
+      "Multiplayer",
+      83
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.421632+00:00"
+}

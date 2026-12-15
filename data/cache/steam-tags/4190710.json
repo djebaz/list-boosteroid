@@ -1,0 +1,86 @@
+{
+  "appid": "4190710",
+  "pairs": [
+    [
+      "Multiplayer",
+      572
+    ],
+    [
+      "Adventure",
+      567
+    ],
+    [
+      "Co-op",
+      561
+    ],
+    [
+      "Funny",
+      559
+    ],
+    [
+      "Atmospheric",
+      552
+    ],
+    [
+      "Online Co-Op",
+      544
+    ],
+    [
+      "Indie",
+      537
+    ],
+    [
+      "Physics",
+      524
+    ],
+    [
+      "Exploration",
+      520
+    ],
+    [
+      "Action",
+      515
+    ],
+    [
+      "First-Person",
+      505
+    ],
+    [
+      "3D",
+      487
+    ],
+    [
+      "Character Customization",
+      481
+    ],
+    [
+      "Stylized",
+      474
+    ],
+    [
+      "Arcade",
+      468
+    ],
+    [
+      "Party Game",
+      459
+    ],
+    [
+      "Platformer",
+      437
+    ],
+    [
+      "3D Platformer",
+      416
+    ],
+    [
+      "FPS",
+      412
+    ],
+    [
+      "Cartoon",
+      399
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.812131+00:00"
+}

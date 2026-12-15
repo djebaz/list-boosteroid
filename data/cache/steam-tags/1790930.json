@@ -1,0 +1,86 @@
+{
+  "appid": "1790930",
+  "pairs": [
+    [
+      "Horror",
+      583
+    ],
+    [
+      "FPS",
+      575
+    ],
+    [
+      "Shooter",
+      558
+    ],
+    [
+      "Action-Adventure",
+      558
+    ],
+    [
+      "First-Person",
+      544
+    ],
+    [
+      "Story Rich",
+      529
+    ],
+    [
+      "Linear",
+      522
+    ],
+    [
+      "Action",
+      517
+    ],
+    [
+      "Puzzle",
+      515
+    ],
+    [
+      "Realistic",
+      503
+    ],
+    [
+      "Dystopian",
+      496
+    ],
+    [
+      "Lore-Rich",
+      491
+    ],
+    [
+      "Mystery",
+      483
+    ],
+    [
+      "Survival",
+      481
+    ],
+    [
+      "Atmospheric",
+      467
+    ],
+    [
+      "Survival Horror",
+      455
+    ],
+    [
+      "Cinematic",
+      445
+    ],
+    [
+      "Adventure",
+      443
+    ],
+    [
+      "Dark",
+      428
+    ],
+    [
+      "Exploration",
+      397
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.470106+00:00"
+}

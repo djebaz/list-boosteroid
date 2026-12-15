@@ -1,0 +1,86 @@
+{
+  "appid": "1239080",
+  "pairs": [
+    [
+      "Tactical",
+      704
+    ],
+    [
+      "Top-Down",
+      652
+    ],
+    [
+      "Real Time Tactics",
+      609
+    ],
+    [
+      "Military",
+      604
+    ],
+    [
+      "Real-Time with Pause",
+      593
+    ],
+    [
+      "Action",
+      555
+    ],
+    [
+      "Strategy",
+      540
+    ],
+    [
+      "Moddable",
+      538
+    ],
+    [
+      "Co-op",
+      510
+    ],
+    [
+      "Indie",
+      505
+    ],
+    [
+      "Level Editor",
+      486
+    ],
+    [
+      "War",
+      460
+    ],
+    [
+      "Action RTS",
+      438
+    ],
+    [
+      "Top-Down Shooter",
+      438
+    ],
+    [
+      "Multiplayer",
+      422
+    ],
+    [
+      "RTS",
+      417
+    ],
+    [
+      "Violent",
+      396
+    ],
+    [
+      "Singleplayer",
+      386
+    ],
+    [
+      "Gore",
+      377
+    ],
+    [
+      "Early Access",
+      360
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.107463+00:00"
+}

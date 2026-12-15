@@ -1,0 +1,86 @@
+{
+  "appid": "3164500",
+  "pairs": [
+    [
+      "Simulation",
+      968
+    ],
+    [
+      "Crime",
+      806
+    ],
+    [
+      "Co-op",
+      800
+    ],
+    [
+      "Management",
+      769
+    ],
+    [
+      "Multiplayer",
+      735
+    ],
+    [
+      "Open World",
+      703
+    ],
+    [
+      "First-Person",
+      528
+    ],
+    [
+      "Crafting",
+      490
+    ],
+    [
+      "Automation",
+      477
+    ],
+    [
+      "Base Building",
+      468
+    ],
+    [
+      "Action",
+      438
+    ],
+    [
+      "Building",
+      406
+    ],
+    [
+      "Stealth",
+      353
+    ],
+    [
+      "Strategy",
+      345
+    ],
+    [
+      "Character Customization",
+      304
+    ],
+    [
+      "Driving",
+      290
+    ],
+    [
+      "Shooter",
+      286
+    ],
+    [
+      "FPS",
+      276
+    ],
+    [
+      "Early Access",
+      276
+    ],
+    [
+      "Indie",
+      273
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.221553+00:00"
+}

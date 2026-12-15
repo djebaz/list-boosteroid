@@ -1,0 +1,86 @@
+{
+  "appid": "1326470",
+  "pairs": [
+    [
+      "Survival",
+      988
+    ],
+    [
+      "Open World",
+      844
+    ],
+    [
+      "Multiplayer",
+      811
+    ],
+    [
+      "Co-op",
+      774
+    ],
+    [
+      "Survival Horror",
+      704
+    ],
+    [
+      "Base Building",
+      662
+    ],
+    [
+      "Horror",
+      615
+    ],
+    [
+      "Crafting",
+      544
+    ],
+    [
+      "Building",
+      474
+    ],
+    [
+      "First-Person",
+      462
+    ],
+    [
+      "Exploration",
+      452
+    ],
+    [
+      "Adventure",
+      426
+    ],
+    [
+      "Singleplayer",
+      372
+    ],
+    [
+      "Atmospheric",
+      335
+    ],
+    [
+      "Sandbox",
+      313
+    ],
+    [
+      "Action-Adventure",
+      306
+    ],
+    [
+      "Action",
+      276
+    ],
+    [
+      "Simulation",
+      254
+    ],
+    [
+      "Immersive Sim",
+      197
+    ],
+    [
+      "VR",
+      183
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.764453+00:00"
+}

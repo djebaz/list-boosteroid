@@ -1,0 +1,86 @@
+{
+  "appid": "1041720",
+  "pairs": [
+    [
+      "RPG",
+      1324
+    ],
+    [
+      "Action",
+      947
+    ],
+    [
+      "Action RPG",
+      892
+    ],
+    [
+      "Fantasy",
+      851
+    ],
+    [
+      "Open World",
+      851
+    ],
+    [
+      "Singleplayer",
+      851
+    ],
+    [
+      "Character Customization",
+      652
+    ],
+    [
+      "Combat",
+      432
+    ],
+    [
+      "Hack and Slash",
+      425
+    ],
+    [
+      "Atmospheric",
+      404
+    ],
+    [
+      "Third Person",
+      404
+    ],
+    [
+      "Adventure",
+      343
+    ],
+    [
+      "Story Rich",
+      308
+    ],
+    [
+      "Gore",
+      308
+    ],
+    [
+      "Fighting",
+      247
+    ],
+    [
+      "Loot",
+      240
+    ],
+    [
+      "Choices Matter",
+      192
+    ],
+    [
+      "Magic",
+      137
+    ],
+    [
+      "Exploration",
+      102
+    ],
+    [
+      "Remake",
+      82
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.237178+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "581320",
+  "pairs": [
+    [
+      "FPS",
+      1176
+    ],
+    [
+      "Realistic",
+      978
+    ],
+    [
+      "Shooter",
+      929
+    ],
+    [
+      "Military",
+      866
+    ],
+    [
+      "Tactical",
+      756
+    ],
+    [
+      "Multiplayer",
+      754
+    ],
+    [
+      "Action",
+      634
+    ],
+    [
+      "First-Person",
+      583
+    ],
+    [
+      "War",
+      490
+    ],
+    [
+      "Online Co-Op",
+      485
+    ],
+    [
+      "Co-op",
+      423
+    ],
+    [
+      "Gore",
+      371
+    ],
+    [
+      "Violent",
+      325
+    ],
+    [
+      "Atmospheric",
+      236
+    ],
+    [
+      "Difficult",
+      235
+    ],
+    [
+      "Simulation",
+      210
+    ],
+    [
+      "Open World",
+      172
+    ],
+    [
+      "Massively Multiplayer",
+      164
+    ],
+    [
+      "Indie",
+      112
+    ],
+    [
+      "Choices Matter",
+      89
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.130469+00:00"
+}

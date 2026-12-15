@@ -1,0 +1,86 @@
+{
+  "appid": "108600",
+  "pairs": [
+    [
+      "Survival",
+      1220
+    ],
+    [
+      "Zombies",
+      987
+    ],
+    [
+      "Open World",
+      838
+    ],
+    [
+      "Multiplayer",
+      744
+    ],
+    [
+      "Open World Survival Craft",
+      727
+    ],
+    [
+      "Sandbox",
+      621
+    ],
+    [
+      "Post-apocalyptic",
+      527
+    ],
+    [
+      "Co-op",
+      501
+    ],
+    [
+      "Crafting",
+      427
+    ],
+    [
+      "Building",
+      399
+    ],
+    [
+      "Indie",
+      371
+    ],
+    [
+      "Simulation",
+      365
+    ],
+    [
+      "RPG",
+      362
+    ],
+    [
+      "Survival Horror",
+      354
+    ],
+    [
+      "Realistic",
+      319
+    ],
+    [
+      "Isometric",
+      300
+    ],
+    [
+      "Singleplayer",
+      274
+    ],
+    [
+      "2D",
+      236
+    ],
+    [
+      "Adventure",
+      217
+    ],
+    [
+      "Early Access",
+      199
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.655941+00:00"
+}

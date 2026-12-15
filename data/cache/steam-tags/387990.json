@@ -1,0 +1,86 @@
+{
+  "appid": "387990",
+  "pairs": [
+    [
+      "Building",
+      841
+    ],
+    [
+      "Sandbox",
+      720
+    ],
+    [
+      "Survival",
+      699
+    ],
+    [
+      "Multiplayer",
+      698
+    ],
+    [
+      "Open World",
+      696
+    ],
+    [
+      "Physics",
+      675
+    ],
+    [
+      "Crafting",
+      665
+    ],
+    [
+      "Base Building",
+      470
+    ],
+    [
+      "Co-op",
+      451
+    ],
+    [
+      "Adventure",
+      420
+    ],
+    [
+      "First-Person",
+      415
+    ],
+    [
+      "Singleplayer",
+      412
+    ],
+    [
+      "Third Person",
+      405
+    ],
+    [
+      "Funny",
+      396
+    ],
+    [
+      "Simulation",
+      395
+    ],
+    [
+      "Action",
+      381
+    ],
+    [
+      "Early Access",
+      377
+    ],
+    [
+      "Indie",
+      368
+    ],
+    [
+      "Moddable",
+      256
+    ],
+    [
+      "Online Co-Op",
+      250
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.562258+00:00"
+}

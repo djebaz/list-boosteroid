@@ -1,0 +1,86 @@
+{
+  "appid": "1677280",
+  "pairs": [
+    [
+      "Strategy",
+      823
+    ],
+    [
+      "Singleplayer",
+      791
+    ],
+    [
+      "Wargame",
+      667
+    ],
+    [
+      "RTS",
+      665
+    ],
+    [
+      "Multiplayer",
+      583
+    ],
+    [
+      "Action RTS",
+      578
+    ],
+    [
+      "World War II",
+      573
+    ],
+    [
+      "Co-op",
+      558
+    ],
+    [
+      "PvE",
+      545
+    ],
+    [
+      "Real Time Tactics",
+      538
+    ],
+    [
+      "PvP",
+      431
+    ],
+    [
+      "Historical",
+      421
+    ],
+    [
+      "Military",
+      408
+    ],
+    [
+      "Turn-Based Tactics",
+      399
+    ],
+    [
+      "Top-Down",
+      378
+    ],
+    [
+      "Action",
+      358
+    ],
+    [
+      "Turn-Based Strategy",
+      349
+    ],
+    [
+      "Tactical",
+      324
+    ],
+    [
+      "Choices Matter",
+      309
+    ],
+    [
+      "War",
+      291
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.052343+00:00"
+}

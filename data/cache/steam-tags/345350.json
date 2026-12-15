@@ -1,0 +1,86 @@
+{
+  "appid": "345350",
+  "pairs": [
+    [
+      "RPG",
+      1175
+    ],
+    [
+      "JRPG",
+      1025
+    ],
+    [
+      "Female Protagonist",
+      1010
+    ],
+    [
+      "Fantasy",
+      884
+    ],
+    [
+      "Open World",
+      869
+    ],
+    [
+      "Great Soundtrack",
+      733
+    ],
+    [
+      "Singleplayer",
+      718
+    ],
+    [
+      "Story Rich",
+      628
+    ],
+    [
+      "Adventure",
+      557
+    ],
+    [
+      "Anime",
+      457
+    ],
+    [
+      "Action",
+      407
+    ],
+    [
+      "Action RPG",
+      356
+    ],
+    [
+      "Third Person",
+      306
+    ],
+    [
+      "Character Customization",
+      266
+    ],
+    [
+      "Hack and Slash",
+      226
+    ],
+    [
+      "Atmospheric",
+      195
+    ],
+    [
+      "Cute",
+      75
+    ],
+    [
+      "Exploration",
+      50
+    ],
+    [
+      "Turn-Based",
+      30
+    ],
+    [
+      "Sci-fi",
+      25
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.761212+00:00"
+}

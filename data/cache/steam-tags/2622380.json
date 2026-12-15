@@ -1,0 +1,86 @@
+{
+  "appid": "2622380",
+  "pairs": [
+    [
+      "Souls-like",
+      920
+    ],
+    [
+      "Online Co-Op",
+      840
+    ],
+    [
+      "Multiplayer",
+      743
+    ],
+    [
+      "Roguelike",
+      708
+    ],
+    [
+      "Co-op",
+      575
+    ],
+    [
+      "Singleplayer",
+      556
+    ],
+    [
+      "PvE",
+      533
+    ],
+    [
+      "Action",
+      511
+    ],
+    [
+      "Third Person",
+      508
+    ],
+    [
+      "Roguelite",
+      490
+    ],
+    [
+      "Action RPG",
+      424
+    ],
+    [
+      "Open World",
+      421
+    ],
+    [
+      "RPG",
+      416
+    ],
+    [
+      "Dark",
+      375
+    ],
+    [
+      "Violent",
+      357
+    ],
+    [
+      "3D",
+      354
+    ],
+    [
+      "Survival",
+      334
+    ],
+    [
+      "Lore-Rich",
+      332
+    ],
+    [
+      "Story Rich",
+      303
+    ],
+    [
+      "Sexual Content",
+      289
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.118067+00:00"
+}

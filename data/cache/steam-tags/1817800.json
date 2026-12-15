@@ -1,0 +1,86 @@
+{
+  "appid": "1817800",
+  "pairs": [
+    [
+      "Building",
+      837
+    ],
+    [
+      "Singleplayer",
+      571
+    ],
+    [
+      "Automation",
+      553
+    ],
+    [
+      "Co-op",
+      551
+    ],
+    [
+      "Procedural Generation",
+      549
+    ],
+    [
+      "3D",
+      509
+    ],
+    [
+      "Base Building",
+      494
+    ],
+    [
+      "Open World",
+      492
+    ],
+    [
+      "Resource Management",
+      490
+    ],
+    [
+      "Logic",
+      484
+    ],
+    [
+      "Exploration",
+      480
+    ],
+    [
+      "Sandbox",
+      476
+    ],
+    [
+      "Trains",
+      473
+    ],
+    [
+      "RTS",
+      460
+    ],
+    [
+      "City Builder",
+      451
+    ],
+    [
+      "Cozy",
+      449
+    ],
+    [
+      "Crafting",
+      427
+    ],
+    [
+      "Character Customization",
+      426
+    ],
+    [
+      "Fantasy",
+      410
+    ],
+    [
+      "Action-Adventure",
+      408
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.405961+00:00"
+}

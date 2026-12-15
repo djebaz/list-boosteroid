@@ -1,0 +1,86 @@
+{
+  "appid": "335300",
+  "pairs": [
+    [
+      "Souls-like",
+      1300
+    ],
+    [
+      "Dark Fantasy",
+      928
+    ],
+    [
+      "RPG",
+      892
+    ],
+    [
+      "Difficult",
+      847
+    ],
+    [
+      "Action",
+      585
+    ],
+    [
+      "Third Person",
+      572
+    ],
+    [
+      "Atmospheric",
+      545
+    ],
+    [
+      "Action RPG",
+      478
+    ],
+    [
+      "Character Customization",
+      471
+    ],
+    [
+      "Co-op",
+      437
+    ],
+    [
+      "Multiplayer",
+      418
+    ],
+    [
+      "Fantasy",
+      398
+    ],
+    [
+      "Adventure",
+      396
+    ],
+    [
+      "Medieval",
+      357
+    ],
+    [
+      "Dark",
+      328
+    ],
+    [
+      "Singleplayer",
+      314
+    ],
+    [
+      "Lore-Rich",
+      231
+    ],
+    [
+      "Story Rich",
+      199
+    ],
+    [
+      "PvP",
+      180
+    ],
+    [
+      "Remake",
+      113
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.208198+00:00"
+}

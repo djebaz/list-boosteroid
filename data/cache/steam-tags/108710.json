@@ -1,0 +1,86 @@
+{
+  "appid": "108710",
+  "pairs": [
+    [
+      "Action",
+      996
+    ],
+    [
+      "Horror",
+      981
+    ],
+    [
+      "Story Rich",
+      836
+    ],
+    [
+      "Third Person",
+      831
+    ],
+    [
+      "Adventure",
+      822
+    ],
+    [
+      "Thriller",
+      719
+    ],
+    [
+      "Atmospheric",
+      717
+    ],
+    [
+      "Singleplayer",
+      664
+    ],
+    [
+      "Psychological Horror",
+      589
+    ],
+    [
+      "Great Soundtrack",
+      387
+    ],
+    [
+      "Mystery",
+      360
+    ],
+    [
+      "Episodic",
+      302
+    ],
+    [
+      "Third-Person Shooter",
+      297
+    ],
+    [
+      "Supernatural",
+      294
+    ],
+    [
+      "Dark",
+      291
+    ],
+    [
+      "Cinematic",
+      272
+    ],
+    [
+      "Survival Horror",
+      231
+    ],
+    [
+      "Shooter",
+      192
+    ],
+    [
+      "Survival",
+      111
+    ],
+    [
+      "Multiplayer",
+      100
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.091647+00:00"
+}

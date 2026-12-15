@@ -1,0 +1,86 @@
+{
+  "appid": "1672810",
+  "pairs": [
+    [
+      "Metroidvania",
+      755
+    ],
+    [
+      "Exploration",
+      693
+    ],
+    [
+      "Platformer",
+      640
+    ],
+    [
+      "Atmospheric",
+      618
+    ],
+    [
+      "Singleplayer",
+      586
+    ],
+    [
+      "Indie",
+      575
+    ],
+    [
+      "Action-Adventure",
+      557
+    ],
+    [
+      "Difficult",
+      539
+    ],
+    [
+      "2D",
+      514
+    ],
+    [
+      "Robots",
+      510
+    ],
+    [
+      "Colorful",
+      499
+    ],
+    [
+      "Souls-like",
+      492
+    ],
+    [
+      "Hand-drawn",
+      449
+    ],
+    [
+      "2D Platformer",
+      406
+    ],
+    [
+      "Precision Platformer",
+      402
+    ],
+    [
+      "Combat",
+      399
+    ],
+    [
+      "Futuristic",
+      391
+    ],
+    [
+      "Sci-fi",
+      388
+    ],
+    [
+      "Action",
+      294
+    ],
+    [
+      "Mystery",
+      284
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.525299+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "4078430",
+  "pairs": [
+    [
+      "Racing",
+      712
+    ],
+    [
+      "Multiplayer",
+      657
+    ],
+    [
+      "Adventure",
+      653
+    ],
+    [
+      "Roguelike",
+      635
+    ],
+    [
+      "Cinematic",
+      628
+    ],
+    [
+      "Competitive",
+      613
+    ],
+    [
+      "Singleplayer",
+      598
+    ],
+    [
+      "Action",
+      540
+    ],
+    [
+      "PvP",
+      525
+    ],
+    [
+      "Driving",
+      507
+    ],
+    [
+      "Choices Matter",
+      485
+    ],
+    [
+      "Atmospheric",
+      456
+    ],
+    [
+      "Replay Value",
+      452
+    ],
+    [
+      "Controller",
+      441
+    ],
+    [
+      "Sci-fi",
+      409
+    ],
+    [
+      "Asynchronous Multiplayer",
+      379
+    ],
+    [
+      "Sports",
+      346
+    ],
+    [
+      "Combat Racing",
+      332
+    ],
+    [
+      "Vehicular Combat",
+      317
+    ],
+    [
+      "Destruction",
+      303
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.765258+00:00"
+}

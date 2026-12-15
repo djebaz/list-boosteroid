@@ -1,0 +1,86 @@
+{
+  "appid": "973580",
+  "pairs": [
+    [
+      "Action",
+      750
+    ],
+    [
+      "Sniper",
+      737
+    ],
+    [
+      "Singleplayer",
+      721
+    ],
+    [
+      "Stealth",
+      685
+    ],
+    [
+      "Multiplayer",
+      673
+    ],
+    [
+      "Shooter",
+      665
+    ],
+    [
+      "FPS",
+      653
+    ],
+    [
+      "Military",
+      520
+    ],
+    [
+      "First-Person",
+      512
+    ],
+    [
+      "Assassins",
+      463
+    ],
+    [
+      "Gore",
+      443
+    ],
+    [
+      "Violent",
+      427
+    ],
+    [
+      "Realistic",
+      419
+    ],
+    [
+      "Open World",
+      370
+    ],
+    [
+      "Gun Customization",
+      366
+    ],
+    [
+      "Tactical",
+      362
+    ],
+    [
+      "Difficult",
+      326
+    ],
+    [
+      "Atmospheric",
+      322
+    ],
+    [
+      "PvP",
+      290
+    ],
+    [
+      "Replay Value",
+      286
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.888521+00:00"
+}

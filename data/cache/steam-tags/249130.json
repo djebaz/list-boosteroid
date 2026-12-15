@@ -1,0 +1,86 @@
+{
+  "appid": "249130",
+  "pairs": [
+    [
+      "Open World",
+      954
+    ],
+    [
+      "Superhero",
+      912
+    ],
+    [
+      "Local Co-Op",
+      873
+    ],
+    [
+      "Adventure",
+      796
+    ],
+    [
+      "Action",
+      739
+    ],
+    [
+      "Multiplayer",
+      593
+    ],
+    [
+      "Co-op",
+      568
+    ],
+    [
+      "Family Friendly",
+      545
+    ],
+    [
+      "Comedy",
+      494
+    ],
+    [
+      "Funny",
+      471
+    ],
+    [
+      "Singleplayer",
+      459
+    ],
+    [
+      "Comic Book",
+      441
+    ],
+    [
+      "Split Screen",
+      369
+    ],
+    [
+      "Local Multiplayer",
+      364
+    ],
+    [
+      "Third Person",
+      362
+    ],
+    [
+      "Puzzle",
+      265
+    ],
+    [
+      "Casual",
+      256
+    ],
+    [
+      "Sandbox",
+      224
+    ],
+    [
+      "Platformer",
+      205
+    ],
+    [
+      "Online Co-Op",
+      101
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.055568+00:00"
+}

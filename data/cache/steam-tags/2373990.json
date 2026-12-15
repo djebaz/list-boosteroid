@@ -1,0 +1,86 @@
+{
+  "appid": "2373990",
+  "pairs": [
+    [
+      "Action",
+      725
+    ],
+    [
+      "Anime",
+      672
+    ],
+    [
+      "Action RPG",
+      644
+    ],
+    [
+      "Online Co-Op",
+      624
+    ],
+    [
+      "Hack and Slash",
+      588
+    ],
+    [
+      "Combat",
+      573
+    ],
+    [
+      "Story Rich",
+      560
+    ],
+    [
+      "RPG",
+      558
+    ],
+    [
+      "Singleplayer",
+      555
+    ],
+    [
+      "PvE",
+      497
+    ],
+    [
+      "Co-op",
+      480
+    ],
+    [
+      "Controller",
+      474
+    ],
+    [
+      "Multiplayer",
+      462
+    ],
+    [
+      "Third Person",
+      459
+    ],
+    [
+      "Fantasy",
+      434
+    ],
+    [
+      "Cartoony",
+      429
+    ],
+    [
+      "Modern",
+      406
+    ],
+    [
+      "3D",
+      338
+    ],
+    [
+      "PvP",
+      298
+    ],
+    [
+      "Souls-like",
+      214
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.610011+00:00"
+}

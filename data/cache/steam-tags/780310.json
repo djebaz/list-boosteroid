@@ -1,0 +1,86 @@
+{
+  "appid": "780310",
+  "pairs": [
+    [
+      "Base Building",
+      740
+    ],
+    [
+      "Online Co-Op",
+      711
+    ],
+    [
+      "Multiplayer",
+      672
+    ],
+    [
+      "Tower Defense",
+      598
+    ],
+    [
+      "Survival",
+      567
+    ],
+    [
+      "Action RPG",
+      526
+    ],
+    [
+      "Hack and Slash",
+      525
+    ],
+    [
+      "Exploration",
+      521
+    ],
+    [
+      "Sandbox",
+      504
+    ],
+    [
+      "Building",
+      473
+    ],
+    [
+      "Crafting",
+      466
+    ],
+    [
+      "Singleplayer",
+      460
+    ],
+    [
+      "Isometric",
+      454
+    ],
+    [
+      "RTS",
+      450
+    ],
+    [
+      "Strategy",
+      440
+    ],
+    [
+      "Economy",
+      439
+    ],
+    [
+      "Procedural Generation",
+      372
+    ],
+    [
+      "Strategy RPG",
+      366
+    ],
+    [
+      "Co-op Campaign",
+      360
+    ],
+    [
+      "Resource Management",
+      347
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.702816+00:00"
+}

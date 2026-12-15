@@ -1,0 +1,70 @@
+{
+  "appid": "3169520",
+  "pairs": [
+    [
+      "Action",
+      1071
+    ],
+    [
+      "Adventure",
+      1018
+    ],
+    [
+      "RPG",
+      977
+    ],
+    [
+      "Shooter",
+      872
+    ],
+    [
+      "Third-Person Shooter",
+      825
+    ],
+    [
+      "Third Person",
+      755
+    ],
+    [
+      "Atmospheric",
+      720
+    ],
+    [
+      "Dystopian",
+      667
+    ],
+    [
+      "Futuristic",
+      632
+    ],
+    [
+      "Sci-fi",
+      573
+    ],
+    [
+      "Hack and Slash",
+      503
+    ],
+    [
+      "Story Rich",
+      386
+    ],
+    [
+      "Multiplayer",
+      345
+    ],
+    [
+      "Violent",
+      263
+    ],
+    [
+      "Singleplayer",
+      251
+    ],
+    [
+      "Gore",
+      134
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.118067+00:00"
+}

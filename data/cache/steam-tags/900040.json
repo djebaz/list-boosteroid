@@ -1,0 +1,86 @@
+{
+  "appid": "900040",
+  "pairs": [
+    [
+      "Open World",
+      716
+    ],
+    [
+      "Singleplayer",
+      684
+    ],
+    [
+      "RPG",
+      660
+    ],
+    [
+      "Adventure",
+      579
+    ],
+    [
+      "Action",
+      563
+    ],
+    [
+      "Action RPG",
+      544
+    ],
+    [
+      "Exploration",
+      536
+    ],
+    [
+      "Third Person",
+      536
+    ],
+    [
+      "Dark Fantasy",
+      495
+    ],
+    [
+      "Aliens",
+      474
+    ],
+    [
+      "Realistic",
+      471
+    ],
+    [
+      "Atmospheric",
+      452
+    ],
+    [
+      "Post-apocalyptic",
+      450
+    ],
+    [
+      "Fantasy",
+      439
+    ],
+    [
+      "Dystopian",
+      439
+    ],
+    [
+      "Story Rich",
+      425
+    ],
+    [
+      "Futuristic",
+      407
+    ],
+    [
+      "Gothic",
+      390
+    ],
+    [
+      "Dark",
+      369
+    ],
+    [
+      "Magic",
+      361
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.146092+00:00"
+}

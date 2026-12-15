@@ -1,0 +1,30 @@
+{
+  "appid": "1830630",
+  "pairs": [
+    [
+      "Racing",
+      2916
+    ],
+    [
+      "Simulation",
+      2592
+    ],
+    [
+      "Singleplayer",
+      1574
+    ],
+    [
+      "Local Multiplayer",
+      1388
+    ],
+    [
+      "Multiplayer",
+      1296
+    ],
+    [
+      "Offroad",
+      231
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.499711+00:00"
+}

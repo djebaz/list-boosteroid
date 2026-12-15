@@ -1,0 +1,86 @@
+{
+  "appid": "2057760",
+  "pairs": [
+    [
+      "Story Rich",
+      765
+    ],
+    [
+      "Choices Matter",
+      745
+    ],
+    [
+      "RPG",
+      716
+    ],
+    [
+      "CRPG",
+      647
+    ],
+    [
+      "Isometric",
+      638
+    ],
+    [
+      "Singleplayer",
+      593
+    ],
+    [
+      "Interactive Fiction",
+      569
+    ],
+    [
+      "Hand-drawn",
+      507
+    ],
+    [
+      "Nonlinear",
+      491
+    ],
+    [
+      "Narrative",
+      483
+    ],
+    [
+      "Point & Click",
+      446
+    ],
+    [
+      "Adventure",
+      434
+    ],
+    [
+      "Atmospheric",
+      434
+    ],
+    [
+      "Funny",
+      434
+    ],
+    [
+      "Exploration",
+      421
+    ],
+    [
+      "Tabletop",
+      384
+    ],
+    [
+      "Turn-Based",
+      364
+    ],
+    [
+      "Character Customization",
+      348
+    ],
+    [
+      "Visual Novel",
+      311
+    ],
+    [
+      "Colorful",
+      262
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.745588+00:00"
+}

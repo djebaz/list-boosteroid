@@ -1,0 +1,86 @@
+{
+  "appid": "961200",
+  "pairs": [
+    [
+      "MOBA",
+      541
+    ],
+    [
+      "Third Person",
+      531
+    ],
+    [
+      "Action",
+      529
+    ],
+    [
+      "Competitive",
+      524
+    ],
+    [
+      "Sci-fi",
+      517
+    ],
+    [
+      "PvE",
+      514
+    ],
+    [
+      "PvP",
+      514
+    ],
+    [
+      "Hero Shooter",
+      506
+    ],
+    [
+      "eSports",
+      503
+    ],
+    [
+      "Character Customization",
+      503
+    ],
+    [
+      "Strategy",
+      500
+    ],
+    [
+      "3D",
+      498
+    ],
+    [
+      "Team-Based",
+      494
+    ],
+    [
+      "Controller",
+      486
+    ],
+    [
+      "Realistic",
+      480
+    ],
+    [
+      "Fantasy",
+      479
+    ],
+    [
+      "Tactical",
+      472
+    ],
+    [
+      "Combat",
+      469
+    ],
+    [
+      "Massively Multiplayer",
+      466
+    ],
+    [
+      "Third-Person Shooter",
+      462
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.451354+00:00"
+}

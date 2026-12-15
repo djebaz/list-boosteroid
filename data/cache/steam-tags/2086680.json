@@ -1,0 +1,86 @@
+{
+  "appid": "2086680",
+  "pairs": [
+    [
+      "Voxel",
+      704
+    ],
+    [
+      "Survival",
+      694
+    ],
+    [
+      "Third Person",
+      674
+    ],
+    [
+      "Magic",
+      611
+    ],
+    [
+      "Action",
+      598
+    ],
+    [
+      "City Builder",
+      575
+    ],
+    [
+      "Hack and Slash",
+      537
+    ],
+    [
+      "Medieval",
+      509
+    ],
+    [
+      "Base Building",
+      439
+    ],
+    [
+      "Sandbox",
+      432
+    ],
+    [
+      "Tower Defense",
+      431
+    ],
+    [
+      "Strategy",
+      429
+    ],
+    [
+      "Simulation",
+      428
+    ],
+    [
+      "Building",
+      427
+    ],
+    [
+      "RPG",
+      424
+    ],
+    [
+      "Physics",
+      422
+    ],
+    [
+      "Real-Time",
+      419
+    ],
+    [
+      "Destruction",
+      415
+    ],
+    [
+      "Singleplayer",
+      414
+    ],
+    [
+      "Wargame",
+      410
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.776838+00:00"
+}

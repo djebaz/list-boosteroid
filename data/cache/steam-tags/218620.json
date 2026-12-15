@@ -1,0 +1,86 @@
+{
+  "appid": "218620",
+  "pairs": [
+    [
+      "Co-op",
+      1002
+    ],
+    [
+      "Action",
+      770
+    ],
+    [
+      "FPS",
+      768
+    ],
+    [
+      "Heist",
+      724
+    ],
+    [
+      "Multiplayer",
+      647
+    ],
+    [
+      "Looter Shooter",
+      634
+    ],
+    [
+      "Online Co-Op",
+      628
+    ],
+    [
+      "Stealth",
+      628
+    ],
+    [
+      "Crime",
+      581
+    ],
+    [
+      "Shooter",
+      494
+    ],
+    [
+      "Team-Based",
+      442
+    ],
+    [
+      "First-Person",
+      439
+    ],
+    [
+      "Great Soundtrack",
+      423
+    ],
+    [
+      "Gun Customization",
+      379
+    ],
+    [
+      "Tactical",
+      347
+    ],
+    [
+      "PvE",
+      287
+    ],
+    [
+      "Strategy",
+      239
+    ],
+    [
+      "Singleplayer",
+      229
+    ],
+    [
+      "Funny",
+      169
+    ],
+    [
+      "Simulation",
+      161
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:40.015116+00:00"
+}

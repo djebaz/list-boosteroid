@@ -1,0 +1,86 @@
+{
+  "appid": "418370",
+  "pairs": [
+    [
+      "Horror",
+      1094
+    ],
+    [
+      "Survival Horror",
+      856
+    ],
+    [
+      "First-Person",
+      725
+    ],
+    [
+      "Singleplayer",
+      633
+    ],
+    [
+      "VR",
+      605
+    ],
+    [
+      "Gore",
+      599
+    ],
+    [
+      "Atmospheric",
+      563
+    ],
+    [
+      "Zombies",
+      561
+    ],
+    [
+      "Psychological Horror",
+      528
+    ],
+    [
+      "Action",
+      458
+    ],
+    [
+      "Violent",
+      445
+    ],
+    [
+      "Survival",
+      395
+    ],
+    [
+      "Puzzle",
+      393
+    ],
+    [
+      "Story Rich",
+      387
+    ],
+    [
+      "Multiplayer",
+      386
+    ],
+    [
+      "Adventure",
+      368
+    ],
+    [
+      "FPS",
+      311
+    ],
+    [
+      "Exploration",
+      274
+    ],
+    [
+      "Shooter",
+      267
+    ],
+    [
+      "Classic",
+      141
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:40.077614+00:00"
+}

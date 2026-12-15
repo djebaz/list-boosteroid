@@ -1,0 +1,86 @@
+{
+  "appid": "2356560",
+  "pairs": [
+    [
+      "RPG",
+      816
+    ],
+    [
+      "JRPG",
+      706
+    ],
+    [
+      "3D",
+      667
+    ],
+    [
+      "Fantasy",
+      658
+    ],
+    [
+      "PvP",
+      605
+    ],
+    [
+      "Singleplayer",
+      601
+    ],
+    [
+      "Multiplayer",
+      583
+    ],
+    [
+      "Story Rich",
+      583
+    ],
+    [
+      "Adventure",
+      557
+    ],
+    [
+      "Exploration",
+      548
+    ],
+    [
+      "Anime",
+      539
+    ],
+    [
+      "Cartoony",
+      513
+    ],
+    [
+      "Third Person",
+      447
+    ],
+    [
+      "Dragons",
+      430
+    ],
+    [
+      "Creature Collector",
+      368
+    ],
+    [
+      "Loot",
+      311
+    ],
+    [
+      "Hunting",
+      285
+    ],
+    [
+      "Emotional",
+      280
+    ],
+    [
+      "Turn-Based Combat",
+      258
+    ],
+    [
+      "Character Customization",
+      232
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.930567+00:00"
+}

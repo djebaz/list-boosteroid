@@ -1,0 +1,86 @@
+{
+  "appid": "1544020",
+  "pairs": [
+    [
+      "Horror",
+      772
+    ],
+    [
+      "Sci-fi",
+      711
+    ],
+    [
+      "Survival Horror",
+      708
+    ],
+    [
+      "Third-Person Shooter",
+      687
+    ],
+    [
+      "Space",
+      657
+    ],
+    [
+      "Shooter",
+      579
+    ],
+    [
+      "Third Person",
+      562
+    ],
+    [
+      "Action-Adventure",
+      552
+    ],
+    [
+      "PvE",
+      503
+    ],
+    [
+      "Story Rich",
+      490
+    ],
+    [
+      "Action",
+      482
+    ],
+    [
+      "3D",
+      476
+    ],
+    [
+      "Linear",
+      456
+    ],
+    [
+      "Realistic",
+      413
+    ],
+    [
+      "Adventure",
+      395
+    ],
+    [
+      "Robots",
+      363
+    ],
+    [
+      "Cinematic",
+      336
+    ],
+    [
+      "Dark",
+      333
+    ],
+    [
+      "Futuristic",
+      292
+    ],
+    [
+      "Singleplayer",
+      222
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.673707+00:00"
+}

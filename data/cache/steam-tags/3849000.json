@@ -1,0 +1,86 @@
+{
+  "appid": "3849000",
+  "pairs": [
+    [
+      "Adventure",
+      1090
+    ],
+    [
+      "RPG",
+      1065
+    ],
+    [
+      "Action RPG",
+      714
+    ],
+    [
+      "3D",
+      639
+    ],
+    [
+      "First-Person",
+      626
+    ],
+    [
+      "Stylized",
+      576
+    ],
+    [
+      "Third Person",
+      513
+    ],
+    [
+      "Fantasy",
+      501
+    ],
+    [
+      "Atmospheric",
+      488
+    ],
+    [
+      "Dark Fantasy",
+      476
+    ],
+    [
+      "Lore-Rich",
+      388
+    ],
+    [
+      "Mythology",
+      363
+    ],
+    [
+      "Open World",
+      350
+    ],
+    [
+      "Choices Matter",
+      338
+    ],
+    [
+      "Psychological",
+      338
+    ],
+    [
+      "Early Access",
+      325
+    ],
+    [
+      "Philosophical",
+      325
+    ],
+    [
+      "Co-op",
+      313
+    ],
+    [
+      "Action",
+      288
+    ],
+    [
+      "Combat",
+      275
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.890257+00:00"
+}

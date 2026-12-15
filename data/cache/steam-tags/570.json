@@ -1,0 +1,86 @@
+{
+  "appid": "570",
+  "pairs": [
+    [
+      "Free to Play",
+      3007
+    ],
+    [
+      "MOBA",
+      1019
+    ],
+    [
+      "Multiplayer",
+      778
+    ],
+    [
+      "Strategy",
+      723
+    ],
+    [
+      "eSports",
+      598
+    ],
+    [
+      "Team-Based",
+      554
+    ],
+    [
+      "Competitive",
+      422
+    ],
+    [
+      "Action",
+      401
+    ],
+    [
+      "Online Co-Op",
+      378
+    ],
+    [
+      "PvP",
+      308
+    ],
+    [
+      "Difficult",
+      276
+    ],
+    [
+      "Co-op",
+      220
+    ],
+    [
+      "RTS",
+      210
+    ],
+    [
+      "RPG",
+      194
+    ],
+    [
+      "Tower Defense",
+      193
+    ],
+    [
+      "Fantasy",
+      191
+    ],
+    [
+      "Character Customization",
+      150
+    ],
+    [
+      "Replay Value",
+      140
+    ],
+    [
+      "Action RPG",
+      125
+    ],
+    [
+      "Simulation",
+      101
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.883691+00:00"
+}

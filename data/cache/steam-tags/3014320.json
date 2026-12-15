@@ -1,0 +1,86 @@
+{
+  "appid": "3014320",
+  "pairs": [
+    [
+      "RPG",
+      1359
+    ],
+    [
+      "JRPG",
+      1002
+    ],
+    [
+      "Party-Based RPG",
+      906
+    ],
+    [
+      "Singleplayer",
+      838
+    ],
+    [
+      "2.5D",
+      694
+    ],
+    [
+      "Pixel Graphics",
+      636
+    ],
+    [
+      "Turn-Based",
+      511
+    ],
+    [
+      "Character Customization",
+      501
+    ],
+    [
+      "Anime",
+      443
+    ],
+    [
+      "Strategy",
+      405
+    ],
+    [
+      "Fantasy",
+      366
+    ],
+    [
+      "Violent",
+      347
+    ],
+    [
+      "Controller",
+      347
+    ],
+    [
+      "Dark",
+      337
+    ],
+    [
+      "Medieval",
+      270
+    ],
+    [
+      "Building",
+      260
+    ],
+    [
+      "Story Rich",
+      260
+    ],
+    [
+      "Emotional",
+      202
+    ],
+    [
+      "Top-Down",
+      154
+    ],
+    [
+      "Turn-Based Combat",
+      154
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.024318+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2807960",
+  "pairs": [
+    [
+      "Multiplayer",
+      968
+    ],
+    [
+      "FPS",
+      937
+    ],
+    [
+      "Military",
+      795
+    ],
+    [
+      "Singleplayer",
+      791
+    ],
+    [
+      "Shooter",
+      785
+    ],
+    [
+      "Action",
+      775
+    ],
+    [
+      "War",
+      761
+    ],
+    [
+      "Modern",
+      539
+    ],
+    [
+      "Combat",
+      404
+    ],
+    [
+      "Battle Royale",
+      369
+    ],
+    [
+      "Realistic",
+      353
+    ],
+    [
+      "Tactical",
+      349
+    ],
+    [
+      "Epic",
+      339
+    ],
+    [
+      "Destruction",
+      336
+    ],
+    [
+      "Artificial Intelligence",
+      336
+    ],
+    [
+      "PvP",
+      291
+    ],
+    [
+      "Violent",
+      269
+    ],
+    [
+      "Co-op",
+      250
+    ],
+    [
+      "Atmospheric",
+      216
+    ],
+    [
+      "Sandbox",
+      128
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.526759+00:00"
+}

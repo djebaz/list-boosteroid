@@ -1,0 +1,54 @@
+{
+  "appid": "3576070",
+  "pairs": [
+    [
+      "Free to Play",
+      1715
+    ],
+    [
+      "FPS",
+      1004
+    ],
+    [
+      "Gun Customization",
+      1004
+    ],
+    [
+      "Action",
+      983
+    ],
+    [
+      "Multiplayer",
+      920
+    ],
+    [
+      "Tactical",
+      899
+    ],
+    [
+      "Shooter",
+      774
+    ],
+    [
+      "PvP",
+      606
+    ],
+    [
+      "First-Person",
+      585
+    ],
+    [
+      "Team-Based",
+      543
+    ],
+    [
+      "Violent",
+      523
+    ],
+    [
+      "Early Access",
+      439
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.952756+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "4243990",
+  "pairs": [
+    [
+      "RPG",
+      661
+    ],
+    [
+      "Idler",
+      637
+    ],
+    [
+      "Strategy",
+      627
+    ],
+    [
+      "Adventure",
+      598
+    ],
+    [
+      "Casual",
+      583
+    ],
+    [
+      "Loot",
+      564
+    ],
+    [
+      "Indie",
+      544
+    ],
+    [
+      "Party-Based RPG",
+      535
+    ],
+    [
+      "Dark Fantasy",
+      530
+    ],
+    [
+      "2D",
+      515
+    ],
+    [
+      "Singleplayer",
+      510
+    ],
+    [
+      "Auto Battler",
+      510
+    ],
+    [
+      "Hack and Slash",
+      471
+    ],
+    [
+      "Dark",
+      447
+    ],
+    [
+      "Combat",
+      428
+    ],
+    [
+      "Incremental",
+      418
+    ],
+    [
+      "Hand-drawn",
+      379
+    ],
+    [
+      "Strategy RPG",
+      364
+    ],
+    [
+      "Resource Management",
+      340
+    ],
+    [
+      "Automation",
+      330
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:24.874632+00:00"
+}

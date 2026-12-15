@@ -1,0 +1,70 @@
+{
+  "appid": "115110",
+  "pairs": [
+    [
+      "Adventure",
+      2015
+    ],
+    [
+      "Puzzle",
+      1888
+    ],
+    [
+      "Indie",
+      1191
+    ],
+    [
+      "Comedy",
+      1064
+    ],
+    [
+      "Singleplayer",
+      798
+    ],
+    [
+      "Third Person",
+      747
+    ],
+    [
+      "Exploration",
+      354
+    ],
+    [
+      "Short",
+      342
+    ],
+    [
+      "Family Friendly",
+      266
+    ],
+    [
+      "Funny",
+      266
+    ],
+    [
+      "Casual",
+      253
+    ],
+    [
+      "Cute",
+      228
+    ],
+    [
+      "Steampunk",
+      215
+    ],
+    [
+      "Atmospheric",
+      152
+    ],
+    [
+      "Beautiful",
+      152
+    ],
+    [
+      "Story Rich",
+      63
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.482605+00:00"
+}

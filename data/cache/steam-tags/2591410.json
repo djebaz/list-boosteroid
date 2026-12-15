@@ -1,0 +1,86 @@
+{
+  "appid": "2591410",
+  "pairs": [
+    [
+      "Incremental",
+      633
+    ],
+    [
+      "Simulation",
+      616
+    ],
+    [
+      "Strategy",
+      608
+    ],
+    [
+      "Idler",
+      600
+    ],
+    [
+      "Management",
+      592
+    ],
+    [
+      "Mining",
+      570
+    ],
+    [
+      "Resource Management",
+      556
+    ],
+    [
+      "Economy",
+      550
+    ],
+    [
+      "Building",
+      529
+    ],
+    [
+      "Automation",
+      523
+    ],
+    [
+      "Colony Sim",
+      512
+    ],
+    [
+      "Capitalism",
+      504
+    ],
+    [
+      "Base Building",
+      487
+    ],
+    [
+      "Trains",
+      463
+    ],
+    [
+      "Relaxing",
+      446
+    ],
+    [
+      "Top-Down",
+      416
+    ],
+    [
+      "Family Friendly",
+      394
+    ],
+    [
+      "Singleplayer",
+      367
+    ],
+    [
+      "Animals",
+      326
+    ],
+    [
+      "3D",
+      298
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.374712+00:00"
+}

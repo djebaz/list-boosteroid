@@ -1,0 +1,86 @@
+{
+  "appid": "10090",
+  "pairs": [
+    [
+      "Zombies",
+      1030
+    ],
+    [
+      "World War II",
+      781
+    ],
+    [
+      "FPS",
+      768
+    ],
+    [
+      "Multiplayer",
+      689
+    ],
+    [
+      "Action",
+      654
+    ],
+    [
+      "Shooter",
+      648
+    ],
+    [
+      "Singleplayer",
+      593
+    ],
+    [
+      "Co-op",
+      585
+    ],
+    [
+      "First-Person",
+      526
+    ],
+    [
+      "Moddable",
+      517
+    ],
+    [
+      "War",
+      475
+    ],
+    [
+      "Online Co-Op",
+      414
+    ],
+    [
+      "Gore",
+      396
+    ],
+    [
+      "Historical",
+      354
+    ],
+    [
+      "Classic",
+      302
+    ],
+    [
+      "Survival",
+      275
+    ],
+    [
+      "Horror",
+      260
+    ],
+    [
+      "Great Soundtrack",
+      259
+    ],
+    [
+      "Tanks",
+      242
+    ],
+    [
+      "Adventure",
+      225
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.357605+00:00"
+}

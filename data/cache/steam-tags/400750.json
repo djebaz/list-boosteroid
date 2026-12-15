@@ -1,0 +1,86 @@
+{
+  "appid": "400750",
+  "pairs": [
+    [
+      "World War II",
+      664
+    ],
+    [
+      "Strategy",
+      615
+    ],
+    [
+      "Real Time Tactics",
+      605
+    ],
+    [
+      "Historical",
+      593
+    ],
+    [
+      "RTS",
+      557
+    ],
+    [
+      "Third Person",
+      534
+    ],
+    [
+      "Singleplayer",
+      517
+    ],
+    [
+      "War",
+      516
+    ],
+    [
+      "Moddable",
+      474
+    ],
+    [
+      "Multiplayer",
+      474
+    ],
+    [
+      "Military",
+      471
+    ],
+    [
+      "PvE",
+      468
+    ],
+    [
+      "Realistic",
+      467
+    ],
+    [
+      "Inventory Management",
+      451
+    ],
+    [
+      "Top-Down Shooter",
+      448
+    ],
+    [
+      "PvP",
+      443
+    ],
+    [
+      "Online Co-Op",
+      434
+    ],
+    [
+      "Shooter",
+      427
+    ],
+    [
+      "Level Editor",
+      419
+    ],
+    [
+      "Replay Value",
+      412
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.296586+00:00"
+}

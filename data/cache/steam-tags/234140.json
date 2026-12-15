@@ -1,0 +1,86 @@
+{
+  "appid": "234140",
+  "pairs": [
+    [
+      "Open World",
+      1090
+    ],
+    [
+      "Vehicular Combat",
+      950
+    ],
+    [
+      "Post-apocalyptic",
+      931
+    ],
+    [
+      "Action",
+      893
+    ],
+    [
+      "Driving",
+      650
+    ],
+    [
+      "Singleplayer",
+      615
+    ],
+    [
+      "Survival",
+      564
+    ],
+    [
+      "Third Person",
+      525
+    ],
+    [
+      "Adventure",
+      491
+    ],
+    [
+      "Exploration",
+      426
+    ],
+    [
+      "Automobile Sim",
+      386
+    ],
+    [
+      "Atmospheric",
+      372
+    ],
+    [
+      "Racing",
+      361
+    ],
+    [
+      "Story Rich",
+      303
+    ],
+    [
+      "Multiplayer",
+      266
+    ],
+    [
+      "Sandbox",
+      257
+    ],
+    [
+      "RPG",
+      249
+    ],
+    [
+      "Shooter",
+      244
+    ],
+    [
+      "Third-Person Shooter",
+      240
+    ],
+    [
+      "War",
+      175
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.091647+00:00"
+}

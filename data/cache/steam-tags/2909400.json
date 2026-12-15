@@ -1,0 +1,86 @@
+{
+  "appid": "2909400",
+  "pairs": [
+    [
+      "RPG",
+      874
+    ],
+    [
+      "Action",
+      794
+    ],
+    [
+      "Adventure",
+      777
+    ],
+    [
+      "JRPG",
+      769
+    ],
+    [
+      "Open World",
+      760
+    ],
+    [
+      "Singleplayer",
+      740
+    ],
+    [
+      "Action RPG",
+      672
+    ],
+    [
+      "Party-Based RPG",
+      590
+    ],
+    [
+      "Story Rich",
+      570
+    ],
+    [
+      "Action-Adventure",
+      562
+    ],
+    [
+      "Spectacle fighter",
+      496
+    ],
+    [
+      "Third Person",
+      465
+    ],
+    [
+      "Cinematic",
+      425
+    ],
+    [
+      "Fantasy",
+      420
+    ],
+    [
+      "Atmospheric",
+      241
+    ],
+    [
+      "Realistic",
+      238
+    ],
+    [
+      "Emotional",
+      175
+    ],
+    [
+      "Magic",
+      150
+    ],
+    [
+      "Anime",
+      150
+    ],
+    [
+      "Great Soundtrack",
+      122
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.140450+00:00"
+}

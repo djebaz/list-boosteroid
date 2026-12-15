@@ -1,0 +1,86 @@
+{
+  "appid": "3144230",
+  "pairs": [
+    [
+      "Naval Combat",
+      574
+    ],
+    [
+      "Action",
+      557
+    ],
+    [
+      "Modern",
+      542
+    ],
+    [
+      "Multiplayer",
+      542
+    ],
+    [
+      "Vehicular Combat",
+      542
+    ],
+    [
+      "Massively Multiplayer",
+      523
+    ],
+    [
+      "PvP",
+      512
+    ],
+    [
+      "Shooter",
+      500
+    ],
+    [
+      "Third-Person Shooter",
+      498
+    ],
+    [
+      "Military",
+      493
+    ],
+    [
+      "3D",
+      487
+    ],
+    [
+      "Flight",
+      487
+    ],
+    [
+      "Naval",
+      482
+    ],
+    [
+      "War",
+      480
+    ],
+    [
+      "Third Person",
+      480
+    ],
+    [
+      "Arcade",
+      471
+    ],
+    [
+      "Combat",
+      464
+    ],
+    [
+      "Realistic",
+      452
+    ],
+    [
+      "Team-Based",
+      452
+    ],
+    [
+      "Futuristic",
+      448
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.667463+00:00"
+}

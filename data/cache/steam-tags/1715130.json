@@ -1,0 +1,86 @@
+{
+  "appid": "1715130",
+  "pairs": [
+    [
+      "Action",
+      919
+    ],
+    [
+      "FPS",
+      873
+    ],
+    [
+      "Shooter",
+      827
+    ],
+    [
+      "Sci-fi",
+      698
+    ],
+    [
+      "Stealth",
+      683
+    ],
+    [
+      "Singleplayer",
+      678
+    ],
+    [
+      "Sandbox",
+      662
+    ],
+    [
+      "Aliens",
+      616
+    ],
+    [
+      "Atmospheric",
+      601
+    ],
+    [
+      "Futuristic",
+      570
+    ],
+    [
+      "Cinematic",
+      457
+    ],
+    [
+      "Adventure",
+      436
+    ],
+    [
+      "Realistic",
+      421
+    ],
+    [
+      "Tactical",
+      400
+    ],
+    [
+      "First-Person",
+      308
+    ],
+    [
+      "Multiplayer",
+      246
+    ],
+    [
+      "Violent",
+      241
+    ],
+    [
+      "Open World",
+      128
+    ],
+    [
+      "Survival",
+      118
+    ],
+    [
+      "Story Rich",
+      107
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.008692+00:00"
+}

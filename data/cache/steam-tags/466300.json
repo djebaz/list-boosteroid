@@ -1,0 +1,86 @@
+{
+  "appid": "466300",
+  "pairs": [
+    [
+      "RPG",
+      786
+    ],
+    [
+      "Story Rich",
+      645
+    ],
+    [
+      "CRPG",
+      617
+    ],
+    [
+      "Choices Matter",
+      578
+    ],
+    [
+      "Isometric",
+      574
+    ],
+    [
+      "Dark Fantasy",
+      560
+    ],
+    [
+      "Philosophical",
+      539
+    ],
+    [
+      "Fantasy",
+      530
+    ],
+    [
+      "Atmospheric",
+      521
+    ],
+    [
+      "Adventure",
+      498
+    ],
+    [
+      "Singleplayer",
+      484
+    ],
+    [
+      "Real-Time with Pause",
+      457
+    ],
+    [
+      "Retro",
+      423
+    ],
+    [
+      "Tactical RPG",
+      420
+    ],
+    [
+      "Strategy",
+      397
+    ],
+    [
+      "Dungeon Crawler",
+      397
+    ],
+    [
+      "Action RPG",
+      393
+    ],
+    [
+      "Action-Adventure",
+      391
+    ],
+    [
+      "Classic",
+      391
+    ],
+    [
+      "2D",
+      388
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.831067+00:00"
+}

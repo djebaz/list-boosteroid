@@ -1,0 +1,86 @@
+{
+  "appid": "1971650",
+  "pairs": [
+    [
+      "RPG",
+      966
+    ],
+    [
+      "Turn-Based",
+      944
+    ],
+    [
+      "JRPG",
+      873
+    ],
+    [
+      "2.5D",
+      743
+    ],
+    [
+      "Party-Based RPG",
+      688
+    ],
+    [
+      "Pixel Graphics",
+      662
+    ],
+    [
+      "Story Rich",
+      598
+    ],
+    [
+      "Open World",
+      560
+    ],
+    [
+      "Turn-Based Combat",
+      522
+    ],
+    [
+      "Choices Matter",
+      498
+    ],
+    [
+      "Strategy",
+      443
+    ],
+    [
+      "Cute",
+      413
+    ],
+    [
+      "Fantasy",
+      370
+    ],
+    [
+      "Anime",
+      367
+    ],
+    [
+      "Casual",
+      273
+    ],
+    [
+      "Magic",
+      249
+    ],
+    [
+      "Adventure",
+      242
+    ],
+    [
+      "Singleplayer",
+      206
+    ],
+    [
+      "Atmospheric",
+      204
+    ],
+    [
+      "Great Soundtrack",
+      170
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.764453+00:00"
+}

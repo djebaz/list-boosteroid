@@ -1,0 +1,86 @@
+{
+  "appid": "2223980",
+  "pairs": [
+    [
+      "Driving",
+      595
+    ],
+    [
+      "Survival",
+      586
+    ],
+    [
+      "Multiplayer",
+      581
+    ],
+    [
+      "Automobile Sim",
+      559
+    ],
+    [
+      "Exploration",
+      542
+    ],
+    [
+      "Realistic",
+      538
+    ],
+    [
+      "Simulation",
+      536
+    ],
+    [
+      "Post-apocalyptic",
+      532
+    ],
+    [
+      "Adventure",
+      505
+    ],
+    [
+      "Crafting",
+      503
+    ],
+    [
+      "Procedural Generation",
+      503
+    ],
+    [
+      "Sandbox",
+      499
+    ],
+    [
+      "Choose Your Own Adventure",
+      487
+    ],
+    [
+      "Base Building",
+      481
+    ],
+    [
+      "Atmospheric",
+      470
+    ],
+    [
+      "Physics",
+      442
+    ],
+    [
+      "First-Person",
+      436
+    ],
+    [
+      "Management",
+      412
+    ],
+    [
+      "Cooking",
+      398
+    ],
+    [
+      "3D",
+      389
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.522716+00:00"
+}

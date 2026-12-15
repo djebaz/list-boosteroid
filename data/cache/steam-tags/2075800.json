@@ -1,0 +1,86 @@
+{
+  "appid": "2075800",
+  "pairs": [
+    [
+      "Turn-Based Tactics",
+      718
+    ],
+    [
+      "Turn-Based Strategy",
+      672
+    ],
+    [
+      "Sci-fi",
+      650
+    ],
+    [
+      "Singleplayer",
+      634
+    ],
+    [
+      "Strategy",
+      610
+    ],
+    [
+      "Turn-Based Combat",
+      608
+    ],
+    [
+      "Turn-Based",
+      576
+    ],
+    [
+      "Tactical",
+      574
+    ],
+    [
+      "Character Customization",
+      554
+    ],
+    [
+      "PvE",
+      538
+    ],
+    [
+      "Isometric",
+      514
+    ],
+    [
+      "Cinematic",
+      486
+    ],
+    [
+      "Replay Value",
+      462
+    ],
+    [
+      "RPG",
+      440
+    ],
+    [
+      "Strategy RPG",
+      370
+    ],
+    [
+      "Comedy",
+      350
+    ],
+    [
+      "Action RTS",
+      322
+    ],
+    [
+      "Grid-Based Movement",
+      314
+    ],
+    [
+      "Shooter",
+      306
+    ],
+    [
+      "Controller",
+      292
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.914942+00:00"
+}

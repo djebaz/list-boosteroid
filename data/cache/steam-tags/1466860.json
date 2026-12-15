@@ -1,0 +1,86 @@
+{
+  "appid": "1466860",
+  "pairs": [
+    [
+      "Strategy",
+      1396
+    ],
+    [
+      "RTS",
+      1053
+    ],
+    [
+      "Base Building",
+      881
+    ],
+    [
+      "Multiplayer",
+      744
+    ],
+    [
+      "War",
+      742
+    ],
+    [
+      "Medieval",
+      654
+    ],
+    [
+      "Singleplayer",
+      644
+    ],
+    [
+      "Resource Management",
+      638
+    ],
+    [
+      "City Builder",
+      609
+    ],
+    [
+      "Historical",
+      511
+    ],
+    [
+      "Action RTS",
+      370
+    ],
+    [
+      "PvP",
+      329
+    ],
+    [
+      "PvE",
+      250
+    ],
+    [
+      "Co-op",
+      231
+    ],
+    [
+      "3D",
+      209
+    ],
+    [
+      "Management",
+      205
+    ],
+    [
+      "Isometric",
+      176
+    ],
+    [
+      "Open World",
+      166
+    ],
+    [
+      "Online Co-Op",
+      154
+    ],
+    [
+      "4X",
+      29
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.623829+00:00"
+}

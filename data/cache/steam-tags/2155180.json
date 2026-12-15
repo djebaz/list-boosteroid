@@ -1,0 +1,86 @@
+{
+  "appid": "2155180",
+  "pairs": [
+    [
+      "Strategy",
+      525
+    ],
+    [
+      "Resource Management",
+      522
+    ],
+    [
+      "Colony Sim",
+      521
+    ],
+    [
+      "Online Co-Op",
+      520
+    ],
+    [
+      "Fantasy",
+      517
+    ],
+    [
+      "Base Building",
+      513
+    ],
+    [
+      "City Builder",
+      512
+    ],
+    [
+      "Management",
+      509
+    ],
+    [
+      "Procedural Generation",
+      506
+    ],
+    [
+      "PvE",
+      506
+    ],
+    [
+      "Building",
+      504
+    ],
+    [
+      "Medieval",
+      503
+    ],
+    [
+      "Economy",
+      498
+    ],
+    [
+      "RTS",
+      497
+    ],
+    [
+      "3D",
+      491
+    ],
+    [
+      "Multiplayer",
+      479
+    ],
+    [
+      "Co-op",
+      474
+    ],
+    [
+      "Top-Down",
+      471
+    ],
+    [
+      "Simulation",
+      463
+    ],
+    [
+      "Family Friendly",
+      456
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.561682+00:00"
+}

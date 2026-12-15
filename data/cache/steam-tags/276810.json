@@ -1,0 +1,86 @@
+{
+  "appid": "276810",
+  "pairs": [
+    [
+      "Tactical",
+      1006
+    ],
+    [
+      "RPG",
+      855
+    ],
+    [
+      "Turn-Based",
+      851
+    ],
+    [
+      "Strategy",
+      833
+    ],
+    [
+      "Dark Fantasy",
+      753
+    ],
+    [
+      "Turn-Based Tactics",
+      700
+    ],
+    [
+      "Turn-Based Combat",
+      558
+    ],
+    [
+      "Multiplayer",
+      545
+    ],
+    [
+      "Turn-Based Strategy",
+      536
+    ],
+    [
+      "Fantasy",
+      527
+    ],
+    [
+      "Perma Death",
+      487
+    ],
+    [
+      "Singleplayer",
+      434
+    ],
+    [
+      "Medieval",
+      336
+    ],
+    [
+      "Procedural Generation",
+      314
+    ],
+    [
+      "Board Game",
+      305
+    ],
+    [
+      "Indie",
+      257
+    ],
+    [
+      "Controller",
+      226
+    ],
+    [
+      "Tactical RPG",
+      212
+    ],
+    [
+      "Competitive",
+      164
+    ],
+    [
+      "Difficult",
+      93
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.312326+00:00"
+}

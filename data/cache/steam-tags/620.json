@@ -1,0 +1,86 @@
+{
+  "appid": "620",
+  "pairs": [
+    [
+      "Singleplayer",
+      604
+    ],
+    [
+      "Platformer",
+      588
+    ],
+    [
+      "Puzzle",
+      586
+    ],
+    [
+      "First-Person",
+      560
+    ],
+    [
+      "Dark Humor",
+      558
+    ],
+    [
+      "Story Rich",
+      555
+    ],
+    [
+      "Puzzle Platformer",
+      549
+    ],
+    [
+      "Funny",
+      541
+    ],
+    [
+      "Female Protagonist",
+      538
+    ],
+    [
+      "3D Platformer",
+      531
+    ],
+    [
+      "Co-op",
+      517
+    ],
+    [
+      "Action-Adventure",
+      517
+    ],
+    [
+      "Action",
+      512
+    ],
+    [
+      "FPS",
+      512
+    ],
+    [
+      "Physics",
+      403
+    ],
+    [
+      "Sci-fi",
+      392
+    ],
+    [
+      "Level Editor",
+      386
+    ],
+    [
+      "Science",
+      382
+    ],
+    [
+      "Comedy",
+      381
+    ],
+    [
+      "Atmospheric",
+      378
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.751833+00:00"
+}

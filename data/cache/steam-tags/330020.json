@@ -1,0 +1,86 @@
+{
+  "appid": "330020",
+  "pairs": [
+    [
+      "Multiplayer",
+      749
+    ],
+    [
+      "Roguelike",
+      672
+    ],
+    [
+      "Pixel Graphics",
+      565
+    ],
+    [
+      "Online Co-Op",
+      557
+    ],
+    [
+      "Hack and Slash",
+      557
+    ],
+    [
+      "Action Roguelike",
+      541
+    ],
+    [
+      "Local Co-Op",
+      539
+    ],
+    [
+      "RPG",
+      537
+    ],
+    [
+      "Roguelite",
+      533
+    ],
+    [
+      "Dungeon Crawler",
+      504
+    ],
+    [
+      "Action",
+      495
+    ],
+    [
+      "Co-op",
+      456
+    ],
+    [
+      "Story Rich",
+      451
+    ],
+    [
+      "Singleplayer",
+      441
+    ],
+    [
+      "Action RPG",
+      428
+    ],
+    [
+      "2D",
+      413
+    ],
+    [
+      "Isometric",
+      410
+    ],
+    [
+      "Procedural Generation",
+      395
+    ],
+    [
+      "Fantasy",
+      378
+    ],
+    [
+      "Action-Adventure",
+      368
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.484132+00:00"
+}

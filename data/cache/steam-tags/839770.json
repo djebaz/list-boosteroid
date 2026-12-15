@@ -1,0 +1,86 @@
+{
+  "appid": "839770",
+  "pairs": [
+    [
+      "Tactical",
+      554
+    ],
+    [
+      "Turn-Based Strategy",
+      550
+    ],
+    [
+      "Grand Strategy",
+      521
+    ],
+    [
+      "RPG",
+      514
+    ],
+    [
+      "Strategy",
+      511
+    ],
+    [
+      "Procedural Generation",
+      510
+    ],
+    [
+      "Third-Person Shooter",
+      507
+    ],
+    [
+      "Perma Death",
+      507
+    ],
+    [
+      "PvE",
+      506
+    ],
+    [
+      "Aliens",
+      503
+    ],
+    [
+      "Character Customization",
+      502
+    ],
+    [
+      "Post-apocalyptic",
+      499
+    ],
+    [
+      "Third Person",
+      488
+    ],
+    [
+      "Isometric",
+      482
+    ],
+    [
+      "Horror",
+      481
+    ],
+    [
+      "First-Person",
+      480
+    ],
+    [
+      "Tactical RPG",
+      478
+    ],
+    [
+      "Tutorial",
+      478
+    ],
+    [
+      "Transhumanism",
+      464
+    ],
+    [
+      "3D",
+      455
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.843440+00:00"
+}

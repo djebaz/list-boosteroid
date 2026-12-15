@@ -1,0 +1,86 @@
+{
+  "appid": "393380",
+  "pairs": [
+    [
+      "Military",
+      800
+    ],
+    [
+      "Realistic",
+      691
+    ],
+    [
+      "FPS",
+      655
+    ],
+    [
+      "Multiplayer",
+      582
+    ],
+    [
+      "PvP",
+      581
+    ],
+    [
+      "PvE",
+      575
+    ],
+    [
+      "Tactical",
+      565
+    ],
+    [
+      "Shooter",
+      561
+    ],
+    [
+      "First-Person",
+      561
+    ],
+    [
+      "Action",
+      558
+    ],
+    [
+      "Wargame",
+      538
+    ],
+    [
+      "Team-Based",
+      534
+    ],
+    [
+      "Online Co-Op",
+      458
+    ],
+    [
+      "War",
+      458
+    ],
+    [
+      "Massively Multiplayer",
+      453
+    ],
+    [
+      "Strategy",
+      302
+    ],
+    [
+      "Simulation",
+      298
+    ],
+    [
+      "Modern",
+      292
+    ],
+    [
+      "Base Building",
+      270
+    ],
+    [
+      "Immersive Sim",
+      260
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.624691+00:00"
+}

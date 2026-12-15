@@ -1,0 +1,86 @@
+{
+  "appid": "8870",
+  "pairs": [
+    [
+      "Action",
+      649
+    ],
+    [
+      "Shooter",
+      648
+    ],
+    [
+      "First-Person",
+      648
+    ],
+    [
+      "FPS",
+      647
+    ],
+    [
+      "Singleplayer",
+      576
+    ],
+    [
+      "Story Rich",
+      576
+    ],
+    [
+      "RPG",
+      574
+    ],
+    [
+      "Adventure",
+      573
+    ],
+    [
+      "Fantasy",
+      573
+    ],
+    [
+      "Atmospheric",
+      573
+    ],
+    [
+      "Sci-fi",
+      573
+    ],
+    [
+      "Gore",
+      420
+    ],
+    [
+      "Alternate History",
+      419
+    ],
+    [
+      "Steampunk",
+      419
+    ],
+    [
+      "Dystopian",
+      418
+    ],
+    [
+      "Immersive",
+      418
+    ],
+    [
+      "Time Travel",
+      417
+    ],
+    [
+      "Linear",
+      416
+    ],
+    [
+      "Combat",
+      227
+    ],
+    [
+      "Dark",
+      226
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:40.061989+00:00"
+}

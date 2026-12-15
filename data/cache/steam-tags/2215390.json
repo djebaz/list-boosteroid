@@ -1,0 +1,86 @@
+{
+  "appid": "2215390",
+  "pairs": [
+    [
+      "Horror",
+      1025
+    ],
+    [
+      "First-Person",
+      718
+    ],
+    [
+      "Adventure",
+      700
+    ],
+    [
+      "Robots",
+      665
+    ],
+    [
+      "Action",
+      665
+    ],
+    [
+      "VR",
+      657
+    ],
+    [
+      "Exploration",
+      647
+    ],
+    [
+      "3D",
+      633
+    ],
+    [
+      "Survival Horror",
+      541
+    ],
+    [
+      "Action-Adventure",
+      530
+    ],
+    [
+      "Atmospheric",
+      495
+    ],
+    [
+      "Artificial Intelligence",
+      442
+    ],
+    [
+      "Stealth",
+      438
+    ],
+    [
+      "Singleplayer",
+      392
+    ],
+    [
+      "Sci-fi",
+      339
+    ],
+    [
+      "Thriller",
+      297
+    ],
+    [
+      "Multiple Endings",
+      268
+    ],
+    [
+      "Early Access",
+      208
+    ],
+    [
+      "Story Rich",
+      180
+    ],
+    [
+      "Underground",
+      152
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.062239+00:00"
+}

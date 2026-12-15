@@ -1,0 +1,86 @@
+{
+  "appid": "431240",
+  "pairs": [
+    [
+      "Multiplayer",
+      1065
+    ],
+    [
+      "Casual",
+      886
+    ],
+    [
+      "Mini Golf",
+      852
+    ],
+    [
+      "Sports",
+      811
+    ],
+    [
+      "Golf",
+      727
+    ],
+    [
+      "Indie",
+      557
+    ],
+    [
+      "Funny",
+      549
+    ],
+    [
+      "Family Friendly",
+      483
+    ],
+    [
+      "Co-op",
+      427
+    ],
+    [
+      "Singleplayer",
+      372
+    ],
+    [
+      "Physics",
+      351
+    ],
+    [
+      "Local Multiplayer",
+      348
+    ],
+    [
+      "Simulation",
+      339
+    ],
+    [
+      "Strategy",
+      336
+    ],
+    [
+      "PvP",
+      326
+    ],
+    [
+      "Online Co-Op",
+      323
+    ],
+    [
+      "Memes",
+      323
+    ],
+    [
+      "Massively Multiplayer",
+      313
+    ],
+    [
+      "Action",
+      304
+    ],
+    [
+      "Adventure",
+      297
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.689333+00:00"
+}

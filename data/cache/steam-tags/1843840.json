@@ -1,0 +1,86 @@
+{
+  "appid": "1843840",
+  "pairs": [
+    [
+      "Co-op",
+      783
+    ],
+    [
+      "PvE",
+      767
+    ],
+    [
+      "Action",
+      732
+    ],
+    [
+      "FPS",
+      650
+    ],
+    [
+      "First-Person",
+      618
+    ],
+    [
+      "Action Roguelike",
+      607
+    ],
+    [
+      "3D",
+      587
+    ],
+    [
+      "Shooter",
+      575
+    ],
+    [
+      "Roguelite",
+      501
+    ],
+    [
+      "Realistic",
+      485
+    ],
+    [
+      "Combat",
+      481
+    ],
+    [
+      "Multiplayer",
+      481
+    ],
+    [
+      "Online Co-Op",
+      458
+    ],
+    [
+      "Singleplayer",
+      442
+    ],
+    [
+      "Violent",
+      419
+    ],
+    [
+      "Tactical",
+      399
+    ],
+    [
+      "Early Access",
+      376
+    ],
+    [
+      "Military",
+      231
+    ],
+    [
+      "Local Co-Op",
+      203
+    ],
+    [
+      "Local Multiplayer",
+      195
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.434091+00:00"
+}

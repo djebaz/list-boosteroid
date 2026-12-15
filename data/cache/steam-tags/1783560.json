@@ -1,0 +1,86 @@
+{
+  "appid": "1783560",
+  "pairs": [
+    [
+      "Survival",
+      562
+    ],
+    [
+      "Crafting",
+      555
+    ],
+    [
+      "Base Building",
+      550
+    ],
+    [
+      "Automation",
+      542
+    ],
+    [
+      "Open World",
+      539
+    ],
+    [
+      "Sandbox",
+      525
+    ],
+    [
+      "Singleplayer",
+      521
+    ],
+    [
+      "First-Person",
+      514
+    ],
+    [
+      "Resource Management",
+      510
+    ],
+    [
+      "Management",
+      503
+    ],
+    [
+      "Exploration",
+      496
+    ],
+    [
+      "Atmospheric",
+      494
+    ],
+    [
+      "Simulation",
+      491
+    ],
+    [
+      "Post-apocalyptic",
+      481
+    ],
+    [
+      "Lore-Rich",
+      464
+    ],
+    [
+      "Sci-fi",
+      460
+    ],
+    [
+      "Physics",
+      456
+    ],
+    [
+      "Immersive Sim",
+      450
+    ],
+    [
+      "Sailing",
+      444
+    ],
+    [
+      "Underwater",
+      434
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.638367+00:00"
+}

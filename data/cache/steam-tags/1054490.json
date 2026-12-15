@@ -1,0 +1,86 @@
+{
+  "appid": "1054490",
+  "pairs": [
+    [
+      "Building",
+      612
+    ],
+    [
+      "Board Game",
+      610
+    ],
+    [
+      "Card Game",
+      580
+    ],
+    [
+      "Relaxing",
+      561
+    ],
+    [
+      "Strategy",
+      561
+    ],
+    [
+      "Nature",
+      541
+    ],
+    [
+      "Wholesome",
+      537
+    ],
+    [
+      "Casual",
+      525
+    ],
+    [
+      "Tabletop",
+      518
+    ],
+    [
+      "Turn-Based Strategy",
+      514
+    ],
+    [
+      "Cute",
+      509
+    ],
+    [
+      "PvP",
+      488
+    ],
+    [
+      "Singleplayer",
+      488
+    ],
+    [
+      "Resource Management",
+      479
+    ],
+    [
+      "Local Multiplayer",
+      457
+    ],
+    [
+      "Economy",
+      452
+    ],
+    [
+      "2D",
+      428
+    ],
+    [
+      "Local Co-Op",
+      421
+    ],
+    [
+      "Co-op",
+      417
+    ],
+    [
+      "Multiplayer",
+      290
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.482605+00:00"
+}

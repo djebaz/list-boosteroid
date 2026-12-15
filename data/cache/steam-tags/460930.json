@@ -1,0 +1,86 @@
+{
+  "appid": "460930",
+  "pairs": [
+    [
+      "Open World",
+      1103
+    ],
+    [
+      "Shooter",
+      891
+    ],
+    [
+      "Multiplayer",
+      689
+    ],
+    [
+      "Singleplayer",
+      688
+    ],
+    [
+      "Co-op",
+      687
+    ],
+    [
+      "Stealth",
+      682
+    ],
+    [
+      "Tactical",
+      670
+    ],
+    [
+      "Action",
+      630
+    ],
+    [
+      "Military",
+      557
+    ],
+    [
+      "Third-Person Shooter",
+      548
+    ],
+    [
+      "FPS",
+      397
+    ],
+    [
+      "Online Co-Op",
+      385
+    ],
+    [
+      "Third Person",
+      350
+    ],
+    [
+      "Adventure",
+      349
+    ],
+    [
+      "Survival",
+      291
+    ],
+    [
+      "Strategy",
+      240
+    ],
+    [
+      "Sandbox",
+      233
+    ],
+    [
+      "First-Person",
+      228
+    ],
+    [
+      "Atmospheric",
+      200
+    ],
+    [
+      "PvP",
+      173
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.930567+00:00"
+}

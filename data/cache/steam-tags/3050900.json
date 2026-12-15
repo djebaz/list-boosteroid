@@ -1,0 +1,74 @@
+{
+  "appid": "3050900",
+  "pairs": [
+    [
+      "Action",
+      1610
+    ],
+    [
+      "Adventure",
+      1338
+    ],
+    [
+      "Action-Adventure",
+      878
+    ],
+    [
+      "3D",
+      794
+    ],
+    [
+      "Violent",
+      794
+    ],
+    [
+      "Gore",
+      774
+    ],
+    [
+      "Singleplayer",
+      753
+    ],
+    [
+      "Hack and Slash",
+      711
+    ],
+    [
+      "Realistic",
+      585
+    ],
+    [
+      "Great Soundtrack",
+      313
+    ],
+    [
+      "Surreal",
+      292
+    ],
+    [
+      "Stylized",
+      271
+    ],
+    [
+      "Character Action Game",
+      230
+    ],
+    [
+      "Zombies",
+      230
+    ],
+    [
+      "Third Person",
+      146
+    ],
+    [
+      "Sci-fi",
+      146
+    ],
+    [
+      "Shooter",
+      125
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.434091+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "221100",
+  "pairs": [
+    [
+      "Survival",
+      765
+    ],
+    [
+      "Open World",
+      512
+    ],
+    [
+      "Zombies",
+      501
+    ],
+    [
+      "Online Co-Op",
+      499
+    ],
+    [
+      "Multiplayer",
+      497
+    ],
+    [
+      "Post-apocalyptic",
+      491
+    ],
+    [
+      "Shooter",
+      488
+    ],
+    [
+      "PvP",
+      486
+    ],
+    [
+      "Massively Multiplayer",
+      481
+    ],
+    [
+      "FPS",
+      481
+    ],
+    [
+      "Sandbox",
+      481
+    ],
+    [
+      "Horror",
+      480
+    ],
+    [
+      "Action",
+      480
+    ],
+    [
+      "Survival Horror",
+      480
+    ],
+    [
+      "Co-op",
+      479
+    ],
+    [
+      "Adventure",
+      479
+    ],
+    [
+      "First-Person",
+      478
+    ],
+    [
+      "Simulation",
+      478
+    ],
+    [
+      "Atmospheric",
+      477
+    ],
+    [
+      "Choose Your Own Adventure",
+      476
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.499757+00:00"
+}

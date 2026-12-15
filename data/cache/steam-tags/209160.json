@@ -1,0 +1,86 @@
+{
+  "appid": "209160",
+  "pairs": [
+    [
+      "Dogs",
+      2977
+    ],
+    [
+      "FPS",
+      1539
+    ],
+    [
+      "Action",
+      1199
+    ],
+    [
+      "Multiplayer",
+      887
+    ],
+    [
+      "Shooter",
+      787
+    ],
+    [
+      "First-Person",
+      551
+    ],
+    [
+      "Singleplayer",
+      390
+    ],
+    [
+      "Military",
+      361
+    ],
+    [
+      "War",
+      248
+    ],
+    [
+      "Co-op",
+      216
+    ],
+    [
+      "Online Co-Op",
+      176
+    ],
+    [
+      "Linear",
+      115
+    ],
+    [
+      "Fast-Paced",
+      112
+    ],
+    [
+      "Hacking",
+      84
+    ],
+    [
+      "Tactical",
+      72
+    ],
+    [
+      "Survival Horror",
+      72
+    ],
+    [
+      "Futuristic",
+      68
+    ],
+    [
+      "Team-Based",
+      61
+    ],
+    [
+      "Competitive",
+      53
+    ],
+    [
+      "Psychological Horror",
+      25
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.357605+00:00"
+}

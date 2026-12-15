@@ -1,0 +1,74 @@
+{
+  "appid": "3020",
+  "pairs": [
+    [
+      "Western",
+      1887
+    ],
+    [
+      "Action",
+      1352
+    ],
+    [
+      "FPS",
+      1169
+    ],
+    [
+      "Shooter",
+      767
+    ],
+    [
+      "Singleplayer",
+      730
+    ],
+    [
+      "Adventure",
+      621
+    ],
+    [
+      "First-Person",
+      584
+    ],
+    [
+      "Atmospheric",
+      499
+    ],
+    [
+      "Multiplayer",
+      414
+    ],
+    [
+      "Violent",
+      389
+    ],
+    [
+      "Stealth",
+      353
+    ],
+    [
+      "Story Rich",
+      292
+    ],
+    [
+      "Gore",
+      280
+    ],
+    [
+      "Classic",
+      207
+    ],
+    [
+      "Open World",
+      194
+    ],
+    [
+      "Great Soundtrack",
+      146
+    ],
+    [
+      "Bullet Time",
+      109
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.566683+00:00"
+}

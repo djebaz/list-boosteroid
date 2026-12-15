@@ -1,0 +1,86 @@
+{
+  "appid": "1549970",
+  "pairs": [
+    [
+      "Co-op",
+      731
+    ],
+    [
+      "Shooter",
+      684
+    ],
+    [
+      "Aliens",
+      644
+    ],
+    [
+      "Action",
+      633
+    ],
+    [
+      "Third-Person Shooter",
+      607
+    ],
+    [
+      "Horror",
+      603
+    ],
+    [
+      "Character Customization",
+      578
+    ],
+    [
+      "Online Co-Op",
+      563
+    ],
+    [
+      "Sci-fi",
+      553
+    ],
+    [
+      "Survival",
+      543
+    ],
+    [
+      "Space",
+      505
+    ],
+    [
+      "Survival Horror",
+      500
+    ],
+    [
+      "Atmospheric",
+      474
+    ],
+    [
+      "RPG",
+      460
+    ],
+    [
+      "Third Person",
+      392
+    ],
+    [
+      "Multiplayer",
+      354
+    ],
+    [
+      "PvE",
+      314
+    ],
+    [
+      "Singleplayer",
+      305
+    ],
+    [
+      "Controller",
+      290
+    ],
+    [
+      "Co-op Campaign",
+      257
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.749691+00:00"
+}

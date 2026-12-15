@@ -1,0 +1,86 @@
+{
+  "appid": "1502560",
+  "pairs": [
+    [
+      "Exploration",
+      675
+    ],
+    [
+      "3D Platformer",
+      653
+    ],
+    [
+      "Action-Adventure",
+      642
+    ],
+    [
+      "Co-op",
+      628
+    ],
+    [
+      "Funny",
+      598
+    ],
+    [
+      "Colorful",
+      584
+    ],
+    [
+      "Platformer",
+      558
+    ],
+    [
+      "Puzzle Platformer",
+      547
+    ],
+    [
+      "Cute",
+      532
+    ],
+    [
+      "3D",
+      521
+    ],
+    [
+      "Third Person",
+      506
+    ],
+    [
+      "Action",
+      495
+    ],
+    [
+      "Relaxing",
+      492
+    ],
+    [
+      "Story Rich",
+      481
+    ],
+    [
+      "Atmospheric",
+      462
+    ],
+    [
+      "Nature",
+      422
+    ],
+    [
+      "Adventure",
+      418
+    ],
+    [
+      "Local Multiplayer",
+      264
+    ],
+    [
+      "Local Co-Op",
+      257
+    ],
+    [
+      "Combat",
+      253
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.717578+00:00"
+}

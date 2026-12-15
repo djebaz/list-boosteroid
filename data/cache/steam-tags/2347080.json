@@ -1,0 +1,86 @@
+{
+  "appid": "2347080",
+  "pairs": [
+    [
+      "Co-op",
+      586
+    ],
+    [
+      "Tactical RPG",
+      557
+    ],
+    [
+      "Turn-Based Tactics",
+      555
+    ],
+    [
+      "Board Game",
+      553
+    ],
+    [
+      "Turn-Based Combat",
+      552
+    ],
+    [
+      "Dark Fantasy",
+      535
+    ],
+    [
+      "Early Access",
+      516
+    ],
+    [
+      "Singleplayer",
+      503
+    ],
+    [
+      "Online Co-Op",
+      501
+    ],
+    [
+      "Multiplayer",
+      501
+    ],
+    [
+      "RPG",
+      489
+    ],
+    [
+      "Medieval",
+      478
+    ],
+    [
+      "Hex Grid",
+      476
+    ],
+    [
+      "Top-Down",
+      473
+    ],
+    [
+      "3D",
+      470
+    ],
+    [
+      "Isometric",
+      468
+    ],
+    [
+      "Fantasy",
+      464
+    ],
+    [
+      "Tactical",
+      459
+    ],
+    [
+      "Strategy RPG",
+      452
+    ],
+    [
+      "Strategy",
+      404
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.524798+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1684350",
+  "pairs": [
+    [
+      "RPG",
+      634
+    ],
+    [
+      "Singleplayer",
+      591
+    ],
+    [
+      "Isometric",
+      587
+    ],
+    [
+      "CRPG",
+      578
+    ],
+    [
+      "Story Rich",
+      573
+    ],
+    [
+      "Detective",
+      537
+    ],
+    [
+      "Choices Matter",
+      530
+    ],
+    [
+      "Turn-Based Combat",
+      523
+    ],
+    [
+      "Narrative",
+      507
+    ],
+    [
+      "Atmospheric",
+      500
+    ],
+    [
+      "Dark Fantasy",
+      500
+    ],
+    [
+      "Exploration",
+      500
+    ],
+    [
+      "Investigation",
+      464
+    ],
+    [
+      "Point & Click",
+      455
+    ],
+    [
+      "Mystery",
+      436
+    ],
+    [
+      "Multiple Endings",
+      430
+    ],
+    [
+      "Visual Novel",
+      421
+    ],
+    [
+      "Fantasy",
+      416
+    ],
+    [
+      "Demons",
+      409
+    ],
+    [
+      "Adventure",
+      400
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.096553+00:00"
+}

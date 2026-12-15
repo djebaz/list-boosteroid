@@ -1,0 +1,86 @@
+{
+  "appid": "70",
+  "pairs": [
+    [
+      "FPS",
+      656
+    ],
+    [
+      "Classic",
+      523
+    ],
+    [
+      "1990's",
+      515
+    ],
+    [
+      "Sci-fi",
+      512
+    ],
+    [
+      "Singleplayer",
+      511
+    ],
+    [
+      "Multiplayer",
+      511
+    ],
+    [
+      "Shooter",
+      503
+    ],
+    [
+      "Action",
+      501
+    ],
+    [
+      "First-Person",
+      499
+    ],
+    [
+      "Aliens",
+      498
+    ],
+    [
+      "Silent Protagonist",
+      493
+    ],
+    [
+      "Story Rich",
+      491
+    ],
+    [
+      "Atmospheric",
+      489
+    ],
+    [
+      "Gore",
+      481
+    ],
+    [
+      "Retro",
+      478
+    ],
+    [
+      "Moddable",
+      473
+    ],
+    [
+      "Adventure",
+      472
+    ],
+    [
+      "Action-Adventure",
+      471
+    ],
+    [
+      "Difficult",
+      463
+    ],
+    [
+      "PvP",
+      451
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.452882+00:00"
+}

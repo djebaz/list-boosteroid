@@ -1,0 +1,86 @@
+{
+  "appid": "2186990",
+  "pairs": [
+    [
+      "First-Person",
+      632
+    ],
+    [
+      "Action",
+      618
+    ],
+    [
+      "RPG",
+      605
+    ],
+    [
+      "Action RPG",
+      597
+    ],
+    [
+      "Dark Fantasy",
+      594
+    ],
+    [
+      "Hack and Slash",
+      565
+    ],
+    [
+      "Immersive Sim",
+      530
+    ],
+    [
+      "Gore",
+      511
+    ],
+    [
+      "3D",
+      506
+    ],
+    [
+      "Fantasy",
+      498
+    ],
+    [
+      "Magic",
+      479
+    ],
+    [
+      "Atmospheric",
+      476
+    ],
+    [
+      "Realistic",
+      474
+    ],
+    [
+      "Singleplayer",
+      474
+    ],
+    [
+      "Physics",
+      455
+    ],
+    [
+      "Combat",
+      439
+    ],
+    [
+      "Exploration",
+      399
+    ],
+    [
+      "Medieval",
+      396
+    ],
+    [
+      "Stealth",
+      385
+    ],
+    [
+      "Controller",
+      361
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.667463+00:00"
+}

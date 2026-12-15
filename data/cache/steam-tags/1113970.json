@@ -1,0 +1,86 @@
+{
+  "appid": "1113970",
+  "pairs": [
+    [
+      "Adventure",
+      716
+    ],
+    [
+      "Casual",
+      691
+    ],
+    [
+      "Exploration",
+      675
+    ],
+    [
+      "First-Person",
+      654
+    ],
+    [
+      "Atmospheric",
+      641
+    ],
+    [
+      "Mystery",
+      616
+    ],
+    [
+      "Driving",
+      612
+    ],
+    [
+      "Singleplayer",
+      591
+    ],
+    [
+      "Walking Simulator",
+      545
+    ],
+    [
+      "Emotional",
+      494
+    ],
+    [
+      "Story Rich",
+      465
+    ],
+    [
+      "Choices Matter",
+      452
+    ],
+    [
+      "3D",
+      440
+    ],
+    [
+      "Beautiful",
+      423
+    ],
+    [
+      "Colorful",
+      389
+    ],
+    [
+      "Realistic",
+      356
+    ],
+    [
+      "Stylized",
+      343
+    ],
+    [
+      "Nature",
+      322
+    ],
+    [
+      "Racing",
+      293
+    ],
+    [
+      "Relaxing",
+      272
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.718440+00:00"
+}

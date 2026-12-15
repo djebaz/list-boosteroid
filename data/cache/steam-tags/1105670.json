@@ -1,0 +1,86 @@
+{
+  "appid": "1105670",
+  "pairs": [
+    [
+      "Turn-Based Strategy",
+      572
+    ],
+    [
+      "Strategy",
+      569
+    ],
+    [
+      "RPG",
+      565
+    ],
+    [
+      "Singleplayer",
+      564
+    ],
+    [
+      "Turn-Based Tactics",
+      560
+    ],
+    [
+      "Tactical",
+      553
+    ],
+    [
+      "Turn-Based Combat",
+      544
+    ],
+    [
+      "Turn-Based",
+      539
+    ],
+    [
+      "Tactical RPG",
+      537
+    ],
+    [
+      "Strategy RPG",
+      532
+    ],
+    [
+      "2D",
+      530
+    ],
+    [
+      "Pixel Graphics",
+      502
+    ],
+    [
+      "Dark Fantasy",
+      501
+    ],
+    [
+      "Perma Death",
+      463
+    ],
+    [
+      "Roguelite",
+      457
+    ],
+    [
+      "Tower Defense",
+      444
+    ],
+    [
+      "Base Building",
+      401
+    ],
+    [
+      "Post-apocalyptic",
+      389
+    ],
+    [
+      "Fantasy",
+      387
+    ],
+    [
+      "Roguelike",
+      382
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.748829+00:00"
+}

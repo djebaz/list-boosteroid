@@ -1,0 +1,86 @@
+{
+  "appid": "4715160",
+  "pairs": [
+    [
+      "Multiplayer",
+      710
+    ],
+    [
+      "Online Co-Op",
+      637
+    ],
+    [
+      "Team-Based",
+      630
+    ],
+    [
+      "Co-op",
+      613
+    ],
+    [
+      "Stealth",
+      578
+    ],
+    [
+      "Funny",
+      560
+    ],
+    [
+      "Party Game",
+      560
+    ],
+    [
+      "Comedy",
+      550
+    ],
+    [
+      "Physics",
+      529
+    ],
+    [
+      "Indie",
+      512
+    ],
+    [
+      "First-Person",
+      484
+    ],
+    [
+      "Colorful",
+      456
+    ],
+    [
+      "Stylized",
+      438
+    ],
+    [
+      "Simulation",
+      438
+    ],
+    [
+      "Action",
+      431
+    ],
+    [
+      "Adventure",
+      411
+    ],
+    [
+      "Character Customization",
+      386
+    ],
+    [
+      "3D",
+      369
+    ],
+    [
+      "Cartoony",
+      362
+    ],
+    [
+      "Action-Adventure",
+      337
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.520622+00:00"
+}

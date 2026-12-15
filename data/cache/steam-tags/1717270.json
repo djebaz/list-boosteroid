@@ -1,0 +1,78 @@
+{
+  "appid": "1717270",
+  "pairs": [
+    [
+      "Arcade",
+      1096
+    ],
+    [
+      "PvP",
+      877
+    ],
+    [
+      "2D",
+      859
+    ],
+    [
+      "Battle Royale",
+      822
+    ],
+    [
+      "Singleplayer",
+      749
+    ],
+    [
+      "Retro",
+      603
+    ],
+    [
+      "Controller",
+      585
+    ],
+    [
+      "Colorful",
+      548
+    ],
+    [
+      "Casual",
+      530
+    ],
+    [
+      "Action",
+      438
+    ],
+    [
+      "Space",
+      438
+    ],
+    [
+      "Family Friendly",
+      438
+    ],
+    [
+      "Massively Multiplayer",
+      402
+    ],
+    [
+      "Indie",
+      383
+    ],
+    [
+      "Score Attack",
+      365
+    ],
+    [
+      "Physics",
+      310
+    ],
+    [
+      "Old School",
+      292
+    ],
+    [
+      "Multiplayer",
+      255
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.608203+00:00"
+}

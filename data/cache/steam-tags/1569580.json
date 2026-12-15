@@ -1,0 +1,86 @@
+{
+  "appid": "1569580",
+  "pairs": [
+    [
+      "Puzzle",
+      948
+    ],
+    [
+      "Mystery",
+      757
+    ],
+    [
+      "Exploration",
+      745
+    ],
+    [
+      "Investigation",
+      694
+    ],
+    [
+      "Roguelite",
+      658
+    ],
+    [
+      "Singleplayer",
+      619
+    ],
+    [
+      "Story Rich",
+      565
+    ],
+    [
+      "First-Person",
+      528
+    ],
+    [
+      "Indie",
+      516
+    ],
+    [
+      "Adventure",
+      480
+    ],
+    [
+      "Atmospheric",
+      438
+    ],
+    [
+      "Roguelike",
+      416
+    ],
+    [
+      "Escape Room",
+      394
+    ],
+    [
+      "3D",
+      377
+    ],
+    [
+      "Strategy",
+      343
+    ],
+    [
+      "Simulation",
+      336
+    ],
+    [
+      "Nonlinear",
+      336
+    ],
+    [
+      "Stylized",
+      287
+    ],
+    [
+      "Replay Value",
+      277
+    ],
+    [
+      "Level Editor",
+      275
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.127804+00:00"
+}

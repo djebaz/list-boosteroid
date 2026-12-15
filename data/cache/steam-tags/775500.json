@@ -1,0 +1,86 @@
+{
+  "appid": "775500",
+  "pairs": [
+    [
+      "Anime",
+      906
+    ],
+    [
+      "Action",
+      875
+    ],
+    [
+      "RPG",
+      774
+    ],
+    [
+      "JRPG",
+      738
+    ],
+    [
+      "Action RPG",
+      681
+    ],
+    [
+      "Adventure",
+      673
+    ],
+    [
+      "Sci-fi",
+      603
+    ],
+    [
+      "Action-Adventure",
+      521
+    ],
+    [
+      "Combat",
+      508
+    ],
+    [
+      "Character Action Game",
+      504
+    ],
+    [
+      "Open World",
+      479
+    ],
+    [
+      "Fighting",
+      386
+    ],
+    [
+      "Fantasy",
+      352
+    ],
+    [
+      "Interactive Fiction",
+      344
+    ],
+    [
+      "Futuristic",
+      316
+    ],
+    [
+      "Character Customization",
+      302
+    ],
+    [
+      "Singleplayer",
+      300
+    ],
+    [
+      "Strategy RPG",
+      270
+    ],
+    [
+      "Hack and Slash",
+      258
+    ],
+    [
+      "Souls-like",
+      199
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.174679+00:00"
+}

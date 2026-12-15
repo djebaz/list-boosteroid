@@ -1,0 +1,86 @@
+{
+  "appid": "1475810",
+  "pairs": [
+    [
+      "Singleplayer",
+      910
+    ],
+    [
+      "Open World",
+      817
+    ],
+    [
+      "Supernatural",
+      801
+    ],
+    [
+      "First-Person",
+      758
+    ],
+    [
+      "Horror",
+      720
+    ],
+    [
+      "Action-Adventure",
+      658
+    ],
+    [
+      "Action",
+      605
+    ],
+    [
+      "Story Rich",
+      568
+    ],
+    [
+      "Atmospheric",
+      556
+    ],
+    [
+      "Surreal",
+      459
+    ],
+    [
+      "Lore-Rich",
+      450
+    ],
+    [
+      "Mystery",
+      447
+    ],
+    [
+      "Combat",
+      413
+    ],
+    [
+      "Exploration",
+      366
+    ],
+    [
+      "FPS",
+      335
+    ],
+    [
+      "Cyberpunk",
+      307
+    ],
+    [
+      "Adventure",
+      301
+    ],
+    [
+      "Realistic",
+      229
+    ],
+    [
+      "Psychological Horror",
+      189
+    ],
+    [
+      "Survival Horror",
+      99
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.499757+00:00"
+}

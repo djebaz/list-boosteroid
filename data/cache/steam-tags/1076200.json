@@ -1,0 +1,86 @@
+{
+  "appid": "1076200",
+  "pairs": [
+    [
+      "RPG",
+      795
+    ],
+    [
+      "Indie",
+      578
+    ],
+    [
+      "Card Game",
+      567
+    ],
+    [
+      "Deckbuilding",
+      564
+    ],
+    [
+      "Singleplayer",
+      534
+    ],
+    [
+      "Strategy",
+      534
+    ],
+    [
+      "Roguelite",
+      532
+    ],
+    [
+      "Turn-Based",
+      520
+    ],
+    [
+      "Roguelike",
+      514
+    ],
+    [
+      "Turn-Based Tactics",
+      509
+    ],
+    [
+      "Card Battler",
+      505
+    ],
+    [
+      "Turn-Based Combat",
+      502
+    ],
+    [
+      "Roguelike Deckbuilder",
+      482
+    ],
+    [
+      "2D",
+      472
+    ],
+    [
+      "Difficult",
+      470
+    ],
+    [
+      "Fantasy",
+      413
+    ],
+    [
+      "Turn-Based Strategy",
+      404
+    ],
+    [
+      "Replay Value",
+      401
+    ],
+    [
+      "Adventure",
+      383
+    ],
+    [
+      "Magic",
+      312
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.484085+00:00"
+}

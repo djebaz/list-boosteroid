@@ -1,0 +1,86 @@
+{
+  "appid": "9200",
+  "pairs": [
+    [
+      "FPS",
+      1380
+    ],
+    [
+      "Post-apocalyptic",
+      1284
+    ],
+    [
+      "Action",
+      993
+    ],
+    [
+      "Open World",
+      782
+    ],
+    [
+      "Shooter",
+      725
+    ],
+    [
+      "Singleplayer",
+      552
+    ],
+    [
+      "First-Person",
+      500
+    ],
+    [
+      "Racing",
+      436
+    ],
+    [
+      "Sci-fi",
+      363
+    ],
+    [
+      "Multiplayer",
+      359
+    ],
+    [
+      "Co-op",
+      354
+    ],
+    [
+      "Gore",
+      350
+    ],
+    [
+      "Atmospheric",
+      347
+    ],
+    [
+      "Adventure",
+      325
+    ],
+    [
+      "RPG",
+      279
+    ],
+    [
+      "Horror",
+      227
+    ],
+    [
+      "Crafting",
+      204
+    ],
+    [
+      "Survival",
+      193
+    ],
+    [
+      "Linear",
+      184
+    ],
+    [
+      "Online Co-Op",
+      152
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.609132+00:00"
+}

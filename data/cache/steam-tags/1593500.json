@@ -1,0 +1,86 @@
+{
+  "appid": "1593500",
+  "pairs": [
+    [
+      "Action",
+      913
+    ],
+    [
+      "Singleplayer",
+      840
+    ],
+    [
+      "Story Rich",
+      808
+    ],
+    [
+      "Mythology",
+      756
+    ],
+    [
+      "Adventure",
+      754
+    ],
+    [
+      "Combat",
+      536
+    ],
+    [
+      "Third Person",
+      526
+    ],
+    [
+      "Hack and Slash",
+      501
+    ],
+    [
+      "RPG",
+      497
+    ],
+    [
+      "Open World",
+      491
+    ],
+    [
+      "Violent",
+      443
+    ],
+    [
+      "Fantasy",
+      416
+    ],
+    [
+      "Exploration",
+      395
+    ],
+    [
+      "Atmospheric",
+      357
+    ],
+    [
+      "Action RPG",
+      338
+    ],
+    [
+      "Gore",
+      331
+    ],
+    [
+      "Souls-like",
+      325
+    ],
+    [
+      "Emotional",
+      306
+    ],
+    [
+      "3D",
+      252
+    ],
+    [
+      "PvE",
+      206
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.195130+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "257420",
+  "pairs": [
+    [
+      "Gore",
+      1006
+    ],
+    [
+      "Action",
+      937
+    ],
+    [
+      "FPS",
+      916
+    ],
+    [
+      "Co-op",
+      740
+    ],
+    [
+      "Shooter",
+      679
+    ],
+    [
+      "Multiplayer",
+      667
+    ],
+    [
+      "Violent",
+      605
+    ],
+    [
+      "Adventure",
+      552
+    ],
+    [
+      "Comedy",
+      507
+    ],
+    [
+      "Singleplayer",
+      446
+    ],
+    [
+      "Great Soundtrack",
+      413
+    ],
+    [
+      "Fast-Paced",
+      405
+    ],
+    [
+      "First-Person",
+      397
+    ],
+    [
+      "Classic",
+      323
+    ],
+    [
+      "Indie",
+      294
+    ],
+    [
+      "Difficult",
+      294
+    ],
+    [
+      "Arena Shooter",
+      282
+    ],
+    [
+      "Open World",
+      216
+    ],
+    [
+      "Third-Person Shooter",
+      155
+    ],
+    [
+      "Boomer Shooter",
+      155
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.846692+00:00"
+}

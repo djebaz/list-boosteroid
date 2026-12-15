@@ -1,0 +1,86 @@
+{
+  "appid": "306130",
+  "pairs": [
+    [
+      "RPG",
+      807
+    ],
+    [
+      "MMORPG",
+      742
+    ],
+    [
+      "Open World",
+      695
+    ],
+    [
+      "Fantasy",
+      672
+    ],
+    [
+      "Adventure",
+      668
+    ],
+    [
+      "Multiplayer",
+      666
+    ],
+    [
+      "Exploration",
+      653
+    ],
+    [
+      "Singleplayer",
+      622
+    ],
+    [
+      "Massively Multiplayer",
+      618
+    ],
+    [
+      "Action",
+      608
+    ],
+    [
+      "Character Customization",
+      365
+    ],
+    [
+      "PvP",
+      346
+    ],
+    [
+      "PvE",
+      336
+    ],
+    [
+      "Lore-Rich",
+      321
+    ],
+    [
+      "Story Rich",
+      318
+    ],
+    [
+      "Class-Based",
+      313
+    ],
+    [
+      "Choose Your Own Adventure",
+      313
+    ],
+    [
+      "Magic",
+      311
+    ],
+    [
+      "Action RPG",
+      311
+    ],
+    [
+      "Atmospheric",
+      303
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.862319+00:00"
+}

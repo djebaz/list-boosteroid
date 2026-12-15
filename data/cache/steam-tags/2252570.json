@@ -1,0 +1,58 @@
+{
+  "appid": "2252570",
+  "pairs": [
+    [
+      "Simulation",
+      1562
+    ],
+    [
+      "Sports",
+      1403
+    ],
+    [
+      "Management",
+      1305
+    ],
+    [
+      "Football (Soccer)",
+      1192
+    ],
+    [
+      "Strategy",
+      1086
+    ],
+    [
+      "Multiplayer",
+      513
+    ],
+    [
+      "Economy",
+      505
+    ],
+    [
+      "Real Time Tactics",
+      460
+    ],
+    [
+      "eSports",
+      430
+    ],
+    [
+      "Singleplayer",
+      430
+    ],
+    [
+      "3D",
+      392
+    ],
+    [
+      "Text-Based",
+      377
+    ],
+    [
+      "2D",
+      339
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.060396+00:00"
+}

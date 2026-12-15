@@ -1,0 +1,86 @@
+{
+  "appid": "1962700",
+  "pairs": [
+    [
+      "Multiplayer",
+      827
+    ],
+    [
+      "Survival",
+      814
+    ],
+    [
+      "Horror",
+      778
+    ],
+    [
+      "Underwater",
+      777
+    ],
+    [
+      "Exploration",
+      756
+    ],
+    [
+      "Co-op",
+      683
+    ],
+    [
+      "Open World",
+      648
+    ],
+    [
+      "Survival Horror",
+      527
+    ],
+    [
+      "First-Person",
+      501
+    ],
+    [
+      "Adventure",
+      463
+    ],
+    [
+      "Atmospheric",
+      447
+    ],
+    [
+      "Early Access",
+      426
+    ],
+    [
+      "Psychological Horror",
+      402
+    ],
+    [
+      "Sci-fi",
+      353
+    ],
+    [
+      "Singleplayer",
+      350
+    ],
+    [
+      "3D",
+      311
+    ],
+    [
+      "Sandbox",
+      311
+    ],
+    [
+      "Action",
+      243
+    ],
+    [
+      "Base Building",
+      213
+    ],
+    [
+      "Casual",
+      159
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.729964+00:00"
+}

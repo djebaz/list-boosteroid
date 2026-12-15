@@ -1,0 +1,86 @@
+{
+  "appid": "2670630",
+  "pairs": [
+    [
+      "Simulation",
+      1415
+    ],
+    [
+      "Management",
+      950
+    ],
+    [
+      "Multiplayer",
+      862
+    ],
+    [
+      "Economy",
+      833
+    ],
+    [
+      "Singleplayer",
+      649
+    ],
+    [
+      "Trading",
+      510
+    ],
+    [
+      "First-Person",
+      458
+    ],
+    [
+      "Life Sim",
+      449
+    ],
+    [
+      "Immersive Sim",
+      446
+    ],
+    [
+      "Building",
+      423
+    ],
+    [
+      "Capitalism",
+      403
+    ],
+    [
+      "Resource Management",
+      377
+    ],
+    [
+      "3D",
+      320
+    ],
+    [
+      "Sandbox",
+      308
+    ],
+    [
+      "Realistic",
+      303
+    ],
+    [
+      "Inventory Management",
+      302
+    ],
+    [
+      "Casual",
+      296
+    ],
+    [
+      "Indie",
+      241
+    ],
+    [
+      "Co-op",
+      236
+    ],
+    [
+      "Early Access",
+      210
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.452836+00:00"
+}

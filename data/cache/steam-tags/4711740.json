@@ -1,0 +1,86 @@
+{
+  "appid": "4711740",
+  "pairs": [
+    [
+      "Violent",
+      846
+    ],
+    [
+      "Souls-like",
+      759
+    ],
+    [
+      "Dark Fantasy",
+      713
+    ],
+    [
+      "Action",
+      702
+    ],
+    [
+      "Action RPG",
+      696
+    ],
+    [
+      "Difficult",
+      656
+    ],
+    [
+      "Singleplayer",
+      633
+    ],
+    [
+      "Open World",
+      569
+    ],
+    [
+      "Dark",
+      506
+    ],
+    [
+      "Horror",
+      466
+    ],
+    [
+      "Adventure",
+      449
+    ],
+    [
+      "RPG",
+      443
+    ],
+    [
+      "Exploration",
+      420
+    ],
+    [
+      "Hack and Slash",
+      391
+    ],
+    [
+      "Third Person",
+      374
+    ],
+    [
+      "Atmospheric",
+      362
+    ],
+    [
+      "Gore",
+      316
+    ],
+    [
+      "Medieval",
+      287
+    ],
+    [
+      "Lore-Rich",
+      236
+    ],
+    [
+      "Demons",
+      166
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.651838+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2062430",
+  "pairs": [
+    [
+      "Action",
+      937
+    ],
+    [
+      "Roguelite",
+      914
+    ],
+    [
+      "Arcade",
+      838
+    ],
+    [
+      "Bullet Hell",
+      766
+    ],
+    [
+      "Roguelike",
+      761
+    ],
+    [
+      "Action Roguelike",
+      721
+    ],
+    [
+      "Shoot 'Em Up",
+      621
+    ],
+    [
+      "Top-Down Shooter",
+      581
+    ],
+    [
+      "Pixel Graphics",
+      540
+    ],
+    [
+      "Top-Down",
+      527
+    ],
+    [
+      "2D",
+      522
+    ],
+    [
+      "Building",
+      419
+    ],
+    [
+      "Base Building",
+      405
+    ],
+    [
+      "Crafting",
+      324
+    ],
+    [
+      "Bullet Heaven",
+      288
+    ],
+    [
+      "Singleplayer",
+      225
+    ],
+    [
+      "Combat",
+      193
+    ],
+    [
+      "Indie",
+      193
+    ],
+    [
+      "Controller",
+      162
+    ],
+    [
+      "Pinball",
+      54
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.678014+00:00"
+}

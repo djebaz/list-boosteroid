@@ -1,0 +1,86 @@
+{
+  "appid": "548430",
+  "pairs": [
+    [
+      "Dwarves",
+      1761
+    ],
+    [
+      "Co-op",
+      697
+    ],
+    [
+      "PvE",
+      582
+    ],
+    [
+      "FPS",
+      536
+    ],
+    [
+      "Procedural Generation",
+      495
+    ],
+    [
+      "Class-Based",
+      484
+    ],
+    [
+      "Shooter",
+      478
+    ],
+    [
+      "Exploration",
+      465
+    ],
+    [
+      "First-Person",
+      451
+    ],
+    [
+      "Loot",
+      425
+    ],
+    [
+      "Sci-fi",
+      412
+    ],
+    [
+      "Action",
+      405
+    ],
+    [
+      "Space",
+      403
+    ],
+    [
+      "Atmospheric",
+      382
+    ],
+    [
+      "Looter Shooter",
+      371
+    ],
+    [
+      "Combat",
+      369
+    ],
+    [
+      "Survival",
+      341
+    ],
+    [
+      "Horror",
+      317
+    ],
+    [
+      "Dark",
+      313
+    ],
+    [
+      "Action Roguelike",
+      302
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.687190+00:00"
+}

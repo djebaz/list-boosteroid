@@ -1,0 +1,86 @@
+{
+  "appid": "1449230",
+  "pairs": [
+    [
+      "Atmospheric",
+      657
+    ],
+    [
+      "Philosophical",
+      653
+    ],
+    [
+      "Indie",
+      645
+    ],
+    [
+      "Stylized",
+      624
+    ],
+    [
+      "Abstract",
+      600
+    ],
+    [
+      "Nonlinear",
+      554
+    ],
+    [
+      "Audio Production",
+      546
+    ],
+    [
+      "Point & Click",
+      546
+    ],
+    [
+      "Dialogue Heavy",
+      534
+    ],
+    [
+      "Casual",
+      513
+    ],
+    [
+      "Emotional",
+      472
+    ],
+    [
+      "Minimalist",
+      464
+    ],
+    [
+      "Exploration",
+      439
+    ],
+    [
+      "First-Person",
+      435
+    ],
+    [
+      "Colorful",
+      427
+    ],
+    [
+      "Singleplayer",
+      419
+    ],
+    [
+      "Interactive Fiction",
+      415
+    ],
+    [
+      "Walking Simulator",
+      402
+    ],
+    [
+      "Incremental",
+      332
+    ],
+    [
+      "Anime",
+      312
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.234202+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2353060",
+  "pairs": [
+    [
+      "Action",
+      666
+    ],
+    [
+      "Adventure",
+      628
+    ],
+    [
+      "2D Fighter",
+      628
+    ],
+    [
+      "Arcade",
+      598
+    ],
+    [
+      "Multiplayer",
+      594
+    ],
+    [
+      "Fighting",
+      573
+    ],
+    [
+      "Combat",
+      556
+    ],
+    [
+      "Comic Book",
+      548
+    ],
+    [
+      "Casual",
+      509
+    ],
+    [
+      "Co-op",
+      497
+    ],
+    [
+      "Story Rich",
+      488
+    ],
+    [
+      "Superhero",
+      471
+    ],
+    [
+      "Singleplayer",
+      454
+    ],
+    [
+      "Action-Adventure",
+      450
+    ],
+    [
+      "Gore",
+      416
+    ],
+    [
+      "PvP",
+      403
+    ],
+    [
+      "Anime",
+      399
+    ],
+    [
+      "3D",
+      390
+    ],
+    [
+      "Competitive",
+      386
+    ],
+    [
+      "Online Co-Op",
+      335
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.745588+00:00"
+}

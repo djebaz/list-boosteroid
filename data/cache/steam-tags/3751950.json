@@ -1,0 +1,86 @@
+{
+  "appid": "3751950",
+  "pairs": [
+    [
+      "Action-Adventure",
+      597
+    ],
+    [
+      "Assassins",
+      590
+    ],
+    [
+      "Pirates",
+      589
+    ],
+    [
+      "Open World",
+      584
+    ],
+    [
+      "Stealth",
+      577
+    ],
+    [
+      "Naval Combat",
+      574
+    ],
+    [
+      "Exploration",
+      553
+    ],
+    [
+      "Third Person",
+      547
+    ],
+    [
+      "Adventure",
+      523
+    ],
+    [
+      "Singleplayer",
+      514
+    ],
+    [
+      "Historical",
+      514
+    ],
+    [
+      "Action",
+      503
+    ],
+    [
+      "Parkour",
+      498
+    ],
+    [
+      "Naval",
+      463
+    ],
+    [
+      "Cinematic",
+      429
+    ],
+    [
+      "Combat",
+      427
+    ],
+    [
+      "Sailing",
+      419
+    ],
+    [
+      "Underwater",
+      395
+    ],
+    [
+      "3D",
+      368
+    ],
+    [
+      "Vehicular Combat",
+      326
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.946192+00:00"
+}

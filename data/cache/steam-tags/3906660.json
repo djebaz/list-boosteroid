@@ -1,0 +1,86 @@
+{
+  "appid": "3906660",
+  "pairs": [
+    [
+      "Adventure",
+      1100
+    ],
+    [
+      "RPG",
+      1059
+    ],
+    [
+      "Action RPG",
+      828
+    ],
+    [
+      "Hack and Slash",
+      801
+    ],
+    [
+      "Third Person",
+      625
+    ],
+    [
+      "Open World",
+      611
+    ],
+    [
+      "Top-Down",
+      597
+    ],
+    [
+      "Action",
+      543
+    ],
+    [
+      "Atmospheric",
+      529
+    ],
+    [
+      "PvE",
+      448
+    ],
+    [
+      "Co-op",
+      407
+    ],
+    [
+      "Story Rich",
+      353
+    ],
+    [
+      "PvP",
+      339
+    ],
+    [
+      "Multiplayer",
+      326
+    ],
+    [
+      "Singleplayer",
+      312
+    ],
+    [
+      "Online Co-Op",
+      312
+    ],
+    [
+      "Fantasy",
+      271
+    ],
+    [
+      "Controller",
+      217
+    ],
+    [
+      "Retro",
+      190
+    ],
+    [
+      "Sexual Content",
+      122
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.630368+00:00"
+}

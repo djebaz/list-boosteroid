@@ -1,0 +1,86 @@
+{
+  "appid": "1172380",
+  "pairs": [
+    [
+      "Action-Adventure",
+      659
+    ],
+    [
+      "Souls-like",
+      622
+    ],
+    [
+      "Third Person",
+      617
+    ],
+    [
+      "Open World",
+      579
+    ],
+    [
+      "Story Rich",
+      568
+    ],
+    [
+      "Swordplay",
+      556
+    ],
+    [
+      "Sci-fi",
+      525
+    ],
+    [
+      "Exploration",
+      521
+    ],
+    [
+      "Action",
+      506
+    ],
+    [
+      "Platformer",
+      494
+    ],
+    [
+      "Space",
+      484
+    ],
+    [
+      "RPG",
+      472
+    ],
+    [
+      "Puzzle",
+      451
+    ],
+    [
+      "Adventure",
+      444
+    ],
+    [
+      "Metroidvania",
+      440
+    ],
+    [
+      "Fighting",
+      440
+    ],
+    [
+      "Hack and Slash",
+      419
+    ],
+    [
+      "Fantasy",
+      419
+    ],
+    [
+      "Atmospheric",
+      418
+    ],
+    [
+      "Family Friendly",
+      358
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.983863+00:00"
+}

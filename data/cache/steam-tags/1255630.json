@@ -1,0 +1,82 @@
+{
+  "appid": "1255630",
+  "pairs": [
+    [
+      "Simulation",
+      1289
+    ],
+    [
+      "Sports",
+      1220
+    ],
+    [
+      "Wrestling",
+      891
+    ],
+    [
+      "Multiplayer",
+      877
+    ],
+    [
+      "PvP",
+      768
+    ],
+    [
+      "Fighting",
+      740
+    ],
+    [
+      "Local Co-Op",
+      699
+    ],
+    [
+      "Co-op",
+      699
+    ],
+    [
+      "Local Multiplayer",
+      658
+    ],
+    [
+      "Character Customization",
+      548
+    ],
+    [
+      "Online Co-Op",
+      521
+    ],
+    [
+      "Controller",
+      315
+    ],
+    [
+      "Funny",
+      192
+    ],
+    [
+      "Violent",
+      192
+    ],
+    [
+      "Nudity",
+      96
+    ],
+    [
+      "Singleplayer",
+      82
+    ],
+    [
+      "Action",
+      68
+    ],
+    [
+      "Horror",
+      68
+    ],
+    [
+      "Sexual Content",
+      68
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.184421+00:00"
+}

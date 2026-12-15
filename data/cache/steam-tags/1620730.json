@@ -1,0 +1,86 @@
+{
+  "appid": "1620730",
+  "pairs": [
+    [
+      "Action",
+      839
+    ],
+    [
+      "Singleplayer",
+      753
+    ],
+    [
+      "Adventure",
+      718
+    ],
+    [
+      "Atmospheric",
+      688
+    ],
+    [
+      "Third Person",
+      688
+    ],
+    [
+      "Story Rich",
+      673
+    ],
+    [
+      "Souls-like",
+      663
+    ],
+    [
+      "RPG",
+      628
+    ],
+    [
+      "Exploration",
+      628
+    ],
+    [
+      "Action-Adventure",
+      497
+    ],
+    [
+      "Action RPG",
+      477
+    ],
+    [
+      "Dark Fantasy",
+      427
+    ],
+    [
+      "Violent",
+      412
+    ],
+    [
+      "Open World",
+      402
+    ],
+    [
+      "Dark",
+      366
+    ],
+    [
+      "Supernatural",
+      286
+    ],
+    [
+      "Puzzle",
+      261
+    ],
+    [
+      "Sci-fi",
+      201
+    ],
+    [
+      "Combat",
+      195
+    ],
+    [
+      "Lovecraftian",
+      190
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.341981+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2071280",
+  "pairs": [
+    [
+      "Roguelike",
+      970
+    ],
+    [
+      "Co-op",
+      930
+    ],
+    [
+      "Action Roguelike",
+      801
+    ],
+    [
+      "Online Co-Op",
+      668
+    ],
+    [
+      "Action",
+      647
+    ],
+    [
+      "Multiplayer",
+      636
+    ],
+    [
+      "Roguelite",
+      571
+    ],
+    [
+      "Difficult",
+      521
+    ],
+    [
+      "Indie",
+      503
+    ],
+    [
+      "Singleplayer",
+      496
+    ],
+    [
+      "Hack and Slash",
+      488
+    ],
+    [
+      "Adventure",
+      427
+    ],
+    [
+      "RPG",
+      388
+    ],
+    [
+      "Top-Down",
+      370
+    ],
+    [
+      "Replay Value",
+      345
+    ],
+    [
+      "Atmospheric",
+      323
+    ],
+    [
+      "Dark Fantasy",
+      319
+    ],
+    [
+      "Isometric",
+      248
+    ],
+    [
+      "Dark",
+      212
+    ],
+    [
+      "Exploration",
+      129
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.096465+00:00"
+}

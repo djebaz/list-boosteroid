@@ -1,0 +1,86 @@
+{
+  "appid": "3097560",
+  "pairs": [
+    [
+      "Multiplayer",
+      1113
+    ],
+    [
+      "Casual",
+      870
+    ],
+    [
+      "PvP",
+      767
+    ],
+    [
+      "Online Co-Op",
+      722
+    ],
+    [
+      "Co-op",
+      711
+    ],
+    [
+      "Indie",
+      608
+    ],
+    [
+      "Funny",
+      568
+    ],
+    [
+      "FPS",
+      523
+    ],
+    [
+      "3D",
+      518
+    ],
+    [
+      "First-Person",
+      513
+    ],
+    [
+      "Tabletop",
+      415
+    ],
+    [
+      "Dark",
+      394
+    ],
+    [
+      "Puzzle",
+      349
+    ],
+    [
+      "Board Game",
+      333
+    ],
+    [
+      "Strategy",
+      320
+    ],
+    [
+      "Horror",
+      301
+    ],
+    [
+      "VR",
+      283
+    ],
+    [
+      "Gore",
+      264
+    ],
+    [
+      "Early Access",
+      222
+    ],
+    [
+      "Simulation",
+      198
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.281076+00:00"
+}

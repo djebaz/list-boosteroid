@@ -1,0 +1,86 @@
+{
+  "appid": "728880",
+  "pairs": [
+    [
+      "Multiplayer",
+      1167
+    ],
+    [
+      "Local Co-Op",
+      1061
+    ],
+    [
+      "Online Co-Op",
+      1056
+    ],
+    [
+      "Co-op",
+      789
+    ],
+    [
+      "Cooking",
+      701
+    ],
+    [
+      "Casual",
+      683
+    ],
+    [
+      "Funny",
+      612
+    ],
+    [
+      "4 Player Local",
+      511
+    ],
+    [
+      "Local Multiplayer",
+      434
+    ],
+    [
+      "Indie",
+      425
+    ],
+    [
+      "Family Friendly",
+      354
+    ],
+    [
+      "Action",
+      340
+    ],
+    [
+      "Controller",
+      330
+    ],
+    [
+      "Cute",
+      317
+    ],
+    [
+      "Comedy",
+      238
+    ],
+    [
+      "Singleplayer",
+      228
+    ],
+    [
+      "Difficult",
+      207
+    ],
+    [
+      "Simulation",
+      205
+    ],
+    [
+      "Strategy",
+      178
+    ],
+    [
+      "Colorful",
+      153
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.658082+00:00"
+}

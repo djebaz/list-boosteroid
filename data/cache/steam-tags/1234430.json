@@ -1,0 +1,86 @@
+{
+  "appid": "1234430",
+  "pairs": [
+    [
+      "Horror",
+      777
+    ],
+    [
+      "Psychological Horror",
+      682
+    ],
+    [
+      "Action",
+      668
+    ],
+    [
+      "First-Person",
+      668
+    ],
+    [
+      "Atmospheric",
+      621
+    ],
+    [
+      "Survival Horror",
+      617
+    ],
+    [
+      "Singleplayer",
+      593
+    ],
+    [
+      "Dark",
+      579
+    ],
+    [
+      "World War I",
+      555
+    ],
+    [
+      "Gore",
+      551
+    ],
+    [
+      "Survival",
+      546
+    ],
+    [
+      "Adventure",
+      480
+    ],
+    [
+      "Indie",
+      456
+    ],
+    [
+      "Story Rich",
+      386
+    ],
+    [
+      "Puzzle",
+      372
+    ],
+    [
+      "Exploration",
+      315
+    ],
+    [
+      "Mystery",
+      306
+    ],
+    [
+      "Violent",
+      296
+    ],
+    [
+      "War",
+      282
+    ],
+    [
+      "Historical",
+      240
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.499711+00:00"
+}

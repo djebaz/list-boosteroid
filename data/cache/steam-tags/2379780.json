@@ -1,0 +1,86 @@
+{
+  "appid": "2379780",
+  "pairs": [
+    [
+      "Card Game",
+      823
+    ],
+    [
+      "Roguelike",
+      773
+    ],
+    [
+      "Roguelike Deckbuilder",
+      734
+    ],
+    [
+      "Deckbuilding",
+      653
+    ],
+    [
+      "Singleplayer",
+      641
+    ],
+    [
+      "Strategy",
+      583
+    ],
+    [
+      "Pixel Graphics",
+      582
+    ],
+    [
+      "Replay Value",
+      565
+    ],
+    [
+      "Roguelite",
+      519
+    ],
+    [
+      "Indie",
+      463
+    ],
+    [
+      "Turn-Based",
+      431
+    ],
+    [
+      "Casual",
+      421
+    ],
+    [
+      "Card Battler",
+      391
+    ],
+    [
+      "Difficult",
+      387
+    ],
+    [
+      "2D",
+      374
+    ],
+    [
+      "Choices Matter",
+      366
+    ],
+    [
+      "Relaxing",
+      347
+    ],
+    [
+      "Turn-Based Strategy",
+      330
+    ],
+    [
+      "Arcade",
+      318
+    ],
+    [
+      "Procedural Generation",
+      289
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.437211+00:00"
+}

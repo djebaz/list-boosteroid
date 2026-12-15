@@ -1,0 +1,86 @@
+{
+  "appid": "2001120",
+  "pairs": [
+    [
+      "Co-op",
+      1025
+    ],
+    [
+      "Split Screen",
+      894
+    ],
+    [
+      "Local Co-Op",
+      679
+    ],
+    [
+      "Female Protagonist",
+      629
+    ],
+    [
+      "Online Co-Op",
+      620
+    ],
+    [
+      "Action-Adventure",
+      585
+    ],
+    [
+      "3D Platformer",
+      570
+    ],
+    [
+      "Fantasy",
+      538
+    ],
+    [
+      "Sci-fi",
+      528
+    ],
+    [
+      "Story Rich",
+      490
+    ],
+    [
+      "Co-op Campaign",
+      490
+    ],
+    [
+      "Third Person",
+      467
+    ],
+    [
+      "Multiplayer",
+      467
+    ],
+    [
+      "Adventure",
+      450
+    ],
+    [
+      "Action",
+      411
+    ],
+    [
+      "Local Multiplayer",
+      391
+    ],
+    [
+      "Psychological Horror",
+      276
+    ],
+    [
+      "Puzzle Platformer",
+      214
+    ],
+    [
+      "Platformer",
+      146
+    ],
+    [
+      "Funny",
+      121
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.888521+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1617400",
+  "pairs": [
+    [
+      "Strategy",
+      761
+    ],
+    [
+      "Auto Battler",
+      726
+    ],
+    [
+      "Deckbuilding",
+      687
+    ],
+    [
+      "Card Battler",
+      667
+    ],
+    [
+      "Card Game",
+      634
+    ],
+    [
+      "Asynchronous Multiplayer",
+      618
+    ],
+    [
+      "PvP",
+      614
+    ],
+    [
+      "PvE",
+      577
+    ],
+    [
+      "Multiplayer",
+      538
+    ],
+    [
+      "Fantasy",
+      510
+    ],
+    [
+      "Sci-fi",
+      479
+    ],
+    [
+      "Capitalism",
+      479
+    ],
+    [
+      "Economy",
+      438
+    ],
+    [
+      "Adventure",
+      422
+    ],
+    [
+      "Family Friendly",
+      407
+    ],
+    [
+      "Tactical",
+      371
+    ],
+    [
+      "Futuristic",
+      315
+    ],
+    [
+      "Combat",
+      289
+    ],
+    [
+      "Choose Your Own Adventure",
+      242
+    ],
+    [
+      "Colorful",
+      215
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.373230+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2253100",
+  "pairs": [
+    [
+      "Open World",
+      563
+    ],
+    [
+      "Survival",
+      553
+    ],
+    [
+      "Online Co-Op",
+      552
+    ],
+    [
+      "Co-op",
+      551
+    ],
+    [
+      "Action RPG",
+      547
+    ],
+    [
+      "Building",
+      541
+    ],
+    [
+      "Multiplayer",
+      540
+    ],
+    [
+      "Crafting",
+      539
+    ],
+    [
+      "Combat",
+      538
+    ],
+    [
+      "Singleplayer",
+      535
+    ],
+    [
+      "RPG",
+      532
+    ],
+    [
+      "Casual",
+      528
+    ],
+    [
+      "Sandbox",
+      527
+    ],
+    [
+      "Pixel Graphics",
+      521
+    ],
+    [
+      "Adventure",
+      518
+    ],
+    [
+      "PvP",
+      400
+    ],
+    [
+      "PvE",
+      383
+    ],
+    [
+      "Procedural Generation",
+      379
+    ],
+    [
+      "Exploration",
+      375
+    ],
+    [
+      "Destruction",
+      368
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.854963+00:00"
+}

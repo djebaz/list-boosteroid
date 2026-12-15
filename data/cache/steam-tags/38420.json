@@ -1,0 +1,86 @@
+{
+  "appid": "38420",
+  "pairs": [
+    [
+      "Post-apocalyptic",
+      1204
+    ],
+    [
+      "RPG",
+      962
+    ],
+    [
+      "Turn-Based",
+      895
+    ],
+    [
+      "Strategy",
+      880
+    ],
+    [
+      "Tactical",
+      827
+    ],
+    [
+      "Isometric",
+      701
+    ],
+    [
+      "Classic",
+      570
+    ],
+    [
+      "Singleplayer",
+      512
+    ],
+    [
+      "Sci-fi",
+      474
+    ],
+    [
+      "Turn-Based Strategy",
+      464
+    ],
+    [
+      "Tactical RPG",
+      391
+    ],
+    [
+      "Open World",
+      348
+    ],
+    [
+      "Real-Time with Pause",
+      319
+    ],
+    [
+      "Action",
+      285
+    ],
+    [
+      "Atmospheric",
+      261
+    ],
+    [
+      "Turn-Based Tactics",
+      241
+    ],
+    [
+      "Multiplayer",
+      179
+    ],
+    [
+      "Story Rich",
+      179
+    ],
+    [
+      "CRPG",
+      174
+    ],
+    [
+      "Adventure",
+      125
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.523245+00:00"
+}

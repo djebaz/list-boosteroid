@@ -1,0 +1,86 @@
+{
+  "appid": "33230",
+  "pairs": [
+    [
+      "Action",
+      1009
+    ],
+    [
+      "Open World",
+      907
+    ],
+    [
+      "Assassins",
+      823
+    ],
+    [
+      "Parkour",
+      820
+    ],
+    [
+      "Stealth",
+      796
+    ],
+    [
+      "Adventure",
+      789
+    ],
+    [
+      "Historical",
+      671
+    ],
+    [
+      "Third Person",
+      666
+    ],
+    [
+      "Story Rich",
+      556
+    ],
+    [
+      "Singleplayer",
+      513
+    ],
+    [
+      "Great Soundtrack",
+      383
+    ],
+    [
+      "Atmospheric",
+      313
+    ],
+    [
+      "Action-Adventure",
+      291
+    ],
+    [
+      "Conspiracy",
+      285
+    ],
+    [
+      "Multiplayer",
+      262
+    ],
+    [
+      "Classic",
+      235
+    ],
+    [
+      "Controller",
+      213
+    ],
+    [
+      "Alternate History",
+      198
+    ],
+    [
+      "Sandbox",
+      138
+    ],
+    [
+      "Sci-fi",
+      122
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.946192+00:00"
+}

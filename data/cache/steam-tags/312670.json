@@ -1,0 +1,86 @@
+{
+  "appid": "312670",
+  "pairs": [
+    [
+      "Action",
+      979
+    ],
+    [
+      "Adventure",
+      979
+    ],
+    [
+      "Co-op",
+      874
+    ],
+    [
+      "Zombies",
+      732
+    ],
+    [
+      "Shooter",
+      710
+    ],
+    [
+      "Multiplayer",
+      710
+    ],
+    [
+      "Third Person",
+      695
+    ],
+    [
+      "Online Co-Op",
+      680
+    ],
+    [
+      "Singleplayer",
+      605
+    ],
+    [
+      "Violent",
+      448
+    ],
+    [
+      "Third-Person Shooter",
+      426
+    ],
+    [
+      "PvE",
+      418
+    ],
+    [
+      "Puzzle",
+      403
+    ],
+    [
+      "Horror",
+      261
+    ],
+    [
+      "Funny",
+      254
+    ],
+    [
+      "Open World",
+      246
+    ],
+    [
+      "Comedy",
+      216
+    ],
+    [
+      "Survival",
+      149
+    ],
+    [
+      "Co-op Campaign",
+      127
+    ],
+    [
+      "Mythology",
+      82
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.484132+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "518790",
+  "pairs": [
+    [
+      "Hunting",
+      873
+    ],
+    [
+      "Open World",
+      723
+    ],
+    [
+      "Multiplayer",
+      699
+    ],
+    [
+      "Nature",
+      534
+    ],
+    [
+      "Relaxing",
+      518
+    ],
+    [
+      "FPS",
+      496
+    ],
+    [
+      "Stealth",
+      495
+    ],
+    [
+      "Simulation",
+      484
+    ],
+    [
+      "Survival",
+      480
+    ],
+    [
+      "Realistic",
+      479
+    ],
+    [
+      "Sandbox",
+      471
+    ],
+    [
+      "Co-op",
+      462
+    ],
+    [
+      "Online Co-Op",
+      460
+    ],
+    [
+      "First-Person",
+      448
+    ],
+    [
+      "Walking Simulator",
+      435
+    ],
+    [
+      "Immersive Sim",
+      430
+    ],
+    [
+      "Shooter",
+      430
+    ],
+    [
+      "Sports",
+      408
+    ],
+    [
+      "Controller",
+      354
+    ],
+    [
+      "Strategy",
+      313
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.827815+00:00"
+}

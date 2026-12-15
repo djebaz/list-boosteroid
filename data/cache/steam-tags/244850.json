@@ -1,0 +1,86 @@
+{
+  "appid": "244850",
+  "pairs": [
+    [
+      "Sandbox",
+      507
+    ],
+    [
+      "Building",
+      507
+    ],
+    [
+      "Space",
+      506
+    ],
+    [
+      "Survival",
+      505
+    ],
+    [
+      "Physics",
+      503
+    ],
+    [
+      "Simulation",
+      503
+    ],
+    [
+      "Open World",
+      502
+    ],
+    [
+      "Multiplayer",
+      501
+    ],
+    [
+      "Base Building",
+      501
+    ],
+    [
+      "Singleplayer",
+      500
+    ],
+    [
+      "Co-op",
+      499
+    ],
+    [
+      "Moddable",
+      498
+    ],
+    [
+      "Space Sim",
+      497
+    ],
+    [
+      "PvP",
+      497
+    ],
+    [
+      "Combat",
+      497
+    ],
+    [
+      "Action",
+      496
+    ],
+    [
+      "Exploration",
+      495
+    ],
+    [
+      "PvE",
+      494
+    ],
+    [
+      "Realistic",
+      492
+    ],
+    [
+      "Strategy",
+      492
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.562258+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "3286930",
+  "pairs": [
+    [
+      "Action",
+      1037
+    ],
+    [
+      "Adventure",
+      871
+    ],
+    [
+      "RPG",
+      838
+    ],
+    [
+      "Boomer Shooter",
+      761
+    ],
+    [
+      "FPS",
+      618
+    ],
+    [
+      "Puzzle",
+      573
+    ],
+    [
+      "Shooter",
+      573
+    ],
+    [
+      "Dark Fantasy",
+      474
+    ],
+    [
+      "1990's",
+      463
+    ],
+    [
+      "Exploration",
+      452
+    ],
+    [
+      "First-Person",
+      430
+    ],
+    [
+      "Fantasy",
+      386
+    ],
+    [
+      "Gothic",
+      364
+    ],
+    [
+      "2.5D",
+      342
+    ],
+    [
+      "Dark",
+      331
+    ],
+    [
+      "Gore",
+      309
+    ],
+    [
+      "Violent",
+      298
+    ],
+    [
+      "Magic",
+      298
+    ],
+    [
+      "Old School",
+      298
+    ],
+    [
+      "Retro",
+      275
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.404480+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "3595270",
+  "pairs": [
+    [
+      "Action",
+      1097
+    ],
+    [
+      "Shooter",
+      846
+    ],
+    [
+      "FPS",
+      825
+    ],
+    [
+      "Singleplayer",
+      637
+    ],
+    [
+      "First-Person",
+      606
+    ],
+    [
+      "Multiplayer",
+      595
+    ],
+    [
+      "Realistic",
+      564
+    ],
+    [
+      "Military",
+      553
+    ],
+    [
+      "War",
+      491
+    ],
+    [
+      "Modern",
+      459
+    ],
+    [
+      "Tactical",
+      438
+    ],
+    [
+      "Co-op",
+      386
+    ],
+    [
+      "Combat",
+      376
+    ],
+    [
+      "Story Rich",
+      355
+    ],
+    [
+      "Open World",
+      334
+    ],
+    [
+      "PvE",
+      313
+    ],
+    [
+      "Violent",
+      313
+    ],
+    [
+      "PvP",
+      303
+    ],
+    [
+      "Gore",
+      271
+    ],
+    [
+      "Online Co-Op",
+      229
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.388856+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "3167020",
+  "pairs": [
+    [
+      "Adventure",
+      682
+    ],
+    [
+      "Action",
+      668
+    ],
+    [
+      "Extraction Shooter",
+      630
+    ],
+    [
+      "Looter Shooter",
+      615
+    ],
+    [
+      "Top-Down Shooter",
+      614
+    ],
+    [
+      "Shooter",
+      588
+    ],
+    [
+      "Exploration",
+      573
+    ],
+    [
+      "Third-Person Shooter",
+      565
+    ],
+    [
+      "Survival",
+      535
+    ],
+    [
+      "Base Building",
+      511
+    ],
+    [
+      "Cute",
+      508
+    ],
+    [
+      "Top-Down",
+      492
+    ],
+    [
+      "Cartoon",
+      481
+    ],
+    [
+      "Gun Customization",
+      471
+    ],
+    [
+      "Funny",
+      449
+    ],
+    [
+      "Action-Adventure",
+      378
+    ],
+    [
+      "RPG",
+      341
+    ],
+    [
+      "Roguelite",
+      309
+    ],
+    [
+      "Action Roguelike",
+      292
+    ],
+    [
+      "Indie",
+      288
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.693982+00:00"
+}

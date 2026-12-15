@@ -1,0 +1,86 @@
+{
+  "appid": "718850",
+  "pairs": [
+    [
+      "Strategy",
+      911
+    ],
+    [
+      "Turn-Based Strategy",
+      897
+    ],
+    [
+      "4X",
+      622
+    ],
+    [
+      "Sci-fi",
+      589
+    ],
+    [
+      "Character Customization",
+      564
+    ],
+    [
+      "Turn-Based",
+      519
+    ],
+    [
+      "Economy",
+      514
+    ],
+    [
+      "Management",
+      500
+    ],
+    [
+      "Dinosaurs",
+      486
+    ],
+    [
+      "Tactical",
+      480
+    ],
+    [
+      "Futuristic",
+      464
+    ],
+    [
+      "City Builder",
+      430
+    ],
+    [
+      "Space",
+      419
+    ],
+    [
+      "Hex Grid",
+      405
+    ],
+    [
+      "Singleplayer",
+      403
+    ],
+    [
+      "PvP",
+      394
+    ],
+    [
+      "Multiplayer",
+      386
+    ],
+    [
+      "Perma Death",
+      375
+    ],
+    [
+      "Aliens",
+      336
+    ],
+    [
+      "War",
+      294
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.940442+00:00"
+}

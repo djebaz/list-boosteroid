@@ -1,0 +1,86 @@
+{
+  "appid": "222480",
+  "pairs": [
+    [
+      "Horror",
+      1085
+    ],
+    [
+      "Action",
+      1078
+    ],
+    [
+      "Zombies",
+      958
+    ],
+    [
+      "Survival Horror",
+      865
+    ],
+    [
+      "Third-Person Shooter",
+      794
+    ],
+    [
+      "Adventure",
+      691
+    ],
+    [
+      "Co-op",
+      617
+    ],
+    [
+      "Female Protagonist",
+      553
+    ],
+    [
+      "Third Person",
+      479
+    ],
+    [
+      "Singleplayer",
+      450
+    ],
+    [
+      "Online Co-Op",
+      422
+    ],
+    [
+      "Multiplayer",
+      418
+    ],
+    [
+      "Survival",
+      340
+    ],
+    [
+      "Atmospheric",
+      326
+    ],
+    [
+      "Shooter",
+      308
+    ],
+    [
+      "Gore",
+      209
+    ],
+    [
+      "Sci-fi",
+      170
+    ],
+    [
+      "Great Soundtrack",
+      102
+    ],
+    [
+      "Story Rich",
+      88
+    ],
+    [
+      "Controller",
+      35
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.086817+00:00"
+}

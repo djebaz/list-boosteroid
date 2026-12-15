@@ -1,0 +1,74 @@
+{
+  "appid": "1546970",
+  "pairs": [
+    [
+      "Action",
+      1215
+    ],
+    [
+      "Open World",
+      1197
+    ],
+    [
+      "Third-Person Shooter",
+      1104
+    ],
+    [
+      "Action-Adventure",
+      976
+    ],
+    [
+      "Adventure",
+      939
+    ],
+    [
+      "Third Person",
+      920
+    ],
+    [
+      "Crime",
+      828
+    ],
+    [
+      "Singleplayer",
+      570
+    ],
+    [
+      "Violent",
+      570
+    ],
+    [
+      "Combat",
+      460
+    ],
+    [
+      "Sexual Content",
+      386
+    ],
+    [
+      "Classic",
+      239
+    ],
+    [
+      "Remake",
+      147
+    ],
+    [
+      "Nudity",
+      128
+    ],
+    [
+      "Silent Protagonist",
+      110
+    ],
+    [
+      "Shooter",
+      110
+    ],
+    [
+      "Sandbox",
+      92
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.086817+00:00"
+}

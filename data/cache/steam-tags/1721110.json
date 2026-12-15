@@ -1,0 +1,86 @@
+{
+  "appid": "1721110",
+  "pairs": [
+    [
+      "FPS",
+      746
+    ],
+    [
+      "Co-op",
+      703
+    ],
+    [
+      "Roguelike",
+      687
+    ],
+    [
+      "Online Co-Op",
+      679
+    ],
+    [
+      "Roguelite",
+      674
+    ],
+    [
+      "PvE",
+      632
+    ],
+    [
+      "Multiplayer",
+      591
+    ],
+    [
+      "Looter Shooter",
+      582
+    ],
+    [
+      "Indie",
+      544
+    ],
+    [
+      "Action Roguelike",
+      542
+    ],
+    [
+      "Action",
+      531
+    ],
+    [
+      "First-Person",
+      478
+    ],
+    [
+      "Shooter",
+      445
+    ],
+    [
+      "Steampunk",
+      415
+    ],
+    [
+      "Underwater",
+      400
+    ],
+    [
+      "Dungeon Crawler",
+      366
+    ],
+    [
+      "Arena Shooter",
+      327
+    ],
+    [
+      "3D",
+      255
+    ],
+    [
+      "Submarine",
+      204
+    ],
+    [
+      "Character Customization",
+      190
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.388856+00:00"
+}

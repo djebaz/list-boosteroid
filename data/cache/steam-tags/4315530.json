@@ -1,0 +1,34 @@
+{
+  "appid": "4315530",
+  "pairs": [
+    [
+      "Action",
+      2460
+    ],
+    [
+      "Adventure",
+      2226
+    ],
+    [
+      "Platformer",
+      1328
+    ],
+    [
+      "2D Platformer",
+      1250
+    ],
+    [
+      "2D",
+      1093
+    ],
+    [
+      "Local Co-Op",
+      859
+    ],
+    [
+      "Singleplayer",
+      781
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.527134+00:00"
+}

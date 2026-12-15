@@ -1,0 +1,86 @@
+{
+  "appid": "243470",
+  "pairs": [
+    [
+      "Open World",
+      1697
+    ],
+    [
+      "Hacking",
+      1345
+    ],
+    [
+      "Action",
+      1278
+    ],
+    [
+      "Multiplayer",
+      784
+    ],
+    [
+      "Third Person",
+      741
+    ],
+    [
+      "Adventure",
+      599
+    ],
+    [
+      "Stealth",
+      554
+    ],
+    [
+      "Third-Person Shooter",
+      510
+    ],
+    [
+      "Singleplayer",
+      458
+    ],
+    [
+      "Shooter",
+      383
+    ],
+    [
+      "Atmospheric",
+      377
+    ],
+    [
+      "Parkour",
+      337
+    ],
+    [
+      "Dogs",
+      205
+    ],
+    [
+      "Epic",
+      164
+    ],
+    [
+      "Driving",
+      139
+    ],
+    [
+      "Co-op",
+      97
+    ],
+    [
+      "Beautiful",
+      93
+    ],
+    [
+      "Strategy",
+      86
+    ],
+    [
+      "Futuristic",
+      80
+    ],
+    [
+      "RPG",
+      63
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.930567+00:00"
+}

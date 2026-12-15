@@ -1,0 +1,86 @@
+{
+  "appid": "1623940",
+  "pairs": [
+    [
+      "Horror",
+      718
+    ],
+    [
+      "Adventure",
+      683
+    ],
+    [
+      "Cinematic",
+      675
+    ],
+    [
+      "Atmospheric",
+      609
+    ],
+    [
+      "Dark Fantasy",
+      579
+    ],
+    [
+      "Mythology",
+      570
+    ],
+    [
+      "Dark",
+      561
+    ],
+    [
+      "Emotional",
+      554
+    ],
+    [
+      "3D",
+      508
+    ],
+    [
+      "Singleplayer",
+      495
+    ],
+    [
+      "Third Person",
+      477
+    ],
+    [
+      "Lore-Rich",
+      476
+    ],
+    [
+      "Gore",
+      470
+    ],
+    [
+      "Exploration",
+      424
+    ],
+    [
+      "Survival Horror",
+      410
+    ],
+    [
+      "Story Rich",
+      399
+    ],
+    [
+      "Linear",
+      388
+    ],
+    [
+      "Action-Adventure",
+      365
+    ],
+    [
+      "3D Platformer",
+      344
+    ],
+    [
+      "Fantasy",
+      283
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.341981+00:00"
+}

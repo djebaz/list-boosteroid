@@ -1,0 +1,86 @@
+{
+  "appid": "1458140",
+  "pairs": [
+    [
+      "Driving",
+      720
+    ],
+    [
+      "Survival",
+      687
+    ],
+    [
+      "Exploration",
+      599
+    ],
+    [
+      "Story Rich",
+      577
+    ],
+    [
+      "Survival Horror",
+      560
+    ],
+    [
+      "Crafting",
+      548
+    ],
+    [
+      "Atmospheric",
+      538
+    ],
+    [
+      "Sci-fi",
+      525
+    ],
+    [
+      "Adventure",
+      515
+    ],
+    [
+      "First-Person",
+      502
+    ],
+    [
+      "Post-apocalyptic",
+      475
+    ],
+    [
+      "Action",
+      470
+    ],
+    [
+      "Base Building",
+      448
+    ],
+    [
+      "Transportation",
+      444
+    ],
+    [
+      "3D",
+      406
+    ],
+    [
+      "Sandbox",
+      404
+    ],
+    [
+      "Simulation",
+      403
+    ],
+    [
+      "Horror",
+      395
+    ],
+    [
+      "Building",
+      389
+    ],
+    [
+      "Action-Adventure",
+      384
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.437211+00:00"
+}

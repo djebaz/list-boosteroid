@@ -1,0 +1,86 @@
+{
+  "appid": "2087540",
+  "pairs": [
+    [
+      "Online Co-Op",
+      616
+    ],
+    [
+      "Multiplayer",
+      610
+    ],
+    [
+      "Horror",
+      604
+    ],
+    [
+      "Survival Horror",
+      603
+    ],
+    [
+      "Co-op",
+      577
+    ],
+    [
+      "First-Person",
+      545
+    ],
+    [
+      "Action",
+      524
+    ],
+    [
+      "Adventure",
+      522
+    ],
+    [
+      "Puzzle",
+      516
+    ],
+    [
+      "Exploration",
+      514
+    ],
+    [
+      "Dark",
+      509
+    ],
+    [
+      "Cartoony",
+      494
+    ],
+    [
+      "Comedy",
+      473
+    ],
+    [
+      "Singleplayer",
+      466
+    ],
+    [
+      "Stealth",
+      466
+    ],
+    [
+      "Realistic",
+      456
+    ],
+    [
+      "Action-Adventure",
+      423
+    ],
+    [
+      "Lore-Rich",
+      409
+    ],
+    [
+      "1980s",
+      364
+    ],
+    [
+      "Mystery",
+      301
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.523848+00:00"
+}

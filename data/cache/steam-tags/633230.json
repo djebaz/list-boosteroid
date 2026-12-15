@@ -1,0 +1,86 @@
+{
+  "appid": "633230",
+  "pairs": [
+    [
+      "Anime",
+      1285
+    ],
+    [
+      "Character Customization",
+      965
+    ],
+    [
+      "Multiplayer",
+      950
+    ],
+    [
+      "Action",
+      950
+    ],
+    [
+      "Fighting",
+      823
+    ],
+    [
+      "Ninja",
+      678
+    ],
+    [
+      "Co-op",
+      585
+    ],
+    [
+      "PvP",
+      529
+    ],
+    [
+      "Open World",
+      499
+    ],
+    [
+      "RPG",
+      342
+    ],
+    [
+      "Third Person",
+      339
+    ],
+    [
+      "Massively Multiplayer",
+      320
+    ],
+    [
+      "Controller",
+      309
+    ],
+    [
+      "Singleplayer",
+      264
+    ],
+    [
+      "Adventure",
+      264
+    ],
+    [
+      "Team-Based",
+      245
+    ],
+    [
+      "Online Co-Op",
+      234
+    ],
+    [
+      "MMORPG",
+      145
+    ],
+    [
+      "Strategy",
+      141
+    ],
+    [
+      "MOBA",
+      122
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.021094+00:00"
+}

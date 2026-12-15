@@ -1,0 +1,86 @@
+{
+  "appid": "1282410",
+  "pairs": [
+    [
+      "Turn-Based Strategy",
+      780
+    ],
+    [
+      "Western",
+      773
+    ],
+    [
+      "Turn-Based Tactics",
+      769
+    ],
+    [
+      "RPG",
+      718
+    ],
+    [
+      "Strategy",
+      685
+    ],
+    [
+      "Isometric",
+      630
+    ],
+    [
+      "Turn-Based",
+      622
+    ],
+    [
+      "Tactical RPG",
+      615
+    ],
+    [
+      "Tactical",
+      600
+    ],
+    [
+      "Turn-Based Combat",
+      560
+    ],
+    [
+      "Story Rich",
+      487
+    ],
+    [
+      "Singleplayer",
+      425
+    ],
+    [
+      "Supernatural",
+      414
+    ],
+    [
+      "Action",
+      322
+    ],
+    [
+      "Top-Down",
+      300
+    ],
+    [
+      "Grid-Based Movement",
+      282
+    ],
+    [
+      "Horror",
+      278
+    ],
+    [
+      "Demons",
+      249
+    ],
+    [
+      "Dark Fantasy",
+      249
+    ],
+    [
+      "Combat",
+      234
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.720582+00:00"
+}

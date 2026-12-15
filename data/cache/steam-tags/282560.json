@@ -1,0 +1,78 @@
+{
+  "appid": "282560",
+  "pairs": [
+    [
+      "Simulation",
+      1877
+    ],
+    [
+      "Building",
+      1335
+    ],
+    [
+      "Management",
+      1275
+    ],
+    [
+      "Strategy",
+      1134
+    ],
+    [
+      "Sandbox",
+      1124
+    ],
+    [
+      "Singleplayer",
+      953
+    ],
+    [
+      "Multiplayer",
+      522
+    ],
+    [
+      "Realistic",
+      502
+    ],
+    [
+      "Early Access",
+      371
+    ],
+    [
+      "Funny",
+      261
+    ],
+    [
+      "Co-op",
+      120
+    ],
+    [
+      "Open World",
+      110
+    ],
+    [
+      "Casual",
+      80
+    ],
+    [
+      "Action",
+      70
+    ],
+    [
+      "Nostalgia",
+      70
+    ],
+    [
+      "Family Friendly",
+      70
+    ],
+    [
+      "Adventure",
+      60
+    ],
+    [
+      "Economy",
+      60
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.187326+00:00"
+}

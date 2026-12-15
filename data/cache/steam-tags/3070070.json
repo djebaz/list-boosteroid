@@ -1,0 +1,86 @@
+{
+  "appid": "3070070",
+  "pairs": [
+    [
+      "Simulation",
+      1420
+    ],
+    [
+      "Management",
+      1066
+    ],
+    [
+      "Economy",
+      844
+    ],
+    [
+      "Singleplayer",
+      728
+    ],
+    [
+      "Collectathon",
+      646
+    ],
+    [
+      "Trading Card Game",
+      568
+    ],
+    [
+      "Capitalism",
+      560
+    ],
+    [
+      "Card Game",
+      502
+    ],
+    [
+      "Shop Keeper",
+      448
+    ],
+    [
+      "Trading",
+      420
+    ],
+    [
+      "Life Sim",
+      399
+    ],
+    [
+      "3D",
+      366
+    ],
+    [
+      "Relaxing",
+      358
+    ],
+    [
+      "First-Person",
+      354
+    ],
+    [
+      "Early Access",
+      345
+    ],
+    [
+      "Immersive Sim",
+      333
+    ],
+    [
+      "Casual",
+      259
+    ],
+    [
+      "Job Simulator",
+      201
+    ],
+    [
+      "Indie",
+      127
+    ],
+    [
+      "Sandbox",
+      45
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.312326+00:00"
+}

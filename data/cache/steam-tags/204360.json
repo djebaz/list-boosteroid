@@ -1,0 +1,86 @@
+{
+  "appid": "204360",
+  "pairs": [
+    [
+      "2D",
+      690
+    ],
+    [
+      "Online Co-Op",
+      688
+    ],
+    [
+      "Co-op",
+      680
+    ],
+    [
+      "Beat 'em up",
+      678
+    ],
+    [
+      "Hack and Slash",
+      674
+    ],
+    [
+      "Funny",
+      668
+    ],
+    [
+      "Adventure",
+      655
+    ],
+    [
+      "4 Player Local",
+      580
+    ],
+    [
+      "Local Co-Op",
+      536
+    ],
+    [
+      "Multiplayer",
+      517
+    ],
+    [
+      "Local Multiplayer",
+      504
+    ],
+    [
+      "Action",
+      487
+    ],
+    [
+      "Singleplayer",
+      350
+    ],
+    [
+      "Medieval",
+      341
+    ],
+    [
+      "Cartoony",
+      341
+    ],
+    [
+      "Cute",
+      327
+    ],
+    [
+      "Comedy",
+      321
+    ],
+    [
+      "Arcade",
+      320
+    ],
+    [
+      "RPG",
+      319
+    ],
+    [
+      "Indie",
+      313
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.829957+00:00"
+}

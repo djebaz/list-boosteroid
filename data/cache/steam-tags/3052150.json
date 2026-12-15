@@ -1,0 +1,50 @@
+{
+  "appid": "3052150",
+  "pairs": [
+    [
+      "Adventure",
+      1384
+    ],
+    [
+      "Online Co-Op",
+      1336
+    ],
+    [
+      "Split Screen",
+      1169
+    ],
+    [
+      "Local Co-Op",
+      1145
+    ],
+    [
+      "Action",
+      1097
+    ],
+    [
+      "Sci-fi",
+      859
+    ],
+    [
+      "Co-op Campaign",
+      692
+    ],
+    [
+      "Multiplayer",
+      620
+    ],
+    [
+      "Fantasy",
+      620
+    ],
+    [
+      "Co-op",
+      596
+    ],
+    [
+      "Local Multiplayer",
+      477
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.888521+00:00"
+}

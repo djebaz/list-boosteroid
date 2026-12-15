@@ -1,0 +1,86 @@
+{
+  "appid": "2429190",
+  "pairs": [
+    [
+      "Exploration",
+      563
+    ],
+    [
+      "Hidden Object",
+      545
+    ],
+    [
+      "Interactive Fiction",
+      544
+    ],
+    [
+      "Puzzle",
+      542
+    ],
+    [
+      "Visual Novel",
+      528
+    ],
+    [
+      "Investigation",
+      526
+    ],
+    [
+      "Point & Click",
+      525
+    ],
+    [
+      "Nature",
+      523
+    ],
+    [
+      "Walking Simulator",
+      507
+    ],
+    [
+      "First-Person",
+      505
+    ],
+    [
+      "Steampunk",
+      491
+    ],
+    [
+      "Lore-Rich",
+      488
+    ],
+    [
+      "Dragons",
+      485
+    ],
+    [
+      "Story Rich",
+      478
+    ],
+    [
+      "Simulation",
+      469
+    ],
+    [
+      "Realistic",
+      464
+    ],
+    [
+      "Fantasy",
+      461
+    ],
+    [
+      "Atmospheric",
+      451
+    ],
+    [
+      "Comedy",
+      450
+    ],
+    [
+      "Emotional",
+      445
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.190303+00:00"
+}

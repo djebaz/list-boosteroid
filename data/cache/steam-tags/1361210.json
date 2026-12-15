@@ -1,0 +1,86 @@
+{
+  "appid": "1361210",
+  "pairs": [
+    [
+      "Co-op",
+      540
+    ],
+    [
+      "PvE",
+      530
+    ],
+    [
+      "FPS",
+      524
+    ],
+    [
+      "Class-Based",
+      524
+    ],
+    [
+      "Combat",
+      515
+    ],
+    [
+      "Gore",
+      511
+    ],
+    [
+      "Violent",
+      509
+    ],
+    [
+      "Action RPG",
+      508
+    ],
+    [
+      "Atmospheric",
+      505
+    ],
+    [
+      "Horror",
+      500
+    ],
+    [
+      "Realistic",
+      496
+    ],
+    [
+      "Character Customization",
+      494
+    ],
+    [
+      "Co-op Campaign",
+      490
+    ],
+    [
+      "First-Person",
+      486
+    ],
+    [
+      "Zombies",
+      483
+    ],
+    [
+      "Crafting",
+      482
+    ],
+    [
+      "Dark",
+      478
+    ],
+    [
+      "Shooter",
+      476
+    ],
+    [
+      "Action",
+      472
+    ],
+    [
+      "RPG",
+      467
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.673707+00:00"
+}

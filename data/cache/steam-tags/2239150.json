@@ -1,0 +1,86 @@
+{
+  "appid": "2239150",
+  "pairs": [
+    [
+      "Tower Defense",
+      978
+    ],
+    [
+      "Strategy",
+      892
+    ],
+    [
+      "City Builder",
+      796
+    ],
+    [
+      "Minimalist",
+      745
+    ],
+    [
+      "Medieval",
+      704
+    ],
+    [
+      "Action",
+      585
+    ],
+    [
+      "Action RTS",
+      527
+    ],
+    [
+      "Base Building",
+      486
+    ],
+    [
+      "Building",
+      472
+    ],
+    [
+      "3D",
+      450
+    ],
+    [
+      "Isometric",
+      445
+    ],
+    [
+      "Colorful",
+      439
+    ],
+    [
+      "Stylized",
+      408
+    ],
+    [
+      "Fantasy",
+      378
+    ],
+    [
+      "Auto Battler",
+      349
+    ],
+    [
+      "Singleplayer",
+      331
+    ],
+    [
+      "Combat",
+      331
+    ],
+    [
+      "Indie",
+      271
+    ],
+    [
+      "Controller",
+      247
+    ],
+    [
+      "Hack and Slash",
+      156
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:29.265451+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1913370",
+  "pairs": [
+    [
+      "Shooter",
+      623
+    ],
+    [
+      "Realistic",
+      618
+    ],
+    [
+      "Tactical",
+      600
+    ],
+    [
+      "Action",
+      538
+    ],
+    [
+      "Simulation",
+      529
+    ],
+    [
+      "FPS",
+      527
+    ],
+    [
+      "PvE",
+      507
+    ],
+    [
+      "Multiplayer",
+      507
+    ],
+    [
+      "Gore",
+      501
+    ],
+    [
+      "War",
+      501
+    ],
+    [
+      "Gun Customization",
+      492
+    ],
+    [
+      "Singleplayer",
+      487
+    ],
+    [
+      "First-Person",
+      470
+    ],
+    [
+      "Character Customization",
+      467
+    ],
+    [
+      "Strategy",
+      455
+    ],
+    [
+      "Combat",
+      447
+    ],
+    [
+      "Dark",
+      444
+    ],
+    [
+      "RPG",
+      444
+    ],
+    [
+      "PvP",
+      442
+    ],
+    [
+      "Real Time Tactics",
+      391
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.651838+00:00"
+}

@@ -1,0 +1,58 @@
+{
+  "appid": "4323990",
+  "pairs": [
+    [
+      "Shooter",
+      1590
+    ],
+    [
+      "Action",
+      1466
+    ],
+    [
+      "FPS",
+      1115
+    ],
+    [
+      "Multiplayer",
+      991
+    ],
+    [
+      "Mechs",
+      888
+    ],
+    [
+      "Gun Customization",
+      702
+    ],
+    [
+      "Team-Based",
+      681
+    ],
+    [
+      "First-Person",
+      661
+    ],
+    [
+      "PvP",
+      619
+    ],
+    [
+      "Controller",
+      599
+    ],
+    [
+      "Sci-fi",
+      351
+    ],
+    [
+      "Parkour",
+      227
+    ],
+    [
+      "Fast-Paced",
+      103
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.056766+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1433140",
+  "pairs": [
+    [
+      "Horror",
+      1079
+    ],
+    [
+      "Multiplayer",
+      1063
+    ],
+    [
+      "Gore",
+      892
+    ],
+    [
+      "Survival Horror",
+      876
+    ],
+    [
+      "Team-Based",
+      700
+    ],
+    [
+      "PvP",
+      582
+    ],
+    [
+      "Third Person",
+      561
+    ],
+    [
+      "Survival",
+      502
+    ],
+    [
+      "Action",
+      497
+    ],
+    [
+      "Stealth",
+      491
+    ],
+    [
+      "Violent",
+      475
+    ],
+    [
+      "Asynchronous Multiplayer",
+      432
+    ],
+    [
+      "Cinematic",
+      347
+    ],
+    [
+      "3D",
+      288
+    ],
+    [
+      "Atmospheric",
+      277
+    ],
+    [
+      "Indie",
+      229
+    ],
+    [
+      "Nudity",
+      219
+    ],
+    [
+      "Psychological Horror",
+      192
+    ],
+    [
+      "Strategy",
+      176
+    ],
+    [
+      "Co-op",
+      112
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.687257+00:00"
+}

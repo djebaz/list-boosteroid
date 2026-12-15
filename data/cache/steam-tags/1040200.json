@@ -1,0 +1,86 @@
+{
+  "appid": "1040200",
+  "pairs": [
+    [
+      "Simulation",
+      1106
+    ],
+    [
+      "Crime",
+      892
+    ],
+    [
+      "Singleplayer",
+      782
+    ],
+    [
+      "Relaxing",
+      731
+    ],
+    [
+      "First-Person",
+      711
+    ],
+    [
+      "Gore",
+      689
+    ],
+    [
+      "Atmospheric",
+      483
+    ],
+    [
+      "Cleaning",
+      463
+    ],
+    [
+      "Funny",
+      425
+    ],
+    [
+      "Action",
+      421
+    ],
+    [
+      "Exploration",
+      410
+    ],
+    [
+      "Realistic",
+      408
+    ],
+    [
+      "Adventure",
+      405
+    ],
+    [
+      "Life Sim",
+      370
+    ],
+    [
+      "Indie",
+      350
+    ],
+    [
+      "Violent",
+      292
+    ],
+    [
+      "Stealth",
+      280
+    ],
+    [
+      "Walking Simulator",
+      276
+    ],
+    [
+      "Hacking",
+      249
+    ],
+    [
+      "Heist",
+      247
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.265334+00:00"
+}

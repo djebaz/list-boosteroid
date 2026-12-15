@@ -1,0 +1,86 @@
+{
+  "appid": "1509650",
+  "pairs": [
+    [
+      "Action",
+      729
+    ],
+    [
+      "Adventure",
+      696
+    ],
+    [
+      "Casual",
+      686
+    ],
+    [
+      "RPG",
+      674
+    ],
+    [
+      "Simulation",
+      652
+    ],
+    [
+      "Historical",
+      647
+    ],
+    [
+      "Interactive Fiction",
+      585
+    ],
+    [
+      "Action RPG",
+      580
+    ],
+    [
+      "Action-Adventure",
+      563
+    ],
+    [
+      "Souls-like",
+      549
+    ],
+    [
+      "Character Action Game",
+      529
+    ],
+    [
+      "Sandbox",
+      484
+    ],
+    [
+      "3D",
+      433
+    ],
+    [
+      "First-Person",
+      426
+    ],
+    [
+      "Atmospheric",
+      399
+    ],
+    [
+      "Emotional",
+      358
+    ],
+    [
+      "Family Friendly",
+      315
+    ],
+    [
+      "Relaxing",
+      267
+    ],
+    [
+      "Choices Matter",
+      233
+    ],
+    [
+      "Open World",
+      185
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.839339+00:00"
+}

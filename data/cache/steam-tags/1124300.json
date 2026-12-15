@@ -1,0 +1,86 @@
+{
+  "appid": "1124300",
+  "pairs": [
+    [
+      "Strategy",
+      1497
+    ],
+    [
+      "Turn-Based Strategy",
+      983
+    ],
+    [
+      "4X",
+      848
+    ],
+    [
+      "Multiplayer",
+      803
+    ],
+    [
+      "City Builder",
+      784
+    ],
+    [
+      "Historical",
+      751
+    ],
+    [
+      "Grand Strategy",
+      674
+    ],
+    [
+      "Management",
+      501
+    ],
+    [
+      "Singleplayer",
+      462
+    ],
+    [
+      "Turn-Based",
+      417
+    ],
+    [
+      "War",
+      385
+    ],
+    [
+      "Hex Grid",
+      327
+    ],
+    [
+      "Simulation",
+      282
+    ],
+    [
+      "Alternate History",
+      224
+    ],
+    [
+      "Open World",
+      192
+    ],
+    [
+      "Tactical",
+      186
+    ],
+    [
+      "Building",
+      179
+    ],
+    [
+      "Great Soundtrack",
+      167
+    ],
+    [
+      "Character Customization",
+      167
+    ],
+    [
+      "Survival",
+      160
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.780940+00:00"
+}

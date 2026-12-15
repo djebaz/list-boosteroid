@@ -1,0 +1,86 @@
+{
+  "appid": "3241660",
+  "pairs": [
+    [
+      "Horror",
+      1025
+    ],
+    [
+      "Online Co-Op",
+      1020
+    ],
+    [
+      "Multiplayer",
+      934
+    ],
+    [
+      "Comedy",
+      799
+    ],
+    [
+      "Co-op",
+      720
+    ],
+    [
+      "Physics",
+      532
+    ],
+    [
+      "First-Person",
+      514
+    ],
+    [
+      "3D",
+      479
+    ],
+    [
+      "Stealth",
+      414
+    ],
+    [
+      "Survival",
+      405
+    ],
+    [
+      "Robots",
+      394
+    ],
+    [
+      "Funny",
+      386
+    ],
+    [
+      "Exploration",
+      377
+    ],
+    [
+      "Action",
+      375
+    ],
+    [
+      "Procedural Generation",
+      319
+    ],
+    [
+      "Action Roguelike",
+      319
+    ],
+    [
+      "Post-apocalyptic",
+      266
+    ],
+    [
+      "Sci-fi",
+      241
+    ],
+    [
+      "Perma Death",
+      237
+    ],
+    [
+      "Early Access",
+      235
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.268429+00:00"
+}

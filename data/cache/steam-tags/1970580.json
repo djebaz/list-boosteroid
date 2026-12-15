@@ -1,0 +1,86 @@
+{
+  "appid": "1970580",
+  "pairs": [
+    [
+      "Replay Value",
+      558
+    ],
+    [
+      "Inventory Management",
+      555
+    ],
+    [
+      "Turn-Based",
+      553
+    ],
+    [
+      "Roguelike Deckbuilder",
+      552
+    ],
+    [
+      "Deckbuilding",
+      550
+    ],
+    [
+      "2D",
+      530
+    ],
+    [
+      "Roguelike",
+      499
+    ],
+    [
+      "Fantasy",
+      495
+    ],
+    [
+      "Strategy",
+      490
+    ],
+    [
+      "Building",
+      487
+    ],
+    [
+      "Choices Matter",
+      486
+    ],
+    [
+      "Turn-Based Strategy",
+      482
+    ],
+    [
+      "Roguelite",
+      475
+    ],
+    [
+      "Casual",
+      474
+    ],
+    [
+      "Procedural Generation",
+      472
+    ],
+    [
+      "Singleplayer",
+      472
+    ],
+    [
+      "Female Protagonist",
+      465
+    ],
+    [
+      "Card Battler",
+      465
+    ],
+    [
+      "Controller",
+      465
+    ],
+    [
+      "Moddable",
+      464
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.452882+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "302510",
+  "pairs": [
+    [
+      "Hack and Slash",
+      1072
+    ],
+    [
+      "Action",
+      1056
+    ],
+    [
+      "Quick-Time Events",
+      1010
+    ],
+    [
+      "Rome",
+      865
+    ],
+    [
+      "Historical",
+      559
+    ],
+    [
+      "Third Person",
+      541
+    ],
+    [
+      "Singleplayer",
+      482
+    ],
+    [
+      "Gore",
+      450
+    ],
+    [
+      "Adventure",
+      436
+    ],
+    [
+      "Linear",
+      428
+    ],
+    [
+      "War",
+      381
+    ],
+    [
+      "Atmospheric",
+      346
+    ],
+    [
+      "Nudity",
+      341
+    ],
+    [
+      "Open World",
+      335
+    ],
+    [
+      "RPG",
+      333
+    ],
+    [
+      "Co-op",
+      331
+    ],
+    [
+      "Multiplayer",
+      331
+    ],
+    [
+      "Benchmark",
+      294
+    ],
+    [
+      "Short",
+      292
+    ],
+    [
+      "Fantasy",
+      106
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.039942+00:00"
+}

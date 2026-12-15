@@ -1,0 +1,86 @@
+{
+  "appid": "1066780",
+  "pairs": [
+    [
+      "Simulation",
+      1076
+    ],
+    [
+      "Strategy",
+      897
+    ],
+    [
+      "Management",
+      876
+    ],
+    [
+      "Transportation",
+      843
+    ],
+    [
+      "Trains",
+      754
+    ],
+    [
+      "City Builder",
+      754
+    ],
+    [
+      "Economy",
+      658
+    ],
+    [
+      "Sandbox",
+      535
+    ],
+    [
+      "Building",
+      512
+    ],
+    [
+      "Singleplayer",
+      464
+    ],
+    [
+      "Realistic",
+      395
+    ],
+    [
+      "Resource Management",
+      358
+    ],
+    [
+      "Moddable",
+      352
+    ],
+    [
+      "Open World",
+      329
+    ],
+    [
+      "Flight",
+      299
+    ],
+    [
+      "Casual",
+      243
+    ],
+    [
+      "Indie",
+      231
+    ],
+    [
+      "Naval",
+      216
+    ],
+    [
+      "Mod",
+      137
+    ],
+    [
+      "Procedural Generation",
+      62
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.515382+00:00"
+}

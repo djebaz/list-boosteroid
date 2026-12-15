@@ -1,0 +1,82 @@
+{
+  "appid": "1479730",
+  "pairs": [
+    [
+      "Strategy",
+      984
+    ],
+    [
+      "Real Time Tactics",
+      857
+    ],
+    [
+      "RTS",
+      770
+    ],
+    [
+      "Action-Adventure",
+      770
+    ],
+    [
+      "Wargame",
+      704
+    ],
+    [
+      "3D",
+      673
+    ],
+    [
+      "Isometric",
+      669
+    ],
+    [
+      "Top-Down",
+      617
+    ],
+    [
+      "Realistic",
+      599
+    ],
+    [
+      "World War II",
+      551
+    ],
+    [
+      "Military",
+      547
+    ],
+    [
+      "Stealth",
+      512
+    ],
+    [
+      "Atmospheric",
+      459
+    ],
+    [
+      "Historical",
+      411
+    ],
+    [
+      "Tactical",
+      319
+    ],
+    [
+      "War",
+      210
+    ],
+    [
+      "Singleplayer",
+      188
+    ],
+    [
+      "Combat",
+      131
+    ],
+    [
+      "Multiplayer",
+      21
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.205928+00:00"
+}

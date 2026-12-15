@@ -1,0 +1,86 @@
+{
+  "appid": "3556750",
+  "pairs": [
+    [
+      "Strategy",
+      998
+    ],
+    [
+      "RTS",
+      989
+    ],
+    [
+      "Multiplayer",
+      819
+    ],
+    [
+      "Singleplayer",
+      801
+    ],
+    [
+      "Base Building",
+      723
+    ],
+    [
+      "Online Co-Op",
+      686
+    ],
+    [
+      "Sci-fi",
+      677
+    ],
+    [
+      "Co-op",
+      618
+    ],
+    [
+      "PvE",
+      576
+    ],
+    [
+      "Action RTS",
+      554
+    ],
+    [
+      "Tactical",
+      521
+    ],
+    [
+      "Level Editor",
+      398
+    ],
+    [
+      "3D",
+      370
+    ],
+    [
+      "Cinematic",
+      293
+    ],
+    [
+      "Grand Strategy",
+      215
+    ],
+    [
+      "Fantasy",
+      210
+    ],
+    [
+      "Gore",
+      178
+    ],
+    [
+      "Violent",
+      173
+    ],
+    [
+      "PvP",
+      169
+    ],
+    [
+      "Great Soundtrack",
+      22
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.373230+00:00"
+}

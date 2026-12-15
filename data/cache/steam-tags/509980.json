@@ -1,0 +1,86 @@
+{
+  "appid": "509980",
+  "pairs": [
+    [
+      "Multiplayer",
+      693
+    ],
+    [
+      "Horror",
+      690
+    ],
+    [
+      "Survival Horror",
+      683
+    ],
+    [
+      "Online Co-Op",
+      583
+    ],
+    [
+      "Co-op",
+      573
+    ],
+    [
+      "PvP",
+      473
+    ],
+    [
+      "PvE",
+      472
+    ],
+    [
+      "FPS",
+      467
+    ],
+    [
+      "Atmospheric",
+      466
+    ],
+    [
+      "Multiple Endings",
+      463
+    ],
+    [
+      "Psychological Horror",
+      463
+    ],
+    [
+      "Action",
+      456
+    ],
+    [
+      "Funny",
+      454
+    ],
+    [
+      "Open World",
+      453
+    ],
+    [
+      "Adventure",
+      451
+    ],
+    [
+      "Supernatural",
+      443
+    ],
+    [
+      "First-Person",
+      437
+    ],
+    [
+      "Singleplayer",
+      434
+    ],
+    [
+      "Shooter",
+      427
+    ],
+    [
+      "Survival",
+      410
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.749691+00:00"
+}

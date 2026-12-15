@@ -1,0 +1,86 @@
+{
+  "appid": "529340",
+  "pairs": [
+    [
+      "Strategy",
+      697
+    ],
+    [
+      "Simulation",
+      693
+    ],
+    [
+      "Grand Strategy",
+      689
+    ],
+    [
+      "Sandbox",
+      631
+    ],
+    [
+      "Economy",
+      627
+    ],
+    [
+      "Political Sim",
+      608
+    ],
+    [
+      "Historical",
+      604
+    ],
+    [
+      "Capitalism",
+      521
+    ],
+    [
+      "Diplomacy",
+      484
+    ],
+    [
+      "Management",
+      483
+    ],
+    [
+      "Resource Management",
+      425
+    ],
+    [
+      "Moddable",
+      423
+    ],
+    [
+      "Real-Time with Pause",
+      420
+    ],
+    [
+      "Alternate History",
+      417
+    ],
+    [
+      "Military",
+      383
+    ],
+    [
+      "City Builder",
+      381
+    ],
+    [
+      "World War I",
+      379
+    ],
+    [
+      "PvP",
+      377
+    ],
+    [
+      "Multiplayer",
+      376
+    ],
+    [
+      "Singleplayer",
+      375
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.704958+00:00"
+}

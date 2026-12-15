@@ -1,0 +1,86 @@
+{
+  "appid": "2487150",
+  "pairs": [
+    [
+      "Simulation",
+      769
+    ],
+    [
+      "Building",
+      728
+    ],
+    [
+      "Destruction",
+      719
+    ],
+    [
+      "Singleplayer",
+      703
+    ],
+    [
+      "Design & Illustration",
+      685
+    ],
+    [
+      "Casual",
+      659
+    ],
+    [
+      "Realistic",
+      650
+    ],
+    [
+      "Sandbox",
+      619
+    ],
+    [
+      "First-Person",
+      572
+    ],
+    [
+      "Family Friendly",
+      531
+    ],
+    [
+      "Management",
+      509
+    ],
+    [
+      "Cinematic",
+      487
+    ],
+    [
+      "Economy",
+      459
+    ],
+    [
+      "Relaxing",
+      419
+    ],
+    [
+      "3D",
+      372
+    ],
+    [
+      "Physics",
+      328
+    ],
+    [
+      "Open World",
+      265
+    ],
+    [
+      "Funny",
+      200
+    ],
+    [
+      "Indie",
+      165
+    ],
+    [
+      "Immersive Sim",
+      150
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.248233+00:00"
+}

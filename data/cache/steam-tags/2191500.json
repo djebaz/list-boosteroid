@@ -1,0 +1,86 @@
+{
+  "appid": "2191500",
+  "pairs": [
+    [
+      "Vampires",
+      580
+    ],
+    [
+      "Adventure",
+      548
+    ],
+    [
+      "Open World",
+      547
+    ],
+    [
+      "Base Building",
+      540
+    ],
+    [
+      "Survival",
+      533
+    ],
+    [
+      "Crafting",
+      520
+    ],
+    [
+      "Online Co-Op",
+      513
+    ],
+    [
+      "Atmospheric",
+      507
+    ],
+    [
+      "Exploration",
+      502
+    ],
+    [
+      "Singleplayer",
+      497
+    ],
+    [
+      "Gothic",
+      492
+    ],
+    [
+      "Simulation",
+      488
+    ],
+    [
+      "Fantasy",
+      485
+    ],
+    [
+      "Lore-Rich",
+      479
+    ],
+    [
+      "Building",
+      474
+    ],
+    [
+      "Sandbox",
+      465
+    ],
+    [
+      "RPG",
+      462
+    ],
+    [
+      "Third Person",
+      455
+    ],
+    [
+      "Horror",
+      452
+    ],
+    [
+      "Management",
+      447
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.497372+00:00"
+}

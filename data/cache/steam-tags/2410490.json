@@ -1,0 +1,86 @@
+{
+  "appid": "2410490",
+  "pairs": [
+    [
+      "Horror",
+      521
+    ],
+    [
+      "Multiplayer",
+      519
+    ],
+    [
+      "Stealth",
+      517
+    ],
+    [
+      "Survival",
+      515
+    ],
+    [
+      "Online Co-Op",
+      513
+    ],
+    [
+      "PvP",
+      509
+    ],
+    [
+      "Team-Based",
+      508
+    ],
+    [
+      "Co-op",
+      507
+    ],
+    [
+      "Comedy",
+      506
+    ],
+    [
+      "Free to Play",
+      504
+    ],
+    [
+      "Survival Horror",
+      503
+    ],
+    [
+      "Character Customization",
+      499
+    ],
+    [
+      "Cartoon",
+      496
+    ],
+    [
+      "Funny",
+      494
+    ],
+    [
+      "Dark Comedy",
+      490
+    ],
+    [
+      "Physics",
+      485
+    ],
+    [
+      "Class-Based",
+      479
+    ],
+    [
+      "Magic",
+      476
+    ],
+    [
+      "Supernatural",
+      474
+    ],
+    [
+      "Vampires",
+      474
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.343461+00:00"
+}

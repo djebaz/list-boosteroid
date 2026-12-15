@@ -1,0 +1,86 @@
+{
+  "appid": "1904480",
+  "pairs": [
+    [
+      "Beat 'em up",
+      914
+    ],
+    [
+      "Roguelite",
+      848
+    ],
+    [
+      "Local Co-Op",
+      817
+    ],
+    [
+      "Fantasy",
+      670
+    ],
+    [
+      "Hand-drawn",
+      670
+    ],
+    [
+      "Co-op",
+      603
+    ],
+    [
+      "Action",
+      599
+    ],
+    [
+      "Adventure",
+      555
+    ],
+    [
+      "Side Scroller",
+      444
+    ],
+    [
+      "Fighting",
+      430
+    ],
+    [
+      "RPG",
+      408
+    ],
+    [
+      "Hack and Slash",
+      395
+    ],
+    [
+      "Multiplayer",
+      381
+    ],
+    [
+      "Indie",
+      359
+    ],
+    [
+      "Action-Adventure",
+      355
+    ],
+    [
+      "Action Roguelike",
+      337
+    ],
+    [
+      "Dwarves",
+      333
+    ],
+    [
+      "Arcade",
+      297
+    ],
+    [
+      "Online Co-Op",
+      297
+    ],
+    [
+      "Old School",
+      279
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.248233+00:00"
+}

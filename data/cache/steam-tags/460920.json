@@ -1,0 +1,86 @@
+{
+  "appid": "460920",
+  "pairs": [
+    [
+      "Sports",
+      1473
+    ],
+    [
+      "Open World",
+      1125
+    ],
+    [
+      "Multiplayer",
+      834
+    ],
+    [
+      "Action",
+      675
+    ],
+    [
+      "Simulation",
+      644
+    ],
+    [
+      "Atmospheric",
+      554
+    ],
+    [
+      "Exploration",
+      477
+    ],
+    [
+      "Snowboarding",
+      421
+    ],
+    [
+      "Great Soundtrack",
+      395
+    ],
+    [
+      "Adventure",
+      390
+    ],
+    [
+      "Racing",
+      376
+    ],
+    [
+      "First-Person",
+      350
+    ],
+    [
+      "Skiing",
+      347
+    ],
+    [
+      "Co-op",
+      308
+    ],
+    [
+      "Realistic",
+      302
+    ],
+    [
+      "Third Person",
+      299
+    ],
+    [
+      "Singleplayer",
+      282
+    ],
+    [
+      "Sandbox",
+      257
+    ],
+    [
+      "Snow",
+      248
+    ],
+    [
+      "Casual",
+      231
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.270702+00:00"
+}

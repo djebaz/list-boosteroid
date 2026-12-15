@@ -1,0 +1,78 @@
+{
+  "appid": "4080220",
+  "pairs": [
+    [
+      "Sports",
+      1245
+    ],
+    [
+      "Football (Soccer)",
+      1113
+    ],
+    [
+      "Multiplayer",
+      898
+    ],
+    [
+      "Singleplayer",
+      802
+    ],
+    [
+      "Open World",
+      718
+    ],
+    [
+      "Local Co-Op",
+      646
+    ],
+    [
+      "Online Co-Op",
+      610
+    ],
+    [
+      "Artificial Intelligence",
+      538
+    ],
+    [
+      "Simulation",
+      526
+    ],
+    [
+      "Local Multiplayer",
+      514
+    ],
+    [
+      "Realistic",
+      467
+    ],
+    [
+      "Family Friendly",
+      443
+    ],
+    [
+      "PvP",
+      419
+    ],
+    [
+      "4 Player Local",
+      335
+    ],
+    [
+      "LGBTQ+",
+      287
+    ],
+    [
+      "Controller",
+      215
+    ],
+    [
+      "Co-op",
+      119
+    ],
+    [
+      "Free to Play",
+      95
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.526885+00:00"
+}

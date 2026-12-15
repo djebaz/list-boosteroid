@@ -1,0 +1,86 @@
+{
+  "appid": "228280",
+  "pairs": [
+    [
+      "CRPG",
+      792
+    ],
+    [
+      "Fantasy",
+      780
+    ],
+    [
+      "Story Rich",
+      779
+    ],
+    [
+      "Isometric",
+      779
+    ],
+    [
+      "Character Customization",
+      775
+    ],
+    [
+      "RPG",
+      774
+    ],
+    [
+      "Atmospheric",
+      456
+    ],
+    [
+      "Party-Based RPG",
+      444
+    ],
+    [
+      "Real-Time with Pause",
+      420
+    ],
+    [
+      "Singleplayer",
+      412
+    ],
+    [
+      "Adventure",
+      384
+    ],
+    [
+      "Co-op",
+      375
+    ],
+    [
+      "Multiplayer",
+      371
+    ],
+    [
+      "Magic",
+      367
+    ],
+    [
+      "Old School",
+      362
+    ],
+    [
+      "Action-Adventure",
+      351
+    ],
+    [
+      "Remake",
+      350
+    ],
+    [
+      "Strategy",
+      348
+    ],
+    [
+      "Online Co-Op",
+      340
+    ],
+    [
+      "Tactical RPG",
+      329
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.624758+00:00"
+}

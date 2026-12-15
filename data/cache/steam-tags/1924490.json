@@ -1,0 +1,74 @@
+{
+  "appid": "1924490",
+  "pairs": [
+    [
+      "Action",
+      1303
+    ],
+    [
+      "MOBA",
+      966
+    ],
+    [
+      "PvP",
+      966
+    ],
+    [
+      "Multiplayer",
+      904
+    ],
+    [
+      "Hero Shooter",
+      874
+    ],
+    [
+      "Third-Person Shooter",
+      659
+    ],
+    [
+      "3D",
+      613
+    ],
+    [
+      "Combat",
+      598
+    ],
+    [
+      "Stylized",
+      536
+    ],
+    [
+      "Third Person",
+      475
+    ],
+    [
+      "Fantasy",
+      398
+    ],
+    [
+      "First-Person",
+      383
+    ],
+    [
+      "Character Customization",
+      337
+    ],
+    [
+      "Controller",
+      291
+    ],
+    [
+      "Shooter",
+      276
+    ],
+    [
+      "Choices Matter",
+      230
+    ],
+    [
+      "Fighting",
+      184
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.405961+00:00"
+}

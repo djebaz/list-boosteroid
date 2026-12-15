@@ -1,0 +1,86 @@
+{
+  "appid": "22330",
+  "pairs": [
+    [
+      "RPG",
+      1205
+    ],
+    [
+      "Open World",
+      1142
+    ],
+    [
+      "Fantasy",
+      808
+    ],
+    [
+      "Singleplayer",
+      691
+    ],
+    [
+      "Moddable",
+      661
+    ],
+    [
+      "First-Person",
+      535
+    ],
+    [
+      "Adventure",
+      532
+    ],
+    [
+      "Exploration",
+      507
+    ],
+    [
+      "Great Soundtrack",
+      443
+    ],
+    [
+      "Character Customization",
+      409
+    ],
+    [
+      "Magic",
+      409
+    ],
+    [
+      "Action",
+      389
+    ],
+    [
+      "Story Rich",
+      346
+    ],
+    [
+      "Atmospheric",
+      333
+    ],
+    [
+      "Medieval",
+      323
+    ],
+    [
+      "Sandbox",
+      304
+    ],
+    [
+      "Classic",
+      284
+    ],
+    [
+      "Action RPG",
+      271
+    ],
+    [
+      "Third Person",
+      234
+    ],
+    [
+      "Dark Fantasy",
+      164
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.327835+00:00"
+}

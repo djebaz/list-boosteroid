@@ -1,0 +1,86 @@
+{
+  "appid": "627270",
+  "pairs": [
+    [
+      "Fighting",
+      1735
+    ],
+    [
+      "Action",
+      1212
+    ],
+    [
+      "Superhero",
+      1212
+    ],
+    [
+      "Multiplayer",
+      888
+    ],
+    [
+      "Local Multiplayer",
+      743
+    ],
+    [
+      "2D Fighter",
+      716
+    ],
+    [
+      "Singleplayer",
+      674
+    ],
+    [
+      "Comic Book",
+      564
+    ],
+    [
+      "Story Rich",
+      447
+    ],
+    [
+      "Arcade",
+      316
+    ],
+    [
+      "Character Customization",
+      234
+    ],
+    [
+      "Violent",
+      227
+    ],
+    [
+      "Controller",
+      220
+    ],
+    [
+      "Competitive",
+      192
+    ],
+    [
+      "Online Co-Op",
+      117
+    ],
+    [
+      "Beat 'em up",
+      110
+    ],
+    [
+      "Difficult",
+      103
+    ],
+    [
+      "PvP",
+      96
+    ],
+    [
+      "2.5D",
+      96
+    ],
+    [
+      "Local Co-Op",
+      89
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.099217+00:00"
+}

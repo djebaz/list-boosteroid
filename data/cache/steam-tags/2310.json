@@ -1,0 +1,86 @@
+{
+  "appid": "2310",
+  "pairs": [
+    [
+      "FPS",
+      1192
+    ],
+    [
+      "Classic",
+      1050
+    ],
+    [
+      "Action",
+      720
+    ],
+    [
+      "Shooter",
+      675
+    ],
+    [
+      "1990's",
+      553
+    ],
+    [
+      "Singleplayer",
+      532
+    ],
+    [
+      "Multiplayer",
+      527
+    ],
+    [
+      "Gore",
+      507
+    ],
+    [
+      "Old School",
+      474
+    ],
+    [
+      "First-Person",
+      469
+    ],
+    [
+      "Retro",
+      413
+    ],
+    [
+      "Boomer Shooter",
+      413
+    ],
+    [
+      "Great Soundtrack",
+      368
+    ],
+    [
+      "Horror",
+      362
+    ],
+    [
+      "Fast-Paced",
+      360
+    ],
+    [
+      "Atmospheric",
+      335
+    ],
+    [
+      "Moddable",
+      322
+    ],
+    [
+      "Sci-fi",
+      307
+    ],
+    [
+      "Arena Shooter",
+      215
+    ],
+    [
+      "Co-op",
+      195
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.608203+00:00"
+}

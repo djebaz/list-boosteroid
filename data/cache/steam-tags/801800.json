@@ -1,0 +1,86 @@
+{
+  "appid": "801800",
+  "pairs": [
+    [
+      "Adventure",
+      935
+    ],
+    [
+      "Action",
+      916
+    ],
+    [
+      "Post-apocalyptic",
+      830
+    ],
+    [
+      "Open World",
+      820
+    ],
+    [
+      "Singleplayer",
+      811
+    ],
+    [
+      "First-Person",
+      667
+    ],
+    [
+      "FPS",
+      629
+    ],
+    [
+      "Action RPG",
+      591
+    ],
+    [
+      "Action-Adventure",
+      562
+    ],
+    [
+      "Survival",
+      534
+    ],
+    [
+      "Atmospheric",
+      419
+    ],
+    [
+      "Exploration",
+      333
+    ],
+    [
+      "Violent",
+      324
+    ],
+    [
+      "Immersive Sim",
+      305
+    ],
+    [
+      "Gore",
+      295
+    ],
+    [
+      "Story Rich",
+      257
+    ],
+    [
+      "Sci-fi",
+      238
+    ],
+    [
+      "Choices Matter",
+      200
+    ],
+    [
+      "Stealth",
+      162
+    ],
+    [
+      "Survival Horror",
+      162
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.237178+00:00"
+}

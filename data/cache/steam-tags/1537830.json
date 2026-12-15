@@ -1,0 +1,86 @@
+{
+  "appid": "1537830",
+  "pairs": [
+    [
+      "Racing",
+      775
+    ],
+    [
+      "Multiplayer",
+      729
+    ],
+    [
+      "Action",
+      611
+    ],
+    [
+      "Combat Racing",
+      596
+    ],
+    [
+      "Arcade",
+      578
+    ],
+    [
+      "Driving",
+      568
+    ],
+    [
+      "3D",
+      550
+    ],
+    [
+      "Third Person",
+      503
+    ],
+    [
+      "Casual",
+      493
+    ],
+    [
+      "Character Customization",
+      489
+    ],
+    [
+      "Simulation",
+      471
+    ],
+    [
+      "Free to Play",
+      471
+    ],
+    [
+      "Adventure",
+      457
+    ],
+    [
+      "PvP",
+      418
+    ],
+    [
+      "Sports",
+      411
+    ],
+    [
+      "PvE",
+      407
+    ],
+    [
+      "Split Screen",
+      403
+    ],
+    [
+      "Vehicular Combat",
+      393
+    ],
+    [
+      "Early Access",
+      357
+    ],
+    [
+      "Automobile Sim",
+      310
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.060396+00:00"
+}

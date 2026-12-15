@@ -1,0 +1,86 @@
+{
+  "appid": "2574970",
+  "pairs": [
+    [
+      "Action",
+      733
+    ],
+    [
+      "Adventure",
+      671
+    ],
+    [
+      "Free to Play",
+      671
+    ],
+    [
+      "Action RPG",
+      663
+    ],
+    [
+      "Hack and Slash",
+      642
+    ],
+    [
+      "RPG",
+      626
+    ],
+    [
+      "Dungeon Crawler",
+      539
+    ],
+    [
+      "Isometric",
+      531
+    ],
+    [
+      "Fantasy",
+      506
+    ],
+    [
+      "Steampunk",
+      498
+    ],
+    [
+      "Loot",
+      490
+    ],
+    [
+      "Post-apocalyptic",
+      486
+    ],
+    [
+      "Character Customization",
+      453
+    ],
+    [
+      "Crafting",
+      432
+    ],
+    [
+      "Inventory Management",
+      407
+    ],
+    [
+      "Singleplayer",
+      383
+    ],
+    [
+      "Multiplayer",
+      366
+    ],
+    [
+      "Third Person",
+      325
+    ],
+    [
+      "Trading",
+      317
+    ],
+    [
+      "Dark Fantasy",
+      251
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.808087+00:00"
+}

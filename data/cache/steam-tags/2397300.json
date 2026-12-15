@@ -1,0 +1,86 @@
+{
+  "appid": "2397300",
+  "pairs": [
+    [
+      "Gore",
+      897
+    ],
+    [
+      "Physics",
+      769
+    ],
+    [
+      "Combat",
+      670
+    ],
+    [
+      "Medieval",
+      651
+    ],
+    [
+      "Swordplay",
+      648
+    ],
+    [
+      "Realistic",
+      584
+    ],
+    [
+      "Historical",
+      522
+    ],
+    [
+      "Simulation",
+      515
+    ],
+    [
+      "Fighting",
+      475
+    ],
+    [
+      "Action",
+      457
+    ],
+    [
+      "Sandbox",
+      455
+    ],
+    [
+      "Singleplayer",
+      436
+    ],
+    [
+      "Third Person",
+      412
+    ],
+    [
+      "Immersive",
+      398
+    ],
+    [
+      "Hack and Slash",
+      381
+    ],
+    [
+      "3D Fighter",
+      375
+    ],
+    [
+      "First-Person",
+      366
+    ],
+    [
+      "3D",
+      363
+    ],
+    [
+      "Multiplayer",
+      327
+    ],
+    [
+      "Adventure",
+      288
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.473109+00:00"
+}

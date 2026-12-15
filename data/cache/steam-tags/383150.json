@@ -1,0 +1,86 @@
+{
+  "appid": "383150",
+  "pairs": [
+    [
+      "Zombies",
+      1202
+    ],
+    [
+      "Open World",
+      852
+    ],
+    [
+      "Co-op",
+      845
+    ],
+    [
+      "Multiplayer",
+      823
+    ],
+    [
+      "Survival",
+      778
+    ],
+    [
+      "Action",
+      587
+    ],
+    [
+      "Gore",
+      556
+    ],
+    [
+      "Horror",
+      507
+    ],
+    [
+      "First-Person",
+      472
+    ],
+    [
+      "FPS",
+      419
+    ],
+    [
+      "Online Co-Op",
+      417
+    ],
+    [
+      "Singleplayer",
+      366
+    ],
+    [
+      "Crafting",
+      338
+    ],
+    [
+      "RPG",
+      315
+    ],
+    [
+      "Survival Horror",
+      297
+    ],
+    [
+      "Violent",
+      289
+    ],
+    [
+      "Adventure",
+      277
+    ],
+    [
+      "Nudity",
+      267
+    ],
+    [
+      "Controller",
+      195
+    ],
+    [
+      "Female Protagonist",
+      187
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.814333+00:00"
+}

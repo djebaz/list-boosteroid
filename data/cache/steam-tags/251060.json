@@ -1,0 +1,86 @@
+{
+  "appid": "251060",
+  "pairs": [
+    [
+      "Strategy",
+      1475
+    ],
+    [
+      "RTS",
+      1146
+    ],
+    [
+      "Military",
+      927
+    ],
+    [
+      "Wargame",
+      705
+    ],
+    [
+      "Realistic",
+      695
+    ],
+    [
+      "Cold War",
+      597
+    ],
+    [
+      "Tactical",
+      574
+    ],
+    [
+      "Multiplayer",
+      557
+    ],
+    [
+      "Real Time Tactics",
+      481
+    ],
+    [
+      "War",
+      450
+    ],
+    [
+      "Simulation",
+      428
+    ],
+    [
+      "Naval",
+      368
+    ],
+    [
+      "Alternate History",
+      276
+    ],
+    [
+      "Singleplayer",
+      265
+    ],
+    [
+      "Real-Time",
+      236
+    ],
+    [
+      "Action",
+      229
+    ],
+    [
+      "Co-op",
+      177
+    ],
+    [
+      "Difficult",
+      165
+    ],
+    [
+      "Epic",
+      124
+    ],
+    [
+      "Adventure",
+      114
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.562258+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "391220",
+  "pairs": [
+    [
+      "Adventure",
+      1159
+    ],
+    [
+      "Action",
+      890
+    ],
+    [
+      "Female Protagonist",
+      704
+    ],
+    [
+      "Singleplayer",
+      661
+    ],
+    [
+      "Third Person",
+      631
+    ],
+    [
+      "Open World",
+      617
+    ],
+    [
+      "Exploration",
+      616
+    ],
+    [
+      "Action-Adventure",
+      574
+    ],
+    [
+      "Story Rich",
+      566
+    ],
+    [
+      "Survival",
+      502
+    ],
+    [
+      "Puzzle",
+      464
+    ],
+    [
+      "Stealth",
+      395
+    ],
+    [
+      "Atmospheric",
+      355
+    ],
+    [
+      "Third-Person Shooter",
+      343
+    ],
+    [
+      "Parkour",
+      316
+    ],
+    [
+      "Shooter",
+      306
+    ],
+    [
+      "Multiplayer",
+      274
+    ],
+    [
+      "RPG",
+      242
+    ],
+    [
+      "VR",
+      189
+    ],
+    [
+      "Great Soundtrack",
+      186
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:36.883691+00:00"
+}

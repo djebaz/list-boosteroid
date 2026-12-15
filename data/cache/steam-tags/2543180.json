@@ -1,0 +1,86 @@
+{
+  "appid": "2543180",
+  "pairs": [
+    [
+      "Co-op",
+      928
+    ],
+    [
+      "Adventure",
+      845
+    ],
+    [
+      "Platformer",
+      834
+    ],
+    [
+      "Match 3",
+      828
+    ],
+    [
+      "Casual",
+      816
+    ],
+    [
+      "Funny",
+      813
+    ],
+    [
+      "Puzzle",
+      810
+    ],
+    [
+      "Third-Person Shooter",
+      467
+    ],
+    [
+      "3D",
+      437
+    ],
+    [
+      "Cartoony",
+      405
+    ],
+    [
+      "Local Co-Op",
+      405
+    ],
+    [
+      "Multiplayer",
+      369
+    ],
+    [
+      "Online Co-Op",
+      357
+    ],
+    [
+      "Action",
+      280
+    ],
+    [
+      "Shooter",
+      263
+    ],
+    [
+      "Team-Based",
+      242
+    ],
+    [
+      "Sci-fi",
+      230
+    ],
+    [
+      "Futuristic",
+      227
+    ],
+    [
+      "Third Person",
+      218
+    ],
+    [
+      "Physics",
+      215
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.080927+00:00"
+}

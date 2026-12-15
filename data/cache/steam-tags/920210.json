@@ -1,0 +1,86 @@
+{
+  "appid": "920210",
+  "pairs": [
+    [
+      "Co-op",
+      802
+    ],
+    [
+      "Adventure",
+      788
+    ],
+    [
+      "Multiplayer",
+      781
+    ],
+    [
+      "Open World",
+      765
+    ],
+    [
+      "Space",
+      667
+    ],
+    [
+      "Local Co-Op",
+      658
+    ],
+    [
+      "Action",
+      612
+    ],
+    [
+      "Sci-fi",
+      592
+    ],
+    [
+      "Singleplayer",
+      569
+    ],
+    [
+      "Funny",
+      546
+    ],
+    [
+      "Family Friendly",
+      489
+    ],
+    [
+      "Third Person",
+      458
+    ],
+    [
+      "Story Rich",
+      425
+    ],
+    [
+      "Epic",
+      379
+    ],
+    [
+      "Great Soundtrack",
+      370
+    ],
+    [
+      "Memes",
+      318
+    ],
+    [
+      "Beautiful",
+      311
+    ],
+    [
+      "Puzzle",
+      279
+    ],
+    [
+      "Online Co-Op",
+      95
+    ],
+    [
+      "Souls-like",
+      89
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.180421+00:00"
+}

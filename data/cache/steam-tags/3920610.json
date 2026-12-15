@@ -1,0 +1,86 @@
+{
+  "appid": "3920610",
+  "pairs": [
+    [
+      "Action",
+      1061
+    ],
+    [
+      "Horror",
+      975
+    ],
+    [
+      "Adventure",
+      975
+    ],
+    [
+      "Female Protagonist",
+      950
+    ],
+    [
+      "Survival Horror",
+      913
+    ],
+    [
+      "Supernatural",
+      641
+    ],
+    [
+      "Action-Adventure",
+      555
+    ],
+    [
+      "Third Person",
+      469
+    ],
+    [
+      "RPG",
+      456
+    ],
+    [
+      "3D",
+      382
+    ],
+    [
+      "Lore-Rich",
+      358
+    ],
+    [
+      "Singleplayer",
+      345
+    ],
+    [
+      "Story Rich",
+      345
+    ],
+    [
+      "Thriller",
+      320
+    ],
+    [
+      "Violent",
+      308
+    ],
+    [
+      "Gore",
+      271
+    ],
+    [
+      "Psychological Horror",
+      197
+    ],
+    [
+      "Faith",
+      172
+    ],
+    [
+      "3D Platformer",
+      160
+    ],
+    [
+      "Sexual Content",
+      135
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.854963+00:00"
+}

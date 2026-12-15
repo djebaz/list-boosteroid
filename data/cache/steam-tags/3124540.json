@@ -1,0 +1,86 @@
+{
+  "appid": "3124540",
+  "pairs": [
+    [
+      "Online Co-Op",
+      754
+    ],
+    [
+      "PvE",
+      684
+    ],
+    [
+      "Western",
+      670
+    ],
+    [
+      "FPS",
+      668
+    ],
+    [
+      "Multiplayer",
+      643
+    ],
+    [
+      "Extraction Shooter",
+      631
+    ],
+    [
+      "Shooter",
+      620
+    ],
+    [
+      "Co-op",
+      613
+    ],
+    [
+      "Action",
+      554
+    ],
+    [
+      "Robots",
+      516
+    ],
+    [
+      "Loot",
+      447
+    ],
+    [
+      "First-Person",
+      445
+    ],
+    [
+      "Comedy",
+      441
+    ],
+    [
+      "Combat",
+      431
+    ],
+    [
+      "Difficult",
+      368
+    ],
+    [
+      "Action-Adventure",
+      340
+    ],
+    [
+      "Magic",
+      336
+    ],
+    [
+      "Sci-fi",
+      313
+    ],
+    [
+      "Survival",
+      306
+    ],
+    [
+      "Stylized",
+      209
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.761212+00:00"
+}

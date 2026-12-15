@@ -1,0 +1,86 @@
+{
+  "appid": "1336490",
+  "pairs": [
+    [
+      "Strategy",
+      531
+    ],
+    [
+      "Simulation",
+      526
+    ],
+    [
+      "City Builder",
+      524
+    ],
+    [
+      "Base Building",
+      520
+    ],
+    [
+      "Building",
+      518
+    ],
+    [
+      "Grand Strategy",
+      510
+    ],
+    [
+      "Management",
+      507
+    ],
+    [
+      "Resource Management",
+      503
+    ],
+    [
+      "Colony Sim",
+      500
+    ],
+    [
+      "Historical",
+      496
+    ],
+    [
+      "Sandbox",
+      494
+    ],
+    [
+      "Open World",
+      493
+    ],
+    [
+      "Survival",
+      492
+    ],
+    [
+      "Roguelite",
+      490
+    ],
+    [
+      "Singleplayer",
+      488
+    ],
+    [
+      "Economy",
+      487
+    ],
+    [
+      "Moddable",
+      484
+    ],
+    [
+      "4X",
+      481
+    ],
+    [
+      "Diplomacy",
+      477
+    ],
+    [
+      "RTS",
+      469
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.451354+00:00"
+}

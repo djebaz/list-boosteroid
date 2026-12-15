@@ -1,0 +1,86 @@
+{
+  "appid": "48000",
+  "pairs": [
+    [
+      "Puzzle Platformer",
+      1418
+    ],
+    [
+      "Indie",
+      1032
+    ],
+    [
+      "Puzzle",
+      897
+    ],
+    [
+      "Platformer",
+      879
+    ],
+    [
+      "Dark",
+      830
+    ],
+    [
+      "Atmospheric",
+      778
+    ],
+    [
+      "2D",
+      604
+    ],
+    [
+      "Adventure",
+      581
+    ],
+    [
+      "Singleplayer",
+      580
+    ],
+    [
+      "Horror",
+      552
+    ],
+    [
+      "Surreal",
+      275
+    ],
+    [
+      "Short",
+      241
+    ],
+    [
+      "Side Scroller",
+      233
+    ],
+    [
+      "Difficult",
+      211
+    ],
+    [
+      "Minimalist",
+      190
+    ],
+    [
+      "Physics",
+      183
+    ],
+    [
+      "Action",
+      159
+    ],
+    [
+      "Cinematic",
+      128
+    ],
+    [
+      "Casual",
+      121
+    ],
+    [
+      "Controller",
+      97
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.768568+00:00"
+}

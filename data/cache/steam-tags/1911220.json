@@ -1,0 +1,86 @@
+{
+  "appid": "1911220",
+  "pairs": [
+    [
+      "Racing",
+      755
+    ],
+    [
+      "Sports",
+      721
+    ],
+    [
+      "Driving",
+      704
+    ],
+    [
+      "PvP",
+      687
+    ],
+    [
+      "Automobile Sim",
+      670
+    ],
+    [
+      "Arcade",
+      636
+    ],
+    [
+      "Dating Sim",
+      625
+    ],
+    [
+      "Comic Book",
+      620
+    ],
+    [
+      "Split Screen",
+      608
+    ],
+    [
+      "3D",
+      586
+    ],
+    [
+      "Cute",
+      558
+    ],
+    [
+      "Colorful",
+      496
+    ],
+    [
+      "Stylized",
+      439
+    ],
+    [
+      "Family Friendly",
+      394
+    ],
+    [
+      "Cartoon",
+      360
+    ],
+    [
+      "Multiplayer",
+      310
+    ],
+    [
+      "Singleplayer",
+      248
+    ],
+    [
+      "4 Player Local",
+      214
+    ],
+    [
+      "Local Multiplayer",
+      186
+    ],
+    [
+      "Open World",
+      174
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:31.671632+00:00"
+}

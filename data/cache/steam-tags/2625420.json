@@ -1,0 +1,86 @@
+{
+  "appid": "2625420",
+  "pairs": [
+    [
+      "Driving",
+      608
+    ],
+    [
+      "Exploration",
+      603
+    ],
+    [
+      "Survival",
+      591
+    ],
+    [
+      "Automobile Sim",
+      581
+    ],
+    [
+      "Open World",
+      580
+    ],
+    [
+      "Multiplayer",
+      566
+    ],
+    [
+      "Simulation",
+      566
+    ],
+    [
+      "Co-op",
+      556
+    ],
+    [
+      "Realistic",
+      555
+    ],
+    [
+      "Adventure",
+      552
+    ],
+    [
+      "First-Person",
+      552
+    ],
+    [
+      "Post-apocalyptic",
+      549
+    ],
+    [
+      "Online Co-Op",
+      547
+    ],
+    [
+      "Action",
+      441
+    ],
+    [
+      "Shooter",
+      409
+    ],
+    [
+      "FPS",
+      403
+    ],
+    [
+      "Horror",
+      403
+    ],
+    [
+      "Racing",
+      399
+    ],
+    [
+      "Casual",
+      394
+    ],
+    [
+      "Singleplayer",
+      134
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.112178+00:00"
+}

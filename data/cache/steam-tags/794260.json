@@ -1,0 +1,86 @@
+{
+  "appid": "794260",
+  "pairs": [
+    [
+      "RPG",
+      1286
+    ],
+    [
+      "Open World",
+      1131
+    ],
+    [
+      "Survival",
+      798
+    ],
+    [
+      "Co-op",
+      712
+    ],
+    [
+      "Online Co-Op",
+      635
+    ],
+    [
+      "Local Co-Op",
+      551
+    ],
+    [
+      "Split Screen",
+      515
+    ],
+    [
+      "Fantasy",
+      511
+    ],
+    [
+      "Souls-like",
+      511
+    ],
+    [
+      "Adventure",
+      489
+    ],
+    [
+      "Exploration",
+      430
+    ],
+    [
+      "Multiplayer",
+      405
+    ],
+    [
+      "Singleplayer",
+      349
+    ],
+    [
+      "Third Person",
+      325
+    ],
+    [
+      "Difficult",
+      321
+    ],
+    [
+      "Atmospheric",
+      267
+    ],
+    [
+      "Resource Management",
+      243
+    ],
+    [
+      "Realistic",
+      189
+    ],
+    [
+      "Moddable",
+      168
+    ],
+    [
+      "Violent",
+      154
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.798708+00:00"
+}

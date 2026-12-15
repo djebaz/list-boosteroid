@@ -1,0 +1,86 @@
+{
+  "appid": "695330",
+  "pairs": [
+    [
+      "Exploration",
+      576
+    ],
+    [
+      "Interactive Fiction",
+      570
+    ],
+    [
+      "Photo Editing",
+      567
+    ],
+    [
+      "Visual Novel",
+      565
+    ],
+    [
+      "Female Protagonist",
+      564
+    ],
+    [
+      "Relaxing",
+      558
+    ],
+    [
+      "Open World",
+      550
+    ],
+    [
+      "Story Rich",
+      538
+    ],
+    [
+      "Casual",
+      532
+    ],
+    [
+      "Stylized",
+      527
+    ],
+    [
+      "Philosophical",
+      522
+    ],
+    [
+      "Atmospheric",
+      519
+    ],
+    [
+      "Emotional",
+      509
+    ],
+    [
+      "Mystery",
+      500
+    ],
+    [
+      "Nature",
+      425
+    ],
+    [
+      "Adventure",
+      417
+    ],
+    [
+      "Cinematic",
+      412
+    ],
+    [
+      "Singleplayer",
+      408
+    ],
+    [
+      "Narrative",
+      401
+    ],
+    [
+      "Walking Simulator",
+      331
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:32.780080+00:00"
+}

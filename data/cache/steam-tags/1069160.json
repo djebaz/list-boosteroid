@@ -1,0 +1,86 @@
+{
+  "appid": "1069160",
+  "pairs": [
+    [
+      "Strategy",
+      657
+    ],
+    [
+      "Singleplayer",
+      654
+    ],
+    [
+      "Atmospheric",
+      648
+    ],
+    [
+      "Minimalist",
+      646
+    ],
+    [
+      "Exploration",
+      645
+    ],
+    [
+      "Horror",
+      630
+    ],
+    [
+      "Turn-Based Strategy",
+      587
+    ],
+    [
+      "Story Rich",
+      573
+    ],
+    [
+      "Character Customization",
+      439
+    ],
+    [
+      "Choices Matter",
+      435
+    ],
+    [
+      "Class-Based",
+      432
+    ],
+    [
+      "RPG",
+      424
+    ],
+    [
+      "CRPG",
+      420
+    ],
+    [
+      "Dark Fantasy",
+      412
+    ],
+    [
+      "Party-Based RPG",
+      411
+    ],
+    [
+      "Lovecraftian",
+      404
+    ],
+    [
+      "Old School",
+      399
+    ],
+    [
+      "Adventure",
+      395
+    ],
+    [
+      "Fantasy",
+      392
+    ],
+    [
+      "Magic",
+      389
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.359087+00:00"
+}

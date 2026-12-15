@@ -1,0 +1,86 @@
+{
+  "appid": "288160",
+  "pairs": [
+    [
+      "Puzzle",
+      2234
+    ],
+    [
+      "Mystery",
+      1094
+    ],
+    [
+      "Point & Click",
+      1004
+    ],
+    [
+      "Atmospheric",
+      749
+    ],
+    [
+      "Singleplayer",
+      729
+    ],
+    [
+      "Adventure",
+      574
+    ],
+    [
+      "Hidden Object",
+      543
+    ],
+    [
+      "Indie",
+      520
+    ],
+    [
+      "Short",
+      347
+    ],
+    [
+      "Horror",
+      305
+    ],
+    [
+      "First-Person",
+      271
+    ],
+    [
+      "Casual",
+      263
+    ],
+    [
+      "Beautiful",
+      246
+    ],
+    [
+      "Escape Room",
+      243
+    ],
+    [
+      "Dark",
+      195
+    ],
+    [
+      "Steampunk",
+      172
+    ],
+    [
+      "Lovecraftian",
+      147
+    ],
+    [
+      "Story Rich",
+      121
+    ],
+    [
+      "Touch-Friendly",
+      118
+    ],
+    [
+      "Multiplayer",
+      115
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.815442+00:00"
+}

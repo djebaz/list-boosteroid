@@ -1,0 +1,86 @@
+{
+  "appid": "337000",
+  "pairs": [
+    [
+      "Cyberpunk",
+      994
+    ],
+    [
+      "Stealth",
+      868
+    ],
+    [
+      "RPG",
+      670
+    ],
+    [
+      "Sci-fi",
+      659
+    ],
+    [
+      "Story Rich",
+      650
+    ],
+    [
+      "Action",
+      630
+    ],
+    [
+      "Atmospheric",
+      562
+    ],
+    [
+      "Immersive Sim",
+      516
+    ],
+    [
+      "Singleplayer",
+      515
+    ],
+    [
+      "First-Person",
+      471
+    ],
+    [
+      "Futuristic",
+      470
+    ],
+    [
+      "FPS",
+      446
+    ],
+    [
+      "Great Soundtrack",
+      404
+    ],
+    [
+      "Open World",
+      391
+    ],
+    [
+      "Shooter",
+      382
+    ],
+    [
+      "Conspiracy",
+      367
+    ],
+    [
+      "Dystopian",
+      326
+    ],
+    [
+      "Transhumanism",
+      281
+    ],
+    [
+      "Adventure",
+      248
+    ],
+    [
+      "Third Person",
+      140
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:35.987318+00:00"
+}

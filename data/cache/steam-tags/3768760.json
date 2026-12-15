@@ -1,0 +1,86 @@
+{
+  "appid": "3768760",
+  "pairs": [
+    [
+      "Cinematic",
+      550
+    ],
+    [
+      "Story Rich",
+      545
+    ],
+    [
+      "Singleplayer",
+      540
+    ],
+    [
+      "Espionage",
+      536
+    ],
+    [
+      "Action-Adventure",
+      533
+    ],
+    [
+      "Third-Person Shooter",
+      525
+    ],
+    [
+      "Combat",
+      524
+    ],
+    [
+      "Stealth",
+      521
+    ],
+    [
+      "Shooter",
+      512
+    ],
+    [
+      "Exploration",
+      509
+    ],
+    [
+      "Lore-Rich",
+      506
+    ],
+    [
+      "Atmospheric",
+      497
+    ],
+    [
+      "Third Person",
+      488
+    ],
+    [
+      "Action",
+      484
+    ],
+    [
+      "Adventure",
+      471
+    ],
+    [
+      "Character Customization",
+      455
+    ],
+    [
+      "Controller",
+      451
+    ],
+    [
+      "Immersive Sim",
+      448
+    ],
+    [
+      "Driving",
+      447
+    ],
+    [
+      "3D",
+      446
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.698712+00:00"
+}

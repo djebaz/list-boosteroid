@@ -1,0 +1,86 @@
+{
+  "appid": "1522820",
+  "pairs": [
+    [
+      "Tower Defense",
+      1174
+    ],
+    [
+      "Co-op",
+      990
+    ],
+    [
+      "Strategy",
+      749
+    ],
+    [
+      "Third-Person Shooter",
+      717
+    ],
+    [
+      "PvE",
+      613
+    ],
+    [
+      "Action",
+      537
+    ],
+    [
+      "Multiplayer",
+      521
+    ],
+    [
+      "Third Person",
+      469
+    ],
+    [
+      "Online Co-Op",
+      465
+    ],
+    [
+      "3D",
+      461
+    ],
+    [
+      "Funny",
+      429
+    ],
+    [
+      "Fantasy",
+      412
+    ],
+    [
+      "Co-op Campaign",
+      376
+    ],
+    [
+      "Adventure",
+      368
+    ],
+    [
+      "Combat",
+      356
+    ],
+    [
+      "Physics",
+      340
+    ],
+    [
+      "Singleplayer",
+      332
+    ],
+    [
+      "Stylized",
+      284
+    ],
+    [
+      "Comedy",
+      212
+    ],
+    [
+      "Cartoony",
+      184
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:39.208198+00:00"
+}

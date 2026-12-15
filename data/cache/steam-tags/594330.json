@@ -1,0 +1,86 @@
+{
+  "appid": "594330",
+  "pairs": [
+    [
+      "Horror",
+      1704
+    ],
+    [
+      "Psychological Horror",
+      1290
+    ],
+    [
+      "Survival Horror",
+      768
+    ],
+    [
+      "Dark",
+      701
+    ],
+    [
+      "Multiplayer",
+      615
+    ],
+    [
+      "First-Person",
+      615
+    ],
+    [
+      "Singleplayer",
+      540
+    ],
+    [
+      "Atmospheric",
+      496
+    ],
+    [
+      "Adventure",
+      414
+    ],
+    [
+      "Indie",
+      358
+    ],
+    [
+      "Walking Simulator",
+      335
+    ],
+    [
+      "Realistic",
+      331
+    ],
+    [
+      "Violent",
+      324
+    ],
+    [
+      "Exploration",
+      320
+    ],
+    [
+      "Surreal",
+      272
+    ],
+    [
+      "Story Rich",
+      253
+    ],
+    [
+      "Simulation",
+      201
+    ],
+    [
+      "Early Access",
+      156
+    ],
+    [
+      "Action",
+      149
+    ],
+    [
+      "VR",
+      149
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.720582+00:00"
+}

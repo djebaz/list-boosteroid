@@ -1,0 +1,86 @@
+{
+  "appid": "1318690",
+  "pairs": [
+    [
+      "Automation",
+      903
+    ],
+    [
+      "Base Building",
+      771
+    ],
+    [
+      "Resource Management",
+      756
+    ],
+    [
+      "Sandbox",
+      725
+    ],
+    [
+      "Crafting",
+      681
+    ],
+    [
+      "Strategy",
+      642
+    ],
+    [
+      "Singleplayer",
+      539
+    ],
+    [
+      "Management",
+      528
+    ],
+    [
+      "Building",
+      495
+    ],
+    [
+      "Open World",
+      464
+    ],
+    [
+      "2D",
+      427
+    ],
+    [
+      "Puzzle",
+      394
+    ],
+    [
+      "Casual",
+      370
+    ],
+    [
+      "Moddable",
+      355
+    ],
+    [
+      "Simulation",
+      352
+    ],
+    [
+      "Logic",
+      326
+    ],
+    [
+      "Abstract",
+      326
+    ],
+    [
+      "Procedural Generation",
+      317
+    ],
+    [
+      "Indie",
+      313
+    ],
+    [
+      "Family Friendly",
+      304
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:28.080927+00:00"
+}

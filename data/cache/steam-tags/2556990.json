@@ -1,0 +1,58 @@
+{
+  "appid": "2556990",
+  "pairs": [
+    [
+      "Action",
+      1476
+    ],
+    [
+      "Adventure",
+      1358
+    ],
+    [
+      "Action-Adventure",
+      1082
+    ],
+    [
+      "Exploration",
+      925
+    ],
+    [
+      "Third Person",
+      846
+    ],
+    [
+      "Female Protagonist",
+      826
+    ],
+    [
+      "Stealth",
+      748
+    ],
+    [
+      "Sci-fi",
+      649
+    ],
+    [
+      "Singleplayer",
+      649
+    ],
+    [
+      "Open World",
+      590
+    ],
+    [
+      "Story Rich",
+      492
+    ],
+    [
+      "Great Soundtrack",
+      216
+    ],
+    [
+      "Remake",
+      137
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:37.951023+00:00"
+}

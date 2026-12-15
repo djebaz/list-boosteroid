@@ -1,0 +1,86 @@
+{
+  "appid": "602960",
+  "pairs": [
+    [
+      "Co-op",
+      918
+    ],
+    [
+      "Multiplayer",
+      827
+    ],
+    [
+      "Survival",
+      786
+    ],
+    [
+      "Submarine",
+      693
+    ],
+    [
+      "Survival Horror",
+      639
+    ],
+    [
+      "Horror",
+      631
+    ],
+    [
+      "2D",
+      630
+    ],
+    [
+      "Underwater",
+      592
+    ],
+    [
+      "Simulation",
+      509
+    ],
+    [
+      "Sci-fi",
+      501
+    ],
+    [
+      "Management",
+      431
+    ],
+    [
+      "Strategy",
+      410
+    ],
+    [
+      "Action",
+      378
+    ],
+    [
+      "Difficult",
+      365
+    ],
+    [
+      "Moddable",
+      356
+    ],
+    [
+      "Gore",
+      335
+    ],
+    [
+      "Violent",
+      308
+    ],
+    [
+      "Singleplayer",
+      275
+    ],
+    [
+      "Naval",
+      251
+    ],
+    [
+      "Psychological Horror",
+      155
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.845583+00:00"
+}

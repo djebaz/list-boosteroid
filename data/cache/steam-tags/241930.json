@@ -1,0 +1,86 @@
+{
+  "appid": "241930",
+  "pairs": [
+    [
+      "Open World",
+      1065
+    ],
+    [
+      "Action",
+      979
+    ],
+    [
+      "Fantasy",
+      783
+    ],
+    [
+      "Adventure",
+      726
+    ],
+    [
+      "Third Person",
+      685
+    ],
+    [
+      "Stealth",
+      643
+    ],
+    [
+      "Singleplayer",
+      630
+    ],
+    [
+      "RPG",
+      588
+    ],
+    [
+      "Action RPG",
+      434
+    ],
+    [
+      "Assassins",
+      421
+    ],
+    [
+      "Hack and Slash",
+      398
+    ],
+    [
+      "Gore",
+      371
+    ],
+    [
+      "Parkour",
+      349
+    ],
+    [
+      "Story Rich",
+      317
+    ],
+    [
+      "Atmospheric",
+      312
+    ],
+    [
+      "Dark Fantasy",
+      297
+    ],
+    [
+      "Magic",
+      289
+    ],
+    [
+      "Lore-Rich",
+      286
+    ],
+    [
+      "Based On A Novel",
+      221
+    ],
+    [
+      "Sandbox",
+      195
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:38.060396+00:00"
+}

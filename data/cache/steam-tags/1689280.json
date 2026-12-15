@@ -1,0 +1,66 @@
+{
+  "appid": "1689280",
+  "pairs": [
+    [
+      "RPG",
+      1481
+    ],
+    [
+      "JRPG",
+      946
+    ],
+    [
+      "Turn-Based Strategy",
+      864
+    ],
+    [
+      "Tactical RPG",
+      823
+    ],
+    [
+      "Strategy",
+      761
+    ],
+    [
+      "2.5D",
+      740
+    ],
+    [
+      "Indie",
+      699
+    ],
+    [
+      "Dark Fantasy",
+      637
+    ],
+    [
+      "Historical",
+      596
+    ],
+    [
+      "Base Building",
+      534
+    ],
+    [
+      "Turn-Based Combat",
+      493
+    ],
+    [
+      "Dialogue Heavy",
+      493
+    ],
+    [
+      "Tutorial",
+      411
+    ],
+    [
+      "Singleplayer",
+      390
+    ],
+    [
+      "Free to Play",
+      123
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:34.702816+00:00"
+}

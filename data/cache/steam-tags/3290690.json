@@ -1,0 +1,62 @@
+{
+  "appid": "3290690",
+  "pairs": [
+    [
+      "Stealth",
+      1368
+    ],
+    [
+      "Action",
+      1307
+    ],
+    [
+      "Adventure",
+      1227
+    ],
+    [
+      "Singleplayer",
+      1086
+    ],
+    [
+      "Violent",
+      925
+    ],
+    [
+      "Third Person",
+      764
+    ],
+    [
+      "Atmospheric",
+      704
+    ],
+    [
+      "Assassins",
+      663
+    ],
+    [
+      "Dark Fantasy",
+      643
+    ],
+    [
+      "Story Rich",
+      543
+    ],
+    [
+      "Parkour",
+      462
+    ],
+    [
+      "Fantasy",
+      100
+    ],
+    [
+      "Difficult",
+      100
+    ],
+    [
+      "Multiplayer",
+      100
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:25.886213+00:00"
+}

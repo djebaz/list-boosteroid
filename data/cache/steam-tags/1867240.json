@@ -1,0 +1,86 @@
+{
+  "appid": "1867240",
+  "pairs": [
+    [
+      "FPS",
+      544
+    ],
+    [
+      "Military",
+      538
+    ],
+    [
+      "Multiplayer",
+      537
+    ],
+    [
+      "Action",
+      532
+    ],
+    [
+      "Tactical",
+      528
+    ],
+    [
+      "PvP",
+      518
+    ],
+    [
+      "Realistic",
+      503
+    ],
+    [
+      "Shooter",
+      502
+    ],
+    [
+      "Combat",
+      498
+    ],
+    [
+      "Wargame",
+      498
+    ],
+    [
+      "Simulation",
+      489
+    ],
+    [
+      "Team-Based",
+      489
+    ],
+    [
+      "Massively Multiplayer",
+      489
+    ],
+    [
+      "Modern",
+      483
+    ],
+    [
+      "Destruction",
+      479
+    ],
+    [
+      "Vehicular Combat",
+      478
+    ],
+    [
+      "Class-Based",
+      477
+    ],
+    [
+      "Sniper",
+      474
+    ],
+    [
+      "Open World",
+      474
+    ],
+    [
+      "Base Building",
+      459
+    ]
+  ],
+  "checked_at": "2026-12-11T17:21:02.526482+00:00"
+}

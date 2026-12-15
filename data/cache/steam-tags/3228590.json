@@ -1,0 +1,86 @@
+{
+  "appid": "3228590",
+  "pairs": [
+    [
+      "Roguelike",
+      642
+    ],
+    [
+      "FPS",
+      625
+    ],
+    [
+      "Online Co-Op",
+      611
+    ],
+    [
+      "PvE",
+      557
+    ],
+    [
+      "Roguelite",
+      525
+    ],
+    [
+      "Looter Shooter",
+      509
+    ],
+    [
+      "First-Person",
+      503
+    ],
+    [
+      "Shooter",
+      490
+    ],
+    [
+      "Horror",
+      490
+    ],
+    [
+      "Dungeon Crawler",
+      489
+    ],
+    [
+      "Action",
+      478
+    ],
+    [
+      "Action Roguelike",
+      477
+    ],
+    [
+      "Post-apocalyptic",
+      473
+    ],
+    [
+      "3D",
+      469
+    ],
+    [
+      "Sci-fi",
+      463
+    ],
+    [
+      "Zombies",
+      463
+    ],
+    [
+      "Bullet Hell",
+      451
+    ],
+    [
+      "Atmospheric",
+      433
+    ],
+    [
+      "Loot",
+      424
+    ],
+    [
+      "Dark",
+      419
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:27.388856+00:00"
+}

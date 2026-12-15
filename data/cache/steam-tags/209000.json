@@ -1,0 +1,86 @@
+{
+  "appid": "209000",
+  "pairs": [
+    [
+      "Action",
+      1413
+    ],
+    [
+      "Open World",
+      1076
+    ],
+    [
+      "Superhero",
+      1051
+    ],
+    [
+      "Adventure",
+      943
+    ],
+    [
+      "Stealth",
+      840
+    ],
+    [
+      "Third Person",
+      811
+    ],
+    [
+      "Singleplayer",
+      606
+    ],
+    [
+      "Multiplayer",
+      474
+    ],
+    [
+      "Fighting",
+      410
+    ],
+    [
+      "Beat 'em up",
+      398
+    ],
+    [
+      "Comic Book",
+      379
+    ],
+    [
+      "Detective",
+      339
+    ],
+    [
+      "Story Rich",
+      332
+    ],
+    [
+      "Atmospheric",
+      242
+    ],
+    [
+      "Action-Adventure",
+      229
+    ],
+    [
+      "Controller",
+      206
+    ],
+    [
+      "Sandbox",
+      131
+    ],
+    [
+      "Third-Person Shooter",
+      50
+    ],
+    [
+      "Co-op",
+      30
+    ],
+    [
+      "RPG",
+      30
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:40.030741+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "2499860",
+  "pairs": [
+    [
+      "RPG",
+      880
+    ],
+    [
+      "JRPG",
+      835
+    ],
+    [
+      "3D",
+      766
+    ],
+    [
+      "Cute",
+      637
+    ],
+    [
+      "Combat",
+      607
+    ],
+    [
+      "Turn-Based Combat",
+      599
+    ],
+    [
+      "Singleplayer",
+      599
+    ],
+    [
+      "Turn-Based",
+      577
+    ],
+    [
+      "Time Travel",
+      493
+    ],
+    [
+      "Party-Based RPG",
+      485
+    ],
+    [
+      "Remake",
+      447
+    ],
+    [
+      "Dragons",
+      432
+    ],
+    [
+      "Fantasy",
+      425
+    ],
+    [
+      "Nostalgia",
+      417
+    ],
+    [
+      "Silent Protagonist",
+      349
+    ],
+    [
+      "Emotional",
+      334
+    ],
+    [
+      "Story Rich",
+      326
+    ],
+    [
+      "Magic",
+      303
+    ],
+    [
+      "Atmospheric",
+      288
+    ],
+    [
+      "Adventure",
+      189
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:26.463105+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "1985810",
+  "pairs": [
+    [
+      "Singleplayer",
+      826
+    ],
+    [
+      "Multiplayer",
+      821
+    ],
+    [
+      "FPS",
+      821
+    ],
+    [
+      "Zombies",
+      803
+    ],
+    [
+      "Action",
+      774
+    ],
+    [
+      "Cold War",
+      727
+    ],
+    [
+      "Shooter",
+      645
+    ],
+    [
+      "First-Person",
+      586
+    ],
+    [
+      "Military",
+      580
+    ],
+    [
+      "Co-op",
+      428
+    ],
+    [
+      "Online Co-Op",
+      375
+    ],
+    [
+      "Gun Customization",
+      375
+    ],
+    [
+      "PvP",
+      357
+    ],
+    [
+      "Gore",
+      346
+    ],
+    [
+      "Tactical",
+      334
+    ],
+    [
+      "Violent",
+      310
+    ],
+    [
+      "War",
+      281
+    ],
+    [
+      "PvE",
+      281
+    ],
+    [
+      "Story Rich",
+      217
+    ],
+    [
+      "Sexual Content",
+      105
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:30.327835+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "appid": "225080",
+  "pairs": [
+    [
+      "Adventure",
+      1376
+    ],
+    [
+      "Atmospheric",
+      1007
+    ],
+    [
+      "Story Rich",
+      860
+    ],
+    [
+      "Controller",
+      815
+    ],
+    [
+      "Indie",
+      759
+    ],
+    [
+      "Emotional",
+      702
+    ],
+    [
+      "Puzzle",
+      660
+    ],
+    [
+      "Short",
+      597
+    ],
+    [
+      "Fantasy",
+      586
+    ],
+    [
+      "Singleplayer",
+      509
+    ],
+    [
+      "Beautiful",
+      385
+    ],
+    [
+      "Great Soundtrack",
+      319
+    ],
+    [
+      "Local Co-Op",
+      241
+    ],
+    [
+      "Multiplayer",
+      228
+    ],
+    [
+      "Action",
+      220
+    ],
+    [
+      "Third Person",
+      201
+    ],
+    [
+      "Platformer",
+      199
+    ],
+    [
+      "Casual",
+      175
+    ],
+    [
+      "Walking Simulator",
+      86
+    ],
+    [
+      "Colorful",
+      66
+    ]
+  ],
+  "checked_at": "2026-10-08T03:50:33.845583+00:00"
+}
