@@ -97,7 +97,7 @@ jobs:
             fi
             price_args=()
             if [ -f "$price_state" ]; then price_args=(--steam-price-state "$price_state"); fi
-            python src-py/enrich_boosteroid_csv.py -f -S --force "${price_args[@]}" | tee "$RUNNER_TEMP/catalogue-curation.json"
+            python src-py/enrich_boosteroid_csv.py -f -S --force "${price_args[@]}"
           fi
           price_args=()
           if [ -f "$price_state" ]; then price_args=(--steam-price-state "$price_state"); fi

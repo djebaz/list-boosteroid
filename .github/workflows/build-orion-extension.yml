@@ -22,12 +22,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check out source
+        id: checkout
         uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 0
 
       - name: Reject protected paths in a PR
+        id: guard
         if: github.event_name == 'pull_request'
         run: python tools/catalogue_triggers.py
 
@@ -82,6 +84,7 @@ jobs:
         if: always()
         env:
           SUMMARY_STEPS: ${{ toJSON(steps) }}
+          SUMMARY_STATUS: ${{ job.status }}
         run: |
           if [ -f tools/actions_summary.py ]; then
             python tools/actions_summary.py extension

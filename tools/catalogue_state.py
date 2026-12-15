@@ -207,9 +207,6 @@ def prepare():
         summary = read_json(summary_path) if summary_path.is_file() else None
         if mode != "refresh_prices" and refresh_outstanding(summary, datetime.now(timezone.utc)):
             print("::warning::Scheduled price refresh remains outstanding; dispatch refresh_prices. Ordinary builds do not discharge it.")
-            if os.environ.get("GITHUB_STEP_SUMMARY"):
-                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
-                    print("Scheduled price refresh remains outstanding; run refresh_prices.", file=stream)
     if mode != "html_only":
         if not raw.is_file():
             raise ValueError("Upload the fixed-name raw CSV to main before building")
@@ -283,7 +280,24 @@ def prepare():
         "tag_entries": sum(p.is_file() for p in (ROOT / "cache/steam-tags").glob("[0-9]*.json")),
     }
     if os.environ.get("RUNNER_TEMP"):
-        json_write(Path(os.environ["RUNNER_TEMP"]) / "catalogue-cache-metrics.json", cache_info)
+        report_dir = Path(os.environ["RUNNER_TEMP"])
+        # Preserve the exact curated baseline used by this build for reporting.
+        for name in PAIR:
+            if (ROOT / "output" / name).is_file():
+                copy(ROOT / "output" / name, report_dir / "catalogue-before" / name)
+        previous_meta = previous or {}
+        if not previous_meta and (source / "output/run-provenance.json").is_file():
+            try:
+                previous_meta = read_json(source / "output/run-provenance.json")
+            except (OSError, ValueError):
+                previous_meta = {}  # Optional historical reporting metadata.
+        cache_info["curated_baseline_run"] = previous_meta.get("workflow_run_id")
+        cache_info["curated_baseline_source"] = previous_meta.get("pipeline_commit")
+        cache_info["baseline_recorded"] = True
+        if production:
+            cache_info["previous_output_hashes"] = {name: digest(source / "output" / name) for name in OUTPUTS[:-1]}
+            cache_info["production_price_summary"] = {key: (summary or {}).get(key) for key in ("status", "completed_at")}
+        json_write(report_dir / "catalogue-cache-metrics.json", cache_info)
     baseline = {name: digest(ROOT / "output" / name) for name in PAIR}
     manifest = {
         "mode": mode, "pr": pr, "production": production,
