@@ -79,7 +79,15 @@ def trigger():
         return f"[PR #{number}]({ROOT}/pull/{number})" if isinstance(number, int) else "PR preview"
     if event == "push":
         return "Dated CSV upload to `catalogue-data`" if ref == "catalogue-data" else "Main push"
+    if price_dispatch():
+        return "Manual Steam price refresh on `main`"
     return f"Manual run · {md(ref)}"
+
+
+def price_dispatch():
+    return (os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+            and os.environ.get("GITHUB_REF_NAME") == "main"
+            and os.environ.get("GITHUB_WORKFLOW") == "Refresh Steam prices")
 
 
 def rows(filename):
@@ -97,7 +105,8 @@ def rows(filename):
 def enrich():
     data = info("data/output/run-provenance.json")
     status = os.environ.get("SUMMARY_STATUS", "")
-    eligible = status == "success" and os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF_NAME") in {"main", "catalogue-data"}
+    eligible = status == "success" and (price_dispatch() or (
+        os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF_NAME") in {"main", "catalogue-data"}))
     private = output("private", "result") or ("Not confirmed" if os.environ.get("SUMMARY_PUBLISH_DATA") == "true" else "Not requested")
     cache = output("cache", "result") or "Not confirmed"
     stage = failed({"source": "Input validation", "seed": "Cache validation", "collect": "Collection or build", "cache": "Cache persistence", "private": "Private output push", "upload": "Artifact upload"})
@@ -118,6 +127,27 @@ def enrich():
             ("Public Pages", public),
         ),
     ]
+
+
+def steam_prices():
+    summary = info("data/steam-price-watch/summary.json")
+    counts = summary.get("counts", {})
+    ok = summary.get("status") == "complete"
+    if ok and outcome("private") == "success":
+        detail = "Verified observations were saved with the private catalogue. Public Pages has its own deployment result."
+    elif ok:
+        detail = "The scan completed, but a private catalogue update was not confirmed."
+    else:
+        detail = f"Stopped without advancing the price history. {md(summary.get('error'))}"
+    return [f"## French Steam price refresh — {'complete' if ok else 'failed'}", "", detail, "", *table(
+        ("Inventory", f"{md(summary.get('appids'))} linked App IDs · {md(summary.get('unlinked_steam_rows'))} Steam rows without links"),
+        ("Requests", f"{md(summary.get('requests'))} total · {md(counts.get('free_checks', 0))} individual free-status checks · {md(summary.get('elapsed_seconds'))} s"),
+        ("Verified", f"{md(counts.get('priced', 0))} priced · {md(counts.get('permanently_free', 0))} free to play · {md(counts.get('zero_price_promotions', 0))} explicit zero-price offers"),
+        ("Current price movement", f"{md(counts.get('final_price_decreased', 0))} lower · {md(counts.get('final_price_increased', 0))} higher · {md(counts.get('base_price_changed', 0))} base-price changes"),
+        ("Change report", f"{md(summary.get('change_rows'))} rows · {artifact('price_report', 'Private CSV and scan summary')}"),
+        ("Unresolved", f"{md(counts.get('no_price', 0))} no price · {md(counts.get('unsuccessful', 0))} unsuccessful · {md(counts.get('needs_free_verification', 0) + counts.get('unverified_free_status', 0))} free status unverified"
+                       + f" · {md(counts.get('retained_last_observation', 0))} kept their last verified value"),
+    )]
 
 
 def pages():
@@ -227,7 +257,8 @@ def html_build():
 
 
 def main():
-    render = {"enrich": enrich, "pages": pages, "extension": extension, "checks": checks, "html-build": html_build}
+    render = {"enrich": enrich, "pages": pages, "extension": extension, "checks": checks,
+              "html-build": html_build, "steam-prices": steam_prices}
     lines = render[sys.argv[1]]()
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as file:
         file.write("\n".join(lines) + "\n")

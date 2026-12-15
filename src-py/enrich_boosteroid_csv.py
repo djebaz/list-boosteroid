@@ -13,6 +13,7 @@ from pathlib import Path
 from catalogue_model import missing, safe_cover
 from game_identity import assign_groups
 from steam_playtests import PLAYTEST_SUFFIX, playtest_name, read_playtest_ids
+from steam_price_history import load_state
 
 FIELDS = [
     'boosteroid_id', 'boosteroid_collection', 'title', 'steam_appid', 'store_url',
@@ -447,7 +448,7 @@ def fill_playtest_display_fallback(record, playtest, parents, folder, cache, aud
     record['long_description'] = description
 
 
-def enrich(row, folder, cache, audit=None, playtest_ids=None):
+def enrich(row, folder, cache, audit=None, playtest_ids=None, steam_prices=None):
     result = dict.fromkeys(FIELDS, '')
     result.update({
         'boosteroid_id': row.get('id', ''),
@@ -559,6 +560,11 @@ def enrich(row, folder, cache, audit=None, playtest_ids=None):
     if isinstance(price, dict) and not verified_playtest:
         result.update(price_original=money(price.get('initial')), price_current=money(price.get('final')),
                       currency=price.get('currency', ''), discount_percent=price.get('discount_percent', ''))
+    points = (steam_prices or {}).get(appid)
+    if points and not verified_playtest and kind not in ('beta', 'demo', 'playtest'):
+        _, initial, final, discount, permanent_free = points[-1]
+        result.update(price_original=money(initial), price_current=money(final), currency='EUR',
+                      discount_percent=discount, is_free=boolean(permanent_free))
     release = data.get('release_date')
     if isinstance(release, dict):
         result.update(release_date=release.get('date', ''), coming_soon=boolean(release.get('coming_soon')))
@@ -623,6 +629,7 @@ def main():
     parser.add_argument('--tags-batch', type=int, default=100, help='App IDs per tags request, 1..100 (default: 100).')
     tag_source.add_argument('-t', '--tags-csv', type=Path, help='Optional English Steam user-tags CSV; retains all supplied tag/weight pairs, joined by App ID.')
     parser.add_argument('-a', '--availability-audit', type=Path, help='Optional local Steam page audit CSV; overrides API heuristics for audited IDs.')
+    parser.add_argument('--steam-price-state', type=Path, help='Apply verified French Steam prices without changing the appdetails cache.')
     parser.add_argument('--steam-only', action='store_true', help='Keep only Steam rows instead of all source rows.')
     parser.add_argument('--dry-run', action='store_true', help='Validate and summarize without writing output.')
     parser.add_argument('-S', '--stable-timestamps', action='store_true', help='Preserve collected_at for unchanged rows from the existing output CSV and use stable row ordering.')
@@ -636,7 +643,7 @@ def main():
         output_paths = [args.output] if args.steam_only else [args.output, steam_output]
         if len({p.resolve() for p in output_paths}) != len(output_paths):
             raise ValueError('Use a different -o filename for the full export, or add --steam-only.')
-        input_paths = [args.input, args.tags_csv, args.availability_audit]
+        input_paths = [args.input, args.tags_csv, args.availability_audit, args.steam_price_state]
         if any(source.resolve() == destination.resolve() for source in input_paths if source is not None for destination in output_paths):
             raise ValueError('Outputs must differ from all input CSVs.')
         if args.output.suffix.lower() != '.csv':
@@ -653,7 +660,8 @@ def main():
         audit = load_availability_audit(args.availability_audit)
         tags = load_user_tags(args.tags_csv)
         playtest_ids = read_playtest_ids(folder, args.input)
-        enriched = [enrich(row, folder, cache, audit, playtest_ids) for row in rows]
+        steam_prices = load_state(args.steam_price_state)['apps']
+        enriched = [enrich(row, folder, cache, audit, playtest_ids, steam_prices) for row in rows]
         assign_groups(enriched)
         if args.steam_only:
             pairs = [(row, record) for row, record in zip(rows, enriched) if has_steam(row['platforms'])]

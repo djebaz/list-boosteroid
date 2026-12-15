@@ -6,6 +6,8 @@ on:
     paths:
       - 'data/boosteroid-catalogue-*.csv'
       - 'src-py/fetch_steam_appdetails.py'
+      - 'src-py/refresh_steam_prices.py'
+      - 'src-py/steam_price_history.py'
       - 'src-py/fetch_steam_tags.py'
       - 'src-py/steam_playtests.py'
       - 'src-py/enrich_boosteroid_csv.py'
@@ -17,6 +19,7 @@ on:
       - '.github/workflows/enrich-catalogue.yml'
       - '.github/workflows/enrich-catalogue-job.yml'
       - '.github/workflows/publish-catalogue-pages.yml'
+      - '.github/workflows/refresh-steam-prices.yml'
       - '.github/workflows/enrich-catalogue-upload.yml'
       - 'tools/actions_summary.py'
       - 'tools/catalogue_pages.py'
@@ -25,6 +28,8 @@ on:
     paths:
       - 'data/boosteroid-catalogue-*.csv'
       - 'src-py/fetch_steam_appdetails.py'
+      - 'src-py/refresh_steam_prices.py'
+      - 'src-py/steam_price_history.py'
       - 'src-py/fetch_steam_tags.py'
       - 'src-py/steam_playtests.py'
       - 'src-py/enrich_boosteroid_csv.py'
@@ -36,6 +41,7 @@ on:
       - '.github/workflows/enrich-catalogue.yml'
       - '.github/workflows/enrich-catalogue-job.yml'
       - '.github/workflows/publish-catalogue-pages.yml'
+      - '.github/workflows/refresh-steam-prices.yml'
       - '.github/workflows/enrich-catalogue-upload.yml'
       - 'tools/actions_summary.py'
       - 'tools/catalogue_pages.py'
