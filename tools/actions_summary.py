@@ -1,6 +1,7 @@
 """Write compact, bounded Markdown for catalogue Actions jobs."""
 
 import csv
+from datetime import datetime, timezone
 import html
 import json
 import os
@@ -9,6 +10,12 @@ import re
 import subprocess
 import sys
 import unicodedata
+from zoneinfo import ZoneInfo
+
+if __package__:
+    from .catalogue_state import latest_scheduled_slot, refresh_outstanding
+else:
+    from catalogue_state import latest_scheduled_slot, refresh_outstanding
 
 
 ROOT = os.environ.get("GITHUB_SERVER_URL", "https://github.com") + "/" + os.environ.get("GITHUB_REPOSITORY", "")
@@ -24,7 +31,8 @@ def md(value):
 
 def info(path):
     try:
-        return json.loads(Path(path).read_text(encoding="utf-8"))
+        value = json.loads(Path(path).read_text(encoding="utf-8"))
+        return value if isinstance(value, dict) else {}
     except (OSError, ValueError):
         return {}
 
@@ -78,7 +86,13 @@ def trigger():
         number = info(os.environ.get("GITHUB_EVENT_PATH", "")).get("number")
         return f"[PR #{number}]({ROOT}/pull/{number})" if isinstance(number, int) else "PR preview"
     if event == "push":
-        return "Dated CSV upload to `catalogue-data`" if ref == "catalogue-data" else "Main push"
+        payload = info(os.environ.get("GITHUB_EVENT_PATH", ""))
+        commits = payload.get("commits", [])
+        raw_path = "data/input/boosteroid-catalogue.csv"
+        if any(raw_path in change.get(key, []) for change in commits if isinstance(change, dict)
+               for key in ("added", "modified", "removed")):
+            return "Main raw CSV upload"
+        return "Main push"
     if event == "schedule":
         return "Scheduled Steam price refresh (Paris time)"
     if price_dispatch() or (event == "workflow_dispatch" and os.environ.get("BUILD_MODE") == "refresh_prices"):
@@ -168,7 +182,7 @@ def pages():
     elif destination == "updated":
         heading, detail = "public commit pushed — live verification not confirmed", failure("Live HTTPS verification")
     else:
-        stage = failed({"checkout": "Trusted pipeline checkout", "download": "Artifact download", "provenance": "Provenance verification", "validate": "HTML validation", "credential": "Publishing credential", "destination": "Destination checkout", "push": "Public push", "live": "Live HTTPS verification"})
+        stage = failed({"checkout": "Trusted pipeline checkout", "download": "Artifact download", "provenance": "Provenance verification", "validate": "HTML validation", "credential": "Publishing credential", "destination": "Destination checkout", "fresh": "Final freshness recheck", "push": "Public push", "live": "Live HTTPS verification"})
         heading = "failed — public commit not confirmed" if outcome("push") == "failure" else "failed — no new public commit"
         detail = failure(stage)
     return [f"## Public catalogue — {heading}", "", detail, "", *table(
@@ -179,22 +193,24 @@ def pages():
         ("Persisted artifact verification", state("provenance")),
         ("HTML safety / freshness recheck", f"{state('validate')} / {state('fresh')}"),
         ("Public push / live HTTPS", f"{state('push')} / {state('live')}"),
+        ("Verification", "Served HTML matches the validated build artifact" if outcome("live") == "success" else "Not confirmed"),
         ("Destination", commit(output("push", "commit"), "https://github.com/djebaz/boosteroid-catalogue")),
     )]
 
 
 def extension():
     ok = outcome("upload") == "success"
-    fallback = failed({"package": "ZIP packaging or verification", "upload": "Artifact upload"})
+    fallback = failed({"checkout": "Source checkout", "guard": "Protected-path check", "package": "ZIP packaging or verification", "upload": "Artifact upload"})
     result = "built and verified" if ok else "package verified — artifact upload failed" if outcome("upload") == "failure" and outcome("package") == "success" else "not available"
     archive = Path("dist/orion-boosteroid.zip")
     manifest = info("src-ext/manifest.json") if outcome("package") == "success" else {}
     return [f"## Browser extension package — {result}", "",
             "Package validation only; not installed or tested in a browser." if ok else failure(fallback), "",
             *table(("Source", f"{trigger()} · {commit(head())}"),
-                   ("Extension version", md(manifest.get("version"))),
+                   ("Extension", f"{md(manifest.get('name'))} · version {md(manifest.get('version'))}"),
                    ("ZIP structure, integrity and source bytes", state("package")),
-                   ("Download", f"{artifact('upload', archive.name)} · {archive.stat().st_size:,} bytes" if ok and archive.is_file() else "Unavailable"))]
+                   ("Download", f"{artifact('upload', archive.name)} · {archive.stat().st_size:,} bytes" if ok and archive.is_file() else "Not available"),
+                   ("Retention", "30 days" if ok else "Not applicable"))]
 
 
 TEST_START = re.compile(r"^(test_[A-Za-z0-9_]+) \(([A-Za-z0-9_.]+)\) \.\.\.\s*(.*)$")
@@ -327,7 +343,8 @@ def checks():
     else:
         lines += ["", "Python totals unavailable (not run, interrupted or incomplete log)."]
     if status == "failed":
-        lines += ["", f"[Full job log]({RUN})"]
+        lines += ["", failure(failed({"checkout": "Source checkout", "setup": "Python setup",
+                                      "python": "Python suite", "inventory": "Exporter inventory", "viewer": "Grouped viewer"}))]
     excerpts = []
     for step, filename, label in (("python", "offline-python.log", "Python suite"),
                                   ("inventory", "offline-inventory.log", "tests/check_native_inventory.js"),
@@ -397,6 +414,78 @@ def size(value):
     return f"{value / (1024 * 1024):.2f} MiB ({value:,} bytes)" if isinstance(value, int) else "Unavailable"
 
 
+def csv_snapshot(path):
+    """Read actual curated rows; never count a header or silently merge duplicate IDs."""
+    try:
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream, delimiter=";", strict=True)
+            fields = reader.fieldnames or []
+            if not {"boosteroid_id", "steam_tags"} <= set(fields) or len(set(fields)) != len(fields):
+                return None
+            records = {}
+            for row in reader:
+                key = row.get("boosteroid_id")
+                if not key or key in records or None in row or None in row.values():
+                    return None
+                records[key] = {k: v.replace("\r\n", "\n").replace("\r", "\n") for k, v in row.items()}
+            return {"fields": fields, "records": records}
+    except (OSError, ValueError, csv.Error):
+        return None
+
+
+def catalogue_delta(before, after):
+    """Compare by Boosteroid ID, excluding only collected_at and row ordering."""
+    if before is None or after is None:
+        return None
+    old, new = before["records"], after["records"]
+    common = old.keys() & new.keys()
+    fields = (set(before["fields"]) | set(after["fields"])) - {"collected_at"}
+    updated = sum(any(old[key].get(f, "") != new[key].get(f, "") for f in fields)
+                  for key in common)
+    return {"previous": len(old), "current": len(new), "added": len(new.keys() - old.keys()),
+            "updated": updated, "removed": len(old.keys() - new.keys()),
+            "unchanged": len(common) - updated, "net": len(new) - len(old),
+            "schema_changed": set(before["fields"]) != set(after["fields"])}
+
+
+def record_count(value):
+    return len(value) if isinstance(value, (dict, list)) else None
+
+
+def file_link(sha, filename, label=None, directory="data/output"):
+    if not isinstance(sha, str) or not re.fullmatch(r"[a-f0-9]{40}", sha):
+        return "Not confirmed"
+    return f"[{label or filename}]({ROOT}/blob/{sha}/{directory}/{filename})"
+
+
+def price_schedule(production, persisted, mode):
+    """Show only recorded successful production refreshes, not a local scan's intent."""
+    if not production:
+        return ["", "### Production price refresh", "", "Not applicable to private previews."]
+    data = info("catalogue-snapshot/data/steam-price-watch/summary.json")
+    now = datetime.now(timezone.utc)
+    slot = latest_scheduled_slot(now)
+    def local(value):
+        try:
+            when = datetime.fromisoformat(value)
+            if when.tzinfo is None:
+                return "Not recorded"
+            return when.astimezone(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d %H:%M %Z")
+        except (ValueError, TypeError):
+            return "Not recorded"
+    last = data.get("completed_at") if data.get("status") == "complete" else None
+    due = refresh_outstanding(data, now)
+    lines = ["", "### Production price refresh", "", *table(
+        ("Last recorded successful refresh", local(last)),
+        ("Latest scheduled slot", local(slot.isoformat())),
+        ("Schedule", "Monday / Thursday · 21:00 Europe/Paris"),
+        ("Status", "Outstanding — run refresh_prices" if due else "Current"),
+    )]
+    if due:
+        lines += ["", "Ordinary incremental and HTML-only builds do not discharge this refresh."]
+    return lines
+
+
 def build():
     """Summarize the unified build without confusing artifacts with deployment."""
     meta = info("data/output/run-provenance.json")
@@ -404,13 +493,18 @@ def build():
     scan = info("data/cache/steam-appdetails/summary.json")
     selected = scan.get("selection", {})
     metrics = info(TEMP / "catalogue-html-metrics.json")
-    curated = info(TEMP / "catalogue-curation.json")
+    # Derive display counts from validated output files, not mixed stdout.
     mode = os.environ.get("BUILD_MODE", "incremental")
     production = os.environ.get("BUILD_PRODUCTION") == "true"
     pr = os.environ.get("BUILD_PR", "0")
     successful = outcome("collect") == "success"
     persisted = outcome("persist") == "success"
     status = job_status()
+    full_name, steam_name = "boosteroid-curated.csv", "boosteroid-only_steam_curated.csv"
+    full = csv_snapshot(Path("data/output") / full_name) if successful else None
+    steam = csv_snapshot(Path("data/output") / steam_name) if successful else None
+    full_delta = catalogue_delta(csv_snapshot(TEMP / "catalogue-before" / full_name), full) if cache.get("baseline_recorded") else None
+    steam_delta = catalogue_delta(csv_snapshot(TEMP / "catalogue-before" / steam_name), steam) if cache.get("baseline_recorded") else None
     stage = failed({"source": "Source checkout", "snapshot": "Production snapshot", "prepare": "Input/cache preparation",
                     "collect": "Collection, curation, rendering or validation", "partial": "Partial cache persistence",
                     "persist": "Production persistence", "cache": "PR cache packaging", "cache_upload": "PR cache upload",
@@ -418,9 +512,12 @@ def build():
                     "raw_steam": "Steam CSV upload", "raw_json": "JSON upload", "price_report": "Private price report upload"})
     labels = {"incremental": "Incremental", "refresh_prices": "Steam price refresh", "html_only": "HTML only"}
     scope = "Production" if production else f"Private PR #{pr}" if pr.isdecimal() and int(pr) else "Private branch"
-    detail = ("Production files persisted; public deployment is reported separately."
-              if persisted else "Private preview; no production files or public site changed."
-              if status == "succeeded" and not production else "No successful production persistence confirmed.")
+    eligible = production and persisted and outcome("upload") == "success" and status == "succeeded"
+    detail = ("Private production catalogue persisted. Public Pages: eligible for publishing; deployment is reported separately."
+              if eligible else "Production files persisted; public publication is not eligible." if persisted else
+              "Private preview; no production files or public site changed." if status == "succeeded" and not production else
+              "No new production output set confirmed. Public Pages: not eligible." if production else
+              "Private preview failed; the last successful PR output is not replaced by this build.")
     lines = [f"## Catalogue build — {md(scope)} · {md(status)}", "", detail, ""]
     if status != "succeeded":
         lines += [failure(stage), ""]
@@ -435,9 +532,10 @@ def build():
     lines += ["### Build context", "", *table(
         ("Mode / trigger", f"{md(labels.get(mode, mode))} · {trigger()}"),
         ("Branch / source", f"{md(os.environ.get('BUILD_BRANCH'))} · {commit(meta.get('pipeline_commit') or head())}"),
+        ("Trigger commit", commit(meta.get("trigger_sha") or os.environ.get("GITHUB_SHA"))),
         ("Production data snapshot", commit(meta.get("data_commit"))),
-        ("Raw input", md(meta.get("input_filename"))),
-        ("Raw SHA-256", f"`{md(meta.get('input_sha256'))}`"),
+        ("Raw input", "Not used in HTML-only mode" if mode == "html_only" else file_link(meta.get("data_commit"), "boosteroid-catalogue.csv", meta.get("input_filename") or "Raw input", directory="data/input")),
+        ("Raw SHA-256", "Not applicable" if mode == "html_only" else f"`{md(meta.get('input_sha256'))}`"),
         ("Run / budget", f"Attempt {md(os.environ.get('GITHUB_RUN_ATTEMPT'))} · {number(elapsed)} s / {md(os.environ.get('MAX_MINUTES'))} min"),
         ("Source rows / unique IDs", "Existing curated inputs" if mode == "html_only" else f"{number(meta.get('rows'))} / {number(meta.get('unique_ids'))}"),
     )]
@@ -454,17 +552,30 @@ def build():
             ("Selected Steam App IDs", number(total)),
             ("Already cached / coverage", f"{number(hits)} / {hit_rate}"),
             ("Uncached selected IDs", number(total - hits) if isinstance(total, int) and isinstance(hits, int) else "Unavailable"),
-            ("Successful / unavailable responses", f"{number(scan.get('success'))} / {number(len(scan['api_success_false'])) if isinstance(scan.get('api_success_false'), list) else 'Unavailable'}"),
-            ("Request errors / rows without App IDs", f"{number(len(scan['request_errors'])) if isinstance(scan.get('request_errors'), list) else 'Unavailable'} / {number(len(scan['missing_appids'])) if isinstance(scan.get('missing_appids'), list) else 'Unavailable'}"),
+            ("Successful / unavailable responses", f"{number(scan.get('success'))} / {number(record_count(scan.get('api_success_false')))}"),
+            ("Request errors / rows without App IDs", f"{number(record_count(scan.get('request_errors')))} / {number(record_count(scan.get('missing_appids')))}"),
             ("Collector duration", f"{number(scan.get('elapsed_seconds'))} s"),
             ("Cache persistence", f"Main: {state('persist')} · partial: {state('partial')}" if production else f"PR artifact: {state('cache_upload')} · {artifact('cache_upload', 'Cache bundle (1 day)')}"),
         )
+    lines += ["", "### Catalogue changes", "",
+              "Compared with the exact curated baseline by Boosteroid ID; row order and collected_at are excluded.", "",
+              "| Change | All platforms | Steam only |", "| --- | ---: | ---: |"]
+    for key, label in (("previous", "Previous entries"), ("current", "Current entries"), ("added", "New"),
+                       ("updated", "Updated"), ("removed", "Removed"), ("unchanged", "Unchanged"), ("net", "Net change")):
+        def cell(delta, snapshot):
+            value = delta.get(key) if delta is not None else len(snapshot["records"]) if key == "current" and snapshot is not None else None
+            return f"{value:+,}" if key == "net" and isinstance(value, int) else number(value)
+        lines.append(f"| {label} | {cell(full_delta, full)} | {cell(steam_delta, steam)} |")
+    if full_delta is None or steam_delta is None:
+        lines += ["", "A comparable validated baseline or current export is unavailable for one or both datasets."]
+    if any(delta and delta["schema_changed"] for delta in (full_delta, steam_delta)):
+        lines += ["", "Curated schema changed; absent fields compare as empty values."]
     lines += ["", "### Catalogue output and viewer metrics", ""]
     lines += table(
-        ("Curated baseline", md(cache.get("curated_baseline"))),
-        ("All-platform / Steam rows", f"{rows('boosteroid-curated.csv')} / {rows('boosteroid-only_steam_curated.csv')}"),
-        ("Rows with Steam tags", number(curated.get("rows_with_tags"))),
-        ("Curated columns", number(curated.get("columns"))),
+        ("Curated baseline", md(cache.get("curated_baseline")) + " · " + commit(cache.get("curated_baseline_source"))),
+        ("All-platform / Steam rows", f"{number(len(full['records']) if full is not None else None)} / {number(len(steam['records']) if steam is not None else None)}"),
+        ("Rows with Steam tags", number(sum(bool(row["steam_tags"]) for row in full["records"].values()) if full is not None else None)),
+        ("Curated columns", number(len(full["fields"]) if full is not None else None)),
         ("Multi-store groups / grouped rows", f"{number(metrics.get('multi_store_groups'))} / {number(metrics.get('grouped_rows'))}"),
         ("HTML / compact JSON", f"{size(metrics.get('html_bytes'))} / {size(metrics.get('compact_json_bytes'))}"),
         ("JSON reduction vs legacy", f"{number(metrics.get('json_reduction_percent'))}%" if metrics.get("json_reduction_percent") is not None else "Unavailable"),
@@ -474,14 +585,16 @@ def build():
     )
     lines += ["", "### Persistence and downloads", "", *table(
         ("Production Git persistence", f"{state('persist')} · {commit(output('persist', 'commit'))}" if production else "Not requested"),
+        ("Partial cache persistence", state("partial") if production and mode != "html_only" else "Not applicable"),
         ("Validated bundle", artifact("upload", "HTML, JSON, both CSVs and provenance")),
-        ("Raw HTML", artifact("raw_html", "Download HTML")),
-        ("Raw all-platform CSV", artifact("raw_csv", "Download CSV")),
-        ("Raw Steam CSV", artifact("raw_steam", "Download Steam CSV")),
-        ("Raw JSON", artifact("raw_json", "Download JSON")),
+        ("HTML", file_link(output("persist", "commit"), "boosteroid-catalogue.html", "Committed HTML") if production and persisted else artifact("raw_html", "Download HTML") if not production else "Not confirmed"),
+        ("All-platform CSV", file_link(output("persist", "commit"), full_name, "Committed CSV") if production and persisted else artifact("raw_csv", "Download CSV") if not production else "Not confirmed"),
+        ("Steam CSV", file_link(output("persist", "commit"), steam_name, "Committed Steam CSV") if production and persisted else artifact("raw_steam", "Download Steam CSV") if not production else "Not confirmed"),
+        ("JSON", file_link(output("persist", "commit"), "boosteroid-catalogue.json", "Committed JSON") if production and persisted else artifact("raw_json", "Download JSON") if not production else "Not confirmed"),
         ("Retention", "30 days (bundle)" if production else "1 day (preview artifacts)"),
         ("Next step", "Independent public publisher" if status == "succeeded" and persisted and outcome("upload") == "success" else "Trusted PR-branch output writer" if pr.isdecimal() and int(pr) and status == "succeeded" else "No eligible publication"),
     )]
+    lines += price_schedule(production, persisted, mode)
     if mode == "refresh_prices":
         lines += [""] + steam_prices()
         if info("data/steam-price-watch/summary.json").get("status") != "complete" or (production and not persisted):
@@ -518,6 +631,12 @@ def main():
     lines = render[sys.argv[1]]()
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as file:
         file.write("\n".join(lines) + "\n")
+    # Mirror the exact bounded Markdown to the log for review without relying
+    # on the summary step exit status. Prefix lines to avoid workflow commands.
+    print("::group::Rendered job summary")
+    for line in lines:
+        print("[summary] " + line)
+    print("::endgroup::")
 
 
 if __name__ == "__main__":
