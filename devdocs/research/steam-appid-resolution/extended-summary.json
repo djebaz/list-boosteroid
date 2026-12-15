@@ -1,0 +1,519 @@
+{
+  "capture_metrics": {
+    "seconds": 428.75,
+    "calls": {
+      "storesearch": 306,
+      "appdetails": 271
+    },
+    "errors": {},
+    "rate": 90.0,
+    "budget": 650,
+    "locale": {
+      "cc": "fr",
+      "l": "english"
+    }
+  },
+  "replay_seconds": 0.656,
+  "replay_requests": 0,
+  "metrics": {
+    "cold": {
+      "strict": {
+        "all": {
+          "rows": 291,
+          "not_applicable": 1,
+          "reference_verified": 278,
+          "manual_review": 65,
+          "automatic": 216,
+          "correct": 216,
+          "unresolved": 9,
+          "precision": 1.0,
+          "coverage": 0.7769784172661871
+        },
+        "original": {
+          "rows": 29,
+          "not_applicable": 1,
+          "reference_verified": 28,
+          "manual_review": 10,
+          "automatic": 16,
+          "correct": 16,
+          "unresolved": 2,
+          "precision": 1.0,
+          "coverage": 0.5714285714285714
+        },
+        "holdout_ordinary": {
+          "rows": 150,
+          "automatic": 119,
+          "reference_verified": 150,
+          "correct": 119,
+          "manual_review": 29,
+          "unresolved": 2,
+          "precision": 1.0,
+          "coverage": 0.7933333333333333
+        },
+        "holdout": {
+          "rows": 250,
+          "automatic": 200,
+          "reference_verified": 250,
+          "correct": 200,
+          "manual_review": 45,
+          "unresolved": 5,
+          "precision": 1.0,
+          "coverage": 0.8
+        },
+        "holdout_numbered": {
+          "rows": 76,
+          "automatic": 62,
+          "reference_verified": 76,
+          "correct": 62,
+          "manual_review": 13,
+          "unresolved": 1,
+          "precision": 1.0,
+          "coverage": 0.8157894736842105
+        },
+        "holdout_edition": {
+          "rows": 24,
+          "automatic": 19,
+          "reference_verified": 24,
+          "correct": 19,
+          "unresolved": 2,
+          "manual_review": 3,
+          "precision": 1.0,
+          "coverage": 0.7916666666666666
+        },
+        "quarantine": {
+          "rows": 12,
+          "unresolved": 2,
+          "reference_verified": 0,
+          "manual_review": 10,
+          "precision": null,
+          "coverage": null
+        }
+      },
+      "relaxed": {
+        "all": {
+          "rows": 291,
+          "not_applicable": 1,
+          "reference_verified": 278,
+          "automatic": 257,
+          "correct": 257,
+          "manual_review": 24,
+          "unresolved": 9,
+          "precision": 1.0,
+          "coverage": 0.9244604316546763
+        },
+        "original": {
+          "rows": 29,
+          "not_applicable": 1,
+          "reference_verified": 28,
+          "automatic": 20,
+          "correct": 20,
+          "manual_review": 6,
+          "unresolved": 2,
+          "precision": 1.0,
+          "coverage": 0.7142857142857143
+        },
+        "holdout_ordinary": {
+          "rows": 150,
+          "automatic": 141,
+          "reference_verified": 150,
+          "correct": 141,
+          "manual_review": 7,
+          "unresolved": 2,
+          "precision": 1.0,
+          "coverage": 0.94
+        },
+        "holdout": {
+          "rows": 250,
+          "automatic": 237,
+          "reference_verified": 250,
+          "correct": 237,
+          "unresolved": 5,
+          "manual_review": 8,
+          "precision": 1.0,
+          "coverage": 0.948
+        },
+        "holdout_numbered": {
+          "rows": 76,
+          "automatic": 74,
+          "reference_verified": 76,
+          "correct": 74,
+          "unresolved": 1,
+          "manual_review": 1,
+          "precision": 1.0,
+          "coverage": 0.9736842105263158
+        },
+        "holdout_edition": {
+          "rows": 24,
+          "automatic": 22,
+          "reference_verified": 24,
+          "correct": 22,
+          "unresolved": 2,
+          "precision": 1.0,
+          "coverage": 0.9166666666666666
+        },
+        "quarantine": {
+          "rows": 12,
+          "unresolved": 2,
+          "reference_verified": 0,
+          "manual_review": 10,
+          "precision": null,
+          "coverage": null
+        }
+      },
+      "identity_first": {
+        "all": {
+          "rows": 291,
+          "not_applicable": 1,
+          "reference_verified": 278,
+          "automatic": 265,
+          "correct": 262,
+          "manual_review": 16,
+          "unresolved": 9,
+          "unscored_accepted": 3,
+          "precision": 1.0,
+          "coverage": 0.9424460431654677
+        },
+        "original": {
+          "rows": 29,
+          "not_applicable": 1,
+          "reference_verified": 28,
+          "automatic": 24,
+          "correct": 24,
+          "manual_review": 2,
+          "unresolved": 2,
+          "precision": 1.0,
+          "coverage": 0.8571428571428571
+        },
+        "holdout_ordinary": {
+          "rows": 150,
+          "automatic": 142,
+          "reference_verified": 150,
+          "correct": 142,
+          "manual_review": 6,
+          "unresolved": 2,
+          "precision": 1.0,
+          "coverage": 0.9466666666666667
+        },
+        "holdout": {
+          "rows": 250,
+          "automatic": 238,
+          "reference_verified": 250,
+          "correct": 238,
+          "unresolved": 5,
+          "manual_review": 7,
+          "precision": 1.0,
+          "coverage": 0.952
+        },
+        "holdout_numbered": {
+          "rows": 76,
+          "automatic": 74,
+          "reference_verified": 76,
+          "correct": 74,
+          "unresolved": 1,
+          "manual_review": 1,
+          "precision": 1.0,
+          "coverage": 0.9736842105263158
+        },
+        "holdout_edition": {
+          "rows": 24,
+          "automatic": 22,
+          "reference_verified": 24,
+          "correct": 22,
+          "unresolved": 2,
+          "precision": 1.0,
+          "coverage": 0.9166666666666666
+        },
+        "quarantine": {
+          "rows": 12,
+          "unresolved": 2,
+          "reference_verified": 0,
+          "automatic": 3,
+          "unscored_accepted": 3,
+          "manual_review": 7,
+          "precision": null,
+          "coverage": null
+        }
+      }
+    },
+    "assisted": {
+      "strict": {
+        "all": {
+          "rows": 291,
+          "not_applicable": 1,
+          "reference_verified": 278,
+          "local_decisions": 256,
+          "manual_review": 58,
+          "automatic": 228,
+          "correct": 228,
+          "unresolved": 4,
+          "precision": 1.0,
+          "coverage": 0.8201438848920863
+        },
+        "original": {
+          "rows": 29,
+          "not_applicable": 1,
+          "reference_verified": 28,
+          "local_decisions": 0,
+          "manual_review": 10,
+          "automatic": 16,
+          "correct": 16,
+          "unresolved": 2,
+          "precision": 1.0,
+          "coverage": 0.5714285714285714
+        },
+        "holdout_ordinary": {
+          "rows": 150,
+          "automatic": 128,
+          "reference_verified": 150,
+          "local_decisions": 150,
+          "correct": 128,
+          "manual_review": 22,
+          "precision": 1.0,
+          "coverage": 0.8533333333333334
+        },
+        "holdout": {
+          "rows": 250,
+          "automatic": 212,
+          "reference_verified": 250,
+          "local_decisions": 250,
+          "correct": 212,
+          "manual_review": 38,
+          "precision": 1.0,
+          "coverage": 0.848
+        },
+        "holdout_numbered": {
+          "rows": 76,
+          "automatic": 63,
+          "reference_verified": 76,
+          "local_decisions": 76,
+          "correct": 63,
+          "manual_review": 13,
+          "precision": 1.0,
+          "coverage": 0.8289473684210527
+        },
+        "holdout_edition": {
+          "rows": 24,
+          "automatic": 21,
+          "reference_verified": 24,
+          "local_decisions": 24,
+          "correct": 21,
+          "manual_review": 3,
+          "precision": 1.0,
+          "coverage": 0.875
+        },
+        "quarantine": {
+          "rows": 12,
+          "unresolved": 2,
+          "reference_verified": 0,
+          "local_decisions": 6,
+          "manual_review": 10,
+          "precision": null,
+          "coverage": null
+        }
+      },
+      "relaxed": {
+        "all": {
+          "rows": 291,
+          "not_applicable": 1,
+          "reference_verified": 278,
+          "local_decisions": 256,
+          "automatic": 270,
+          "correct": 270,
+          "manual_review": 16,
+          "unresolved": 4,
+          "precision": 1.0,
+          "coverage": 0.9712230215827338
+        },
+        "original": {
+          "rows": 29,
+          "not_applicable": 1,
+          "reference_verified": 28,
+          "local_decisions": 0,
+          "automatic": 20,
+          "correct": 20,
+          "manual_review": 6,
+          "unresolved": 2,
+          "precision": 1.0,
+          "coverage": 0.7142857142857143
+        },
+        "holdout_ordinary": {
+          "rows": 150,
+          "automatic": 150,
+          "reference_verified": 150,
+          "local_decisions": 150,
+          "correct": 150,
+          "precision": 1.0,
+          "coverage": 1.0
+        },
+        "holdout": {
+          "rows": 250,
+          "automatic": 250,
+          "reference_verified": 250,
+          "local_decisions": 250,
+          "correct": 250,
+          "precision": 1.0,
+          "coverage": 1.0
+        },
+        "holdout_numbered": {
+          "rows": 76,
+          "automatic": 76,
+          "reference_verified": 76,
+          "local_decisions": 76,
+          "correct": 76,
+          "precision": 1.0,
+          "coverage": 1.0
+        },
+        "holdout_edition": {
+          "rows": 24,
+          "automatic": 24,
+          "reference_verified": 24,
+          "local_decisions": 24,
+          "correct": 24,
+          "precision": 1.0,
+          "coverage": 1.0
+        },
+        "quarantine": {
+          "rows": 12,
+          "unresolved": 2,
+          "reference_verified": 0,
+          "local_decisions": 6,
+          "manual_review": 10,
+          "precision": null,
+          "coverage": null
+        }
+      },
+      "identity_first": {
+        "all": {
+          "rows": 291,
+          "not_applicable": 1,
+          "reference_verified": 278,
+          "local_decisions": 256,
+          "automatic": 277,
+          "correct": 274,
+          "manual_review": 9,
+          "unresolved": 4,
+          "unscored_accepted": 3,
+          "precision": 1.0,
+          "coverage": 0.9856115107913669
+        },
+        "original": {
+          "rows": 29,
+          "not_applicable": 1,
+          "reference_verified": 28,
+          "local_decisions": 0,
+          "automatic": 24,
+          "correct": 24,
+          "manual_review": 2,
+          "unresolved": 2,
+          "precision": 1.0,
+          "coverage": 0.8571428571428571
+        },
+        "holdout_ordinary": {
+          "rows": 150,
+          "automatic": 150,
+          "reference_verified": 150,
+          "local_decisions": 150,
+          "correct": 150,
+          "precision": 1.0,
+          "coverage": 1.0
+        },
+        "holdout": {
+          "rows": 250,
+          "automatic": 250,
+          "reference_verified": 250,
+          "local_decisions": 250,
+          "correct": 250,
+          "precision": 1.0,
+          "coverage": 1.0
+        },
+        "holdout_numbered": {
+          "rows": 76,
+          "automatic": 76,
+          "reference_verified": 76,
+          "local_decisions": 76,
+          "correct": 76,
+          "precision": 1.0,
+          "coverage": 1.0
+        },
+        "holdout_edition": {
+          "rows": 24,
+          "automatic": 24,
+          "reference_verified": 24,
+          "local_decisions": 24,
+          "correct": 24,
+          "precision": 1.0,
+          "coverage": 1.0
+        },
+        "quarantine": {
+          "rows": 12,
+          "unresolved": 2,
+          "reference_verified": 0,
+          "local_decisions": 6,
+          "automatic": 3,
+          "unscored_accepted": 3,
+          "manual_review": 7,
+          "precision": null,
+          "coverage": null
+        }
+      }
+    }
+  },
+  "decision_reasons": {
+    "cold": {
+      "strict": {
+        "festival_not_game": 1,
+        "company_conflict": 41,
+        "unique_validated_identity": 216,
+        "no_company_corroboration": 8,
+        "title_variant_or_near_match": 7,
+        "no_comparable_app": 9,
+        "incomplete_or_competing_candidates": 3,
+        "variant_requires_separate_review": 6
+      },
+      "relaxed": {
+        "festival_not_game": 1,
+        "unique_validated_identity": 257,
+        "no_company_corroboration": 8,
+        "title_variant_or_near_match": 7,
+        "no_comparable_app": 9,
+        "incomplete_or_competing_candidates": 3,
+        "variant_requires_separate_review": 6
+      },
+      "identity_first": {
+        "festival_not_game": 1,
+        "unique_validated_identity": 265,
+        "title_variant_or_near_match": 7,
+        "no_comparable_app": 9,
+        "incomplete_or_competing_candidates": 3,
+        "variant_requires_separate_review": 6
+      }
+    },
+    "assisted": {
+      "strict": {
+        "festival_not_game": 1,
+        "company_conflict": 42,
+        "unique_validated_identity": 228,
+        "no_company_corroboration": 7,
+        "title_variant_or_near_match": 3,
+        "no_comparable_app": 4,
+        "variant_requires_separate_review": 6
+      },
+      "relaxed": {
+        "festival_not_game": 1,
+        "unique_validated_identity": 270,
+        "no_company_corroboration": 7,
+        "title_variant_or_near_match": 3,
+        "no_comparable_app": 4,
+        "variant_requires_separate_review": 6
+      },
+      "identity_first": {
+        "festival_not_game": 1,
+        "unique_validated_identity": 277,
+        "title_variant_or_near_match": 3,
+        "no_comparable_app": 4,
+        "variant_requires_separate_review": 6
+      }
+    }
+  },
+  "local_rows_with_catalogue_donors": 0
+}

@@ -1,5 +1,7 @@
 # Steam AppID recovery: reference review and live resolver benchmark
 
+This is the historical first experiment. Its command below refers to the original script at commit `8a5fdc9`. For the current shared-identity resolver, replay instructions and comparative results, see the [extended benchmark](extended-benchmark.md).
+
 ## Result
 
 The exact 15 December 2026 snapshot contains 2,307 rows. Filtering for a terminal `(Steam)` title suffix and empty `store_urls` produced exactly the 29 requested IDs: 22 Catalogue and 7 Install. The raw `platforms` field is blank for 27 of the 29, so it was not used to select this cohort. Source: local `origin/catalogue-data:data/boosteroid-catalogue-2026-12-15.csv`, Git blob `e10a04cf3db74855b03796f903dfaff6a4860975`, SHA-256 `13c04a3db2510f14ac1a8a2152db24180a8a1e668d6958b9659f6b31cfacca9f`. [Issue #42](https://github.com/djebaz/list-boosteroid/issues/42) establishes platform identity separately; this review only resolves Steam storefront product identity.
