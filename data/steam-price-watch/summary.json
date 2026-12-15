@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "country": "FR",
+  "currency": "EUR",
+  "batch_size": 200,
+  "requests": 29,
+  "counts": {
+    "free_checks": 20,
+    "priced": 1432,
+    "unchanged": 1438,
+    "no_price": 157,
+    "permanently_free": 8,
+    "unsuccessful": 5,
+    "final_price_increased": 2,
+    "sale_ended": 2,
+    "retained_last_observation": 8
+  },
+  "appids": 1602,
+  "unlinked_steam_rows": 4,
+  "change_rows": 2,
+  "elapsed_seconds": 11.21,
+  "completed_at": "2026-12-15T17:37:43.920224+00:00"
+}
