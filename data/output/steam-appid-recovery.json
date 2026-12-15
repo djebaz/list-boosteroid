@@ -8,6 +8,34 @@
       "steam_title": "Foundation",
       "source": "steam_identity_first",
       "evidence": "https://store.steampowered.com/app/690830/|https://store.steampowered.com/api/appdetails/?appids=690830&cc=fr&l=english"
+    },
+    "80": {
+      "appid": "377160",
+      "boosteroid_title": "Fallout 4 (Steam)",
+      "steam_title": "Fallout 4",
+      "source": "steam_identity_first",
+      "evidence": "https://store.steampowered.com/app/377160/|https://store.steampowered.com/api/appdetails/?appids=377160&cc=fr&l=english"
+    },
+    "1652": {
+      "appid": "489830",
+      "boosteroid_title": "The Elder Scrolls V: Skyrim Special Edition (Steam)",
+      "steam_title": "The Elder Scrolls V: Skyrim Special Edition",
+      "source": "steam_identity_first",
+      "evidence": "https://store.steampowered.com/app/489830/|https://store.steampowered.com/api/appdetails/?appids=489830&cc=fr&l=english"
+    },
+    "1955": {
+      "appid": "2260530",
+      "boosteroid_title": "Hidden Cats in New York (Steam)",
+      "steam_title": "Hidden Cats in New York",
+      "source": "steam_identity_first",
+      "evidence": "https://store.steampowered.com/app/2260530/|https://store.steampowered.com/api/appdetails/?appids=2260530&cc=fr&l=english"
+    },
+    "1956": {
+      "appid": "2099080",
+      "boosteroid_title": "Hidden Cats in London (Steam)",
+      "steam_title": "Hidden Cats in London",
+      "source": "steam_identity_first",
+      "evidence": "https://store.steampowered.com/app/2099080/|https://store.steampowered.com/api/appdetails/?appids=2099080&cc=fr&l=english"
     }
   }
 }
