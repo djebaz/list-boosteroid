@@ -36,6 +36,13 @@
       "steam_title": "Hidden Cats in London",
       "source": "steam_identity_first",
       "evidence": "https://store.steampowered.com/app/2099080/|https://store.steampowered.com/api/appdetails/?appids=2099080&cc=fr&l=english"
+    },
+    "2453": {
+      "appid": "3043580",
+      "boosteroid_title": "Keeper (Steam)",
+      "steam_title": "Keeper",
+      "source": "steam_identity_first",
+      "evidence": "https://store.steampowered.com/app/3043580/|https://store.steampowered.com/api/appdetails/?appids=3043580&cc=fr&l=english"
     }
   }
 }

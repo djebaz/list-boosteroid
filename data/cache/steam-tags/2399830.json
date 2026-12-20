@@ -1,0 +1,86 @@
+{
+  "appid": "2399830",
+  "pairs": [
+    [
+      "Survival",
+      924
+    ],
+    [
+      "Open World",
+      830
+    ],
+    [
+      "Multiplayer",
+      725
+    ],
+    [
+      "Dinosaurs",
+      720
+    ],
+    [
+      "Base Building",
+      601
+    ],
+    [
+      "Crafting",
+      595
+    ],
+    [
+      "Building",
+      578
+    ],
+    [
+      "Adventure",
+      545
+    ],
+    [
+      "Sandbox",
+      501
+    ],
+    [
+      "Action",
+      479
+    ],
+    [
+      "Character Customization",
+      422
+    ],
+    [
+      "PvE",
+      417
+    ],
+    [
+      "Singleplayer",
+      412
+    ],
+    [
+      "PvP",
+      411
+    ],
+    [
+      "Massively Multiplayer",
+      380
+    ],
+    [
+      "Inventory Management",
+      358
+    ],
+    [
+      "RPG",
+      309
+    ],
+    [
+      "Fantasy",
+      303
+    ],
+    [
+      "Sci-fi",
+      301
+    ],
+    [
+      "Early Access",
+      181
+    ]
+  ],
+  "checked_at": "2026-12-20T16:55:29.812307+00:00"
+}
