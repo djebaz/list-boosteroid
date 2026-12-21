@@ -14,6 +14,8 @@ const payload=JSON.parse($('catalogue-data').textContent);
 const steamHistoryNode=$('steam-price-history');
 const steamPriceHistory=steamHistoryNode?.textContent?JSON.parse(steamHistoryNode.textContent):{};
 if(steamHistoryNode)steamHistoryNode.textContent='';
+const priceHistoryEnd=Number(document.querySelector('meta[name="steam-price-scan"]')?.content)||Object.values(steamPriceHistory).reduce((latest,points)=>Math.max(latest,points.at(-1)?.[0]||0),0);
+const priceHistoryStart=priceHistoryEnd-90*86400;
 function recoveredSteam(row){
  const appid=payload.recovered_steam?.[row.boosteroid_id];
  return row.steam_member&&typeof appid==='string'&&/^[1-9][0-9]*$/.test(appid)?appid:'';
@@ -223,6 +225,7 @@ function sharedNote(g){
 }
 const paths={gamepad:'<path d="M6 8h12a4 4 0 0 1 3.8 3l1 4.4a3 3 0 0 1-4.8 3l-3-2.4H9l-3 2.4a3 3 0 0 1-4.8-3l1-4.4A4 4 0 0 1 6 8Z"/><path d="M7 11v5m-2.5-2.5h5M16 12h.01M19 15h.01"/>',user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/>',coop:'<path d="m2 12 5-5 4 3 3-3 8 7-4 5-4-1-3 2-8-7Z"/><path d="m8 12 3 3 3-3 4 4"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',filter:'<path d="M3 5h18l-7 8v6l-4 2v-8Z"/>',cards:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 11h18M7 15h10M7 18h6"/>',compact:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M10 4v16"/>',dense:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 7h18M3 11h18M3 15h18M3 19h18M9 3v18M15 3v18"/>'};
 Object.assign(paths,{pvp:'<path d="m3 3 15 15M21 3 6 18M3 3v5l5-5M21 3v5l-5-5M3 21l6-6m6 0 6 6"/>',local:'<path d="M3 5h18v13H3zM7 21h10M9 18v3m6-3v3"/><path d="M12 5v13"/>',online:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a16 16 0 0 1 0 18M12 3a16 16 0 0 0 0 18"/>',split:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/>',external:'<path d="M13 5h6v6m0-6-9 9M19 13v6H5V5h6"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/>'});
+paths.prices='<path d="M3 4v16h18M6 10l5 5 5-7 5 3"/>';
 const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${paths[n]||''}</svg>`;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -273,8 +276,8 @@ function availabilityLabel(value){
 }
 const stateLabel=(v,k)=>k==='availability'?availabilityLabel(v):v==='null'?'Unknown':v==='true'?(k==='free'?'Free':k==='soon'?'Coming soon':'Supported'):v==='false'?(k==='free'?'Not free':k==='soon'?'Not coming soon':'Not supported'):v==='unknown'?'Unknown':v==='full'?'Full support':v==='partial'?'Partial support':v;
 const state={mode:'cards',stores:new Set(),query:'',sort:'id',dir:-1,page:1,size:4,filters:{},desktopOpen:false,ranges:{}};
-const modes=[['cards','Cards','cards',50],['compact','Compact cards','compact',100],['table','Table','table',200],['dense','Compact table','dense',400]];
-const demoSizes=isPreview?{cards:4,compact:6,table:6,dense:10}:Object.fromEntries(modes.map(([k,,,size])=>[k,size]));state.size=demoSizes[state.mode];let manualSize=false;let currentDetail=null;let lastFocus=null;
+const modes=[['cards','Cards','cards',50],['compact','Compact cards','compact',100],['table','Table','table',200],['dense','Compact table','dense',400],['prices','Prices','prices',50]];
+const demoSizes=isPreview?{cards:4,compact:6,table:6,dense:10,prices:6}:Object.fromEntries(modes.map(([k,,,size])=>[k,size]));state.size=demoSizes[state.mode];let manualSize=false;let currentDetail=null;let lastFocus=null;
 const preferenceKey='boosteroid-viewer-preferences-v1';
 const rangeFields={price:['Price (EUR)',0.01],year:['Release year',1],rating:['Steam-sourced Metacritic score',1]};
 const pageSizes=[4,6,10,24,48,50,100,200,400],sortKeys=['name','id','year','rating','price','priceUpdated','type','collection','recommendations','dlc','warningScore'];
@@ -475,8 +478,14 @@ function storeFilterMarkup(){
 }
 function updateStoreHeader(){
  const selected=[...state.stores];
- $('storeToggle').textContent=selected.length===0?'Stores: All ▾':selected.length===1?storeLabels[selected[0]]+' ▾':'Stores: '+selected.length+' ▾';
- $('storeToggle').title=selected.length?selected.map(k=>storeLabels[k]).join(', '):'All storefronts';
+ const label=selected.length?selected.map(k=>storeLabels[k]).join(', '):'All storefronts';
+ const toggle=$('storeToggle');
+ const wide=selected.length===0?'Stores: All':selected.length===1?storeLabels[selected[0]]:'Stores: '+selected.length;
+ const compact=selected.length===0?'All':selected.length===1?storeSymbol(selected[0]):'<span class="store-count-long">'+selected.length+' stores</span><span class="store-count-short">'+selected.length+'</span>';
+ const chevron='<span aria-hidden="true"> ▾</span>';
+ toggle.innerHTML='<span class="store-toggle-wide">'+esc(wide)+chevron+'</span><span class="store-toggle-compact">'+compact+chevron+'</span>';
+ toggle.title=label;
+ toggle.setAttribute('aria-label','Storefronts: '+label);
  if(!$('storeOptions').hidden){
   const focused=document.activeElement?.dataset?.storeChoice;
   $('storeChoices').innerHTML=storeFilterMarkup();
@@ -683,26 +692,67 @@ function rangeChips(){return Object.entries(state.ranges).map(([k,r])=>`<button 
 function pages(n){let total=Math.max(1,Math.ceil(n/state.size));let btn=(p,t,disabled=false,active=false)=>`<button data-page="${p}" ${disabled?'disabled':''} ${active?'aria-current="page" class="active"':''}>${t}</button>`;let ns=total<=7?Array.from({length:total},(_,i)=>i+1):[...new Set([1,Math.max(2,state.page-1),state.page,Math.min(total-1,state.page+1),total])].sort((a,b)=>a-b);return btn(1,'«',state.page===1)+btn(state.page-1,'‹',state.page===1)+ns.map(p=>btn(p,p,false,p===state.page)).join('')+btn(state.page+1,'›',state.page===total)+btn(total,'»',state.page===total)+`<span class="pageinfo">Page ${state.page} of ${total}</span>`}
 let frame=0,announce='';function schedule(message=''){if(message)announce=message;if(frame)return;frame=requestAnimationFrame(()=>{frame=0;render();if(announce){toast(announce);announce=''}})}
 function restoreControl(desc){if(!desc)return;let el=[...document.querySelectorAll('button[data-filter]')].find(b=>b.dataset.filter===desc.k&&b.dataset.value===desc.v&&b.closest(desc.zone));if(el)el.focus({preventScroll:true})}
-function render(){hidePreview();let focused=document.activeElement;const pageNav=focused?.closest?.('#paginationTop,#pagination')?.id;let f=focused?.dataset?.filter?{k:focused.dataset.filter,v:focused.dataset.value,zone:focused.closest('#detail')?'#detail':focused.closest('#sidebar')?'#sidebar':'#results'}:null;const items=filtered(),total=Math.max(1,Math.ceil(items.length/state.size));state.page=Math.max(1,Math.min(state.page,total));const start=(state.page-1)*state.size, visible=items.slice(start,start+state.size);$('resultCount').textContent=`${items.length} of ${games.filter(game=>game.members.some(storeMatches)).length} games${items.length?` · ${start+1}–${start+visible.length}`:''}`;$('results').innerHTML=visible.length?(state.mode==='table'||state.mode==='dense'?table(visible):`<div class="grid ${state.mode==='compact'?'compact':''}">${visible.map(card).join('')}</div>`):'<div class="empty"><h2>No matching games</h2><p class="muted">Try removing a filter or changing your search.</p><button data-reset>Reset filters</button></div>';refreshFacets();updateStoreHeader();$('pagination').innerHTML=pages(items.length);$('paginationTop').innerHTML=$('pagination').innerHTML;$('activeFilters').innerHTML=Object.entries(state.filters).flatMap(([k,s])=>[...s].map(v=>activeFilterChip(k,v))).join('')+rangeChips()+[...state.stores].map(activeStoreChip).join('')+((state.stores.size||Object.values(state.filters).some(s=>s.size)||Object.keys(state.ranges).length)?'<button data-reset>Clear all</button>':'');$('direction').textContent=state.dir===1?'↑':'↓';$('direction').disabled=state.sort==='id';$('direction').title=state.sort==='id'?'New first always uses descending Boosteroid IDs':'Toggle sort direction';$('sort').value=state.sort;$('pageSize').value=String(state.size);$('views').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===state.mode));$('applyDrawer').textContent=`Show ${items.length} games`;if(currentDetail&&$('detail').open)renderDetail(currentDetail);restoreControl(f);if(pageNav){const activePage=$(pageNav).querySelector('[aria-current="page"]');if(activePage)activePage.focus({preventScroll:true});}savePreferences()}
+function render(){hidePreview();let focused=document.activeElement;const pageNav=focused?.closest?.('#paginationTop,#pagination')?.id;let f=focused?.dataset?.filter?{k:focused.dataset.filter,v:focused.dataset.value,zone:focused.closest('#detail')?'#detail':focused.closest('#sidebar')?'#sidebar':'#results'}:null;const items=filtered(),total=Math.max(1,Math.ceil(items.length/state.size));state.page=Math.max(1,Math.min(state.page,total));const start=(state.page-1)*state.size, visible=items.slice(start,start+state.size);$('resultCount').textContent=`${items.length} of ${games.filter(game=>game.members.some(storeMatches)).length} games${items.length?` · ${start+1}–${start+visible.length}`:''}`;$('results').innerHTML=visible.length?(state.mode==='prices'?pricesTable(visible):state.mode==='table'||state.mode==='dense'?table(visible):`<div class="grid ${state.mode==='compact'?'compact':''}">${visible.map(card).join('')}</div>`):'<div class="empty"><h2>No matching games</h2><p class="muted">Try removing a filter or changing your search.</p><button data-reset>Reset filters</button></div>';refreshFacets();updateStoreHeader();$('pagination').innerHTML=pages(items.length);$('paginationTop').innerHTML=$('pagination').innerHTML;$('activeFilters').innerHTML=Object.entries(state.filters).flatMap(([k,s])=>[...s].map(v=>activeFilterChip(k,v))).join('')+rangeChips()+[...state.stores].map(activeStoreChip).join('')+((state.stores.size||Object.values(state.filters).some(s=>s.size)||Object.keys(state.ranges).length)?'<button data-reset>Clear all</button>':'');$('direction').textContent=state.dir===1?'↑':'↓';$('direction').disabled=state.sort==='id';$('direction').title=state.sort==='id'?'New first always uses descending Boosteroid IDs':'Toggle sort direction';$('sort').value=state.sort;$('pageSize').value=String(state.size);$('views').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===state.mode));$('applyDrawer').textContent=`Show ${items.length} games`;if(currentDetail&&$('detail').open)renderDetail(currentDetail);restoreControl(f);if(pageNav){const activePage=$(pageNav).querySelector('[aria-current="page"]');if(activePage)activePage.focus({preventScroll:true});}savePreferences()}
 function toggleFilter(k,v){let s=state.filters[k]??=new Set();let add=!s.has(v);add?s.add(v):s.delete(v);state.page=1;schedule(`${add?'Added':'Removed'} filter: ${groups[k]} · ${stateLabel(v,k)}`)}
 function reset(){state.stores.clear();state.filters={};state.ranges={};state.query='';$('search').value='';state.page=1;syncRanges();schedule('Filters cleared')}
 function setSort(k){if(k==='id'){state.sort=k;state.dir=-1}else if(state.sort===k)state.dir*=-1;else{state.sort=k;state.dir=['rating','year','recommendations','dlc','warningScore','priceUpdated'].includes(k)?-1:1}state.page=1;schedule()}
 function relatedEntries(g){return '<div class="related-entries">'+groupMembers(g).map(other=>`<div class="related-entry"><button class="name" data-game="${other.id}" ${other.id===g.id?'aria-current="true"':''}>${esc(entryStoreLabel(other))} · #${other.id}</button><span class="muted">${esc(other.name)}</span><span>${esc(other.free===true?'FREE':other.price===null?'Price unavailable':money(other,other.price))}</span>${storeLink(other)}</div>`).join('')+'</div>';}
 const historyMoney=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'});
 const historyDate=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
-function steamHistory(g,fact){
+const chartDate=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const noPriceHistory='<span class="price-missing" role="img" aria-label="No price history in this period">—</span>';
+function quoteLabel(p){return p[4]?'Free to play':historyMoney.format(p[2]/100);}
+function chartFrame(points,start,end,w,h){
+ const values=points.map(p=>p[2]),low=Math.min(...values),high=Math.max(...values);
+ return {low,high,x:p=>2+(p[0]-start)/Math.max(1,end-start)*(w-4),
+  y:v=>high===low?h/2:2+(high-v)/(high-low)*(h-4)};
+}
+function gradient(id,h){
+ return '<defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="'+h+'"><stop class="history-high" offset="0%"/><stop class="history-low" offset="66.7%"/><stop class="history-low" offset="100%"/></linearGradient></defs>';
+}
+function plotLine(points,frame,id,w,h,detail=false){
+ // Expand the viewBox-defined gradient over the complete plot height, not each path's bounds.
+ const defs=gradient(id,h);
+ const path=points.map((p,i)=>(i?'L':'M')+frame.x(p).toFixed(2)+' '+frame.y(p[2]).toFixed(2)).join(' ');
+ const markers=(detail?points:points.slice(-1)).map((p,i,arr)=>'<circle cx="'+frame.x(p).toFixed(2)+'" cy="'+frame.y(p[2]).toFixed(2)+'" r="'+(i===arr.length-1?(detail?2.8:1.75):1.9)+'" fill="url(#'+id+')" class="history-point"/>').join('');
+ return '<svg class="history-plot" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true">'+defs+'<path d="'+path+'" stroke="url(#'+id+')" class="history-line"/>'+markers+'</svg>';
+}
+function rowHistory(g,eligible){
+ const points=eligible?(historyForEntry(g.raw)||[]).filter(p=>p[0]>=priceHistoryStart&&p[0]<=priceHistoryEnd):[];
+ if(points.length<2)return noPriceHistory;
+ const label='Steam France price history, '+points.length+' observations in 90 days; latest '+quoteLabel(points.at(-1))+'. Open game details for dates and amounts.';
+ return '<span class="prices-spark" role="img" aria-label="'+esc(label)+'">'+plotLine(points,chartFrame(points,priceHistoryStart,priceHistoryEnd,156,22),'spark-price-'+g.id,156,22)+'</span>';
+}
+function pricesOffer(g){
+ const matches=o=>!state.stores.size||state.stores.has(o.kind==='external'?'other':o.kind);
+ const chosen=g.offers.find(o=>o.kind==='steam'&&g.raw.steam_member&&matches(o))||g.offers.find(matches)||g.offers[0];
+ return {chosen,eligible:!g.raw.steam_member||chosen.kind==='steam'};
+}
+function pricesTable(items){
+ return '<div class="tablebox prices-table"><p class="table-note">Prices · Open a game for exact observations. History: Steam France (EUR).</p><table aria-label="Catalogue prices"><colgroup><col class="prices-name-col"><col class="prices-store-col"><col class="prices-value-col"><col class="prices-promo-col"><col class="prices-history-col"></colgroup><thead><tr><th scope="col">Game<span class="prices-mobile"> / store</span></th><th scope="col" class="prices-store">Storefront</th><th scope="col" class="prices-number">Price</th><th scope="col" class="prices-promo prices-number">Discount</th><th scope="col">History · <span class="prices-desktop">90 days</span><span class="prices-mobile">90d</span></th></tr></thead><tbody>'+items.map(g=>{
+  const {chosen,eligible}=pricesOffer(g);
+  const known=eligible&&(g.free===true||g.price!==null);
+  const discount=known&&g.discount>0?'<span class="discount">−'+esc(g.discount)+'%</span>':'';
+  const unavailable='<span class="price-missing" role="img" aria-label="Current price unavailable">—</span>';
+  const amount=known?'<span class="price-now">'+esc(g.free===true?'FREE':money(g,g.price))+'</span>':unavailable;
+  const store='<span class="prices-store-name">'+esc(chosen.label)+'</span>';
+  return '<tr><td>'+name(g)+'<div class="prices-mobile prices-store-mobile">'+store+'</div></td><td class="prices-store">'+store+'</td><td class="prices-number">'+amount+(discount?'<div class="prices-mobile prices-promo-mobile">'+discount+'</div>':'')+'</td><td class="prices-promo prices-number">'+(discount||'<span class="price-missing" aria-hidden="true">—</span>')+'</td><td>'+rowHistory(g,eligible)+'</td></tr>';
+ }).join('')+'</tbody></table></div>';
+}
+function steamHistory(g){
  const points=historyForEntry(g.raw);
  if(!Array.isArray(points)||!points.length)return '';
- const label=p=>p[4]?'Free to play':historyMoney.format(p[2]/100);
- const date=p=>historyDate.format(new Date(p[0]*1000));
- const at=p=>`${label(p)} · ${date(p)}`;
- const current=points[points.length-1],prev=points[points.length-2];
- const low=points.reduce((best,p)=>p[2]<=best[2]?p:best),high=points.reduce((best,p)=>p[2]>=best[2]?p:best);
  const timeline=points.slice().reverse().map(p=>{
   const qualifier=p[4]?'Free to play':p[1]>0&&p[2]===0?'€0 offer; terms may vary':p[3]?`${p[3]}% off · base ${historyMoney.format(p[1]/100)}`:'';
-  return `<li><time datetime="${new Date(p[0]*1000).toISOString()}">${esc(date(p))}</time> · ${esc(label(p))}${qualifier?' · '+esc(qualifier):''}</li>`;
+  return `<li><time datetime="${new Date(p[0]*1000).toISOString()}">${esc(historyDate.format(new Date(p[0]*1000)))}</time> · ${esc(quoteLabel(p))}${qualifier?' · '+esc(qualifier):''}</li>`;
  }).join('');
- return `<div class="facts">${fact('Latest recorded price',at(current))}${fact('Previous',prev?at(prev):'No earlier observation')}${fact('Lowest observed',at(low))}${fact('Highest observed',at(high))}</div><details><summary>Full price timeline (${points.length})</summary><ol>${timeline}</ol></details><p class="detail-note">French Steam prices in EUR, since tracking began. Dates are observations, not the exact time a price changed. Check Steam for the live offer.</p>`;
+ const start=points[0][0],end=points.at(-1)[0],w=400,h=82;
+ const frame=chartFrame(points,start,end,w,h);
+ const formatDate=p=>chartDate.format(new Date(p*1000));
+ const labels=frame.high===frame.low?[frame.high]:[frame.high,(frame.high+frame.low)/2,frame.low];
+ const chart=points.length<2?'<p class="history-single muted">One observation · no trend yet.</p>':
+  '<div class="history-chart" role="img" aria-label="Observed Steam France price history; latest '+esc(quoteLabel(points.at(-1)))+'. Expand Price timeline for exact dates and amounts."><div class="history-values" aria-hidden="true">'+labels.map(v=>'<span>'+esc(historyMoney.format(v/100))+'</span>').join('')+'</div><div class="history-chart-main">'+plotLine(points,frame,'detail-price-'+g.id,w,h,true)+'<div class="history-dates" aria-hidden="true"><span>'+esc(formatDate(start))+'</span><span>'+esc(formatDate(end))+'</span></div></div></div>';
+ return '<section class="price-history-card" aria-label="Price history"><span class="history-source">Steam France · EUR</span>'+chart+'<details class="price-timeline"><summary>Price timeline</summary><ol>'+timeline+'</ol><p class="detail-note">Dates are recorded observations, not the exact time a price changed. Check Steam for the live offer.</p></details></section>';
 }
 function renderDetail(g){
  $('detailTitle').textContent=g.name;
@@ -716,15 +766,15 @@ function renderDetail(g){
  const coverLabel=parentCover?'Base game cover':g.name+' cover';
  const coverHtml=u?`<div class="detail-art"><span class="detail-cover-fallback">Cover unavailable</span><img class="detail-cover" src="${esc(u)}" alt="${esc(coverLabel)}" decoding="async"></div>`:'<div class="detail-art"><span class="detail-cover-fallback">Cover unavailable</span></div>';
  const short=value(g,'short_description')?`<p class="detail-description detail-intro">${esc(value(g,'short_description'))}</p>`:'';
-  const priceHistory=steamHistory(g,fact);
+ const priceHistory=steamHistory(g);
  const summary=fact('Release',release(g))+fact('Steam-sourced Metacritic',g.rating===null?'—':g.rating+'/100')+fact('Age rating',g.age)+fact('Warning score',warningScoreDetail(g))+fact('Steam recommendations',g.recommendations)+fact('DLC count',g.dlc)+fact('Coming soon',g.soon===null?'Unknown':g.soon?'Yes':'No')+fact('Developer',value(g,'developer'))+fact('Publisher',value(g,'publisher'))+fact('Free game',g.free===null?'Unknown':g.free?'Yes':'No')+fact('Currency',r.currency);
-  $('detailBody').innerHTML=`<div class="detail-hero"><div class="detail-primary">${coverHtml}${parentCover?'<p class="muted offer-source">Base game cover</p>':''}<div class="heading detail-price">${price(g,true)}${storeLink(g)}</div>${siblings(g).length?'<p class="muted offer-source">Details for '+esc(entryStoreLabel(g))+'</p>':''}${status(g,true)}${short}</div><div class="detail-summary"><div class="facts">${summary}</div>${section('Capabilities',flags(g,true))}</div></div><div class="detail-secondary">${section('Boosteroid genres',pillList('genres'))}${section('Steam genres',pillList('steamGenres'))}${section('Steam tags',pillList('tags'))}${section('Steam categories',`<div class="pills">${g.categories.length?g.categories.map(v=>`<span class="pill">${esc(v)}</span>`).join(''):'—'}</div>`)}${section('Content warnings',warn(g,true))}</div>${siblings(g).length?section('Other storefront entries',relatedEntries(g)):''}${priceHistory?section('Steam price history · France',priceHistory):''}${section('Description',`<p class="detail-description">${value(g,'long_description')?descriptionRuns(value(g,'long_description'),true):esc(value(g,'short_description')||'—')}</p>`)}${sharedNote(g)?`<p class="detail-note">${esc(sharedNote(g))}</p>`:''}<p class="detail-note">Curated snapshot; shared metadata is sourced from the same game group. Missing values without a source remain unknown. Warning categories are derived from supplied wording, not official ratings. Offer availability is not a live service or checkout guarantee.</p>`;
+  $('detailBody').innerHTML=`<div class="detail-hero${priceHistory?' has-price-history':''}"><div class="detail-primary">${coverHtml}<div class="detail-intro-block">${parentCover?'<p class="muted offer-source">Base game cover</p>':''}<div class="heading detail-price">${price(g,true)}${storeLink(g)}</div>${siblings(g).length?'<p class="muted offer-source">Details for '+esc(entryStoreLabel(g))+'</p>':''}${status(g,true)}${short}</div></div>${priceHistory}<div class="detail-summary"><div class="facts">${summary}</div>${section('Capabilities',flags(g,true))}</div></div><div class="detail-secondary">${section('Boosteroid genres',pillList('genres'))}${section('Steam genres',pillList('steamGenres'))}${section('Steam tags',pillList('tags'))}${section('Steam categories',`<div class="pills">${g.categories.length?g.categories.map(v=>`<span class="pill">${esc(v)}</span>`).join(''):'—'}</div>`)}${section('Content warnings',warn(g,true))}</div>${siblings(g).length?section('Other storefront entries',relatedEntries(g)):''}${section('Description',`<p class="detail-description">${value(g,'long_description')?descriptionRuns(value(g,'long_description'),true):esc(value(g,'short_description')||'—')}</p>`)}${sharedNote(g)?`<p class="detail-note">${esc(sharedNote(g))}</p>`:''}<p class="detail-note">Curated snapshot; shared metadata is sourced from the same game group. Missing values without a source remain unknown. Warning categories are derived from supplied wording, not official ratings. Offer availability is not a live service or checkout guarantee.</p>`;
 }
 function showDetail(id){const g=dataById.get(Number(id));if(!g)return;if(!$('detail').open){lastFocus=document.activeElement;currentDetail=g;renderDetail(g);$('detail').showModal();$('detail').scrollTop=0;}else if(currentDetail?.id!==g.id){currentDetail=g;renderDetail(g);$('detail').scrollTop=0;$('detailTitle').setAttribute('tabindex','-1');$('detailTitle').focus({preventScroll:true});} }
 function openDrawer(open){if(open)setStoreDropdown(false);const mobile=matchMedia('(max-width:900px)').matches;if(mobile){$('layout').classList.toggle('drawer-open',open);$('shade').hidden=!open;$('filterToggle').setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':'';if(open)$('closeDrawer').focus();else $('filterToggle').focus()}else{state.desktopOpen=open;$('layout').classList.toggle('closed',!open);$('filterToggle').setAttribute('aria-expanded',String(open))}if(open)refreshFacets()}
 let toastTimer;function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,1700)}
 function debounce(fn,delay){let timer;return (...args)=>{clearTimeout(timer);timer=setTimeout(()=>fn(...args),delay)}}
-$('catalogueNotice').textContent=(isPreview?'UX PROTOTYPE · ':'CURATED SNAPSHOT · ')+games.length.toLocaleString('en-US')+' games · '+data.length.toLocaleString('en-US')+' entries';if(!isPreview){for(const option of $('pageSize').querySelectorAll('option'))if([4,6].includes(Number(option.value)))option.remove();if([4,6].includes(state.size)){state.size=demoSizes[state.mode];manualSize=false;}}$('brandIcon').innerHTML=icon('gamepad');$('searchIcon').innerHTML=icon('search');$('filterToggle').innerHTML=icon('filter')+' Filters';$('views').innerHTML=modes.map(([k,label,ico])=>`<button data-mode="${k}" aria-label="${label}" data-tip="${label}" aria-pressed="${state.mode===k}">${icon(ico)}<span class="viewlabel">${label}</span></button>`).join('');
+$('catalogueNotice').textContent=(isPreview?'UX PROTOTYPE · ':'CURATED SNAPSHOT · ')+games.length.toLocaleString('en-US')+' games · '+data.length.toLocaleString('en-US')+' entries';if(!isPreview){for(const option of $('pageSize').querySelectorAll('option'))if([4,6].includes(Number(option.value)))option.remove();if([4,6].includes(state.size)){state.size=demoSizes[state.mode];manualSize=false;}}$('brandIcon').innerHTML=icon('gamepad');$('searchIcon').innerHTML=icon('search');$('filterToggle').innerHTML=icon('filter')+'<span class="filter-label">Filters</span>';$('views').innerHTML=modes.map(([k,label,ico])=>`<button data-mode="${k}" aria-label="${label}" data-tip="${label}" aria-pressed="${state.mode===k}">${icon(ico)}<span class="viewlabel">${label}</span></button>`).join('');
 initRanges();
 $('ranges').addEventListener('input',e=>{if(e.target.matches('[data-range]'))changeRange(e.target)});
 $('ranges').addEventListener('change',e=>{if(e.target.matches('[data-range]'))changeRange(e.target)});
