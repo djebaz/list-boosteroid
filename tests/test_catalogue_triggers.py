@@ -7,8 +7,14 @@ from tools.catalogue_triggers import AUTHORITATIVE_RAW, classify, preview_mainte
 
 class CatalogueTriggerTests(unittest.TestCase):
     def test_raw_main_upload(self):
-        d = classify(["data/input/boosteroid-catalogue.csv"])
-        self.assertTrue(d.build and d.offline)
+        d = classify([AUTHORITATIVE_RAW])
+        self.assertTrue(d.build)
+        self.assertFalse(d.offline)
+        for path in ("src-py/catalogue_model.py", "tests/test_catalogue_html.py",
+                     ".github/workflows/build-catalogue.yml"):
+            with self.subTest(path=path):
+                mixed = classify([AUTHORITATIVE_RAW, path])
+                self.assertTrue(mixed.build and mixed.offline)
 
     def test_mode_tracks_the_authoritative_main_upload_and_keeps_stable_ids(self):
         for event, production, paths, manual, mode in (

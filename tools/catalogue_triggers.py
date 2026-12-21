@@ -45,7 +45,7 @@ def classify(paths, *, pull_request=False, draft=False, same_repository=True,
     rejected = tuple(sorted({p for p in paths if pull_request and
                              matches(p, RAW + GENERATED)}))
     relevant = any(matches(p, CATALOGUE) for p in paths)
-    offline = any(matches(p, OFFLINE) for p in paths)
+    offline = any(p != AUTHORITATIVE_RAW and matches(p, OFFLINE) for p in paths)
     orion = any(matches(p, ORION) for p in paths)
     return Decision(
         build=not rejected and (not pull_request or same_repository)

@@ -8,6 +8,7 @@ on:
     types: [opened, reopened, synchronize, ready_for_review]
   push:
     branches: [main]
+    paths-ignore: ['data/input/boosteroid-catalogue.csv']
   workflow_dispatch:
 permissions:
   contents: read
