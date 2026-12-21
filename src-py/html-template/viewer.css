@@ -729,6 +729,8 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .prices-number .discount,.prices-number .price-now{white-space:nowrap}
 .prices-spark{display:block;width:100%;max-width:180px;height:24px;margin-inline:auto}
 .prices-spark .history-plot{height:100%}
+.price-history-card,.prices-table{--history-steam-width:5px;--history-xbox-width:3px}
+.prices-table{--history-steam-width:3px;--history-xbox-width:2.5px}
 .history-plot{display:block;width:100%;overflow:visible}
 .history-plot{--history-color:var(--tag-border)}
 .history-xbox{--history-xbox-low:#a3e635;--history-xbox-high:#087f66;--history-color:var(--history-xbox-low)}
@@ -736,17 +738,15 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
  .history-plot :is(.history-line,.history-point){--history-color:color-mix(in srgb,var(--tag-border) var(--history-blue),var(--genre-border))}
  .history-plot .history-xbox :is(.history-line,.history-point){--history-color:color-mix(in srgb,var(--history-xbox-low) var(--history-blue),var(--history-xbox-high))}
 }
-.history-plot .history-line{fill:none;stroke-width:5px;vector-effect:non-scaling-stroke}
+.history-plot .history-line{fill:none;stroke-width:var(--history-steam-width);vector-effect:non-scaling-stroke}
 /* Xbox is painted after Steam. The narrower opaque stroke leaves both colors visible on overlaps. */
-.history-plot .history-xbox .history-line{stroke-width:3px}
+.history-plot .history-xbox .history-line{stroke-width:var(--history-xbox-width)}
 .history-plot .history-point{stroke:#d0dbed;stroke-width:.85px;vector-effect:non-scaling-stroke}
 .history-plot .history-dot{--history-dot-size:3.8px}
 .history-plot .history-dot-latest{--history-dot-size:5.6px}
 .history-plot .history-dot path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .history-plot .history-dot .history-point{stroke-width:var(--history-dot-size)}
 .history-plot .history-dot-outline{stroke:#d0dbed;stroke-width:calc(var(--history-dot-size) + .85px)}
-.prices-spark .history-line{stroke-width:3px}
-.prices-spark .history-xbox .history-line{stroke-width:2.5px}
 .history-plot .history-traces{isolation:isolate}
 .history-plot .history-traces .history-line{stroke-opacity:1}
 .history-plot .history-traces .history-xbox{mix-blend-mode:screen}
@@ -831,6 +831,6 @@ a.prices-store-name:hover{text-decoration:underline}
 .prices-pass svg{width:1em;height:1em}
 .history-legend{display:inline-flex;flex-wrap:wrap;column-gap:9px;row-gap:2px;align-items:center;font-size:11px;color:var(--muted)}
 .history-legend>span{display:inline-flex;align-items:center;gap:3px}
-.history-swatch{display:inline-block;width:12px;height:2px;background:linear-gradient(90deg,var(--genre-border),var(--tag-border))}
-.history-swatch.history-xbox{background:linear-gradient(90deg,var(--history-xbox-high),var(--history-xbox-low))}
+.history-swatch{display:inline-block;width:12px;height:var(--history-steam-width);background:linear-gradient(90deg,var(--genre-border),var(--tag-border))}
+.history-swatch.history-xbox{height:var(--history-xbox-width);background:linear-gradient(90deg,var(--history-xbox-high),var(--history-xbox-low))}
 .history-source+.history-legend{display:flex;margin-top:3px}
