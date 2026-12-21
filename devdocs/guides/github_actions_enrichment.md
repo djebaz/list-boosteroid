@@ -70,7 +70,7 @@ The Preview build job updates one bot-owned **Catalogue preview** comment after
 uploading its validated HTML. The H2 link points to that run's seven-day
 artifact. Failed builds keep any previous successful link and report the new
 failure. The comment step checks that its source SHA is still the current PR head.
-Preview runs are limited to branches from this repository. They have issues
+Preview runs are limited to branches from this repository. They have pull-request
 write permission for the comment only in the Preview job, with repository contents
 read-only and no commit-status write permission. This permission is repository-wide,
 not scoped to a single comment. Older preview archive refs are left untouched.

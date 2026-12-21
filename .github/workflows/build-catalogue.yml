@@ -77,9 +77,8 @@ jobs:
       needs.classify.outputs.build == 'true' && needs.classify.outputs.production == 'false'
     permissions:
       contents: read
-      issues: write
       actions: read
-      pull-requests: read
+      pull-requests: write
     uses: ./.github/workflows/build-catalogue-job.yml
     with:
       production: false
