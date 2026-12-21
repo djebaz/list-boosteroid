@@ -24,13 +24,15 @@ def is_xbox_entry(row):
     title = row.get("title") or ""
     if str(row.get("content_type") or "").casefold() in NON_GAME_CONTENT:
         return False
-    if row.get("steam_member") is True or INCOMPLETE_GAME.search(title_key(title)):
+    if INCOMPLETE_GAME.search(title_key(title)):
         return False
     explicit = (row.get("launch_platforms") or "").strip()
     platform = explicit or row.get("platforms") or ""
     tokens = {val.strip().casefold() for val in re.split(r"[|;,]", platform) if val.strip()}
     if explicit and tokens:
         return bool(tokens & STOREFRONT_NAMES)
+    if row.get("steam_member") is True:
+        return False
     urls = row.get("store_url") or row.get("store_urls") or ""
     return bool(tokens & STOREFRONT_NAMES or direct_ids(urls)
                 or re.search(r"\((?:xbox|microsoft store|windows store)\)\s*$", title, re.I))
