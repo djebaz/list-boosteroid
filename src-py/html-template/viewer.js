@@ -14,7 +14,7 @@ const payload=JSON.parse($('catalogue-data').textContent);
 const steamHistoryNode=$('steam-price-history');
 const steamPriceHistory=steamHistoryNode?.textContent?JSON.parse(steamHistoryNode.textContent):{};
 if(steamHistoryNode)steamHistoryNode.textContent='';
-const priceHistoryEnd=Number(document.querySelector('meta[name="steam-price-scan"]')?.content)||Object.values(steamPriceHistory).reduce((latest,points)=>Math.max(latest,points.at(-1)?.[0]||0),0);
+const priceHistoryEnd=Number($('steam-price-scan')?.content)||Object.values(steamPriceHistory).reduce((latest,points)=>Math.max(latest,points.at(-1)?.[0]||0),0);
 const priceHistoryStart=priceHistoryEnd-90*86400;
 function recoveredSteam(row){
  const appid=payload.recovered_steam?.[row.boosteroid_id];
