@@ -897,9 +897,7 @@ function plotLine(points,frame,start,displayEnd,detail,kind,days,backfillStart=n
   return '<g class="history-dot'+(latest?' history-dot-latest':'')+'"><path class="history-dot-outline"'+path+
    '/><path class="history-point"'+color(shade,'stroke')+path+'/></g>';
  }).join('');
- // Apply the highlight to the continuous stroke, not to the observed-price markers.
- const renderedStrokes=kind==='xbox'?'<g class="history-xbox-edge">'+strokes+'</g>':strokes;
- return '<g class="history-series history-'+kind+'">'+renderedStrokes+markers+'</g>';
+ return '<g class="history-series history-'+kind+'">'+strokes+markers+'</g>';
 }
 function xboxBackfillStart(series,start){
  const steam=series.find(o=>o.kind==='steam');

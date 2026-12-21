@@ -736,17 +736,17 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
  .history-plot :is(.history-line,.history-point){--history-color:color-mix(in srgb,var(--tag-border) var(--history-blue),var(--genre-border))}
  .history-plot .history-xbox :is(.history-line,.history-point){--history-color:color-mix(in srgb,var(--history-xbox-low) var(--history-blue),var(--history-xbox-high))}
 }
-.history-plot .history-line{fill:none;stroke-width:2.6px;vector-effect:non-scaling-stroke}
-/* Use a consistent Xbox stroke, including where both histories overlap. */
-.history-plot .history-xbox .history-line{stroke-width:2.4px;stroke-opacity:.7}
-.history-plot .history-xbox-edge{filter:drop-shadow(0 .6px 0 rgb(150 246 178 / .72))}
+.history-plot .history-line{fill:none;stroke-width:3.2px;vector-effect:non-scaling-stroke}
+/* Xbox is painted after Steam. The narrower opaque stroke leaves both colors visible on overlaps. */
+.history-plot .history-xbox .history-line{stroke-width:1.8px}
 .history-plot .history-point{stroke:#d0dbed;stroke-width:.85px;vector-effect:non-scaling-stroke}
 .history-plot .history-dot{--history-dot-size:3.8px}
 .history-plot .history-dot-latest{--history-dot-size:5.6px}
 .history-plot .history-dot path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .history-plot .history-dot .history-point{stroke-width:var(--history-dot-size)}
 .history-plot .history-dot-outline{stroke:#d0dbed;stroke-width:calc(var(--history-dot-size) + .85px)}
-.prices-spark .history-line,.prices-spark .history-xbox .history-line{stroke-width:1.75px}
+.prices-spark .history-line{stroke-width:2.4px}
+.prices-spark .history-xbox .history-line{stroke-width:1.2px}
 .price-history-card{position:relative;padding:13px 12px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
 .history-source{display:block;min-height:26px;margin-right:124px;color:var(--muted);font-size:12px}
 .price-timeline summary{position:absolute;top:3px;right:9px;min-height:36px;padding:8px 0;cursor:pointer;font-size:12px;font-weight:650}
