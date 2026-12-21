@@ -48,3 +48,6 @@ __pycache__/
 .venv/
 .env
 *.tmp
+
+# Local Microsoft Store price probe outputs
+/tmp/xbox-price-poc/
