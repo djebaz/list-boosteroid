@@ -13,7 +13,8 @@ build job is not a separate user-facing workflow.
 
 | Trigger | Build | Offline suite | Public publication |
 | --- | --- | --- | --- |
-| Authoritative raw CSV changed on main | Update catalogue + prices | Yes | After validated persistence |
+| Authoritative raw CSV only on main | Update catalogue + prices | No; build validates the actual input and output | After validated persistence |
+| Authoritative raw CSV plus code, workflow or test changes on main | Update catalogue + prices | Yes | After validated persistence |
 | Relevant main source/workflow push without raw CSV change | Update catalogue | Yes | After validated persistence |
 | Tests-only main change | None | Yes | No |
 | Orion-only change | None | Yes for relevant source | No; independent packaging |
