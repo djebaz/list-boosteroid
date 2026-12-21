@@ -26,7 +26,7 @@ function load(payload,preferences=null){
  vm.runInContext(prefix+'\nthis.viewer={data,state,filtered,collapseGames,gameKey,groupMembers,groupStoreLinks,computeFacetCounts,card,table,displayPrice,relatedEntries,changeViewMode,pageSizes,demoSizes,storeCounts,storeFilterMarkup,setStoreSelected,flags,status,cardWarnings,tableWarnings,tableAge,availabilityBadge,warn,warningCategories,warningImportance,warningOrder,warningRules,listingWarnings,warningScore,warningAgePoints,warningScoreDetail,steamDescriptors,warningSymbol,warningClass,pillClass,activeFilterChip,activeStoreChip,descriptionRuns,detailMarkup(g){renderDetail(g);return $("detailBody").innerHTML;}};',context);
  return context.viewer;
 }
-const defaults={cards:50,compact:100,table:200,dense:400};
+const defaults={cards:50,compact:100,table:200,dense:400,prices:50};
 for(const [mode,size] of Object.entries(defaults)){
  const fresh=load(payload,{mode});
  assert.equal(fresh.state.size,size);
@@ -46,6 +46,25 @@ manual.state.page=3;
 assert.ok(manual.changeViewMode('table'));
 assert.equal(manual.state.size,48);
 assert.equal(manual.state.page,1);
+// A visible result can sit well below the top of a large default page.
+const pagedPayload={...payload,rows:Array.from({length:505},(_,i)=>
+ fixtureRow(i+1,'Page game '+(i+1),'',true,'https://store.steampowered.com/app/'+(1000+i)+'/','9.99','Action','full'))};
+const paging=load(pagedPayload,{mode:'dense'});
+const ordered=paging.filtered();
+paging.state.page=2;
+assert.ok(paging.changeViewMode('prices',ordered[435].id));
+assert.equal(paging.state.page,9);
+assert.equal(paging.state.size,50);
+assert.ok(paging.changeViewMode('table',-1)); // Unavailable anchor: retain the previous result position.
+assert.equal(paging.state.page,3);
+const manualPaging=load(pagedPayload,{mode:'table',size:24,manualSize:true,sort:'name',dir:1});
+manualPaging.state.page=4;
+const manualAnchor=manualPaging.filtered()[80].id;
+assert.ok(manualPaging.changeViewMode('prices',manualAnchor));
+assert.equal(manualPaging.state.size,24);
+assert.equal(manualPaging.state.page,4);
+assert.equal(manualPaging.state.sort,'name');
+assert.equal(manualPaging.state.dir,1);
 const preview=load({...payload,preview:true});
 assert.equal(preview.state.size,4);
 preview.changeViewMode('dense');

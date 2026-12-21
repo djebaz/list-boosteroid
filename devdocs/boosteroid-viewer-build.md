@@ -94,6 +94,14 @@ Both table views put storefront icons in a dedicated Stores column immediately a
 
 Production page-size defaults: Cards 50, Compact cards 100, Table 200, Compact table 400 distinct games per page. Automatically saved older sizes are upgraded to the selected view's current default; explicitly selected valid sizes remain persistent across views and reloads. The small fixture-preview defaults are unchanged.
 
+### Switching views without losing the current game
+
+Switching between any of the five views preserves the visible game by grouped identity, even when automatic page sizes differ. The viewer opens the page containing that game and only scrolls if necessary to reveal it below the sticky toolbar. The selected view button retains keyboard focus. If a simultaneous filter change removes the anchor, the previous result position is clamped to the available results. Explicit page size, search, storefront selection, filters and sort remain unchanged.
+
+### Compact control hit areas
+
+The compact warning and table storefront controls extend their clickable area without enlarging visible pills, labels or icons. The table storefront layout leaves enough space between neighboring hit areas for unambiguous taps, while retaining the existing scrollable overflow. Keyboard focus and the existing action of each control are unchanged.
+
 ### Header storefront filtering
 
 The former All catalogue / Steam only selector is replaced by a Stores checkbox dropdown in the header. No selections means all stores; choose one or several with OR logic, counts show distinct matching games under the other active filters. The matching representative must independently satisfy storefront, search, price and other filters. Steam selection retains authoritative Steam membership, other stores use known URLs or explicit storefront title suffixes (including missing URLs), and unresolved entries remain selectable under Other / Unknown. Group icons still show all known offers, even if a different offer is selected. Store selections reset through All stores, removable chips, or Clear all. Click outside or press Escape to close the dropdown. No source or output schema changes.
