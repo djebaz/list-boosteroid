@@ -57,6 +57,11 @@ def active_pc_offer(availability, at):
         return False
 
 
+def is_game_product(product):
+    """Use product identity, not the broad marketing category 'Game'."""
+    return product.get("ProductType") == "Game" and product.get("ProductKind", "Game") == "Game"
+
+
 def quote(store_id, product, at):
     row = {"store_id": store_id, "market": "FR", "currency": "EUR", "status": "missing_product",
            "store_url": f"https://www.xbox.com/fr-FR/games/store/-/{store_id}"}
@@ -66,13 +71,14 @@ def quote(store_id, product, at):
                       if entry.get("Language") in ("fr", "fr-FR")), {})
     row.update(title=localized.get("ProductTitle"), publisher=localized.get("PublisherName"),
                developer=localized.get("DeveloperName"))
-    if product.get("ProductType") != "Game":
+    if not is_game_product(product):
         return dict(row, status="not_a_game")
 
     paid, zero = [], 0
     for entry in product.get("DisplaySkuAvailabilities", ()):
         sku = entry["Sku"]
-        if sku.get("Properties", {}).get("IsTrial") is not False:
+        if (sku.get("SkuType", "full") != "full"
+                or sku.get("Properties", {}).get("IsTrial") is not False):
             continue
         for availability in entry.get("Availabilities", ()):
             if not active_pc_offer(availability, at):

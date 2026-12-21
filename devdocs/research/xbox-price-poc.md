@@ -120,3 +120,15 @@ On resume from a recent version-2, version-3 or version-4 checkpoint, earlier em
 searches are retried with the new platform filter. Previously matched searches and
 fetched offers are kept. The Store search index is not exhaustive; no result does not prove that the
 game cannot be bought.
+
+
+### Game versus add-on
+
+The price probe requires a `Game` product type and rejects an explicit
+non-game product kind, regardless of broad marketing categories. It only
+considers full non-trial SKUs and still requires an active PC purchase offer.
+This excludes Microsoft add-ons of kind `Durable` and other non-game offers.
+A game bundle may itself be of kind `Game`; that does not make it the base
+game or remove the separate catalogue identity check. On the first resume
+with this selector, saved title searches are kept, but product quotes are
+fetched again to validate their product kinds.

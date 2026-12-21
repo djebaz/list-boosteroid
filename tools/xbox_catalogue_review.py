@@ -316,7 +316,7 @@ def main():
         source = args.catalogue.read_bytes()
         targets = load_targets(source)
         fingerprint = hashlib.sha256(source).hexdigest()
-        key = {"version": 5, "input_sha256": fingerprint, "discover": args.discover,
+        key = {"version": 6, "input_sha256": fingerprint, "discover": args.discover,
                "store_search": args.store_search}
         OUTPUT.mkdir(parents=True, exist_ok=True)
         path = OUTPUT / CHECKPOINT
@@ -326,15 +326,20 @@ def main():
                 raise ValueError("No checkpoint found; run without --resume first")
             state = json.loads(path.read_text(encoding="utf-8"))
             if state.get("version") == 1:
-                state = dict(state, version=5, store_search=args.store_search, searches={}, store_raw_titles={})
+                state = dict(state, version=6, store_search=args.store_search, searches={},
+                             store_raw_titles={}, quotes={})
             elif state.get("version") in (2, 3, 4):
                 # Earlier empty results may have rejected a platform label.
-                state = dict(state, version=5, store_raw_titles=state.get("store_raw_titles", {}), searches={
+                state = dict(state, version=6, quotes={}, store_raw_titles=state.get("store_raw_titles", {}), searches={
                     title: hits for title, hits in state["searches"].items() if hits
                 })
+            elif state.get("version") == 5:
+                # Kept searches are still useful, but old quotes lack the stricter product validation.
+                state = dict(state, version=6, quotes={})
             if any(state.get(k) != v for k, v in key.items()) or now - datetime.fromisoformat(
                     state["started_at"]) > timedelta(hours=2):
                 raise ValueError("Checkpoint is stale or from another CSV/mode; rerun without --resume")
+            write_json(path, state)
         else:
             state = dict(key, started_at=now.isoformat(), index_ids=None, quotes={}, searches={}, store_raw_titles={})
             write_json(path, state)
@@ -433,4 +438,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
