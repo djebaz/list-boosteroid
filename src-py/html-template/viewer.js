@@ -575,8 +575,9 @@ function setStoreDropdown(open,restoreFocus=false){
  else if(restoreFocus)$('storeToggle').focus();
 }
 function offerIcon(offer){
- const {entry,label,kind,url}=offer,tip=url?'Open '+label+' in a new tab':label+' · View entry (store link unavailable)';
- const attrs=' class="external store-link store-'+kind+'" aria-label="'+esc(tip+' for '+entry.name)+'" data-tip="'+esc(tip)+'" title="'+esc(tip)+'"';
+ const {entry,label,kind,url,priceSource}=offer;
+ const tip=(url?'Open '+label+' in a new tab':label+' · View entry (store link unavailable)')+(priceSource?' · Source of displayed price':'');
+ const attrs=' class="external store-link store-'+kind+(priceSource?' prices-store-source':'')+'" aria-label="'+esc(tip+' for '+entry.name)+'" data-tip="'+esc(tip)+'" title="'+esc(tip)+'"';
  return url?'<a'+attrs+' href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+storeSymbol(kind)+'</a>':'<button'+attrs+' data-game="'+entry.id+'">'+storeSymbol(kind)+'</button>';
 }
 function storeLink(g){return g.offers.map(offerIcon).join('');}
@@ -925,10 +926,30 @@ function gamePassBadge(members){
  return storefrontEligible('xbox')&&members.some(g=>xboxRecordForEntry(g.raw)?.game_pass===true)?
   '<span class="prices-pass" role="img" aria-label="Included in PC Game Pass" title="Included in PC Game Pass">'+storeSymbol('xbox')+'Pass</span>':'';
 }
-function priceStoreLabel(offer,badge){
- const label=esc(offer?.label||'—');
- const link=safeUrl(offer?.url);
- return '<span class="prices-offer-store">'+(link?'<a class="prices-store-name" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':'<span class="prices-store-name">'+label+'</span>')+badge+'</span>';
+function priceStoreLabel(offer){
+ const label=esc(offer.label),link=safeUrl(offer.url);
+ return link?'<a class="prices-store-name" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':'<span class="prices-store-name">'+label+'</span>';
+}
+function priceStorefronts(members,winner,highlightSource=false){
+ const stores=new Map();
+ function add(offer,prefer=false){
+  if(!storefrontEligible(offer.kind)||offer.label==='Store unknown')return;
+  const key=offer.kind==='external'?offer.label:offer.kind;
+  const current=stores.get(key);
+  if(!current||offer.url&&(prefer||!current.url))stores.set(key,offer);
+ }
+ for(const member of members){
+  member.offers.forEach(offer=>add(offer));
+  priceOffers(member).forEach(offer=>add(offer,true));
+ }
+ if(winner){
+  const key=winner.kind==='external'?winner.label:winner.kind;
+  const current=stores.get(key);
+  stores.set(key,{...winner,url:winner.url||(current?.entry.id===winner.entry.id?current.url:''),priceSource:highlightSource});
+ }
+ const icons=[...stores.values()].sort((a,b)=>Number(b.kind==='steam')-Number(a.kind==='steam')||a.label.localeCompare(b.label)).map(offerIcon).join('');
+ const badge=gamePassBadge(members);
+ return icons||badge?'<span class="prices-offer-store" role="group" aria-label="Storefronts">'+icons+badge+'</span>':'';
 }
 function pricesTable(items){
  const kinds=[...(steamDays.length&&storefrontEligible('steam')?['steam']:[]),...(xboxDays.length&&storefrontEligible('xbox')?['xbox']:[])];
@@ -936,11 +957,10 @@ function pricesTable(items){
   'Prices · Open a game for exact observations.'+(kinds.includes('steam')?' History: Steam France (EUR).':'');
  return '<div class="prices-table"><p class="table-note">'+note+'</p><table aria-label="Catalogue prices"><colgroup><col class="prices-name-col"><col class="prices-store-col"><col class="prices-value-col"><col class="prices-promo-col"><col class="prices-history-col"></colgroup><thead><tr><th scope="col">Game<span class="prices-mobile"> / store</span></th><th scope="col" class="prices-store">Storefront</th><th scope="col" class="prices-number">Price</th><th scope="col" class="prices-promo prices-number">Discount</th><th scope="col">History</th></tr></thead><tbody>'+items.map(g=>{
   const members=groupMembers(g).filter(member=>matches(member)),offer=bestPrice(members);
-  const display=offer||members.flatMap(member=>member.offers).find(o=>storefrontEligible(o.kind));
   const discount=offer&&offer.discount>0?'<span class="discount">−'+esc(offer.discount)+'%</span>':'';
   const unavailable='<span class="price-missing" role="img" aria-label="Current price unavailable">—</span>';
   const amount=offer?'<span class="price-now">'+esc(offer.free?'FREE':historyMoney.format(offer.amount/100))+'</span>':unavailable;
-  const store=priceStoreLabel(display,gamePassBadge(members));
+  const store=priceStorefronts(members,offer,true)||'<span class="price-missing">—</span>';
   return '<tr><td>'+name(g,pricesGameName(g))+'<div class="prices-mobile prices-store-mobile">'+store+'</div></td><td class="prices-store">'+store+'</td><td class="prices-number'+(offer?'':' prices-unavailable')+'">'+amount+(discount?'<div class="prices-mobile prices-promo-mobile">'+discount+'</div>':'')+'</td><td class="prices-promo prices-number">'+(discount||'<span class="price-missing" aria-hidden="true">—</span>')+'</td><td>'+rowHistory(members)+'</td></tr>';
  }).join('')+'</tbody></table></div>';
 }
@@ -968,14 +988,15 @@ function storePriceHistory(members){
   (series.length>1?historyLegend(series.map(o=>o.kind)):'')+chart+'<details class="price-timeline"><summary>Price timeline</summary><ol>'+timeline+'</ol><p class="detail-note">The chart connects catalogue dates, using the last known price when no new value was recorded. '+(single?'If only one price was recorded for a storefront, that price is extended across the chart for display only. ':'')+(xboxBackfillStart(series,start)===null||series.find(o=>o.kind==='xbox')?.history.length===1?'':'The first Xbox price is carried back to the first Steam observation for display only. ')+'The timeline lists recorded observations only. Check the storefront for the live offer.</p></details></section>';
 }
 function pricesDetail(members){
- const offer=bestPrice(members),badge=gamePassBadge(members);
- const name=priceStoreLabel(offer,badge);
+ const offer=bestPrice(members);
+ const source=offer?priceStoreLabel(offer):'';
+ const storefronts=priceStorefronts(members,offer);
  const amount=offer?esc(offer.free?'FREE':historyMoney.format(offer.amount/100)):'<span class="muted">Price unavailable</span>';
  const discounted=offer?.discount>0;
  const discount=discounted?'<span class="discount">−'+esc(offer.discount)+'%</span>':'';
  const original=discounted&&offer.original!==null?'<s class="price-original">'+esc(historyMoney.format(offer.original/100))+'</s>':'';
  const verified=offer?.verifiedAt?'<small class="offer-source">Last verified '+esc(historyDate.format(new Date(offer.verifiedAt*1000)))+'</small>':'';
- return '<div class="price-row"><span class="price-now">'+amount+'</span>'+original+discount+name+'</div>'+verified;
+ return '<div class="price-row"><span class="price-now">'+amount+'</span>'+original+discount+source+storefronts+'</div>'+verified;
 }
 function renderDetail(g){
  $('detailTitle').textContent=state.mode==='prices'?pricesGameName(g):g.name;
