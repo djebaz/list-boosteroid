@@ -25,7 +25,7 @@ const steamHistory={
  '11':[[day0,899,899,0,false],[day1,899,899,0,false]],
 };
 const xboxHistory={
- '2':{store_id:'9P7T44TTDL7M',game_pass:false,verified_at:day1,history:[[day0,2999,2999,0,false],[day1,2999,749,75,false]]},
+ '2':{store_id:'9P7T44TTDL7M',game_pass:false,verified_at:day1,history:[[day1,2999,749,75,false]]},
  '4':{store_id:'9N7NQGF9BSTZ',game_pass:true,verified_at:day1,history:[[day0,1999,1999,0,false],[day1,1999,1199,40,false]]},
  '5':{store_id:'9PJPCB188SVG',game_pass:true,verified_at:null,history:[]},
  '6':{store_id:'9NCT87FKQ4GM',game_pass:null,verified_at:day1,history:[[day1,999,999,0,false]]},
@@ -53,13 +53,20 @@ assert.doesNotMatch(markup,/−50%/);
 assert.match(markup,/xbox\.com\/fr-FR\/games\/store\/-\/9P7T44TTDL7M/);
 assert.match(markup,/history-steam/);
 assert.match(markup,/history-xbox/);
+assert.match(markup,/carried back to the first visible Steam observation/);
+const xboxStroke=markup.match(/class="history-series history-xbox">([\s\S]*?)<\/g>/)?.[1];
+assert.match(xboxStroke,/d="M2\.00 [\d.]+ L154\.00 /);
+assert.doesNotMatch(xboxStroke,/stroke-dasharray/);
 assert.match(row(html(),5),/Included in PC Game Pass/);
 assert.match(row(html(),5),/Current price unavailable/);
 assert.doesNotMatch(row(html(),5),/€0|FREE|history-xbox/);
 assert.match(row(html(),6),/€9\.99/);
 assert.doesNotMatch(row(html(),6),/history-xbox/);
 assert.match(v.show(v.filtered()[0]),/Steam · €9\.99/);
-assert.match(v.show(v.filtered()[0]),/Xbox \/ Microsoft Store · €7\.49/);
+const twoStoreDetail=v.show(v.filtered()[0]);
+assert.match(twoStoreDetail,/Xbox \/ Microsoft Store · €7\.49/);
+assert.match(twoStoreDetail,/carried back to the first Steam observation for display only/);
+assert.equal((twoStoreDetail.match(/<time [^>]+>[^<]+<\/time> · Xbox/g)||[]).length,1);
 assert.match(v.show(v.filtered()[0]),/Last verified 16 Dec 2025/);
 v.state.stores.add('steam');
 assert.deepEqual(Array.from(v.filtered(),g=>g.id),[3,1]);
@@ -72,7 +79,7 @@ assert.doesNotMatch(filteredDetail,/history-xbox|Xbox \/ Microsoft Store · €7
 v.state.stores.clear();v.state.stores.add('xbox');
 markup=row(html(),2);
 assert.match(markup,/€7\.49/);
-assert.doesNotMatch(markup,/history-steam|Steam/);
+assert.doesNotMatch(markup,/history-steam|Steam|carried back/);
 const old=fixture(false);
 assert.match(old.pricesTable(old.filtered()),/Steam France/);
 assert.doesNotMatch(old.pricesTable(old.filtered()),/history-xbox|prices-pass/);
