@@ -1,5 +1,5 @@
 name: Build Boosteroid catalogue
-run-name: Catalogue ${{ github.event_name == 'schedule' && 'refresh_prices' || inputs.mode || 'incremental' }} (${{ github.head_ref || github.ref_name }})
+run-name: Catalogue · ${{ github.event_name == 'schedule' && 'Update catalogue + prices' || inputs.mode || (github.event_name == 'push' && 'Automatic update' || 'Update catalogue') }} (${{ github.head_ref || github.ref_name }})
 on:
   push:
     branches: [main]
@@ -14,8 +14,8 @@ on:
       mode:
         type: choice
         description: Catalogue build mode
-        options: [incremental, refresh_prices, html_only]
-        default: incremental
+        options: ["Update catalogue", "Update catalogue + prices", "HTML only"]
+        default: "Update catalogue"
       max_minutes:
         type: choice
         description: Maximum duration in minutes
@@ -40,6 +40,7 @@ jobs:
       head: ${{ steps.paths.outputs.head }}
       branch: ${{ steps.paths.outputs.branch }}
       mode: ${{ steps.paths.outputs.mode }}
+      mode_label: ${{ steps.paths.outputs.mode_label }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -51,6 +52,7 @@ jobs:
           BUILD_MODE: ${{ inputs.mode }}
         run: python tools/catalogue_ci.py
   production:
+    name: ${{ needs.classify.outputs.mode_label }}
     needs: classify
     if: needs.classify.outputs.build == 'true' && needs.classify.outputs.production == 'true'
     permissions:

@@ -4,7 +4,8 @@ from dataclasses import dataclass
 from fnmatch import fnmatchcase
 from pathlib import PurePosixPath
 
-RAW = ("data/input/boosteroid-catalogue.csv", "data/boosteroid-catalogue-*.csv")
+AUTHORITATIVE_RAW = "data/input/boosteroid-catalogue.csv"
+RAW = (AUTHORITATIVE_RAW, "data/boosteroid-catalogue-*.csv")
 GENERATED = ("data/cache/**", "data/steam-price-watch/**", "data/output/**")
 TEST_OUTPUT = ("data/output-test/**",)
 CATALOGUE = RAW + (
@@ -62,6 +63,15 @@ def test_output_only(paths):
     return bool(paths) and all(matches(path, TEST_OUTPUT) for path in paths)
 
 
+def preview_maintenance_only(paths):
+    """Changes that cannot affect a catalogue preview or the offline suite."""
+    paths = tuple(paths)
+    return bool(paths) and all(
+        matches(path, TEST_OUTPUT) or path.startswith("devdocs/") or path.endswith(".md")
+        for path in paths
+    )
+
+
 def main():
     """Classify a GitHub event using a complete local Git diff."""
     import json
@@ -77,7 +87,7 @@ def main():
     kind = os.environ["GITHUB_EVENT_NAME"]
     pr = event.get("pull_request")
     changed_count = None
-    output_only_update = False
+    maintenance_update = False
     if pr:
         base, head = pr["base"]["sha"], pr["head"]["sha"]
         # Disable rename detection so both sides are always classified.
@@ -93,8 +103,8 @@ def main():
         # entire PR still includes source changes. The full diff is still guarded.
         if event.get("action") == "synchronize" and event.get("before"):
             delta = git("diff", "--no-renames", "--name-only", "-z", event["before"], head)
-            if test_output_only(os.fsdecode(p) for p in delta.split(b"\0") if p):
-                output_only_update = True
+            if preview_maintenance_only(os.fsdecode(p) for p in delta.split(b"\0") if p):
+                maintenance_update = True
                 decision = replace(decision, build=False, offline=False, orion=False)
     elif kind == "push":
         before, after = event["before"], event["after"]
@@ -108,7 +118,7 @@ def main():
         raise ValueError(f"Unsupported event: {kind}")
     reason = ("Protected production paths changed" if decision.rejected else
               "Manual offline dispatch" if kind == "workflow_dispatch" else
-              "Test-output-only update" if output_only_update else
+              "Documentation/generated-preview-only update" if maintenance_update else
               "Draft pull request" if pr and pr["draft"] else
               "Relevant source, workflow or test changes" if decision.offline else
               "No relevant offline paths changed")

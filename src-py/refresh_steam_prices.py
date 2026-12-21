@@ -152,6 +152,7 @@ def refresh(apps, free, baseline, state, *, batch_size, free_checks, summary):
     prior = state["apps"]
     known_free = free | {key for key, points in prior.items() if points[-1][4]}
     counts = summary["counts"]
+    counts["promotions_started"] = counts["promotions_ended"] = 0
     def fetch(chunk, detail=False):
         summary["requests"] += 1
         return request(chunk, detail=detail), int(time.time())
@@ -195,6 +196,11 @@ def refresh(apps, free, baseline, state, *, batch_size, free_checks, summary):
             counts["final_price_decreased" if values[1] < old[1] else "final_price_increased"] += 1
         if old is not None and old[0] != values[0]:
             counts["base_price_changed"] += 1
+        if old is not None and not old[3] and not values[3]:
+            if old[2] == 0 and values[2] > 0:
+                counts["promotions_started"] += 1
+            if old[2] > 0 and values[2] == 0:
+                counts["promotions_ended"] += 1
         source = "price_history" if points else "previous_curated_csv" if old else "none"
         change = describe_change(old, values)
         append_quote(prior, appid, observed, values)

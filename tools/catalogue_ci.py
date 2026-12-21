@@ -6,9 +6,9 @@ from pathlib import Path
 import subprocess
 
 if __package__:
-    from .catalogue_triggers import classify, test_output_only
+    from .catalogue_triggers import AUTHORITATIVE_RAW, classify, preview_maintenance_only
 else:
-    from catalogue_triggers import classify, test_output_only
+    from catalogue_triggers import AUTHORITATIVE_RAW, classify, preview_maintenance_only
 
 
 def git(*args):
@@ -51,17 +51,36 @@ def emit(values):
             print(f"{key}={str(value).lower() if isinstance(value, bool) else value}", file=stream)
 
 
+MODE_LABELS = {
+    "incremental": "Update catalogue",
+    "refresh_prices": "Update catalogue + prices",
+    "html_only": "HTML only",
+}
+
+
+def catalogue_mode(event, *, production, manual_mode="", paths=()):
+    if event == "schedule" or (event == "push" and production and AUTHORITATIVE_RAW in paths):
+        return "refresh_prices"
+    if event != "workflow_dispatch":
+        return "incremental"
+    aliases = {label: mode for mode, label in MODE_LABELS.items()}
+    mode = aliases.get(manual_mode, manual_mode) or "incremental"
+    if mode not in MODE_LABELS:
+        raise ValueError("Invalid catalogue mode")
+    if mode == "refresh_prices" and not production:
+        raise ValueError("Steam price refresh is only available on main")
+    return mode
+
+
 def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     kind = os.environ["GITHUB_EVENT_NAME"]
     repository = os.environ["GITHUB_REPOSITORY"]
     head = os.environ["GITHUB_SHA"]
     branch = os.environ["GITHUB_REF_NAME"]
-    mode = os.environ.get("BUILD_MODE") or "incremental"
+    paths = []
     pr = event.get("pull_request")
     production = kind in ("push", "schedule", "workflow_dispatch") and os.environ["GITHUB_REF"] == "refs/heads/main"
-    if kind == "schedule":
-        mode = "refresh_prices"
     if kind == "workflow_dispatch" and not production:
         if os.environ.get("GITHUB_REF_TYPE") != "branch":
             raise ValueError("Dispatch requires a branch")
@@ -77,18 +96,18 @@ def main():
             raise ValueError(f"Protected paths changed: {decision.rejected!r}")
         enabled = decision.build
         if kind == "pull_request" and event.get("action") == "synchronize" and event.get("before"):
-            if test_output_only(changed(event["before"], head)):
+            if preview_maintenance_only(changed(event["before"], head)):
                 enabled = False
     elif kind == "push":
-        enabled = production and classify(changed(event["before"], event["after"])).build
+        paths = changed(event["before"], event["after"])
+        enabled = production and classify(paths).build
     elif kind in ("schedule", "workflow_dispatch"):
         enabled = True
     else:
         raise ValueError(f"Unsupported event {kind}")
-    if mode not in ("incremental", "refresh_prices", "html_only"):
-        raise ValueError("Invalid catalogue mode")
+    mode = catalogue_mode(kind, production=production, manual_mode=os.environ.get("BUILD_MODE", ""), paths=paths)
     emit({"build": enabled, "production": production, "pr": pr["number"] if pr else 0,
-          "head": head, "branch": branch, "mode": mode})
+          "head": head, "branch": branch, "mode": mode, "mode_label": MODE_LABELS[mode]})
 
 
 if __name__ == "__main__":

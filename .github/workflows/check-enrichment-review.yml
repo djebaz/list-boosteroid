@@ -2,10 +2,10 @@ name: Offline checks
 on:
   pull_request:
     branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft]
+    types: [opened, reopened, synchronize, ready_for_review]
   pull_request_target:
     branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft]
+    types: [opened, reopened, synchronize, ready_for_review]
   push:
     branches: [main]
   workflow_dispatch:
@@ -14,7 +14,7 @@ permissions:
 jobs:
   guard:
     name: Trusted protected paths
-    if: github.event_name == 'pull_request_target'
+    if: github.event_name == 'pull_request_target' && !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -65,7 +65,7 @@ jobs:
             echo "## Trusted guard — base checkout unavailable; see job log" >> "$GITHUB_STEP_SUMMARY"
           fi
   classify:
-    if: github.event_name != 'pull_request_target'
+    if: github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
     name: Classify offline checks
     runs-on: ubuntu-latest
     outputs:

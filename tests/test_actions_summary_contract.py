@@ -130,6 +130,19 @@ class ReportingContractTests(unittest.TestCase):
             self.assertIn(f"/commit/{sha}", text)
             self.assertEqual("Served HTML matches the validated build artifact" in text, live == "success")
 
+    def test_price_report_leads_with_final_movements_without_combining_causes(self):
+        self.save("data/steam-price-watch/summary.json", {
+            "status": "complete", "appids": 1641,
+            "counts": {"final_price_decreased": 2, "final_price_increased": 2,
+                       "promotions_started": 2, "promotions_ended": 1,
+                       "base_price_changed": 1, "retained_last_observation": 22,
+                       "unchanged": 1300},
+        })
+        text = "\n".join(report.steam_prices())
+        self.assertLess(text.index("4 App IDs"), text.index("| Inventory |"))
+        self.assertIn("2 starts · 1 ends · 1 base-price changes (may overlap)", text)
+        self.assertIn("1,300 verified unchanged · 22 carried forward", text)
+
     def test_missing_price_report_does_not_invent_zero_counts(self):
         with patch.dict(os.environ, {"BUILD_PRODUCTION": "true"}):
             text = "\n".join(report.steam_prices())

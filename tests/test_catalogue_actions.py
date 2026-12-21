@@ -240,7 +240,7 @@ class PreviewRoutingTests(unittest.TestCase):
             self.assertEqual(git("rev-parse", commit + "^"), head)
             self.assertNotIn("[skip ci]", git("show", "-s", "--format=%B", head))
             self.assertEqual(git("show", "-s", "--format=%B", commit),
-                             "Update catalogue test outputs (PR #38, run 123)\n\n[skip ci]")
+                             "Update catalogue test outputs (PR #38, run 123)")
             self.assertEqual(set(git("diff", "--name-only", head, commit).splitlines()),
                              {"data/output-test/" + name for name in state.OUTPUTS})
             self.assertEqual(git("ls-remote", "origin", "refs/heads/feature").split()[0], commit)
@@ -419,6 +419,27 @@ AssertionError: 1;Example;store;snapshot
         ) as extract:
             self.assertNotIn("Failed checks excerpt", "\n".join(actions_summary.checks()))
         extract.assert_not_called()
+
+
+class PreviewCommitStatusTests(unittest.TestCase):
+    def test_preview_status_is_scoped_to_the_generated_commit_and_source_run(self):
+        source, generated = "a" * 40, "b" * 40
+        with patch.object(publisher.subprocess, "run") as call:
+            publisher.publish_preview_status({"id": 123, "head_sha": source}, generated)
+        args, kwargs = call.call_args
+        self.assertIn(f"repos/{publisher.REPOSITORY}/statuses/{generated}", args[0])
+        self.assertNotIn(f"repos/{publisher.REPOSITORY}/statuses/{source}", args[0])
+        self.assertIn("context=catalogue/preview-saved", args[0])
+        self.assertIn(f"target_url=https://github.com/{publisher.REPOSITORY}/actions/runs/123", args[0])
+        self.assertTrue(kwargs["check"])
+
+    def test_preview_status_rejects_an_invalid_commit_or_run(self):
+        with patch.object(publisher.subprocess, "run") as call:
+            with self.assertRaisesRegex(ValueError, "Invalid preview commit"):
+                publisher.publish_preview_status({"id": 123}, "feature")
+            with self.assertRaisesRegex(ValueError, "Invalid source run ID"):
+                publisher.publish_preview_status({"id": "123"}, "a" * 40)
+        call.assert_not_called()
 
 
 if __name__ == "__main__":
