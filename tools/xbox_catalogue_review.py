@@ -25,13 +25,14 @@ from game_identity import identity_decision, normalized
 
 DEFAULT_INPUT = ROOT / "data/input/boosteroid-catalogue.csv"
 PC_INDEX_URL = "https://catalog.gamepass.com/sigls/v2"
+STORE_SEARCH_URL = "https://displaycatalog.mp.microsoft.com/v7.0/productFamilies/autosuggest"
 PC_INDEX_ID = "fdd9e2a7-0fee-49f6-ad69-4354098401ff"  # Microsoft PC collection, not a game mapping.
 STORE_ID = re.compile(r"[A-Z0-9]{12}")
 STORE_PATH = re.compile(r"/(?:games/)?store/(?:[^/]+/)?([A-Z0-9]{12})(?:/|$)", re.I)
 CHECKPOINT = "review-checkpoint.json"
 REVIEW_COLUMNS = ("boosteroid_id", "boosteroid_title", "match_status", "source", "title_check",
                   "notes", "boosteroid_store_url", "boosteroid_publisher", "boosteroid_developer",
-                  "quote_status", "observed_at", *CSV_COLUMNS[0:2],
+                  "quote_status", "observed_at", "pc_game_pass", *CSV_COLUMNS[0:2],
                   *CSV_COLUMNS[3:])
 
 
@@ -92,6 +93,51 @@ def pc_index():
     return ids
 
 
+def search_title(title):
+    return re.sub(r"\s*[([](?:xbox|microsoft store|windows store)[)\]]\s*$", "", title, flags=re.I).strip()
+
+
+def store_candidates(title):
+    """Return possible PC catalogue IDs, never a verified mapping."""
+    base = normalized(title)
+    if not base:
+        return []
+    query = urlencode({"query": search_title(title), "market": "FR", "languages": "fr-FR",
+                       "platformdependencyname": "windows.desktop", "productFamilyNames": "Games",
+                       "topProducts": 10})
+    with urlopen(f"{STORE_SEARCH_URL}?{query}", timeout=15) as response:
+        payload = response.read(256 * 1024 + 1)
+    if len(payload) > 256 * 1024:
+        raise ValueError("Microsoft Store search response exceeded the probe limit")
+    data = json.loads(payload)
+    hits = {}
+    for family in data["Results"]:
+        for item in family["Products"]:
+            title_found = item.get("Title", "")
+            sid = item.get("ProductId", "").upper()
+            if item.get("Type") != "Game" or not STORE_ID.fullmatch(sid):
+                continue
+            key = normalized(title_found)
+            # Basic search for the same title or its explicit Standard offer;
+            # other editions, sequels and add-ons are not stand-ins.
+            if key == base or key in {base + " standard edition", base + " édition standard",
+                                      base + " edition standard"}:
+                hits[sid] = {"store_id": sid, "search_title": title_found}
+    return sorted(hits.values(), key=lambda h: h["store_id"])
+
+
+def pc_match_index(state):
+    index = defaultdict(set)
+    quotes = state["quotes"]
+    for sid in state["index_ids"] or ():
+        q = quotes.get(sid, {})
+        if q.get("status") not in (None, "missing_product", "not_a_game"):
+            for title in q.get("titles", ()):
+                if normalized(title):
+                    index[normalized(title)].add(sid)
+    return index
+
+
 def summarize(store_id, product, now):
     result = quote(store_id, product, now)
     titles = sorted({p["ProductTitle"] for p in (product or {}).get("LocalizedProperties", ())
@@ -103,13 +149,8 @@ def summarize(store_id, product, now):
 
 def review_rows(targets, state):
     quotes = state["quotes"]
-    index = defaultdict(set)
-    for sid in state["index_ids"] or ():
-        q = quotes.get(sid, {})
-        if q.get("status") not in (None, "missing_product", "not_a_game"):
-            for title in q.get("titles", ()):
-                if normalized(title):
-                    index[normalized(title)].add(sid)
+    index = pc_match_index(state)
+    pc_ids = set(state["index_ids"] or ())
     ready = set(state["index_ids"] or ()) <= quotes.keys() and state["index_ids"] is not None
     result = []
     for target in targets:
@@ -118,33 +159,51 @@ def review_rows(targets, state):
         source = "store_link" if direct else "pc_index"
         ids = direct or sorted(index.get(normalized(source_title), ()))
         base = {k: v for k, v in target.items() if k != "ids"}
+        search_hits = state["searches"].get(normalized(source_title))
+        discovered = {hit["store_id"]: hit["search_title"] for hit in search_hits or ()}
+        ids = list(dict.fromkeys([*ids, *discovered]))
         if not ids:
-            status = "no_index_match" if ready else "index_incomplete" if state["discover"] else "missing_store_id"
-            result.append(dict(base, match_status=status, source=source))
+            if search_hits is not None:
+                status, source = "no_store_candidate", "store_search"
+            elif state["store_search"]:
+                status, source = "store_search_pending", "store_search"
+            else:
+                status = "no_index_match" if ready else "index_incomplete" if state["discover"] else "missing_store_id"
+            result.append(dict(base, match_status=status, source=source, pc_game_pass="unknown"))
             continue
         for sid in ids:
             q = quotes.get(sid, {})
-            checks = [identity_decision(source_title, title) for title in q.get("titles", ())]
+            from_search = sid in discovered and sid not in direct
+            origin = "store_search" if from_search else source
+            names = list(q.get("titles", ()))
+            if from_search:
+                names.append(discovered[sid])
+            checks = [identity_decision(source_title, title) for title in names]
             if any(kind == "same_game" for kind, _ in checks):
                 identity, notes = "same_game", ""
             elif checks:
-                kind, reasons = next((t for t in checks if t[0] == "manual_review"), checks[0])
-                identity, notes = kind, "; ".join(reasons)
+                identity, reasons = next((t for t in checks if t[0] == "manual_review"), checks[0])
+                notes = "; ".join(reasons)
             else:
                 identity, notes = "unknown", ""
             if not q:
                 status = "not_queried"
-            elif len(ids) > 1:
-                status = "ambiguous_store_id" if direct else "ambiguous_title"
+            elif from_search:
+                status = "store_candidate" if identity == "same_game" else "store_edition_candidate"
+            elif direct and len(direct) > 1:
+                status = "ambiguous_store_id"
             elif not direct:
-                status = "title_candidate"  # Never auto-accept a title-only match.
+                status = "title_candidate" if len(ids) == 1 else "ambiguous_title"
             elif identity != "same_game":
                 status = "review_direct_identity"
             else:
                 status = "direct_title_match"
             clean = {k: v for k, v in q.items() if k not in {"status", "titles", "store_id"}}
+            if from_search and not clean.get("title"):
+                clean["title"] = discovered[sid]
+            pass_status = "listed" if sid in pc_ids else "not_listed" if state["index_ids"] is not None else "unknown"
             result.append(dict(base, **clean, store_id=sid, match_status=status,
-                               source=source, title_check=identity, notes=notes,
+                               source=origin, title_check=identity, notes=notes, pc_game_pass=pass_status,
                                quote_status=q.get("status", "not_queried")))
     return result
 
@@ -173,17 +232,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalogue", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--discover", action="store_true", help="Propose missing IDs from the PC Game Pass product index")
+    parser.add_argument("--store-search", action="store_true", help="Search all Microsoft Store PC offers for unresolved entries")
+    parser.add_argument("--max-searches", type=int, default=25, help="Max new Store title searches in this run (1–200)")
     parser.add_argument("--resume", action="store_true", help="Reuse a checkpoint for the same CSV and mode (up to 2 hours)")
     parser.add_argument("--max-batches", type=int, default=50, help="Maximum product requests this invocation (1–50)")
     args = parser.parse_args()
     if not 1 <= args.max_batches <= 50:
         parser.error("--max-batches must be between 1 and 50")
 
+    if not 1 <= args.max_searches <= 200:
+        parser.error("--max-searches must be between 1 and 200")
+
     try:
         source = args.catalogue.read_bytes()
         targets = load_targets(source)
         fingerprint = hashlib.sha256(source).hexdigest()
-        key = {"version": 1, "input_sha256": fingerprint, "discover": args.discover}
+        key = {"version": 2, "input_sha256": fingerprint, "discover": args.discover,
+               "store_search": args.store_search}
         OUTPUT.mkdir(parents=True, exist_ok=True)
         path = OUTPUT / CHECKPOINT
         now = datetime.now(UTC)
@@ -191,16 +256,36 @@ def main():
             if not path.exists():
                 raise ValueError("No checkpoint found; run without --resume first")
             state = json.loads(path.read_text(encoding="utf-8"))
+            if state.get("version") == 1:
+                state = dict(state, version=2, store_search=args.store_search, searches={})
             if any(state.get(k) != v for k, v in key.items()) or now - datetime.fromisoformat(
                     state["started_at"]) > timedelta(hours=2):
                 raise ValueError("Checkpoint is stale or from another CSV/mode; rerun without --resume")
         else:
-            state = dict(key, started_at=now.isoformat(), index_ids=None, quotes={})
+            state = dict(key, started_at=now.isoformat(), index_ids=None, quotes={}, searches={})
             write_json(path, state)
 
         direct = list(dict.fromkeys(i for row in targets for i in row["ids"]))
         phases = ["direct", "discovery"] if args.discover and any(not r["ids"] for r in targets) else ["direct"]
-        stopped, requests = None, 0
+        stopped, requests, searches = None, 0, 0
+
+        def load_prices(ids, label):
+            nonlocal stopped, requests
+            pending = [i for i in dict.fromkeys(ids) if i not in state["quotes"]]
+            for start in range(0, len(pending), LIMIT):
+                if requests >= args.max_batches:
+                    stopped = "batch_budget"
+                    return
+                batch = pending[start:start + LIMIT]
+                if requests or searches:
+                    time.sleep(1)
+                data = {p["ProductId"]: p for p in fetch(batch)["Products"]}
+                observed = datetime.now(UTC)
+                state["quotes"].update({i: summarize(i, data.get(i), observed) for i in batch})
+                requests += 1
+                write_json(path, state)
+                print(f"{label}: {min(start + LIMIT, len(pending))}/{len(pending)} pending IDs", flush=True)
+
         try:
             for phase in phases:
                 if phase == "discovery" and state["index_ids"] is None:
@@ -210,29 +295,37 @@ def main():
                     print("Reading the Microsoft PC product index…", flush=True)
                     state["index_ids"] = pc_index()
                     write_json(path, state)
-                ids = direct if phase == "direct" else state["index_ids"]
-                pending = [i for i in ids if i not in state["quotes"]]
-                for start in range(0, len(pending), LIMIT):
-                    if requests >= args.max_batches:
-                        stopped = "batch_budget"
-                        break
-                    batch = pending[start:start + LIMIT]
-                    if requests:
-                        time.sleep(1)
-                    data = {p["ProductId"]: p for p in fetch(batch)["Products"]}
-                    observed = datetime.now(UTC)
-                    state["quotes"].update({i: summarize(i, data.get(i), observed) for i in batch})
-                    requests += 1
-                    write_json(path, state)
-                    print(f"{phase}: {min(start + LIMIT, len(pending))}/{len(pending)} pending IDs", flush=True)
+                load_prices(direct if phase == "direct" else state["index_ids"], phase)
                 if stopped:
                     break
+            if args.store_search and not stopped:
+                indexed = pc_match_index(state)
+                priced = {i for i, q in state["quotes"].items() if q["status"] == "quoted"}
+                for row in targets:
+                    title = row["boosteroid_title"]
+                    title_key = normalized(title)
+                    if not title_key or title_key in state["searches"]:
+                        continue
+                    if priced.intersection(row["ids"] or indexed.get(title_key, ())):
+                        continue
+                    if searches >= args.max_searches:
+                        stopped = "search_budget"
+                        break
+                    if searches or requests:
+                        time.sleep(1)
+                    state["searches"][title_key] = store_candidates(title)
+                    searches += 1
+                    write_json(path, state)
+                    print(f"store search {searches}: {title}", flush=True)
+                load_prices((hit["store_id"] for hits in state["searches"].values() for hit in hits),
+                            "Store candidates")
         except (URLError, TimeoutError) as exc:
             stopped = f"{type(exc).__name__}: {exc}"
         out = review_rows(targets, state)
         write_json(OUTPUT / "review.json", {
             "catalogue_rows": len(targets), "output_rows": len(out), "stopped": stopped,
             "index_complete": state["index_ids"] is not None and set(state["index_ids"]) <= state["quotes"].keys(),
+            "store_titles_searched": len(state["searches"]),
             "statuses_by_row": dict(Counter(r["match_status"] for r in out)), "rows": out,
         })
         write_review(out)

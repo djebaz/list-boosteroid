@@ -73,3 +73,33 @@ with no per-run folders. The original `prices.csv` / `prices.json` probe is left
 unchanged. The PC Game Pass list is only a candidate discovery source, not proof
 of subscription access, and this POC does not resolve series/edition hub pages
 automatically. No automatic approvals, publication, or CI integration.
+
+### Look outside Game Pass
+
+```sh
+python tools/xbox_catalogue_review.py --discover --store-search
+```
+
+`--store-search` queries Microsoft's public PC Store search in market `FR`,
+not the Game Pass list. It looks up targets with no price from a direct link
+or PC-index candidate. It queues same-title results and explicit Standard
+edition suggestions for review, then validates whether each has a public
+Windows Desktop purchase offer. It does not borrow a Deluxe, DLC or console
+price. A linked or indexed price can still be checked in the flat CSV along
+with any supplemental Store suggestions. With `--store-search` alone, no
+Game Pass request runs; paid offers still work and the subscription field
+stays unknown.
+
+`pc_game_pass` is separate from the price: `listed` means the exact Store ID
+is in the retrieved French PC index, `not_listed` means that exact ID was not
+present (not a guarantee about related editions), and `unknown` means there
+is no ID or that index was not retrieved. Original links, including their
+source locale, are preserved; requests and generated verification links
+always target France.
+
+Store title searches default to 25 new requests per invocation and are
+checkpointed individually. If it pauses at that limit, append `--resume`.
+You can also resume a recent earlier `--discover`-only run on the identical
+CSV with `--discover --store-search --resume` to reuse its existing results.
+The Store search index is not exhaustive; no result does not prove that the
+game cannot be bought.
