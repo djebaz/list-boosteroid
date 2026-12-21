@@ -262,8 +262,9 @@ class PreviewRoutingTests(unittest.TestCase):
             push.assert_not_called()
 
     def test_failed_build_keeps_last_successful_links_in_one_bot_comment(self):
+        artifact = f"https://github.com/{publisher.REPOSITORY}/actions/runs/123/artifacts/987"
         old = (publisher.MARKER + "\n<!-- run:7:1 -->\n"
-               "<!-- latest-preview -->\nPreviously validated HTML link\n<!-- /latest-preview -->")
+               f"<!-- latest-preview -->\n[Previously validated HTML link]({artifact})\n<!-- /latest-preview -->")
         run = {"id": 124, "run_number": 8, "run_attempt": 1, "head_sha": "1" * 40}
         comments = [[{"id": 22, "user": {"login": "github-actions[bot]"}, "body": old},
                      {"id": 23, "user": {"login": "owner"}, "body": old}]]
@@ -274,7 +275,8 @@ class PreviewRoutingTests(unittest.TestCase):
             command = write.call_args.args[0]
             self.assertIn("PATCH", command)
             self.assertIn(f"repos/{publisher.REPOSITORY}/issues/comments/22", command)
-            self.assertIn("Previously validated HTML link", command[-1])
+            self.assertIn(f"### Catalogue preview\n\n## [View HTML catalogue]({artifact})", command[-1])
+            self.assertIn(f"[Previously validated HTML link]({artifact})", command[-1])
             self.assertIn("Build failed", command[-1])
             write.reset_mock()
             publisher.update_status({"number": 38}, dict(run, run_number=6), "Stale build")
