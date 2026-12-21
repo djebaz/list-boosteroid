@@ -890,7 +890,9 @@ function plotLine(points,frame,start,displayEnd,detail,kind,days,backfillStart=n
  }
  const strokes=paths.map((path,i)=>path.length?'<path class="history-line"'+color(i,'stroke')+' d="'+path.join(' ')+'"/>':'').join('');
  const markers=(detail?points:points.slice(-1)).filter(p=>p[0]>=start&&p[0]<=displayEnd).map((p,i,arr)=>'<circle cx="'+frame.x(p).toFixed(2)+'" cy="'+frame.y(p[2]).toFixed(2)+'" r="'+(i===arr.length-1?(detail?2.8:1.75):1.9)+'"'+color(Math.round(band(p[2])),'fill')+' class="history-point"/>').join('');
- return '<g class="history-series history-'+kind+'">'+strokes+markers+'</g>';
+ // Apply the highlight to the continuous stroke, not to the observed-price markers.
+ const renderedStrokes=kind==='xbox'?'<g class="history-xbox-edge">'+strokes+'</g>':strokes;
+ return '<g class="history-series history-'+kind+'">'+renderedStrokes+markers+'</g>';
 }
 function xboxBackfillStart(series,start){
  const steam=series.find(o=>o.kind==='steam');
