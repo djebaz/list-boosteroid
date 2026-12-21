@@ -869,7 +869,8 @@ function plotLine(points,frame,start,displayEnd,detail,kind,days,backfillStart=n
  }
  // Both series use the same price-dependent interpolation on the same frame.
  const steps=16;
- const band=p=>Math.max(0,Math.min(steps,(frame.high-p)/Math.max(1,frame.high-frame.low)*1.5*steps));
+ const span=Math.max(1,frame.high-frame.low);
+ const band=p=>Math.max(0,Math.min(steps,(frame.high-p)/span*steps));
  const color=(i,property)=>' style="--history-blue:'+100*i/steps+'%;'+property+':var(--history-color)"';
  const paths=Array.from({length:steps+1},()=>[]);
  for(let i=1;i<line.length;i++){
@@ -880,7 +881,7 @@ function plotLine(points,frame,start,displayEnd,detail,kind,days,backfillStart=n
   let t=0;
   for(let j=start;;j+=direction){
    const last=j===end;
-   const value=frame.high-(j+direction/2)/steps*(frame.high-frame.low)*2/3;
+   const value=frame.high-(j+direction/2)/steps*span;
    const next=last?1:(value-a[2])/(b[2]-a[2]);
    const coord=u=>(ax+(bx-ax)*u).toFixed(2)+' '+(ay+(by-ay)*u).toFixed(2);
    paths[j].push('M'+coord(t)+' L'+coord(next));

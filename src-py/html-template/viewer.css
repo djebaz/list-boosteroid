@@ -731,7 +731,7 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .prices-spark .history-plot{height:100%}
 .history-plot{display:block;width:100%;overflow:visible}
 .history-plot{--history-color:var(--tag-border)}
-.history-xbox{--history-xbox-low:var(--green);--history-xbox-high:#238449;--history-color:var(--history-xbox-low)}
+.history-xbox{--history-xbox-low:var(--green);--history-xbox-high:#18783c;--history-color:var(--history-xbox-low)}
 @supports(color:color-mix(in srgb,blue,purple)){
  .history-plot :is(.history-line,.history-point){--history-color:color-mix(in srgb,var(--tag-border) var(--history-blue),var(--genre-border))}
  .history-plot .history-xbox :is(.history-line,.history-point){--history-color:color-mix(in srgb,var(--history-xbox-low) var(--history-blue),var(--history-xbox-high))}
