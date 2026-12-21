@@ -14,7 +14,7 @@ const payload=JSON.parse($('catalogue-data').textContent);
 const steamHistoryNode=$('steam-price-history');
 const steamPriceHistory=steamHistoryNode?.textContent?JSON.parse(steamHistoryNode.textContent):{};
 if(steamHistoryNode)steamHistoryNode.textContent='';
-const priceHistoryEnd=Number($('steam-price-scan')?.content)||Object.values(steamPriceHistory).reduce((latest,points)=>Math.max(latest,points.at(-1)?.[0]||0),0);
+const priceHistoryEnd=Number($('steam-price-scan')?.content)||Object.values(steamPriceHistory).reduce((latest,points)=>Array.isArray(points)?Math.max(latest,points.at(-1)?.[0]||0):latest,0);
 const priceHistoryStart=priceHistoryEnd-90*86400;
 function recoveredSteam(row){
  const appid=payload.recovered_steam?.[row.boosteroid_id];
@@ -729,7 +729,7 @@ function pricesOffer(g){
  return {chosen,eligible:!g.raw.steam_member||chosen.kind==='steam'};
 }
 function pricesTable(items){
- return '<div class="tablebox prices-table"><p class="table-note">Prices · Open a game for exact observations. History: Steam France (EUR).</p><table aria-label="Catalogue prices"><colgroup><col class="prices-name-col"><col class="prices-store-col"><col class="prices-value-col"><col class="prices-promo-col"><col class="prices-history-col"></colgroup><thead><tr><th scope="col">Game<span class="prices-mobile"> / store</span></th><th scope="col" class="prices-store">Storefront</th><th scope="col" class="prices-number">Price</th><th scope="col" class="prices-promo prices-number">Discount</th><th scope="col">History · <span class="prices-desktop">90 days</span><span class="prices-mobile">90d</span></th></tr></thead><tbody>'+items.map(g=>{
+ return '<div class="prices-table"><p class="table-note">Prices · Open a game for exact observations. History: Steam France (EUR).</p><table aria-label="Catalogue prices"><colgroup><col class="prices-name-col"><col class="prices-store-col"><col class="prices-value-col"><col class="prices-promo-col"><col class="prices-history-col"></colgroup><thead><tr><th scope="col">Game<span class="prices-mobile"> / store</span></th><th scope="col" class="prices-store">Storefront</th><th scope="col" class="prices-number">Price</th><th scope="col" class="prices-promo prices-number">Discount</th><th scope="col">History · <span class="prices-desktop">90 days</span><span class="prices-mobile">90d</span></th></tr></thead><tbody>'+items.map(g=>{
   const {chosen,eligible}=pricesOffer(g);
   const known=eligible&&(g.free===true||g.price!==null);
   const discount=known&&g.discount>0?'<span class="discount">−'+esc(g.discount)+'%</span>':'';
@@ -782,7 +782,7 @@ $('facets').addEventListener('input',e=>{const k=e.target.dataset.facetSearch;if
 $('search').addEventListener('input',debounce(e=>{state.query=e.target.value;state.page=1;schedule()},140));$('storeToggle').addEventListener('click',()=>setStoreDropdown($('storeOptions').hidden));
 $('storeChoices').addEventListener('change',e=>{const key=e.target.dataset.storeChoice;if(key&&setStoreSelected(key,e.target.checked))schedule()});
 $('clearStores').addEventListener('click',()=>{state.stores.clear();state.page=1;schedule()});
-document.addEventListener('click',e=>{if(!$('storeOptions').hidden&&!$('storeDropdown').contains(e.target))setStoreDropdown(false)});
+document.addEventListener('click',e=>{if(!$('storeOptions').hidden&&!e.composedPath().includes($('storeDropdown')))setStoreDropdown(false)});
 document.addEventListener('focusin',e=>{if(!$('storeOptions').hidden&&!$('storeDropdown').contains(e.target))setStoreDropdown(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('storeOptions').hidden){e.preventDefault();setStoreDropdown(false,true)}});
 $('sort').addEventListener('change',e=>setSort(e.target.value));$('direction').addEventListener('click',()=>{if(state.sort==='id')return;state.dir*=-1;state.page=1;schedule()});$('pageSize').addEventListener('change',e=>{manualSize=true;state.size=Number(e.target.value);state.page=1;schedule()});$('clear').addEventListener('click',reset);$('filterToggle').addEventListener('click',()=>openDrawer(matchMedia('(max-width:900px)').matches?!$('layout').classList.contains('drawer-open'):!state.desktopOpen));$('shade').addEventListener('click',()=>openDrawer(false));$('closeDrawer').addEventListener('click',()=>openDrawer(false));$('applyDrawer').addEventListener('click',()=>openDrawer(false));

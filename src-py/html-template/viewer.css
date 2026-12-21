@@ -703,7 +703,16 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
  .search input,.facet-search,.range-inputs input{font-size:16px}
 }
 
-/* Prices use fixed column widths regardless of price/history availability. */
+/* Prices have their own fixed columns; the general tables reflow into flex rows. */
+.prices-table{min-width:0;max-width:100%;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.prices-table table{border-collapse:collapse}
+.prices-table .table-note{padding:7px 10px;color:var(--muted);font-size:11px}
+.prices-table thead{background:#171f2a}
+.prices-table tbody tr:nth-child(odd){background:var(--panel2)}
+.prices-table td{border-top:1px solid var(--line)}
+.prices-table .name{min-height:0;padding:0;text-align:left;background:none;border:0}
+.prices-table .name:hover{color:var(--cyan)}
+.prices-table .prices-store-name{white-space:normal}
 .store-toggle-compact,.store-count-short,.prices-mobile{display:none}
 .prices-table table{table-layout:fixed;width:100%;min-width:0}
 .prices-table .prices-name-col{width:37%}
