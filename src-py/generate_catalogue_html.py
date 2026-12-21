@@ -2,7 +2,6 @@
 
 import argparse
 import csv
-from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
@@ -70,7 +69,6 @@ ASSETS = {
     "@@VIEWER_CSS@@": "viewer.css",
     "@@CATALOGUE_JSON@@": None,
     "@@STEAM_PRICE_HISTORY@@": None,
-    "@@STEAM_PRICE_SCAN@@": None,
     "@@VIEWER_JS@@": "viewer.js",
 }
 
@@ -165,12 +163,11 @@ def encode_catalogue(records: list, preview: bool = False, *, with_metrics=False
     return (payload, metrics) if with_metrics else payload
 
 
-def assemble(payload: str, history: str = "{}", price_scan_at: int = 0) -> bytes:
+def assemble(payload: str, history: str = "{}") -> bytes:
     """Embed the payload and assets in the single deterministic HTML document."""
     template = read_text(ASSET_ROOT / "template.html")
     values = {marker: read_text(ASSET_ROOT / name) for marker, name in ASSETS.items() if name is not None}
-    values.update({"@@CATALOGUE_JSON@@": payload, "@@STEAM_PRICE_HISTORY@@": history,
-                   "@@STEAM_PRICE_SCAN@@": str(int(price_scan_at))})
+    values.update({"@@CATALOGUE_JSON@@": payload, "@@STEAM_PRICE_HISTORY@@": history})
     for marker in ASSETS:
         if template.count(marker) != 1:
             raise ValueError(f"Expected exactly one occurrence of {marker}")
@@ -181,7 +178,7 @@ def assemble(payload: str, history: str = "{}", price_scan_at: int = 0) -> bytes
     return re.sub(pattern, lambda match: values[match.group()], template).encode("utf-8")
 
 
-def build(records: list, preview: bool = False, *, include_payload=False, steam_price_state=None, price_scan_at: int = 0) -> tuple:
+def build(records: list, preview: bool = False, *, include_payload=False, steam_price_state=None) -> tuple:
     """Return HTML bytes and reproducible payload-size measurements."""
     encoded, coverage = encode_catalogue(records, preview, with_metrics=True)
     payload = compact_json(encoded)
@@ -193,7 +190,7 @@ def build(records: list, preview: bool = False, *, include_payload=False, steam_
     history_records = [dict(row, recovered_appid=recovered.get(row["boosteroid_id"], "")) for row in records]
     history = {} if preview or steam_price_state is None else public_history(history_records, steam_price_state)
     history_json = compact_json(history)
-    html = assemble(payload, history_json, price_scan_at if history else 0)
+    html = assemble(payload, history_json)
     metrics = {
         "rows": len(records),
         "steam_rows": sum(row["steam_member"] for row in records),
@@ -229,18 +226,6 @@ def write_if_changed(path: Path, content: bytes) -> None:
             temporary.unlink()
 
 
-def latest_complete_price_scan(state_path: Path) -> int:
-    """Optional snapshot-local time; older bundles fall back to their last observation."""
-    try:
-        summary = json.loads(state_path.with_name("summary.json").read_text(encoding="utf-8"))
-        if summary["status"] != "complete":
-            return 0
-        stamp = datetime.fromisoformat(summary["completed_at"])
-        return int(stamp.timestamp()) if stamp.tzinfo is not None else 0
-    except (OSError, KeyError, TypeError, ValueError, OverflowError):
-        return 0
-
-
 def main() -> int:
     """Generate full catalogue by default; require an explicit fixture flag."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -262,9 +247,7 @@ def main() -> int:
     started = time.perf_counter()
     records = load_fixture() if preview else load_catalogue(args.input_dir)
     price_state = None if preview or args.steam_price_state is None else load_state(args.steam_price_state)
-    price_scan_at = latest_complete_price_scan(args.steam_price_state) if price_state is not None else 0
-    result, metrics, json_bytes = build(records, preview, include_payload=True,
-                                        steam_price_state=price_state, price_scan_at=price_scan_at)
+    result, metrics, json_bytes = build(records, preview, include_payload=True, steam_price_state=price_state)
     metrics["json_sha256"] = hashlib.sha256(json_bytes).hexdigest()
     metrics["generation_seconds"] = round(time.perf_counter() - started, 4)
     if args.check:
