@@ -13,6 +13,7 @@ from enrich_boosteroid_csv import FIELDS, LEGACY_FIELDS, PREVIOUS_FIELDS
 from game_identity import assign_groups, group_ids
 from catalogue_model import SHARED_FIELDS, resolve_games
 from steam_price_history import load_state, public_history
+from xbox_price_history import load_state as load_xbox_state, public_history as public_xbox_history
 from steam_identity import load_registry, recovered_offer
 
 ROOT = Path(__file__).resolve().parent
@@ -69,6 +70,7 @@ ASSETS = {
     "@@VIEWER_CSS@@": "viewer.css",
     "@@CATALOGUE_JSON@@": None,
     "@@STEAM_PRICE_HISTORY@@": None,
+    "@@XBOX_PRICE_HISTORY@@": None,
     "@@VIEWER_JS@@": "viewer.js",
 }
 
@@ -163,11 +165,12 @@ def encode_catalogue(records: list, preview: bool = False, *, with_metrics=False
     return (payload, metrics) if with_metrics else payload
 
 
-def assemble(payload: str, history: str = "{}") -> bytes:
+def assemble(payload: str, history: str = "{}", xbox_history: str = "{}") -> bytes:
     """Embed the payload and assets in the single deterministic HTML document."""
     template = read_text(ASSET_ROOT / "template.html")
     values = {marker: read_text(ASSET_ROOT / name) for marker, name in ASSETS.items() if name is not None}
-    values.update({"@@CATALOGUE_JSON@@": payload, "@@STEAM_PRICE_HISTORY@@": history})
+    values.update({"@@CATALOGUE_JSON@@": payload, "@@STEAM_PRICE_HISTORY@@": history,
+                   "@@XBOX_PRICE_HISTORY@@": xbox_history})
     for marker in ASSETS:
         if template.count(marker) != 1:
             raise ValueError(f"Expected exactly one occurrence of {marker}")
@@ -178,7 +181,8 @@ def assemble(payload: str, history: str = "{}") -> bytes:
     return re.sub(pattern, lambda match: values[match.group()], template).encode("utf-8")
 
 
-def build(records: list, preview: bool = False, *, include_payload=False, steam_price_state=None) -> tuple:
+def build(records: list, preview: bool = False, *, include_payload=False, steam_price_state=None,
+          xbox_price_state=None) -> tuple:
     """Return HTML bytes and reproducible payload-size measurements."""
     encoded, coverage = encode_catalogue(records, preview, with_metrics=True)
     payload = compact_json(encoded)
@@ -190,7 +194,9 @@ def build(records: list, preview: bool = False, *, include_payload=False, steam_
     history_records = [dict(row, recovered_appid=recovered.get(row["boosteroid_id"], "")) for row in records]
     history = {} if preview or steam_price_state is None else public_history(history_records, steam_price_state)
     history_json = compact_json(history)
-    html = assemble(payload, history_json)
+    xbox_history = {} if xbox_price_state is None else public_xbox_history(records, xbox_price_state)
+    xbox_json = compact_json(xbox_history)
+    html = assemble(payload, history_json, xbox_json)
     metrics = {
         "rows": len(records),
         "steam_rows": sum(row["steam_member"] for row in records),
@@ -205,6 +211,8 @@ def build(records: list, preview: bool = False, *, include_payload=False, steam_
         "html_bytes": len(html),
         "steam_price_history_apps": len(history),
         "steam_price_history_bytes": len(history_json.encode("utf-8")),
+        "xbox_price_history_entries": len(xbox_history),
+        "xbox_price_history_bytes": len(xbox_json.encode("utf-8")),
         "sha256": hashlib.sha256(html).hexdigest(),
     }
     return (html, metrics, payload.encode("utf-8")) if include_payload else (html, metrics)
@@ -236,18 +244,21 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="Verify existing HTML and JSON without writing")
     parser.add_argument("--metrics", type=Path, help="Write separate JSON build metrics (not embedded in HTML)")
     parser.add_argument("--steam-price-state", type=Path, help="Embed verified Steam price observations in the HTML only")
+    parser.add_argument("--xbox-price-state", type=Path, help="Embed verified Microsoft Store PC offers and history in the HTML")
     args = parser.parse_args()
     preview = args.preview
     output = args.output or (PREVIEW_OUTPUT if preview else OUTPUT)
     json_output = args.json_output or output.with_suffix(".json")
     destinations = [output, json_output] + ([args.metrics] if args.metrics else [])
-    paths = destinations + ([args.steam_price_state] if args.steam_price_state else [])
+    paths = destinations + [path for path in (args.steam_price_state, args.xbox_price_state) if path is not None]
     if len({path.resolve() for path in paths}) != len(paths):
-        parser.error("HTML, JSON, metrics and Steam price state must use different paths")
+        parser.error("HTML, JSON, metrics and price states must use different paths")
     started = time.perf_counter()
     records = load_fixture() if preview else load_catalogue(args.input_dir)
     price_state = None if preview or args.steam_price_state is None else load_state(args.steam_price_state)
-    result, metrics, json_bytes = build(records, preview, include_payload=True, steam_price_state=price_state)
+    xbox_state = load_xbox_state(args.xbox_price_state) if args.xbox_price_state is not None else None
+    result, metrics, json_bytes = build(records, preview, include_payload=True,
+                                        steam_price_state=price_state, xbox_price_state=xbox_state)
     metrics["json_sha256"] = hashlib.sha256(json_bytes).hexdigest()
     metrics["generation_seconds"] = round(time.perf_counter() - started, 4)
     if args.check:

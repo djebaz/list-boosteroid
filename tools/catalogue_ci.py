@@ -72,6 +72,16 @@ def catalogue_mode(event, *, production, manual_mode="", paths=()):
     return mode
 
 
+XBOX_REFRESH_PATHS = frozenset({
+    "src-py/refresh_xbox_prices.py", "src-py/xbox_price_history.py", "src-py/xbox_store.py",
+})
+
+
+def xbox_preview_scan(*, has_pr, enabled, mode, paths):
+    """Only previews changing the Xbox source exercise live collection."""
+    return has_pr and enabled and mode != "html_only" and bool(XBOX_REFRESH_PATHS.intersection(paths))
+
+
 def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     kind = os.environ["GITHUB_EVENT_NAME"]
@@ -88,7 +98,8 @@ def main():
     if pr:
         head = pr["head"]["sha"]
         branch = pr["head"]["ref"]
-        decision = classify(changed(pr["base"]["sha"], head, pr=True),
+        paths = changed(pr["base"]["sha"], head, pr=True)
+        decision = classify(paths,
                             pull_request=True, draft=pr["draft"],
                             same_repository=pr["head"]["repo"]["full_name"] == repository,
                             manual=kind == "workflow_dispatch")
@@ -107,7 +118,8 @@ def main():
         raise ValueError(f"Unsupported event {kind}")
     mode = catalogue_mode(kind, production=production, manual_mode=os.environ.get("BUILD_MODE", ""), paths=paths)
     emit({"build": enabled, "production": production, "pr": pr["number"] if pr else 0,
-          "head": head, "branch": branch, "mode": mode, "mode_label": MODE_LABELS[mode]})
+          "head": head, "branch": branch, "mode": mode, "mode_label": MODE_LABELS[mode],
+          "xbox_preview": xbox_preview_scan(has_pr=bool(pr), enabled=enabled, mode=mode, paths=paths)})
 
 
 if __name__ == "__main__":

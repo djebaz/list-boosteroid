@@ -174,6 +174,23 @@ def steam_prices():
     )]
 
 
+def xbox_prices():
+    summary = info("data/xbox-price-watch/summary.json")
+    if not summary:
+        return ["## French Xbox PC price refresh — not confirmed", "",
+                "No completed scan report. Last verified observations remain available."]
+    counts = summary.get("counts", {})
+    complete = not summary.get("request_errors")
+    return [f"## French Xbox PC price refresh — {'complete' if complete else 'partial'}", "", *table(
+        ("Catalogue", f"{number(summary.get('target_count'))} Xbox entries"),
+        ("Verified", f"{number(counts.get('accepted'))} accepted · {number(counts.get('ambiguous'))} ambiguous"),
+        ("Unavailable", f"{number(counts.get('missing'))} missing · {number(counts.get('unavailable'))} unavailable"),
+        ("Retained", f"{number(counts.get('retained_last_price'))} last verified · {number(counts.get('retained_on_error'))} after request failure"),
+        ("PC Game Pass index", "Loaded" if summary.get("game_pass_index_complete") else "Unknown"),
+        ("Private scan report", artifact("xbox_price_report", "JSON report")),
+    )]
+
+
 def pages():
     event = info(os.environ.get("GITHUB_EVENT_PATH", "")).get("workflow_run", {})
     run_id = event.get("id")
@@ -549,6 +566,9 @@ def build():
             lines += ["**Steam price scan:** not started; build preparation did not complete."]
         if not prepared or info("data/steam-price-watch/summary.json").get("status") != "complete" or (production and not persisted):
             lines += ["", "**Refresh intent remains outstanding.** Retry the price-refresh mode."]
+    if ((production and mode == "refresh_prices")
+            or os.environ.get("BUILD_XBOX_PREVIEW") == "true"):
+        lines += ["", *xbox_prices()]
     lines += [""]
     elapsed = None
     try:

@@ -41,6 +41,7 @@ jobs:
       branch: ${{ steps.paths.outputs.branch }}
       mode: ${{ steps.paths.outputs.mode }}
       mode_label: ${{ steps.paths.outputs.mode_label }}
+      xbox_preview: ${{ steps.paths.outputs.xbox_preview }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -86,5 +87,6 @@ jobs:
       head: ${{ needs.classify.outputs.head }}
       branch: ${{ needs.classify.outputs.branch }}
       mode: ${{ needs.classify.outputs.mode }}
+      xbox_preview: ${{ needs.classify.outputs.xbox_preview == 'true' }}
       max_minutes: ${{ fromJSON(inputs.max_minutes || '5') }}
       batch_size: ${{ fromJSON(inputs.batch_size || '200') }}

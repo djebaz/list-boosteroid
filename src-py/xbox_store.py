@@ -1,0 +1,276 @@
+"""Read-only adapter for Microsoft's public French PC catalogue.
+
+Display Catalog and autosuggest are not a supported price feed. Keep their
+wire formats here; callers never publish a raw response or assume all games
+can be found through search.
+"""
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from datetime import datetime
+from decimal import Decimal
+import json
+import re
+from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.request import Request, urlopen
+
+from game_identity import normalized
+
+
+PRODUCT_URL = "https://displaycatalog.mp.microsoft.com/v7.0/products"
+SEARCH_URL = "https://displaycatalog.mp.microsoft.com/v7.0/productFamilies/autosuggest"
+PC_INDEX_URL = "https://catalog.gamepass.com/sigls/v2"
+PC_COLLECTION = "fdd9e2a7-0fee-49f6-ad69-4354098401ff"
+STORE_ID = re.compile(r"[A-Z0-9]{12}")
+STORE_PATH = re.compile(r"/(?:games/)?store/(?:[^/]+/)?([A-Z0-9]{12})(?=/|$)", re.I)
+PLATFORM = re.compile(
+    r"(?:(?:for|pour) )?(?:(?:pc|win|windows(?: 10| 11)?)(?: edition| version)?|"
+    r"xbox|microsoft store|windows store)"
+)
+STANDALONE_PLATFORM = re.compile(
+    r"(?:\s*[-–—:]\s*(?:pc|win|windows(?: 10| 11)?(?: edition| version)?|pc edition)"
+    r"|\s+(?:(?:for|pour) windows(?: 10| 11)?|windows (?:edition|version)|pc edition))\s*$",
+    re.I,
+)
+STANDARD = ("standard edition", "édition standard", "edition standard")
+INCOMPLETE_GAME = re.compile(
+    r"\b(?:game preview|early access|aperçu|playtest|beta|bêta|demo|démo|trial)\b"
+)
+MAX_CENTS = 100_000_000
+BATCH_SIZE = 20
+
+
+def direct_ids(links):
+    ids = set()
+    for link in links.split("|"):
+        try:
+            u = urlsplit(link.strip())
+            host = u.hostname
+        except ValueError:
+            continue
+        if u.scheme != "https":
+            continue
+        raw = ""
+        if host in {"xbox.com", "www.xbox.com"}:
+            match = STORE_PATH.search(u.path)
+            raw = match.group(1) if match else ""
+        elif host == "apps.microsoft.com" and "/detail/" in u.path.lower():
+            raw = u.path.rstrip("/").rsplit("/", 1)[-1]
+        elif host in {"microsoft.com", "www.microsoft.com"} and u.path.lower() == "/store/apps":
+            raw = next(iter(parse_qs(u.query).get("productid", ())), "")
+        if STORE_ID.fullmatch(raw.upper()) and any(c.isdigit() for c in raw):
+            ids.add(raw.upper())
+    return sorted(ids)
+
+
+def strip_platform(title):
+    stem, *rest = re.split(r"[(|]", title, maxsplit=1)
+    if rest:
+        labels = [normalized(segment) for segment in re.split(r"[()|]", rest[0])]
+        labels = [label for label in labels if label]
+        if not labels or not all(PLATFORM.fullmatch(label) for label in labels):
+            return title
+    return STANDALONE_PLATFORM.sub("", stem.rstrip(" -–—:"))
+
+
+def title_key(title):
+    return normalized(strip_platform(title))
+
+
+def compatible_title(source, actual, *, allow_preview=False):
+    """Match only the same game/edition or a genuinely bare Standard label."""
+    a, b = title_key(source), title_key(actual)
+    if allow_preview:
+        marker = re.compile(r" (?:game preview|aperçu|early access)$")
+        a, b = marker.sub("", a), marker.sub("", b)
+    if not a or not b or INCOMPLETE_GAME.search(a) or INCOMPLETE_GAME.search(b):
+        return False
+    # A two-game compound can otherwise collide with punctuation-normalized
+    # single-game titles. Exact named compounds are separate catalogue entries.
+    if ("+" in source) != ("+" in actual):
+        return False
+    if a == b:
+        return True
+    # An edition-named source must not silently become another edition.
+    explicit = re.compile(
+        r"\b(?:edition|édition|legacy|enhanced|remaster(?:ed)?|remake|bundle|pack|"
+        r"ultimate|deluxe|limited|goty|anniversary|definitive|director s cut)\b"
+    )
+    return not explicit.search(a) and any(
+        b == f"{a} {label}" or b == f"{label} {a}" for label in STANDARD
+    )
+
+
+def request_json(endpoint, params, limit):
+    query = urlencode(params)
+    req = Request(f"{endpoint}?{query}", headers={
+        "Accept": "application/json", "User-Agent": "BoosteroidCatalogueXboxPriceRefresh/1.0",
+    })
+    with urlopen(req, timeout=15) as response:
+        raw = response.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError("Microsoft catalogue response exceeded the size limit")
+    return json.loads(raw, parse_float=Decimal)
+
+
+def products(ids):
+    if not 0 < len(ids) <= BATCH_SIZE or not all(STORE_ID.fullmatch(i) for i in ids):
+        raise ValueError("Expected up to twenty valid Microsoft Store IDs")
+    response = request_json(PRODUCT_URL, {
+        "bigIds": ",".join(ids), "market": "FR", "languages": "fr-FR,en-US", "fieldsTemplate": "Details",
+    }, 15 * 1024 * 1024)
+    output = {}
+    for product in response["Products"]:
+        store_id = product["ProductId"]
+        if store_id not in ids or store_id in output:
+            raise ValueError("Unexpected or duplicate Microsoft Store product")
+        output[store_id] = product
+    return output
+
+
+def search(title):
+    cleaned = strip_platform(title).translate(str.maketrans("", "", "™®©℠")).strip()
+    if not cleaned or len(cleaned) > 250:
+        return []
+    response = request_json(SEARCH_URL, {
+        "query": cleaned, "market": "FR", "languages": "fr-FR",
+        "platformdependencyname": "windows.desktop", "productFamilyNames": "Games", "topProducts": 10,
+    }, 256 * 1024)
+    return sorted({
+        item["ProductId"] for family in response["Results"] for item in family["Products"]
+        if item.get("Type") == "Game" and STORE_ID.fullmatch(item.get("ProductId", ""))
+        and compatible_title(title, item.get("Title") or "", allow_preview=True)
+    })
+
+
+def pc_game_pass():
+    response = request_json(PC_INDEX_URL, {
+        "id": PC_COLLECTION, "market": "FR", "language": "fr-FR",
+    }, 256 * 1024)
+    ids = {row["id"].upper() for row in response if isinstance(row, dict)
+           and isinstance(row.get("id"), str) and STORE_ID.fullmatch(row["id"].upper())}
+    if not 0 < len(ids) <= 900:
+        raise ValueError("Unexpected Microsoft PC Game Pass index size")
+    return ids
+
+
+def cents(value):
+    if type(value) not in (int, Decimal):
+        return None
+    if not Decimal(value).is_finite() or not 0 <= value <= MAX_CENTS / 100:
+        return None
+    amount = Decimal(value) * 100
+    return int(amount) if amount == amount.to_integral_value() else None
+
+
+def game_product(product):
+    return (product.get("ProductType") == "Game"
+            and product.get("ProductKind", "Game") == "Game")
+
+
+def matches_product(target, product, discovered=False, *, allow_preview=False):
+    if not game_product(product):
+        return False
+    names = [entry for entry in product.get("LocalizedProperties", ())
+             if compatible_title(target["title"], entry.get("ProductTitle") or "", allow_preview=allow_preview)]
+    if not names:
+        return False
+    if not discovered:
+        return True
+    # For title discovery, differing publisher AND developer evidence blocks
+    # a collision; absence of either field is not an inferred match.
+    for entry in names:
+        conflicts = []
+        for source_key, market_key in (("publisher", "PublisherName"), ("developer", "DeveloperName")):
+            a = normalized(target.get(source_key) or "")
+            b = normalized(entry.get(market_key) or "")
+            if a and b:
+                conflicts.append(a != b)
+        if not conflicts or not all(conflicts):
+            return True
+    return False
+
+
+def active_pc_offer(availability, now):
+    if not {"Purchase", "Browse"} <= set(availability.get("Actions") or ()):
+        return False
+    condition = availability.get("Conditions") or {}
+    client = condition.get("ClientConditions") or {}
+    if not any(item.get("PlatformName") == "Windows.Desktop"
+               for item in client.get("AllowedPlatforms") or ()):
+        return False
+    try:
+        start = datetime.fromisoformat(condition["StartDate"])
+        end = datetime.fromisoformat(condition["EndDate"])
+        return start <= now <= end
+    except (KeyError, ValueError, TypeError):
+        return False
+
+
+def quote(product, now, source_title=""):
+    """Return a single verified purchase quote, or a conservative status."""
+    if not game_product(product):
+        return "not_game", None
+    seen, offers = [], []
+    complex_bundle = False
+    for entry in product.get("DisplaySkuAvailabilities") or ():
+        sku = entry["Sku"]
+        props = sku.get("Properties") or {}
+        if sku.get("SkuType", "full") != "full" or props.get("IsTrial") is not False:
+            continue
+        # A Standard sale sometimes wraps one primary base game SKU. A
+        # multi-product bundle is not inferred to be a standalone game offer.
+        bundled = props.get("BundledSkus") or []
+        simple_bundle = (len(bundled) == 1 and bundled[0].get("IsPrimary") is True
+                         and STORE_ID.fullmatch(bundled[0].get("BigId") or ""))
+        bundle_unsafe = bool(props.get("IsBundle") or bundled) and not simple_bundle
+        # Some Microsoft products use multiple marketed SKUs under one game
+        # product. If an explicit SKU title conflicts, do not quote it.
+        sku_titles = [p.get("SkuTitle") or "" for p in sku.get("LocalizedProperties") or ()]
+        generic = {*STANDARD, "standard", "full game", "jeu complet"}
+        sku_titles = [t for t in sku_titles if t and normalized(t) not in generic]
+        if source_title and sku_titles and not any(compatible_title(source_title, t) for t in sku_titles):
+            continue
+        for availability in entry.get("Availabilities") or ():
+            if not active_pc_offer(availability, now):
+                continue
+            price = (availability.get("OrderManagementData") or {}).get("Price") or {}
+            if price.get("CurrencyCode") != "EUR":
+                continue
+            final, base = cents(price.get("ListPrice")), cents(price.get("MSRP"))
+            if final is None or base is None or not 0 < final <= base:
+                continue
+            if bundle_unsafe:
+                complex_bundle = True
+                continue
+            if (sku, availability) not in seen:
+                seen.append((sku, availability))
+                offers.append((sku.get("SkuId"), availability.get("AvailabilityId"), base, final))
+    if complex_bundle or len(offers) > 1 or offers and not all(offers[0][:2]):
+        return "ambiguous", None
+    if not offers:
+        return "no_purchase", None
+    _, _, base, final = offers[0]
+    return "accepted", [base, final, (100 * (base - final) + base // 2) // base, False]
+
+
+def bounded_requests(items, request, workers):
+    """Run a bounded rolling pool; stop submitting on the first failure."""
+    completed, failures = {}, {}
+    pending = {}
+    items = iter(items)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while True:
+            while not failures and len(pending) < workers:
+                try:
+                    item = next(items)
+                except StopIteration:
+                    break
+                pending[pool.submit(request, item)] = item
+            if not pending:
+                return completed, failures
+            done, _ = wait(pending, return_when=FIRST_COMPLETED)
+            for future in done:
+                item = pending.pop(future)
+                try:
+                    completed[item] = future.result()
+                except (OSError, ValueError, TypeError, KeyError) as exc:
+                    failures[item] = f"{type(exc).__name__}: {exc}"

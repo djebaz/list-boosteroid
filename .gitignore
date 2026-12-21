@@ -21,6 +21,9 @@
 !/data/steam-price-watch/
 /data/steam-price-watch/*
 !/data/steam-price-watch/state.json
+!/data/xbox-price-watch/
+/data/xbox-price-watch/*
+!/data/xbox-price-watch/state.json
 !/data/steam-price-watch/changes.csv
 !/data/steam-price-watch/summary.json
 !/data/output/

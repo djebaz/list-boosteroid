@@ -66,6 +66,7 @@ OUTPUTS = ("boosteroid-curated.csv", "boosteroid-only_steam_curated.csv",
            "boosteroid-catalogue.html", "boosteroid-catalogue.json", "run-provenance.json")
 PAIR = OUTPUTS[:2]
 PRICE = Path("steam-price-watch/state.json")
+XBOX_PRICE = Path("xbox-price-watch/state.json")
 RECOVERY = Path("output/steam-appid-recovery.json")
 RAW_PATH = Path("input/boosteroid-catalogue.csv")
 HEADERS = "id,title,is_free,price_status,collection,developer,publisher,genres,genre_ids,unavailable,store_urls,maintenance,controller_support,platforms,price_type,url".split(",")
@@ -144,6 +145,12 @@ def price_check(path):
     from steam_price_history import load_state
     load_state(path)
 
+def xbox_price_check(path):
+    sys.path.insert(0, "src-py")
+    from xbox_price_history import load_state
+    load_state(path)
+
+
 def source_fingerprint(root, *, html_only=False):
     """Hash tracked catalogue dependencies; generated output and docs are excluded."""
     records = git(root, "ls-tree", "-r", "-z", "HEAD").split(b"\0")
@@ -160,7 +167,7 @@ def source_fingerprint(root, *, html_only=False):
 def production_state(root):
     """Fingerprint the exact tracked production state, excluding shared test output."""
     records = git(root, "ls-tree", "-r", "-z", "HEAD", "data/cache", "data/output",
-                  "data/steam-price-watch").split(b"\0")
+                  "data/steam-price-watch", "data/xbox-price-watch").split(b"\0")
     return hashlib.sha256(b"\0".join(records)).hexdigest()
 
 def order(meta):
@@ -190,7 +197,7 @@ def prepare():
     production = os.environ["BUILD_PRODUCTION"] == "true"
     pr = int(os.environ["BUILD_PR"])
     # The source checkout may contain stale tracked data; use only the independent snapshot.
-    for name in ("input", "cache", "output", "output-test", "steam-price-watch"):
+    for name in ("input", "cache", "output", "output-test", "steam-price-watch", "xbox-price-watch"):
         path = ROOT / name
         if path.is_symlink():
             raise ValueError(f"Unsafe workspace: {path}")
@@ -198,6 +205,9 @@ def prepare():
             shutil.rmtree(path)
     source = SNAPSHOT / "data"
     raw = source / RAW_PATH
+    if (source / XBOX_PRICE).is_file():
+        xbox_price_check(source / XBOX_PRICE)
+        copy(source / XBOX_PRICE, ROOT / XBOX_PRICE)
     if (source / RECOVERY).is_file():
         copy(source / RECOVERY, ROOT / RECOVERY)
     if production:
@@ -236,6 +246,11 @@ def prepare():
                 if (artifact / PRICE).exists():
                     price_check(artifact / PRICE)
                     copy(artifact / PRICE, ROOT / PRICE)
+                if (artifact / XBOX_PRICE).exists():
+                    if digest(artifact / XBOX_PRICE) != restored_meta.get("xbox_price_state_sha256"):
+                        raise ValueError("PR Xbox price state fingerprint mismatch")
+                    xbox_price_check(artifact / XBOX_PRICE)
+                    copy(artifact / XBOX_PRICE, ROOT / XBOX_PRICE)
                 if (artifact / RECOVERY).exists():
                     if digest(artifact / RECOVERY) != restored_meta.get("steam_recovery_sha256"):
                         raise ValueError("PR Steam recovery state fingerprint mismatch")
@@ -266,6 +281,8 @@ def prepare():
                         raise ValueError("Previous curated CSV fingerprint mismatch")
                 if mode == "html_only" and previous.get("steam_price_state_sha256") != digest(ROOT / PRICE):
                     raise ValueError("PR price state changed since the previous successful output")
+                if mode == "html_only" and previous.get("xbox_price_state_sha256") != digest(ROOT / XBOX_PRICE):
+                    raise ValueError("PR Xbox price state changed since the previous successful output")
                 if mode == "html_only" and previous.get("steam_recovery_sha256") != digest(ROOT / RECOVERY):
                     raise ValueError("PR Steam recovery state changed since the previous successful output")
                 for name in PAIR:
@@ -322,6 +339,7 @@ def prepare():
         "source_fingerprint": source_fingerprint(".", html_only=mode == "html_only"),
         "production_state": production_state(SNAPSHOT),
         "baseline_csv": baseline, "baseline_price": digest(ROOT / PRICE),
+        "baseline_xbox_price": digest(ROOT / XBOX_PRICE),
         "built_at": datetime.now(timezone.utc).isoformat(),
     }
     if production and manifest["source_fingerprint"] != source_fingerprint(SNAPSHOT, html_only=mode == "html_only"):
@@ -336,6 +354,7 @@ def finish():
         raise ValueError("Incomplete output set")
     meta["html_sha256"] = meta["files"]["boosteroid-catalogue.html"]
     meta["steam_price_state_sha256"] = digest(ROOT / PRICE)
+    meta["xbox_price_state_sha256"] = digest(ROOT / XBOX_PRICE)
     meta["steam_recovery_sha256"] = digest(ROOT / RECOVERY)
     meta["steam_prices_refreshed"] = meta["mode"] == "refresh_prices"
     if meta["steam_prices_refreshed"]:
@@ -355,12 +374,17 @@ def pack_cache():
     if (ROOT / PRICE).exists():
         price_check(ROOT / PRICE)
         copy(ROOT / PRICE, target / PRICE)
+    if (ROOT / XBOX_PRICE).exists():
+        xbox_price_check(ROOT / XBOX_PRICE)
+        copy(ROOT / XBOX_PRICE, target / XBOX_PRICE)
     meta = read_json(ROOT / "output/run-provenance.json")
     state_meta = {k: meta[k] for k in
                   ("pr", "pipeline_commit", "workflow_run_id", "workflow_run_number", "workflow_run_attempt")}
     if (ROOT / RECOVERY).exists():
         copy(ROOT / RECOVERY, target / RECOVERY)
         state_meta["steam_recovery_sha256"] = digest(ROOT / RECOVERY)
+    if (ROOT / XBOX_PRICE).exists():
+        state_meta["xbox_price_state_sha256"] = digest(ROOT / XBOX_PRICE)
     json_write(target / "state-provenance.json", state_meta)
 
 def verify_staged_bytes(root, expected):
@@ -418,6 +442,12 @@ def persist():
                 raise ValueError("Output fingerprint mismatch")
             copy(ROOT / "output" / name, destination / "output" / name)
             allowed.add("data/output/" + name)
+        if meta["mode"] == "refresh_prices" and (ROOT / XBOX_PRICE).is_file():
+            xbox_price_check(ROOT / XBOX_PRICE)
+            if digest(ROOT / XBOX_PRICE) != meta.get("xbox_price_state_sha256"):
+                raise ValueError("Xbox price state fingerprint mismatch")
+            copy(ROOT / XBOX_PRICE, destination / XBOX_PRICE)
+            allowed.add(str(Path("data") / XBOX_PRICE))
         if meta["mode"] == "refresh_prices":
             price_check(ROOT / PRICE)
             for name in ("state.json", "changes.csv", "summary.json"):
@@ -433,6 +463,8 @@ def persist():
                     for name in OUTPUTS}
         if (ROOT / RECOVERY).exists():
             expected[str(Path("data") / RECOVERY)] = meta["steam_recovery_sha256"]
+        if meta["mode"] == "refresh_prices" and (ROOT / XBOX_PRICE).is_file():
+            expected[str(Path("data") / XBOX_PRICE)] = meta["xbox_price_state_sha256"]
         if meta["mode"] == "refresh_prices":
             expected.update({"data/steam-price-watch/" + name: digest(ROOT / "steam-price-watch" / name)
                              for name in ("state.json", "changes.csv", "summary.json")})
