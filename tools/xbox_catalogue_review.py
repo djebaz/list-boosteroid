@@ -30,7 +30,7 @@ PC_INDEX_ID = "fdd9e2a7-0fee-49f6-ad69-4354098401ff"  # Microsoft PC collection,
 STORE_ID = re.compile(r"[A-Z0-9]{12}")
 STORE_PATH = re.compile(r"/(?:games/)?store/(?:[^/]+/)?([A-Z0-9]{12})(?:/|$)", re.I)
 CHECKPOINT = "review-checkpoint.json"
-REVIEW_COLUMNS = ("boosteroid_id", "boosteroid_title", "match_status", "source", "title_check",
+REVIEW_COLUMNS = ("boosteroid_id", "boosteroid_title", "store_search_raw_titles", "match_status", "source", "title_check",
                   "notes", "boosteroid_store_url", "boosteroid_publisher", "boosteroid_developer",
                   "quote_status", "observed_at", "pc_game_pass", *CSV_COLUMNS[0:2],
                   *CSV_COLUMNS[3:])
@@ -102,7 +102,7 @@ def windows_title_match(base, store_key):
     return bool(base) and store_key in {base + " for windows", base + " windows edition"}
 
 
-def store_candidates(title):
+def store_candidates(title, raw_titles=None):
     """Return possible PC catalogue IDs, never a verified mapping."""
     base = normalized(title)
     if not base:
@@ -119,6 +119,9 @@ def store_candidates(title):
     for family in data["Results"]:
         for item in family["Products"]:
             title_found = item.get("Title", "")
+            if raw_titles is not None and isinstance(title_found, str) and title_found:
+                if title_found not in raw_titles:
+                    raw_titles.append(title_found)
             sid = item.get("ProductId", "").upper()
             if item.get("Type") != "Game" or not STORE_ID.fullmatch(sid):
                 continue
@@ -165,7 +168,11 @@ def review_rows(targets, state):
         source = "store_link" if direct else "pc_index"
         ids = direct or sorted(index.get(normalized(source_title), ()))
         base = {k: v for k, v in target.items() if k != "ids"}
-        search_hits = state["searches"].get(normalized(source_title))
+        title_key = normalized(source_title)
+        raw_titles = state.get("store_raw_titles", {}).get(title_key)
+        if raw_titles is not None:
+            base["store_search_raw_titles"] = raw_titles
+        search_hits = state["searches"].get(title_key)
         discovered = {hit["store_id"]: hit["search_title"] for hit in search_hits or ()}
         ids = list(dict.fromkeys([*ids, *discovered]))
         if not ids:
@@ -225,6 +232,8 @@ def write_json(path, data):
 
 def write_review(rows):
     def cell(value):
+        if isinstance(value, list):
+            value = " | ".join(value) if value else "(no results)"
         if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
             return "'" + value
         return value
@@ -256,7 +265,7 @@ def main():
         source = args.catalogue.read_bytes()
         targets = load_targets(source)
         fingerprint = hashlib.sha256(source).hexdigest()
-        key = {"version": 3, "input_sha256": fingerprint, "discover": args.discover,
+        key = {"version": 4, "input_sha256": fingerprint, "discover": args.discover,
                "store_search": args.store_search}
         OUTPUT.mkdir(parents=True, exist_ok=True)
         path = OUTPUT / CHECKPOINT
@@ -266,17 +275,17 @@ def main():
                 raise ValueError("No checkpoint found; run without --resume first")
             state = json.loads(path.read_text(encoding="utf-8"))
             if state.get("version") == 1:
-                state = dict(state, version=3, store_search=args.store_search, searches={})
-            elif state.get("version") == 2:
-                # Earlier empty results may have discarded a Windows-labelled product.
-                state = dict(state, version=3, searches={
+                state = dict(state, version=4, store_search=args.store_search, searches={}, store_raw_titles={})
+            elif state.get("version") in (2, 3):
+                # Empty results did not preserve the Store's unfiltered titles.
+                state = dict(state, version=4, store_raw_titles={}, searches={
                     title: hits for title, hits in state["searches"].items() if hits
                 })
             if any(state.get(k) != v for k, v in key.items()) or now - datetime.fromisoformat(
                     state["started_at"]) > timedelta(hours=2):
                 raise ValueError("Checkpoint is stale or from another CSV/mode; rerun without --resume")
         else:
-            state = dict(key, started_at=now.isoformat(), index_ids=None, quotes={}, searches={})
+            state = dict(key, started_at=now.isoformat(), index_ids=None, quotes={}, searches={}, store_raw_titles={})
             write_json(path, state)
 
         direct = list(dict.fromkeys(i for row in targets for i in row["ids"]))
@@ -327,7 +336,9 @@ def main():
                         break
                     if searches or requests:
                         time.sleep(1)
-                    state["searches"][title_key] = store_candidates(title)
+                    raw_titles = []
+                    state["searches"][title_key] = store_candidates(title, raw_titles)
+                    state["store_raw_titles"][title_key] = raw_titles
                     searches += 1
                     write_json(path, state)
                     print(f"store search {searches}: {title}", flush=True)
@@ -354,3 +365,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

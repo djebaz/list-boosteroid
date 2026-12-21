@@ -102,7 +102,12 @@ Store title searches default to 25 new requests per invocation and are
 checkpointed individually. If it pauses at that limit, append `--resume`.
 You can also resume a recent earlier `--discover`-only run on the identical
 CSV with `--discover --store-search --resume` to reuse its existing results.
-With a recent version-2 checkpoint, `--resume` also retries earlier empty
-Store searches so that Windows-labelled candidates can be found; successful
-search results and fetched offers are kept. The Store search index is not exhaustive; no result does not prove that the
+The CSV column `store_search_raw_titles` lists the original Store result
+titles next to the Boosteroid title, before product and title filtering.
+It shows `(no results)` if Microsoft returned no titles; a blank means
+there is no recorded raw response (including cached positive searches from
+older runs). The JSON report stores these titles as a list.
+On resume from a recent version-2 or version-3 checkpoint, earlier empty
+searches are retried to collect these titles. Previously matched searches and
+fetched offers are kept. The Store search index is not exhaustive; no result does not prove that the
 game cannot be bought.
