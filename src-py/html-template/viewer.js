@@ -889,7 +889,14 @@ function plotLine(points,frame,start,displayEnd,detail,kind,days,backfillStart=n
   }
  }
  const strokes=paths.map((path,i)=>path.length?'<path class="history-line"'+color(i,'stroke')+' d="'+path.join(' ')+'"/>':'').join('');
- const markers=(detail?points:points.slice(-1)).filter(p=>p[0]>=start&&p[0]<=displayEnd).map((p,i,arr)=>'<circle cx="'+frame.x(p).toFixed(2)+'" cy="'+frame.y(p[2]).toFixed(2)+'" r="'+(i===arr.length-1?(detail?2.8:1.75):1.9)+'"'+color(Math.round(band(p[2])),'fill')+' class="history-point"/>').join('');
+ const markers=(detail?points:points.slice(-1)).filter(p=>p[0]>=start&&p[0]<=displayEnd).map((p,i,arr)=>{
+  const x=frame.x(p).toFixed(2),y=frame.y(p[2]).toFixed(2),latest=i===arr.length-1,shade=Math.round(band(p[2]));
+  if(!detail)return '<circle cx="'+x+'" cy="'+y+'" r="1.75"'+color(shade,'fill')+' class="history-point"/>';
+  // Use round, non-scaling stroke caps so a stretched chart cannot stretch a point.
+  const path=' d="M'+x+' '+y+'h0"';
+  return '<g class="history-dot'+(latest?' history-dot-latest':'')+'"><path class="history-dot-outline"'+path+
+   '/><path class="history-point"'+color(shade,'stroke')+path+'/></g>';
+ }).join('');
  // Apply the highlight to the continuous stroke, not to the observed-price markers.
  const renderedStrokes=kind==='xbox'?'<g class="history-xbox-edge">'+strokes+'</g>':strokes;
  return '<g class="history-series history-'+kind+'">'+renderedStrokes+markers+'</g>';
