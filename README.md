@@ -9,7 +9,7 @@ community tags and French prices.
 - Full Catalogue + Install export from a logged-in Brave tab.
 - Resumable Steam metadata and batched user-tag collection.
 - Two curated CSVs: all platforms and Steam only, with 44 fields each, including a shared game group identifier.
-- Standalone responsive HTML catalogue with four views, search, filters, both datasets and readable formatted game descriptions.
+- Standalone responsive HTML catalogue with five views, search, filters and readable formatted game descriptions. The [Prices view](devdocs/boosteroid-viewer-build.md#prices-view-and-history) shows recent Steam France price trends; game details show the full saved history.
 - Compact multi-value lists, aligned tag weights, and availability reasons.
 - Python standard library only; no Node.js runtime or API key required.
 
