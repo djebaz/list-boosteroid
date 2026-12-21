@@ -851,17 +851,20 @@ function historySeries(members){
  }
  return [...stores.values()].sort((a,b)=>Number(b.kind==='steam')-Number(a.kind==='steam'));
 }
-function plotLine(points,frame,displayEnd,detail,kind,days,backfillStart=null){
- // Fill shared catalogue dates for drawing only. Keep markers and timeline on recorded observations.
- const line=backfillStart===null?[]:[[backfillStart,...points[0].slice(1)]];
- const dates=[...new Set([...days,...points.map(p=>p[0])])].sort((a,b)=>a-b);
- let observed=0;
- for(const day of dates){
-  if(day<points[0][0])continue;
-  if(day>displayEnd)break;
-  while(observed+1<points.length&&points[observed+1][0]<=day)observed++;
-  const quote=points[observed];
-  line.push(day===quote[0]?quote:[day,...quote.slice(1)]);
+function plotLine(points,frame,start,displayEnd,detail,kind,days,backfillStart=null,single=false){
+ // Extend the sole observed price for display only. Markers stay on actual dates.
+ const line=single?[[start,...points[0].slice(1)],[displayEnd,...points[0].slice(1)]]:
+  backfillStart===null?[]:[[backfillStart,...points[0].slice(1)]];
+ if(!single){
+  const dates=[...new Set([...days,...points.map(p=>p[0])])].sort((a,b)=>a-b);
+  let observed=0;
+  for(const day of dates){
+   if(day<Math.max(start,points[0][0]))continue;
+   if(day>displayEnd)break;
+   while(observed+1<points.length&&points[observed+1][0]<=day)observed++;
+   const quote=points[observed];
+   line.push(day===quote[0]?quote:[day,...quote.slice(1)]);
+  }
  }
  // Both series use the same price-dependent interpolation on the same frame.
  const steps=16;
@@ -885,7 +888,7 @@ function plotLine(points,frame,displayEnd,detail,kind,days,backfillStart=null){
   }
  }
  const strokes=paths.map((path,i)=>path.length?'<path class="history-line"'+color(i,'stroke')+' d="'+path.join(' ')+'"/>':'').join('');
- const markers=(detail?points:points.slice(-1)).map((p,i,arr)=>'<circle cx="'+frame.x(p).toFixed(2)+'" cy="'+frame.y(p[2]).toFixed(2)+'" r="'+(i===arr.length-1?(detail?2.8:1.75):1.9)+'"'+color(Math.round(band(p[2])),'fill')+' class="history-point"/>').join('');
+ const markers=(detail?points:points.slice(-1)).filter(p=>p[0]>=start&&p[0]<=displayEnd).map((p,i,arr)=>'<circle cx="'+frame.x(p).toFixed(2)+'" cy="'+frame.y(p[2]).toFixed(2)+'" r="'+(i===arr.length-1?(detail?2.8:1.75):1.9)+'"'+color(Math.round(band(p[2])),'fill')+' class="history-point"/>').join('');
  return '<g class="history-series history-'+kind+'">'+strokes+markers+'</g>';
 }
 function xboxBackfillStart(series,start){
@@ -898,14 +901,20 @@ function xboxBackfillStart(series,start){
 function plotHistory(series,frame,w,h,start,displayEnd,detail,days){
  const xboxStart=xboxBackfillStart(series,start);
  return '<svg class="history-plot" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true">'+
-  series.map(({points,kind})=>plotLine(points,frame,displayEnd,detail,kind,days,kind==='xbox'?xboxStart:null)).join('')+'</svg>';
+  series.map(({points,kind,history})=>plotLine(points,frame,start,displayEnd,detail,kind,days,kind==='xbox'?xboxStart:null,history.length===1)).join('')+'</svg>';
 }
 function rowHistory(members){
- const days=visiblePriceDays(),end=days.at(-1)??0,start=Math.max(end-30*86400,days[0]??0);
- const series=historySeries(members).map(o=>({...o,points:dailyQuotes(o.history).filter(p=>p[0]>=start&&p[0]<=end)})).filter(o=>o.points.length);
+ const days=visiblePriceDays(),end=days.at(-1)??0;
+ const start=days.length>1?Math.max(end-30*86400,days[0]):end-30*86400;
+ const series=historySeries(members).map(o=>({...o,points:dailyQuotes(o.history).filter(p=>
+  p[0]<=end&&(p[0]>=start||o.history.length===1))})).filter(o=>o.points.length);
  const xboxStart=xboxBackfillStart(series,start);
- if(xboxStart===null&&!series.some(o=>o.points.length>1))return noPriceHistory;
- const label=series.map(({kind,points})=>storeLabels[kind]+' France price history, '+points.length+' days with recorded prices in this period; latest '+quoteLabel(points.at(-1))+'.').join(' ')+(xboxStart===null?'':' The first Xbox price is carried back to the first visible Steam observation for display only.')+' Open game details for dates and amounts.';
+ if(xboxStart===null&&!series.some(o=>o.points.length>1||o.history.length===1))return noPriceHistory;
+ const label=series.map(({kind,points,history})=>storeLabels[kind]+' France price history, '+
+  points.filter(p=>p[0]>=start).length+' days with recorded prices in this period; latest '+quoteLabel(points.at(-1))+'.'+
+  (history.length===1?' The only recorded price is extended across the chart for display.':'')).join(' ')+
+  (xboxStart===null||series.find(o=>o.kind==='xbox')?.history.length===1?'':' The first Xbox price is carried back to the first visible Steam observation for display only.')+
+  ' Open game details for dates and amounts.';
  const frame=chartFrame(series.flatMap(o=>o.points),start,end,156,22);
  return '<span class="prices-spark" role="img" aria-label="'+esc(label)+'">'+plotHistory(series,frame,156,22,start,end,false,days)+'</span>';
 }
@@ -944,15 +953,19 @@ function storePriceHistory(members){
   return `<li><time datetime="${new Date(p[0]*1000).toISOString()}">${esc(historyDate.format(new Date(p[0]*1000)))}</time> · ${esc(storeLabels[kind])} · ${esc(quoteLabel(p))}${qualifier?' · '+esc(qualifier):''}</li>`;
  }).join('');
  const points=series.flatMap(o=>o.points),days=visiblePriceDays();
- const start=Math.min(...points.map(p=>p[0])),lastObserved=Math.max(...points.map(p=>p[0])),end=Math.max(lastObserved,days.at(-1)??0),w=400,h=82;
+ const firstObserved=Math.min(...points.map(p=>p[0])),lastObserved=Math.max(...points.map(p=>p[0]));
+ const end=Math.max(lastObserved,days.at(-1)??0),w=400,h=82;
+ const single=series.some(o=>o.history.length===1);
+ const periodStart=days.length>1?Math.max(end-30*86400,days[0]):end-30*86400;
+ const start=single&&firstObserved===lastObserved?Math.min(periodStart,firstObserved):firstObserved;
  const frame=chartFrame(points,start,end,w,h);
  const formatDate=p=>chartDate.format(new Date(p*1000));
  const labels=frame.high===frame.low?[frame.high]:[frame.high,(frame.high+frame.low)/2,frame.low];
  const aria=series.map(o=>storeLabels[o.kind]+' latest '+quoteLabel(o.history.at(-1))).join('; ')+'. Expand Price timeline for exact dates and amounts.';
- const chart=lastObserved===start?'<p class="history-single muted">Only one day of price observations.</p>':
+ const chart=end===start?'<p class="history-single muted">Only one day of price observations.</p>':
   '<div class="history-chart" role="img" aria-label="'+esc(aria)+'"><div class="history-values" aria-hidden="true">'+labels.map(v=>'<span>'+esc(historyMoney.format(v/100))+'</span>').join('')+'</div><div class="history-chart-main">'+plotHistory(series,frame,w,h,start,end,true,days)+'<div class="history-dates" aria-hidden="true"><span>'+esc(formatDate(start))+'</span><span>'+esc(formatDate(end))+'</span></div></div></div>';
  return '<section class="price-history-card" aria-label="Price history"><span class="history-source">'+esc(sourceLabel)+'</span>'+
-  (series.length>1?historyLegend(series.map(o=>o.kind)):'')+chart+'<details class="price-timeline"><summary>Price timeline</summary><ol>'+timeline+'</ol><p class="detail-note">The chart connects catalogue dates, using the last known price when no new value was recorded. '+(xboxBackfillStart(series,start)===null?'':'The first Xbox price is carried back to the first Steam observation for display only. ')+'The timeline lists recorded observations only. Check the storefront for the live offer.</p></details></section>';
+  (series.length>1?historyLegend(series.map(o=>o.kind)):'')+chart+'<details class="price-timeline"><summary>Price timeline</summary><ol>'+timeline+'</ol><p class="detail-note">The chart connects catalogue dates, using the last known price when no new value was recorded. '+(single?'If only one price was recorded for a storefront, that price is extended across the chart for display only. ':'')+(xboxBackfillStart(series,start)===null||series.find(o=>o.kind==='xbox')?.history.length===1?'':'The first Xbox price is carried back to the first Steam observation for display only. ')+'The timeline lists recorded observations only. Check the storefront for the live offer.</p></details></section>';
 }
 function pricesDetail(members){
  const offer=bestPrice(members),badge=gamePassBadge(members);
