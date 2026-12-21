@@ -614,6 +614,7 @@ def build():
     lines += ["", "### Persistence and downloads", "", *table(
         ("Production Git persistence", f"{state('persist')} · {commit(output('persist', 'commit'))}" if production else "Not requested"),
         ("Private output result", private_result),
+        *([("PR comment", "Updated" if output("comment", "decision") == "updated" else "Skipped (PR advanced or closed)" if output("comment", "decision") == "stale" else state("comment"))] if not production else []),
         ("Partial cache persistence", state("partial") if production and mode != "html_only" else "Not applicable"),
         ("Validated bundle", artifact("upload", "HTML, JSON, both CSVs and provenance")),
         ("HTML", file_link(output("persist", "commit"), "boosteroid-catalogue.html", "Committed HTML") if production and persisted else artifact("raw_html", "Download HTML") if not production else "Not confirmed"),
@@ -621,38 +622,15 @@ def build():
         ("Steam CSV", file_link(output("persist", "commit"), steam_name, "Committed Steam CSV") if production and persisted else artifact("raw_steam", "Download Steam CSV") if not production else "Not confirmed"),
         ("JSON", file_link(output("persist", "commit"), "boosteroid-catalogue.json", "Committed JSON") if production and persisted else artifact("raw_json", "Download JSON") if not production else "Not confirmed"),
         ("Retention", "30 days (bundle)" if production else "7 days (HTML); 1 day (other preview artifacts)"),
-        ("Next step", "Independent public publisher" if status == "succeeded" and persisted and outcome("upload") == "success" else "Trusted private preview writer" if pr.isdecimal() and int(pr) and status == "succeeded" else "No eligible publication"),
+        ("Next step", "Independent public publisher" if status == "succeeded" and persisted and outcome("upload") == "success" else "Private preview in this run" if pr.isdecimal() and int(pr) and status == "succeeded" else "No eligible publication"),
     )]
     lines += price_schedule(production, persisted, mode, cache)
     return lines
 
 
-def preview():
-    """Report the actual trusted PR persistence result separately from the build."""
-    event = info(os.environ.get("GITHUB_EVENT_PATH", "")).get("workflow_run", {})
-    meta = info("snapshot/run-provenance.json")
-    run_id = event.get("id")
-    pr = output("preview", "pr")
-    sha = output("preview", "commit")
-    decision = output("preview", "decision")
-    saved = decision == "committed"
-    link = f"[Browse committed test outputs]({ROOT}/tree/{sha}/data/output-test)" if isinstance(sha, str) and re.fullmatch(r"[a-f0-9]{40}", sha) else "Not confirmed"
-    return [f"## Private PR output persistence — {md(job_status())}", "",
-            "No public deployment is performed by this job.", "",
-            *table(("Source build", f"[Run {run_id}]({ROOT}/actions/runs/{run_id})" if isinstance(run_id, int) else "Unavailable"),
-                   ("PR / branch", f"#{md(pr)} · {md(event.get('head_branch'))}"),
-                   ("Tested source", commit(event.get("head_sha"))),
-                   ("Source rows", number(meta.get("rows"))),
-                   ("Test-output commit", commit(sha)),
-                   ("Output snapshot", link),
-                   ("Disposition", "Archived; status update " + state("preview").lower() if saved else md(output("preview", "reason") or "No successful output commit confirmed")),
-                   ("Public Pages", "Not requested")),
-            "", failure("Trusted PR output persistence") if outcome("preview") == "failure" else ""]
-
-
 def main():
     render = {"enrich": enrich, "pages": pages, "extension": extension, "checks": checks,
-              "html-build": html_build, "steam-prices": steam_prices, "build": build, "preview": preview, "routing": routing, "guard": guard}
+              "html-build": html_build, "steam-prices": steam_prices, "build": build, "routing": routing, "guard": guard}
     lines = render[sys.argv[1]]()
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as file:
         file.write("\n".join(lines) + "\n")

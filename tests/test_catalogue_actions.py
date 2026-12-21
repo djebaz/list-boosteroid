@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools import actions_summary, catalogue_publish as publisher, catalogue_state as state
+from tools import actions_summary, catalogue_preview_comment as preview, catalogue_publish as publisher, catalogue_state as state
 
 
 class StateTests(unittest.TestCase):
@@ -170,7 +170,7 @@ class ProductionArtifactTests(unittest.TestCase):
             self.result()
 
 
-class PreviewRoutingTests(unittest.TestCase):
+class PreviewCommentTests(unittest.TestCase):
     def test_artifact_download_specifies_repository_outside_checkout(self):
         with tempfile.TemporaryDirectory() as area:
             old = Path.cwd()
@@ -186,114 +186,53 @@ class PreviewRoutingTests(unittest.TestCase):
             finally:
                 os.chdir(old)
 
-    def test_failed_preview_updates_status_without_branch_write(self):
-        with patch.object(publisher, "preview_pr", return_value={"number": 38}), \
-             patch.object(publisher, "update_status") as status, \
-             patch.object(publisher, "commit_preview") as commit, \
-             patch.object(publisher, "emit"):
-            publisher.persist_preview({"conclusion": "failure"})
-            status.assert_called_once()
-            commit.assert_not_called()
-
-
-    def test_preview_archives_only_outputs_without_advancing_main_or_pr(self):
-        with tempfile.TemporaryDirectory() as area:
-            root = Path(area)
-            checkout = root / "pipeline"
-            checkout.mkdir()
-            remote = root / "remote.git"
-
-            def git(*args):
-                return subprocess.check_output(["git", "-C", str(checkout), *args]).decode().strip()
-
-            git("init", "-b", "main")
-            git("config", "user.name", "Test")
-            git("config", "user.email", "test@example.invalid")
-            (checkout / "README.md").write_text("unchanged", encoding="utf-8")
-            git("add", "README.md")
-            git("commit", "-m", "base")
-            main = git("rev-parse", "HEAD")
-            git("checkout", "-b", "feature")
-            (checkout / "source.py").write_text("source", encoding="utf-8")
-            git("add", "source.py")
-            git("commit", "-m", "source")
-            head = git("rev-parse", "HEAD")
-            git("init", "--bare", str(remote))
-            git("remote", "add", "origin", str(remote))
-            git("push", "origin", "main", "feature")
-            git("checkout", "main")
-            snapshot = root / "snapshot"
-            snapshot.mkdir()
-            for filename in state.OUTPUTS:
-                (snapshot / filename).write_bytes(filename.encode())
-            meta = {"pr": 38, "production": False, "workflow_run_number": 1, "workflow_run_attempt": 1}
-            (snapshot / "run-provenance.json").write_text(json.dumps(meta))
-            old = Path.cwd()
-            os.chdir(root)
-            try:
-                with patch.object(publisher, "ROOT", checkout), \
-                     patch.object(publisher, "current_main"), \
-                     patch.object(publisher, "current_pr", return_value={"head": {"ref": "feature"}}):
-                    run = {"head_sha": head, "head_branch": "feature", "id": 123}
-                    commit = publisher.commit_preview({"number": 38}, run, meta)
-                    self.assertEqual(publisher.commit_preview({"number": 38}, run, meta), commit)
-                    next_meta = dict(meta, workflow_run_number=2)
-                    (snapshot / "run-provenance.json").write_text(json.dumps(next_meta))
-                    next_commit = publisher.commit_preview({"number": 38}, dict(run, id=124), next_meta)
-                    with self.assertRaisesRegex(ValueError, "newer preview"):
-                        publisher.commit_preview({"number": 38}, run, meta)
-            finally:
-                os.chdir(old)
-            self.assertEqual(git("rev-list", "--parents", "-1", commit), commit)
-            self.assertEqual(git("rev-parse", next_commit + "^"), commit)
-            self.assertEqual(set(git("ls-tree", "-r", "--name-only", next_commit).splitlines()),
-                             {"data/output-test/" + name for name in state.OUTPUTS})
-            self.assertEqual(git("ls-remote", "origin", "refs/heads/catalogue-preview/38").split()[0], next_commit)
-            self.assertEqual(git("ls-remote", "origin", "refs/heads/feature").split()[0], head)
-            self.assertEqual(git("ls-remote", "origin", "refs/heads/main").split()[0], main)
-            self.assertEqual(git("rev-parse", "HEAD"), main)
-
-    def test_preview_rejects_main_as_a_source_branch(self):
-        with patch.object(publisher, "current_main"), \
-             patch.object(publisher, "current_pr", return_value={"head": {"ref": "main"}}), \
-             patch.object(publisher.subprocess, "run") as push:
-            with self.assertRaisesRegex(ValueError, "Unsafe preview destination"):
-                publisher.commit_preview({"number": 38}, {"head_sha": "1" * 40, "head_branch": "main"}, {})
-            push.assert_not_called()
+    def pr(self):
+        return {"state": "open", "base": {"ref": "main"},
+                "head": {"sha": "1" * 40, "ref": "feature", "repo": {"full_name": preview.REPOSITORY}}}
 
     def test_failed_build_keeps_last_successful_links_in_one_bot_comment(self):
-        old = (publisher.MARKER + "\n<!-- run:7:1 -->\n"
-               "<!-- latest-preview -->\nPreviously validated HTML link\n<!-- /latest-preview -->")
-        run = {"id": 124, "run_number": 8, "run_attempt": 1, "head_sha": "1" * 40}
+        artifact = f"https://github.com/{preview.REPOSITORY}/actions/runs/123/artifacts/987"
+        old = (preview.MARKER + "\n<!-- run:7:1 -->\n"
+               f"<!-- latest-preview -->\n[Previously validated HTML link]({artifact})\n<!-- /latest-preview -->")
+        run = {"id": 124, "run_number": 8, "run_attempt": 1, "head_sha": "1" * 40, "head_branch": "feature"}
         comments = [[{"id": 22, "user": {"login": "github-actions[bot]"}, "body": old},
                      {"id": 23, "user": {"login": "owner"}, "body": old}]]
-        with patch.object(publisher, "api", return_value={"state": "open", "head": {"sha": "1" * 40}}), \
-             patch.object(publisher.subprocess, "check_output", return_value=json.dumps(comments)), \
-             patch.object(publisher.subprocess, "run") as write:
-            publisher.update_status({"number": 38}, run, "Build failed")
+        with patch.object(preview, "api", return_value=self.pr()), \
+             patch.object(preview.subprocess, "check_output", return_value=json.dumps(comments)), \
+             patch.object(preview.subprocess, "run") as write:
+            preview.update_status({"number": 38}, run, "Build failed")
             command = write.call_args.args[0]
             self.assertIn("PATCH", command)
-            self.assertIn(f"repos/{publisher.REPOSITORY}/issues/comments/22", command)
-            self.assertIn("Previously validated HTML link", command[-1])
+            self.assertIn(f"repos/{preview.REPOSITORY}/issues/comments/22", command)
+            self.assertIn(f"### Catalogue preview\n\n## [View HTML catalogue]({artifact})", command[-1])
+            self.assertIn(f"[Previously validated HTML link]({artifact})", command[-1])
             self.assertIn("Build failed", command[-1])
             write.reset_mock()
-            publisher.update_status({"number": 38}, dict(run, run_number=6), "Stale build")
+            preview.update_status({"number": 38}, dict(run, run_number=6), "Stale build")
             write.assert_not_called()
 
-    def test_success_reports_preview_on_tested_source_not_archive_commit(self):
-        run = {"id": 124, "head_sha": "1" * 40, "conclusion": "success"}
-        with patch.object(publisher, "preview_pr", return_value={"number": 38}), \
-             patch.object(publisher, "artifacts", return_value=[{"name": "pr-output-38"},
-                         {"name": "boosteroid-catalogue.html", "id": 987}]), \
-             patch.object(publisher, "load_bundle", return_value={"pr": 38, "production": False}), \
-             patch.object(publisher, "commit_preview", return_value="2" * 40), \
-             patch.object(publisher, "update_status") as comment, \
-             patch.object(publisher, "publish_preview_status") as status, \
-             patch.object(publisher, "emit"):
-            publisher.persist_preview(run)
-            status.assert_called_once_with(run, run["head_sha"])
-            self.assertIn(f"/raw/{'2' * 40}/", comment.call_args.kwargs["latest"])
-            self.assertIn("/actions/runs/124/artifacts/987", comment.call_args.kwargs["latest"])
+    def test_validated_artifact_is_linked_without_git_or_status_writes(self):
+        run = {"id": 124, "run_number": 8, "run_attempt": 1, "head_sha": "1" * 40, "head_branch": "feature"}
+        with patch.object(preview, "api", return_value=self.pr()), \
+             patch.object(preview.subprocess, "check_output", return_value="[[]]"), \
+             patch.object(preview.subprocess, "run") as write:
+            self.assertTrue(preview.preview_comment(run, {"number": 38}, "987"))
+            command = write.call_args.args[0]
+            self.assertEqual(command[:5], ["gh", "api", "--method", "POST", f"repos/{preview.REPOSITORY}/issues/38/comments"])
+            self.assertIn("/actions/runs/124/artifacts/987", command[-1])
+            self.assertIn("expires after 7 days", command[-1])
+            self.assertNotIn("/raw/", command[-1])
+            write.assert_called_once()
+
+    def test_stale_or_foreign_pr_does_not_write(self):
+        run = {"id": 124, "run_number": 8, "run_attempt": 1, "head_sha": "1" * 40, "head_branch": "feature"}
+        for overrides in ({"sha": "2" * 40}, {"repo": {"full_name": "other/repo"}}):
+            pr = self.pr()
+            pr["head"].update(overrides)
+            with self.subTest(overrides=overrides), patch.object(preview, "api", return_value=pr), \
+                 patch.object(preview.subprocess, "run") as write:
+                self.assertFalse(preview.preview_comment(run, {"number": 38}, "987"))
+                write.assert_not_called()
 
 
 class BuildSummaryTests(unittest.TestCase):
@@ -318,7 +257,7 @@ class BuildSummaryTests(unittest.TestCase):
         self.assertIn("PR artifact", text)
         self.assertIn("Download HTML", text)
         self.assertIn("1.00 MiB", text)
-        self.assertIn("Trusted private preview writer", text)
+        self.assertIn("Private preview in this run", text)
         self.assertNotIn("Production files persisted", text)
 
     def test_failed_build_does_not_claim_validation_or_publish(self):
@@ -346,13 +285,6 @@ class BuildSummaryTests(unittest.TestCase):
         self.assertIn("Source advanced", text)
         self.assertNotIn("published and verified", text)
 
-    def test_preview_reports_committed_snapshot_not_deployment(self):
-        sha = "a" * 40
-        text = self.render(
-            {"preview": {"outcome": "success", "outputs": {"decision": "committed", "pr": "39", "commit": sha}}},
-            {"SUMMARY_STATUS": "success"}, renderer="preview")
-        self.assertIn(f"/tree/{sha}/data/output-test", text)
-        self.assertIn("No public deployment", text)
 
 
 class OfflineSummaryTests(unittest.TestCase):
@@ -459,27 +391,6 @@ AssertionError: 1;Example;store;snapshot
         ) as extract:
             self.assertNotIn("Failed checks excerpt", "\n".join(actions_summary.checks()))
         extract.assert_not_called()
-
-
-class PreviewCommitStatusTests(unittest.TestCase):
-    def test_preview_status_is_scoped_to_the_generated_commit_and_source_run(self):
-        source, generated = "a" * 40, "b" * 40
-        with patch.object(publisher.subprocess, "run") as call:
-            publisher.publish_preview_status({"id": 123, "head_sha": source}, generated)
-        args, kwargs = call.call_args
-        self.assertIn(f"repos/{publisher.REPOSITORY}/statuses/{generated}", args[0])
-        self.assertNotIn(f"repos/{publisher.REPOSITORY}/statuses/{source}", args[0])
-        self.assertIn("context=catalogue/preview-saved", args[0])
-        self.assertIn(f"target_url=https://github.com/{publisher.REPOSITORY}/actions/runs/123", args[0])
-        self.assertTrue(kwargs["check"])
-
-    def test_preview_status_rejects_an_invalid_commit_or_run(self):
-        with patch.object(publisher.subprocess, "run") as call:
-            with self.assertRaisesRegex(ValueError, "Invalid preview commit"):
-                publisher.publish_preview_status({"id": 123}, "feature")
-            with self.assertRaisesRegex(ValueError, "Invalid source run ID"):
-                publisher.publish_preview_status({"id": "123"}, "a" * 40)
-        call.assert_not_called()
 
 
 if __name__ == "__main__":

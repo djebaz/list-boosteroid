@@ -192,6 +192,16 @@ jobs:
             data/steam-price-watch/changes.csv
           retention-days: ${{ inputs.production && 30 || 1 }}
           if-no-files-found: ignore
+      - name: Update the private PR preview comment
+        id: comment
+        if: ${{ !cancelled() && !inputs.production && inputs.pr > 0 && steps.source.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_BRANCH: ${{ inputs.branch }}
+          PREVIEW_HEAD: ${{ inputs.head }}
+          PREVIEW_HTML_ARTIFACT: ${{ steps.raw_html.outputs.artifact-id }}
+          PREVIEW_RESULT: ${{ steps.raw_html.outcome }}
+        run: python tools/catalogue_preview_comment.py
       - name: Summarize catalogue build
         if: always()
         env:

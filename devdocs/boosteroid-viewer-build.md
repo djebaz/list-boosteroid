@@ -34,11 +34,11 @@ which uses existing compatible curated CSVs and applicable price state without
 contacting Steam. It verifies deterministic HTML/JSON, grouped viewer behavior
 and publication safety. Relevant automatic changes use the same incremental
 collection/curation/render pipeline. Production outputs are tracked on main;
-PR caches stay in isolated one-day artifacts. The trusted **Save private catalogue preview**
-workflow archives the latest validated output on the private `catalogue-preview/<PR>`
-ref and updates one **Catalogue preview** comment. Its HTML artifact expires after
-seven days; the private archived copy stays available while its ref is retained.
-Preview outputs never enter the PR branch or serve as production inputs.
+PR caches stay in isolated one-day artifacts. On same-repository PRs, the existing
+Preview build job updates one **Catalogue preview** comment after uploading the
+validated HTML. Its artifact expires after seven days. No separate job writes
+archives or commit statuses, and the preview never updates a branch or enters
+production.
 
 GitHub Actions commits do not recursively start push workflows. Failed generation
 or exhausted budgets preserve the previous valid output set.

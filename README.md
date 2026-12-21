@@ -54,7 +54,7 @@ data/input/          Fixed-name raw CSV (main only)
 data/cache/          Allowlisted production Steam cache (main only)
 data/steam-price-watch/ Private price history and reports
 data/output/         Generated production CSVs, HTML, JSON and provenance
-data/output-test/    Legacy snapshots on main; new snapshots live on private catalogue-preview/<PR> refs
+data/output-test/    Legacy snapshots only; current previews are private Actions artifacts
 data/audits/         Local evidence (ignored)
 ```
 
