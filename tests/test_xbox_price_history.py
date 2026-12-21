@@ -122,6 +122,10 @@ class StateAndAdapterTest(unittest.TestCase):
             {"BigId": STORE_ID, "IsPrimary": False},
         ])
         self.assertEqual(quote(item, AT)[0], "ambiguous")
+        same = fixture("Example Windows", OTHER_ID)
+        different = fixture("Another Game", OTHER_ID)
+        self.assertEqual(quote(item, AT, "Example", components={OTHER_ID: same})[0], "accepted")
+        self.assertEqual(quote(item, AT, "Example", components={OTHER_ID: different})[0], "ambiguous")
         props["BundledSkus"].pop()
         self.assertEqual(quote(item, AT)[0], "accepted")
 
@@ -146,7 +150,13 @@ class StateAndAdapterTest(unittest.TestCase):
 
     def test_game_pass_independent_of_paid_preview(self):
         state = empty_state()
-        run_refresh(state, product=fixture("Example (Game Preview)"), index={STORE_ID})
+        product = fixture("Example (Aperçu)")
+        run_refresh(state, product=product, index={OTHER_ID})
+        self.assertIs(state["entries"]["42"]["game_pass"], False)
+        self.assertEqual(state["entries"]["42"]["history"][0][2], 1500)
+        state = empty_state()
+        product["DisplaySkuAvailabilities"][0]["Sku"]["Properties"]["IsTrial"] = True
+        run_refresh(state, product=product, index={STORE_ID})
         self.assertIs(state["entries"]["42"]["game_pass"], True)
         self.assertEqual(state["entries"]["42"]["history"], [])
         self.assertIsNone(state["entries"]["42"]["verified_at"])

@@ -6,7 +6,7 @@ import re
 from tempfile import NamedTemporaryFile
 
 from steam_price_history import append_quote, valid_time, validate_points
-from xbox_store import INCOMPLETE_GAME, STORE_ID, direct_ids, title_key
+from xbox_store import NON_PURCHASE_GAME, STORE_ID, direct_ids, title_key
 
 
 DATA_PATH = "data/xbox-price-watch/state.json"
@@ -24,7 +24,7 @@ def is_xbox_entry(row):
     title = row.get("title") or ""
     if str(row.get("content_type") or "").casefold() in NON_GAME_CONTENT:
         return False
-    if INCOMPLETE_GAME.search(title_key(title)):
+    if NON_PURCHASE_GAME.search(title_key(title)):
         return False
     explicit = (row.get("launch_platforms") or "").strip()
     platform = explicit or row.get("platforms") or ""

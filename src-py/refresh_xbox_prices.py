@@ -8,7 +8,8 @@ import sys
 
 from xbox_price_history import (ENTRY_ID, empty_state, is_xbox_entry, load_state,
                                 record_observation, write_json)
-from xbox_store import (BATCH_SIZE, bounded_requests, direct_ids, matches_product, pc_game_pass,
+from xbox_store import (BATCH_SIZE, bounded_requests, bundle_component_ids, direct_ids,
+                        matches_product, pc_game_pass,
                         products, quote, search, title_key)
 
 
@@ -68,7 +69,8 @@ def choose_offer(target, ids, cache, index, now, discovered=False, incomplete=Fa
             entitlement.append(sid)
         if not matches_product(target, product, discovered):
             continue
-        status, amounts = quote(product, now, source_title=target["title"])
+        status, amounts = quote(product, now, source_title=target["title"], components=cache,
+                                linked=not discovered and sid in target["ids"])
         if status == "accepted":
             paid.append((sid, amounts))
         elif status == "ambiguous":
@@ -110,7 +112,14 @@ def refresh(targets, state, now, workers, max_searches, *, checkpoint=lambda sta
             saved_ids[bid] = [previous["store_id"]]
         else:
             discovery.append((bid, target))
-    lookup_products((sid for ids in saved_ids.values() for sid in ids), workers, cache, errors, "known_products")
+    def lookup_offers(ids, label):
+        ids = set(ids)
+        lookup_products(ids, workers, cache, errors, label)
+        components = {child for sid in ids if cache.get(sid) is not None
+                      for child in bundle_component_ids(cache[sid], now)}
+        lookup_products(components, workers, cache, errors, f"{label}_components")
+
+    lookup_offers((sid for ids in saved_ids.values() for sid in ids), "known_products")
 
     def record(bid, target, result):
         status, sid, membership, amounts = result
@@ -159,7 +168,7 @@ def refresh(targets, state, now, workers, max_searches, *, checkpoint=lambda sta
     if discovery and not any(k.startswith("known_products:") for k in errors):
         indexed = defaultdict(set)
         if index:
-            lookup_products(index, workers, cache, errors, "indexed_products")
+            lookup_offers(index, "indexed_products")
             for sid in index:
                 item = cache.get(sid)
                 if item:
@@ -191,7 +200,7 @@ def refresh(targets, state, now, workers, max_searches, *, checkpoint=lambda sta
         # Do not issue further Store requests after any search failure. A
         # successful search for an unhydrated ID remains unavailable, not a miss.
         if not failed:
-            lookup_products((sid for ids in hits.values() for sid in ids), workers, cache, errors, "found_products")
+            lookup_offers((sid for ids in hits.values() for sid in ids), "found_products")
         for bid, target, indexed_ids in deferred:
             key = target["title_key"]
             ids = sorted(set(indexed_ids) | set(hits.get(key, ())))

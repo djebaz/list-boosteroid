@@ -12,7 +12,7 @@ import re
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
-from game_identity import normalized
+from game_identity import normalized, numeric_conflicts
 
 
 PRODUCT_URL = "https://displaycatalog.mp.microsoft.com/v7.0/products"
@@ -31,9 +31,9 @@ STANDALONE_PLATFORM = re.compile(
     re.I,
 )
 STANDARD = ("standard edition", "édition standard", "edition standard")
-INCOMPLETE_GAME = re.compile(
-    r"\b(?:game preview|early access|aperçu|playtest|beta|bêta|demo|démo|trial)\b"
-)
+PREVIEW = re.compile(r" (?:gam(?:e|ing) preview|aperçu|early access)$")
+NON_PURCHASE_GAME = re.compile(r"\b(?:playtest|beta|bêta|demo|démo|trial)\b")
+PACK = re.compile(r"\b(?:bundle|pack|collection|trilogy|trilogie|lot|coffret)\b")
 MAX_CENTS = 100_000_000
 BATCH_SIZE = 20
 
@@ -62,13 +62,14 @@ def direct_ids(links):
 
 
 def strip_platform(title):
-    stem, *rest = re.split(r"[(|]", title, maxsplit=1)
-    if rest:
-        labels = [normalized(segment) for segment in re.split(r"[()|]", rest[0])]
-        labels = [label for label in labels if label]
-        if not labels or not all(PLATFORM.fullmatch(label) for label in labels):
-            return title
-    return STANDALONE_PLATFORM.sub("", stem.rstrip(" -–—:"))
+    # Remove platform-only suffixes from the end without discarding editions
+    # or statuses that precede them (e.g. "(Game Preview) (Xbox)").
+    while suffix := re.search(r"\s*(?:\(([^()]*)\)|\|([^()|]*))\s*$", title):
+        label = normalized(suffix.group(1) or suffix.group(2) or "")
+        if not PLATFORM.fullmatch(label):
+            break
+        title = title[:suffix.start()]
+    return STANDALONE_PLATFORM.sub("", title.rstrip(" -–—:"))
 
 
 def title_key(title):
@@ -79,9 +80,8 @@ def compatible_title(source, actual, *, allow_preview=False):
     """Match only the same game/edition or a genuinely bare Standard label."""
     a, b = title_key(source), title_key(actual)
     if allow_preview:
-        marker = re.compile(r" (?:game preview|aperçu|early access)$")
-        a, b = marker.sub("", a), marker.sub("", b)
-    if not a or not b or INCOMPLETE_GAME.search(a) or INCOMPLETE_GAME.search(b):
+        a, b = PREVIEW.sub("", a), PREVIEW.sub("", b)
+    if not a or not b or any(NON_PURCHASE_GAME.search(key) or PREVIEW.search(key) for key in (a, b)):
         return False
     # A two-game compound can otherwise collide with punctuation-normalized
     # single-game titles. Exact named compounds are separate catalogue entries.
@@ -166,15 +166,30 @@ def game_product(product):
             and product.get("ProductKind", "Game") == "Game")
 
 
+def product_titles(product):
+    return [p["ProductTitle"] for p in product.get("LocalizedProperties") or ()
+            if p.get("ProductTitle")]
+
+
+def direct_product_title(source, actual):
+    """The supplied product ID anchors translations, subtitles and paid previews."""
+    a, b = title_key(source), title_key(actual)
+    if not a or not b or any(NON_PURCHASE_GAME.search(key) for key in (a, b)):
+        return False
+    if compatible_title(source, actual, allow_preview=True):
+        return True
+    # Compare named compounds exactly; a direct link does not turn a pack into a game.
+    return (not any("+" in title or PACK.search(title_key(title)) for title in (source, actual))
+            and not numeric_conflicts(a, b))
+
+
 def matches_product(target, product, discovered=False, *, allow_preview=False):
     if not game_product(product):
         return False
-    names = [entry for entry in product.get("LocalizedProperties", ())
-             if compatible_title(target["title"], entry.get("ProductTitle") or "", allow_preview=allow_preview)]
-    # Microsoft publisher/developer display strings often differ from
-    # Boosteroid's even for the same offer. As in the POC, compare the game,
-    # edition and platform evidence, not approximate company strings.
-    return bool(names)
+    if not discovered and product.get("ProductId") in target["ids"]:
+        return any(direct_product_title(target["title"], name) for name in product_titles(product))
+    return any(compatible_title(target["title"], name, allow_preview=allow_preview)
+               for name in product_titles(product))
 
 
 def active_pc_offer(availability, now):
@@ -193,7 +208,58 @@ def active_pc_offer(availability, now):
         return False
 
 
-def quote(product, now, source_title=""):
+def paid_pc_sku(entry, now):
+    sku = entry["Sku"]
+    props = sku.get("Properties") or {}
+    if sku.get("SkuType", "full") != "full" or props.get("IsTrial") is not False:
+        return False
+    for availability in entry.get("Availabilities") or ():
+        price = (availability.get("OrderManagementData") or {}).get("Price") or {}
+        if price.get("CurrencyCode") == "EUR" and (cents(price.get("ListPrice")) or 0) > 0:
+            if active_pc_offer(availability, now):
+                return True
+    return False
+
+def bundle_component_ids(product, now):
+    if not game_product(product):
+        return set()
+    return {item["BigId"] for entry in product.get("DisplaySkuAvailabilities") or ()
+            if paid_pc_sku(entry, now)
+            for item in (entry["Sku"].get("Properties") or {}).get("BundledSkus") or ()
+            if STORE_ID.fullmatch(item.get("BigId") or "") and item["BigId"] != product.get("ProductId")}
+
+
+def same_game_component(left, right):
+    def key(title):
+        return re.sub(r" (?:pc|win)$", "", title_key(title))
+    return compatible_title(left, right, allow_preview=True) or key(left) == key(right)
+
+
+def verified_bundle(product, bundled, components, now):
+    if not bundled:
+        return False
+    for component in bundled:
+        sid = component.get("BigId")
+        child = product if sid == product.get("ProductId") else components.get(sid)
+        if not child:
+            return False
+        if child.get("ProductKind") == "Durable":
+            continue
+        if not game_product(child):
+            return False
+        labels = product_titles(child)
+        if any(same_game_component(a, b) for a in product_titles(product) for b in labels):
+            continue
+        # A non-primary, install-only launcher is not a second paid game.
+        if (not component.get("IsPrimary") and labels and
+                all(re.search(r"\b(?:launcher|lanceur)$", title_key(label)) for label in labels)
+                and not any(paid_pc_sku(entry, now) for entry in child.get("DisplaySkuAvailabilities") or ())):
+            continue
+        return False
+    return True
+
+
+def quote(product, now, source_title="", *, linked=False, components=None):
     """Return a single verified purchase quote, or a conservative status."""
     if not game_product(product):
         return "not_game", None
@@ -210,7 +276,7 @@ def quote(product, now, source_title=""):
         simple_bundle = (len(bundled) == 1 and bundled[0].get("IsPrimary") is True
                          and STORE_ID.fullmatch(bundled[0].get("BigId") or ""))
         primaries = sum(item.get("IsPrimary") is True for item in bundled)
-        labels = [p.get("ProductTitle") or "" for p in product.get("LocalizedProperties") or ()]
+        labels = product_titles(product)
         sku_labels = [p.get("SkuTitle") or "" for p in sku.get("LocalizedProperties") or ()]
         edition = re.compile(r"\b(?:edition|édition|legacy|enhanced|remaster(?:ed)?|definitive|goty|"
                              r"ultimate|deluxe|anniversary|trilogy|collection|bundle|pack)\b")
@@ -221,16 +287,24 @@ def quote(product, now, source_title=""):
             edition.search(title_key(label)) and compatible_title(source_title, label)
             for label in marketed
         )
-        bundle_unsafe = bool(props.get("IsBundle") or bundled) and (
-            primaries > 1 or not (simple_bundle or named_edition)
+        contents_known = bool(bundled) and components is not None and all(
+            item.get("BigId") == product.get("ProductId") or components.get(item.get("BigId"))
+            for item in bundled
         )
+        bundle_safe = (verified_bundle(product, bundled, components, now) if contents_known
+                       else simple_bundle or named_edition)
+        bundle_unsafe = bool(props.get("IsBundle") or bundled) and (primaries > 1 or not bundle_safe)
         # Some Microsoft products use multiple marketed SKUs under one game
         # product. If an explicit SKU title conflicts, do not quote it.
         sku_titles = [p.get("SkuTitle") or "" for p in sku.get("LocalizedProperties") or ()]
         generic = {*STANDARD, "standard", "full game", "jeu complet"}
         sku_titles = [t for t in sku_titles if t and normalized(t) not in generic]
-        if source_title and sku_titles and not any(compatible_title(source_title, t) for t in sku_titles):
-            continue
+        if source_title and sku_titles:
+            source_match = any(compatible_title(source_title, t) for t in sku_titles)
+            linked_match = linked and any(compatible_title(label, t, allow_preview=True)
+                                          for label in labels for t in sku_titles)
+            if not (source_match or linked_match):
+                continue
         for availability in entry.get("Availabilities") or ():
             if not active_pc_offer(availability, now):
                 continue
