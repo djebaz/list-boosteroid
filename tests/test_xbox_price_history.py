@@ -55,9 +55,41 @@ def run_refresh(state, product=None, now=AT, index=None, target=None, network_er
 
 
 class StateAndAdapterTest(unittest.TestCase):
+    def test_named_pc_edition_can_be_sold_as_game_and_dlc(self):
+        item = fixture("Example Standard Edition (PC)")
+        sku = item["DisplaySkuAvailabilities"][0]["Sku"]
+        sku["LocalizedProperties"] = [{"SkuTitle": "Example Standard Edition (PC)"}]
+        sku["Properties"].update(IsBundle=True, BundledSkus=[
+            {"BigId": OTHER_ID, "IsPrimary": True},
+            {"BigId": STORE_ID, "IsPrimary": False},
+        ])
+        self.assertEqual(quote(item, AT, source_title="Example (Xbox)")[0], "accepted")
+
+    def test_console_link_can_discover_a_verified_pc_offer_with_same_title(self):
+        linked = fixture()
+        linked["DisplaySkuAvailabilities"][0]["Availabilities"][0]["Actions"] = ["Install", "Browse"]
+        pc = fixture("Example Standard Edition (PC)", OTHER_ID)
+        pc["LocalizedProperties"][0].update(PublisherName="Different publisher label", DeveloperName="Different studio label")
+        raw = targets()
+        raw["42"]["publisher"] = "Source publisher label"
+        state = empty_state()
+        def fetch(ids):
+            return {sid: {STORE_ID: linked, OTHER_ID: pc}[sid] for sid in ids}
+        with patch.object(refresh, "products", side_effect=fetch), patch.object(
+                refresh, "pc_game_pass", return_value={OTHER_ID}), patch.object(
+                refresh, "search", return_value=[OTHER_ID]):
+            report = refresh.refresh(raw, state, AT, 2, 8)
+        self.assertEqual(report["counts"]["accepted"], 1)
+        self.assertEqual(state["entries"]["42"]["store_id"], OTHER_ID)
+        self.assertEqual(state["entries"]["42"]["source_store_id"], STORE_ID)
+        row = dict(raw["42"], boosteroid_id="42", launch_platforms="Xbox",
+                   store_url=f"https://www.xbox.com/store/game/{STORE_ID}")
+        self.assertIn("42", public_history([row], state))
+        self.assertEqual(public_history([dict(row, store_url=f"https://www.xbox.com/store/game/{OTHER_ID}")], state), {})
+
     def test_platform_suffix_and_standard_order(self):
         for name in ("Example (PC)", "Example | Windows 10", "Example - PC Edition",
-                     "Example for Windows 11", "Édition standard Example (Windows)"):
+                     "Example for Windows 11", "Example Windows", "Édition standard Example (Windows)"):
             self.assertTrue(compatible_title("Example (Xbox)", name), name)
         for name in ("Example (Game Preview)", "Example Legacy Edition", "Example II (Windows)",
                      "Example + Other Game (PC)", "Example | Deluxe", "Example (PC) | Bonus"):

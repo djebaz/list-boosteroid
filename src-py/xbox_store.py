@@ -27,7 +27,7 @@ PLATFORM = re.compile(
 )
 STANDALONE_PLATFORM = re.compile(
     r"(?:\s*[-–—:]\s*(?:pc|win|windows(?: 10| 11)?(?: edition| version)?|pc edition)"
-    r"|\s+(?:(?:for|pour) windows(?: 10| 11)?|windows (?:edition|version)|pc edition))\s*$",
+    r"|\s+(?:(?:for|pour) windows(?: 10| 11)?|windows(?: 10| 11| edition| version)?|pc edition))\s*$",
     re.I,
 )
 STANDARD = ("standard edition", "édition standard", "edition standard")
@@ -171,22 +171,10 @@ def matches_product(target, product, discovered=False, *, allow_preview=False):
         return False
     names = [entry for entry in product.get("LocalizedProperties", ())
              if compatible_title(target["title"], entry.get("ProductTitle") or "", allow_preview=allow_preview)]
-    if not names:
-        return False
-    if not discovered:
-        return True
-    # For title discovery, differing publisher AND developer evidence blocks
-    # a collision; absence of either field is not an inferred match.
-    for entry in names:
-        conflicts = []
-        for source_key, market_key in (("publisher", "PublisherName"), ("developer", "DeveloperName")):
-            a = normalized(target.get(source_key) or "")
-            b = normalized(entry.get(market_key) or "")
-            if a and b:
-                conflicts.append(a != b)
-        if not conflicts or not all(conflicts):
-            return True
-    return False
+    # Microsoft publisher/developer display strings often differ from
+    # Boosteroid's even for the same offer. As in the POC, compare the game,
+    # edition and platform evidence, not approximate company strings.
+    return bool(names)
 
 
 def active_pc_offer(availability, now):
@@ -221,7 +209,21 @@ def quote(product, now, source_title=""):
         bundled = props.get("BundledSkus") or []
         simple_bundle = (len(bundled) == 1 and bundled[0].get("IsPrimary") is True
                          and STORE_ID.fullmatch(bundled[0].get("BigId") or ""))
-        bundle_unsafe = bool(props.get("IsBundle") or bundled) and not simple_bundle
+        primaries = sum(item.get("IsPrimary") is True for item in bundled)
+        labels = [p.get("ProductTitle") or "" for p in product.get("LocalizedProperties") or ()]
+        sku_labels = [p.get("SkuTitle") or "" for p in sku.get("LocalizedProperties") or ()]
+        edition = re.compile(r"\b(?:edition|édition|legacy|enhanced|remaster(?:ed)?|definitive|goty|"
+                             r"ultimate|deluxe|anniversary|trilogy|collection|bundle|pack)\b")
+        marketed = sku_labels or labels
+        # A named edition can include DLC as a legitimate purchase. Only count
+        # it when its own title matches; never infer identity from child prices.
+        named_edition = bool(source_title) and any(
+            edition.search(title_key(label)) and compatible_title(source_title, label)
+            for label in marketed
+        )
+        bundle_unsafe = bool(props.get("IsBundle") or bundled) and (
+            primaries > 1 or not (simple_bundle or named_edition)
+        )
         # Some Microsoft products use multiple marketed SKUs under one game
         # product. If an explicit SKU title conflicts, do not quote it.
         sku_titles = [p.get("SkuTitle") or "" for p in sku.get("LocalizedProperties") or ()]

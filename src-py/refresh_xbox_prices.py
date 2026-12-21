@@ -49,7 +49,7 @@ def lookup_products(ids, workers, cache, errors, label):
 
 def valid_previous(entry, target):
     return entry is not None and entry["title_key"] == target["title_key"] and (
-        not target["ids"] or entry["store_id"] in target["ids"]
+        not target["ids"] or (entry.get("source_store_id") or entry["store_id"]) in target["ids"]
     )
 
 
@@ -96,13 +96,16 @@ def refresh(targets, state, now, workers, max_searches, *, checkpoint=lambda sta
     entries = state["entries"]
     saved_ids = {}
     discovery = []
+    known_fallback = {}
     for bid, target in targets.items():
         previous = entries.get(bid)
         if not valid_previous(previous, target):
             previous = None
             entries.pop(bid, None)
         if target["ids"]:
-            saved_ids[bid] = target["ids"]
+            saved_ids[bid] = target["ids"] + (
+                [previous["store_id"]] if previous and previous.get("source_store_id") else []
+            )
         elif previous and previous["history"]:
             saved_ids[bid] = [previous["store_id"]]
         else:
@@ -117,12 +120,16 @@ def refresh(targets, state, now, workers, max_searches, *, checkpoint=lambda sta
             if amounts is None:
                 sid = previous["store_id"]
                 membership = sid in index if index is not None else None
+            anchor = target["ids"][0] if target["ids"] and sid not in target["ids"] else None
             entries[bid] = record_observation(
                 previous, target["title_key"], sid, membership, int(now.timestamp()), amounts,
+                source_store_id=anchor,
             )
         elif sid and membership is not None:
+            anchor = target["ids"][0] if target["ids"] and sid not in target["ids"] else None
             entries[bid] = record_observation(
                 previous, target["title_key"], sid, membership, int(now.timestamp()), None,
+                source_store_id=anchor,
             )
         carried = bool(amounts is None and previous and previous["history"])
         counts[status] += 1
@@ -135,7 +142,17 @@ def refresh(targets, state, now, workers, max_searches, *, checkpoint=lambda sta
 
     for bid, ids in saved_ids.items():
         target = targets[bid]
-        record(bid, target, choose_offer(target, ids, cache, index, now, not target["ids"]))
+        direct = target["ids"]
+        result = choose_offer(target, direct or ids, cache, index, now, not direct)
+        if result[0] == "missing" and direct and len(ids) > len(direct):
+            resolved = choose_offer(target, ids[len(direct):], cache, index, now, discovered=True)
+            if resolved[0] != "missing":
+                result = resolved
+        if result[0] == "missing" and max_searches:
+            known_fallback[bid] = result
+            discovery.append((bid, target))
+        else:
+            record(bid, target, result)
     # Retain known-store progress even if discovery cannot finish.
     checkpoint(state)
 
@@ -184,7 +201,10 @@ def refresh(targets, state, now, workers, max_searches, *, checkpoint=lambda sta
                 counts["unhydrated_candidates"] += 1
             if key not in hits and key not in search_keys and can_search:
                 counts["search_deferred"] += 1
-            record(bid, target, choose_offer(target, ids, cache, index, now, discovered=True, incomplete=incomplete))
+            result = choose_offer(target, ids, cache, index, now, discovered=True, incomplete=incomplete)
+            if result[0] == "missing" and known_fallback.get(bid, (None, None))[1]:
+                result = known_fallback[bid]
+            record(bid, target, result)
         counts["title_searches"] = len(hits)
     else:
         for bid, target in discovery:
@@ -205,7 +225,7 @@ def main():
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--max-searches", type=int, default=150)
+    parser.add_argument("--max-searches", type=int, default=190)
     args = parser.parse_args()
     if not 1 <= args.workers <= 8 or not 0 <= args.max_searches <= 250:
         parser.error("workers must be 1–8 and max-searches 0–250")

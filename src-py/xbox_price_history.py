@@ -35,10 +35,14 @@ def is_xbox_entry(row):
 
 def validate_offer(entry, private=False):
     keys = PUBLIC_FIELDS | {"title_key"} if private else PUBLIC_FIELDS
-    if not isinstance(entry, dict) or set(entry) != keys:
+    if not isinstance(entry, dict) or not keys <= entry.keys() <= keys | {"source_store_id"}:
         raise ValueError("Invalid Xbox price entry shape")
     if not isinstance(entry["store_id"], str) or not STORE_ID.fullmatch(entry["store_id"]):
         raise ValueError("Invalid Xbox store product ID")
+    anchor = entry.get("source_store_id")
+    if "source_store_id" in entry and (not isinstance(anchor, str) or not STORE_ID.fullmatch(anchor)
+                                      or anchor == entry["store_id"]):
+        raise ValueError("Invalid linked Xbox source product ID")
     if entry["game_pass"] is not None and type(entry["game_pass"]) is not bool:
         raise ValueError("Invalid Xbox PC Game Pass status")
     verified = entry["verified_at"]
@@ -99,15 +103,20 @@ def write_json(path, payload):
 
 def belongs(entry, row):
     explicit = direct_ids(row.get("store_url") or row.get("store_urls") or "")
-    return not explicit or entry["store_id"] in explicit
+    anchor = entry.get("source_store_id")
+    return (anchor in explicit) if anchor else not explicit or entry["store_id"] in explicit
 
 
-def record_observation(previous, identity, store_id, game_pass, now, amounts):
+def record_observation(previous, identity, store_id, game_pass, now, amounts, *, source_store_id=None):
     if previous and previous["store_id"] == store_id and previous["title_key"] == identity:
         entry = dict(previous, history=[list(point) for point in previous["history"]])
     else:
         entry = {"store_id": store_id, "title_key": identity, "history": [],
                  "game_pass": None, "verified_at": None}
+    if source_store_id and source_store_id != store_id:
+        entry["source_store_id"] = source_store_id
+    else:
+        entry.pop("source_store_id", None)
     # A missing/failed index is not evidence that the game left Game Pass.
     # Publish unknown for this run instead of claiming stale availability.
     entry["game_pass"] = game_pass
@@ -143,6 +152,6 @@ def public_history(records, state):
         entry = entries.get(bid)
         if (entry and entry["title_key"] == title_key(row["title"]) and belongs(entry, row)
                 and (entry["history"] or entry["game_pass"] is True)):
-            output[bid] = {key: entry[key] for key in sorted(PUBLIC_FIELDS)}
+            output[bid] = {key: entry[key] for key in sorted(PUBLIC_FIELDS | ({"source_store_id"} & entry.keys()))}
     validate_public_history(output, records)
     return output
