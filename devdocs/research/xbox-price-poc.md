@@ -39,3 +39,37 @@ This is a small sample, not a guarantee that the undocumented endpoint or these
 heuristics cover the Microsoft Store. Before publishing prices, validate
 store-ID coverage, bundles, edge cases and usage terms. The existing Steam
 collector, catalogue pipeline and public site are unchanged.
+
+## Review the catalogue locally
+
+From the branch, no API key is needed:
+
+```sh
+python tools/xbox_catalogue_review.py --discover
+```
+
+The helper reads `data/input/boosteroid-catalogue.csv` without writing to it.
+Omit `--discover` to check only existing Microsoft Store links. Add
+`--max-batches 2` for a short first pass; if a run pauses on that budget or a
+network error, append `--resume` with the same CSV and discovery mode within
+two hours to reuse the completed batches. A run without `--resume` starts a
+new measurement. `--catalogue path/to/snapshot.csv` can select another local
+Boosteroid export.
+
+Open `tmp/xbox-price-poc/review.csv` in a spreadsheet. It has separate
+`match_status` and `quote_status` columns so an exact title can still lack a
+public PC purchase price. To review missing links, filter for
+`title_candidate` or `ambiguous_title`; compare the Boosteroid title,
+Microsoft title, publisher, developer, Store ID and linked product page.
+An existing Store link with a title discrepancy is flagged as
+`review_direct_identity`. The matching rules come from `src-py/game_identity.py`;
+no game-to-Store-ID mapping or exceptions are encoded in the tool.
+Different editions, multiple candidates and missing prices are not guessed.
+
+`review.json` retains full review rows and clearly records a partial run;
+`review-checkpoint.json` keeps completed requests and their observation times.
+All three files are overwritten in place in the existing ignored directory,
+with no per-run folders. The original `prices.csv` / `prices.json` probe is left
+unchanged. The PC Game Pass list is only a candidate discovery source, not proof
+of subscription access, and this POC does not resolve series/edition hub pages
+automatically. No automatic approvals, publication, or CI integration.
