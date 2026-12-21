@@ -152,7 +152,7 @@ jobs:
         with:
           path: data/output/boosteroid-catalogue.html
           archive: false
-          retention-days: 1
+          retention-days: 7
           overwrite: true
       - name: Upload raw catalogue CSV
         id: raw_csv
