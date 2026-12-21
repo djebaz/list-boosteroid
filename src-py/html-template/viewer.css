@@ -731,22 +731,22 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .prices-spark .history-plot{height:100%}
 .history-plot{display:block;width:100%;overflow:visible}
 .history-plot{--history-color:var(--tag-border)}
-.history-xbox{--history-xbox-low:var(--green);--history-xbox-high:#18783c;--history-color:var(--history-xbox-low)}
+.history-xbox{--history-xbox-low:#a3e635;--history-xbox-high:#087f66;--history-color:var(--history-xbox-low)}
 @supports(color:color-mix(in srgb,blue,purple)){
  .history-plot :is(.history-line,.history-point){--history-color:color-mix(in srgb,var(--tag-border) var(--history-blue),var(--genre-border))}
  .history-plot .history-xbox :is(.history-line,.history-point){--history-color:color-mix(in srgb,var(--history-xbox-low) var(--history-blue),var(--history-xbox-high))}
 }
-.history-plot .history-line{fill:none;stroke-width:3.2px;vector-effect:non-scaling-stroke}
+.history-plot .history-line{fill:none;stroke-width:5px;vector-effect:non-scaling-stroke}
 /* Xbox is painted after Steam. The narrower opaque stroke leaves both colors visible on overlaps. */
-.history-plot .history-xbox .history-line{stroke-width:1.8px}
+.history-plot .history-xbox .history-line{stroke-width:3px}
 .history-plot .history-point{stroke:#d0dbed;stroke-width:.85px;vector-effect:non-scaling-stroke}
 .history-plot .history-dot{--history-dot-size:3.8px}
 .history-plot .history-dot-latest{--history-dot-size:5.6px}
 .history-plot .history-dot path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .history-plot .history-dot .history-point{stroke-width:var(--history-dot-size)}
 .history-plot .history-dot-outline{stroke:#d0dbed;stroke-width:calc(var(--history-dot-size) + .85px)}
-.prices-spark .history-line{stroke-width:2.4px}
-.prices-spark .history-xbox .history-line{stroke-width:1.2px}
+.prices-spark .history-line{stroke-width:3px}
+.prices-spark .history-xbox .history-line{stroke-width:2.5px}
 .history-plot .history-traces{isolation:isolate}
 .history-plot .history-traces .history-line{stroke-opacity:1}
 .history-plot .history-traces .history-xbox{mix-blend-mode:screen}
