@@ -724,13 +724,17 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .prices-table .name,.prices-store-name{overflow-wrap:anywhere;white-space:normal}
 .prices-store-name,.price-missing{color:var(--muted)}
 .prices-number{text-align:right;font-variant-numeric:tabular-nums}
+.prices-number.prices-unavailable{text-align:center}
+.history-missing{display:block;width:40%;max-width:48px;height:1px;margin-inline:auto;border-radius:1px;background:currentColor}
 .prices-number .discount,.prices-number .price-now{white-space:nowrap}
-.prices-spark{display:block;width:100%;max-width:180px;height:24px}
+.prices-spark{display:block;width:100%;max-width:180px;height:24px;margin-inline:auto}
 .prices-spark .history-plot{height:100%}
 .history-plot{display:block;width:100%;overflow:visible}
-.history-plot .history-high{stop-color:var(--genre-border)}
-.history-plot .history-low{stop-color:var(--tag-border)}
-.history-plot .history-line{fill:none;stroke-width:2.6px;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 .45px #aeb7c2)}
+.history-plot{--history-color:var(--tag-border)}
+@supports(color:color-mix(in srgb,blue,purple)){
+ .history-plot :is(.history-line,.history-point){--history-color:color-mix(in srgb,var(--tag-border) var(--history-blue),var(--genre-border))}
+}
+.history-plot .history-line{fill:none;stroke-width:2.6px;vector-effect:non-scaling-stroke}
 .history-plot .history-point{stroke:#d0dbed;stroke-width:.85px;vector-effect:non-scaling-stroke}
 .prices-spark .history-line{stroke-width:1.75px}
 .price-history-card{position:relative;padding:13px 12px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
@@ -760,7 +764,7 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
  .tools #storeToggle .store-monogram{font-size:11px}
  .tools .views{flex:none;padding:2px;gap:1px;max-width:none}
  .tools .views button{width:44px;min-height:44px;padding:0}
- .prices-table .prices-store-col,.prices-table .prices-promo-col,.prices-table .prices-store,.prices-table .prices-promo,.prices-desktop{display:none}
+ .prices-table .prices-store-col,.prices-table .prices-promo-col,.prices-table .prices-store,.prices-table .prices-promo{display:none}
  .prices-table .prices-name-col{width:48%}
  .prices-table .prices-value-col{width:23%}
  .prices-table .prices-history-col{width:29%}
