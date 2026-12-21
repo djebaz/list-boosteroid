@@ -620,8 +620,8 @@ def build():
         ("All-platform CSV", file_link(output("persist", "commit"), full_name, "Committed CSV") if production and persisted else artifact("raw_csv", "Download CSV") if not production else "Not confirmed"),
         ("Steam CSV", file_link(output("persist", "commit"), steam_name, "Committed Steam CSV") if production and persisted else artifact("raw_steam", "Download Steam CSV") if not production else "Not confirmed"),
         ("JSON", file_link(output("persist", "commit"), "boosteroid-catalogue.json", "Committed JSON") if production and persisted else artifact("raw_json", "Download JSON") if not production else "Not confirmed"),
-        ("Retention", "30 days (bundle)" if production else "1 day (preview artifacts)"),
-        ("Next step", "Independent public publisher" if status == "succeeded" and persisted and outcome("upload") == "success" else "Trusted PR-branch output writer" if pr.isdecimal() and int(pr) and status == "succeeded" else "No eligible publication"),
+        ("Retention", "30 days (bundle)" if production else "7 days (HTML); 1 day (other preview artifacts)"),
+        ("Next step", "Independent public publisher" if status == "succeeded" and persisted and outcome("upload") == "success" else "Trusted private preview writer" if pr.isdecimal() and int(pr) and status == "succeeded" else "No eligible publication"),
     )]
     lines += price_schedule(production, persisted, mode, cache)
     return lines
@@ -645,7 +645,7 @@ def preview():
                    ("Source rows", number(meta.get("rows"))),
                    ("Test-output commit", commit(sha)),
                    ("Output snapshot", link),
-                   ("Disposition", "Committed; status update " + state("preview").lower() if saved else md(output("preview", "reason") or "No successful output commit confirmed")),
+                   ("Disposition", "Archived; status update " + state("preview").lower() if saved else md(output("preview", "reason") or "No successful output commit confirmed")),
                    ("Public Pages", "Not requested")),
             "", failure("Trusted PR output persistence") if outcome("preview") == "failure" else ""]
 

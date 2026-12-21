@@ -35,7 +35,7 @@ python .\src-py\generate_catalogue_html.py
 Open `data/output/boosteroid-catalogue.html` locally or browse the [public catalogue](https://djebaz.github.io/boosteroid-catalogue/). Select `html_only` in **Build Boosteroid catalogue** to rebuild without contacting Steam. See the [viewer build and Pages publishing guide](devdocs/boosteroid-viewer-build.md) for private workflow outputs and publication.
 
 For a fresh catalogue, run `src-js/export_boosteroid_catalogue.js` as a Brave
-DevTools snippet, not with Node. Save its export as `data/input/boosteroid-catalogue.csv` and commit the replacement directly to `main` (not a PR). The relevant push automatically builds and, after validation and persistence, publishes the catalogue. For PR previews, use the Actions artifacts or the private `data/output-test/` directory on the PR branch.
+DevTools snippet, not with Node. Save its export as `data/input/boosteroid-catalogue.csv` and commit the replacement directly to `main` (not a PR). The relevant push automatically builds and, after validation and persistence, publishes the catalogue. For PR previews, use the **Catalogue preview** comment on the PR for the latest private HTML download.
 
 ## Project layout
 
@@ -54,7 +54,7 @@ data/input/          Fixed-name raw CSV (main only)
 data/cache/          Allowlisted production Steam cache (main only)
 data/steam-price-watch/ Private price history and reports
 data/output/         Generated production CSVs, HTML, JSON and provenance
-data/output-test/    Latest successful preview on each PR branch (mergeable, never production input)
+data/output-test/    Legacy snapshots on main; new snapshots live on private catalogue-preview/<PR> refs
 data/audits/         Local evidence (ignored)
 ```
 

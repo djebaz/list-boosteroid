@@ -4,6 +4,7 @@ on:
   workflow_run:
     workflows: ['Build Boosteroid catalogue']
     types: [completed]
+    branches: [main]
 
 permissions:
   actions: read
@@ -114,47 +115,4 @@ jobs:
             python pipeline/tools/actions_summary.py pages
           else
             echo "## Public catalogue — trusted pipeline checkout did not complete" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-  persist-preview:
-    if: >-
-      github.repository == 'djebaz/list-boosteroid' &&
-      github.event.workflow_run.head_repository.full_name == github.repository &&
-      github.event.workflow_run.head_branch != 'main' &&
-      contains(fromJSON('["pull_request","workflow_dispatch"]'), github.event.workflow_run.event)
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    concurrency:
-      group: catalogue-pr-output-${{ github.event.workflow_run.head_branch }}
-      queue: max
-    permissions:
-      contents: write
-      actions: read
-      pull-requests: write
-      issues: write
-      statuses: write
-    steps:
-      - name: Check out trusted main
-        uses: actions/checkout@v7
-        with:
-          ref: main
-          path: pipeline
-          fetch-depth: 0
-      - name: Commit test outputs to the PR branch and update status
-        id: preview
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PUBLISH_ROUTE: preview
-        run: python pipeline/tools/catalogue_publish.py
-
-      - name: Summarize private PR output persistence
-        if: always()
-        env:
-          SUMMARY_STEPS: ${{ toJSON(steps) }}
-          SUMMARY_STATUS: ${{ job.status }}
-        run: |
-          if [ -f pipeline/tools/actions_summary.py ]; then
-            python pipeline/tools/actions_summary.py preview
-          else
-            echo "## Private preview persistence — trusted checkout unavailable" >> "$GITHUB_STEP_SUMMARY"
           fi
