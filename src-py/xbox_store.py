@@ -20,7 +20,7 @@ SEARCH_URL = "https://displaycatalog.mp.microsoft.com/v7.0/productFamilies/autos
 PC_INDEX_URL = "https://catalog.gamepass.com/sigls/v2"
 PC_COLLECTION = "fdd9e2a7-0fee-49f6-ad69-4354098401ff"
 STORE_ID = re.compile(r"[A-Z0-9]{12}")
-STORE_PATH = re.compile(r"/(?:games/)?store/(?:[^/]+/)?([A-Z0-9]{12})(?=/|$)", re.I)
+STORE_PATH = re.compile(r"/(?:(?:games/)?store/|store/game/)(?:[^/]+/)?([A-Z0-9]{12})(?=/|$)", re.I)
 PLATFORM = re.compile(
     r"(?:(?:for|pour) )?(?:(?:pc|win|windows(?: 10| 11)?)(?: edition| version)?|"
     r"xbox|microsoft store|windows store)"
