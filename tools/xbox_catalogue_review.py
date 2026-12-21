@@ -17,7 +17,7 @@ from urllib.error import URLError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import urlopen
 
-from xbox_price_poc import CSV_COLUMNS, LIMIT, OUTPUT, fetch, quote
+from xbox_price_poc import CSV_COLUMNS, LIMIT, OUTPUT, fetch, quote, write_report
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src-py"))
@@ -248,22 +248,6 @@ def write_json(path, data):
     partial.replace(path)
 
 
-def write_review(rows):
-    def cell(value):
-        if isinstance(value, list):
-            value = " | ".join(value) if value else "(no results)"
-        if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
-            return "'" + value
-        return value
-
-    swap = OUTPUT / "review.csv.tmp"
-    with swap.open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, REVIEW_COLUMNS, delimiter=";", lineterminator="\n")
-        writer.writeheader()
-        writer.writerows({k: cell(r.get(k)) for k in REVIEW_COLUMNS} for r in rows)
-    swap.replace(OUTPUT / "review.csv")
-
-
 def parallel_requests(items, request, save, workers):
     """Stop adding work on a network failure; checkpoint completed in-flight work."""
     items = iter(items)
@@ -316,7 +300,7 @@ def main():
         source = args.catalogue.read_bytes()
         targets = load_targets(source)
         fingerprint = hashlib.sha256(source).hexdigest()
-        key = {"version": 6, "input_sha256": fingerprint, "discover": args.discover,
+        key = {"version": 7, "input_sha256": fingerprint, "discover": args.discover,
                "store_search": args.store_search}
         OUTPUT.mkdir(parents=True, exist_ok=True)
         path = OUTPUT / CHECKPOINT
@@ -326,16 +310,16 @@ def main():
                 raise ValueError("No checkpoint found; run without --resume first")
             state = json.loads(path.read_text(encoding="utf-8"))
             if state.get("version") == 1:
-                state = dict(state, version=6, store_search=args.store_search, searches={},
+                state = dict(state, version=7, store_search=args.store_search, searches={},
                              store_raw_titles={}, quotes={})
             elif state.get("version") in (2, 3, 4):
                 # Earlier empty results may have rejected a platform label.
-                state = dict(state, version=6, quotes={}, store_raw_titles=state.get("store_raw_titles", {}), searches={
+                state = dict(state, version=7, quotes={}, store_raw_titles=state.get("store_raw_titles", {}), searches={
                     title: hits for title, hits in state["searches"].items() if hits
                 })
-            elif state.get("version") == 5:
-                # Kept searches are still useful, but old quotes lack the stricter product validation.
-                state = dict(state, version=6, quotes={})
+            elif state.get("version") in (5, 6):
+                # Retain title searches, but revalidate cached quotes with the current selector.
+                state = dict(state, version=7, quotes={})
             if any(state.get(k) != v for k, v in key.items()) or now - datetime.fromisoformat(
                     state["started_at"]) > timedelta(hours=2):
                 raise ValueError("Checkpoint is stale or from another CSV/mode; rerun without --resume")
@@ -420,13 +404,12 @@ def main():
         except (URLError, TimeoutError, ConnectionError) as exc:
             stopped = f"{type(exc).__name__}: {exc}"
         out = review_rows(targets, state)
-        write_json(OUTPUT / "review.json", {
+        write_report(OUTPUT, "review", {
             "catalogue_rows": len(targets), "output_rows": len(out), "stopped": stopped,
             "index_complete": state["index_ids"] is not None and set(state["index_ids"]) <= state["quotes"].keys(),
             "store_titles_searched": len(state["searches"]),
             "statuses_by_row": dict(Counter(r["match_status"] for r in out)), "rows": out,
-        })
-        write_review(out)
+        }, "rows", REVIEW_COLUMNS)
         print(f"{len(targets)} Xbox catalogue entries; review tmp/xbox-price-poc/review.csv")
         if stopped:
             print(f"Paused: {stopped}. Rerun with the same options and --resume.", file=sys.stderr)

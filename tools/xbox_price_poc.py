@@ -3,15 +3,19 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 import csv
 from datetime import UTC, datetime
 from decimal import Decimal
 import json
+import os
 from pathlib import Path
 import re
+from tempfile import NamedTemporaryFile
 from urllib.error import URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from uuid import uuid4
 
 CATALOGUE = "https://displaycatalog.mp.microsoft.com/v7.0/products"
 SAMPLE = ("9NVR4ZQKNBSB", "9NJ67TQQ51Z0", "9MZ8B96NDG1T", "9NKX70BBCDRN")
@@ -74,7 +78,7 @@ def quote(store_id, product, at):
     if not is_game_product(product):
         return dict(row, status="not_a_game")
 
-    paid, zero = [], 0
+    paid, seen, zero = [], [], 0
     for entry in product.get("DisplaySkuAvailabilities", ()):
         sku = entry["Sku"]
         if (sku.get("SkuType", "full") != "full"
@@ -90,6 +94,10 @@ def quote(store_id, product, at):
             if current == 0:
                 zero += 1
             elif current is not None and regular is not None and regular >= current:
+                # The same price is not proof of the same availability.
+                if (sku, availability) in seen:
+                    continue
+                seen.append((sku, availability))
                 paid.append({"sku_id": sku.get("SkuId"), "availability_id": availability.get("AvailabilityId"),
                              "price_cents": current, "regular_cents": regular,
                              "offer_ends_at": availability["Conditions"]["EndDate"]})
@@ -97,11 +105,49 @@ def quote(store_id, product, at):
     row["zero_eur_candidates"] = zero
     if not paid:
         return dict(row, status="zero_eur_unverified" if zero else "no_public_pc_purchase")
-    # Do not pick the cheapest SKU: distinct prices or SKUs need manual review.
-    patterns = {(p["sku_id"], p["price_cents"], p["regular_cents"]) for p in paid}
-    if len(patterns) != 1:
+    if len(paid) != 1 or not paid[0]["sku_id"] or not paid[0]["availability_id"]:
         return dict(row, status="ambiguous", candidates=paid)
     return dict(row, status="quoted", **paid[0])
+
+
+def csv_cell(value):
+    if isinstance(value, list):
+        value = " | ".join(value) if value else "(no results)"
+    if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
+        return "'" + value
+    return value
+
+
+def write_report(directory, basename, report, rows_key, columns):
+    """Stage both files; replace canonical JSON last, after its derived CSV."""
+    directory.mkdir(parents=True, exist_ok=True)
+    run_id = uuid4().hex
+    payload = {**report, "report_run_id": run_id}
+    rows = payload[rows_key]
+    with ExitStack() as cleanup:
+        with NamedTemporaryFile("w", dir=directory, prefix=f".{basename}.", suffix=".json.tmp",
+                                encoding="utf-8", delete=False) as stream:
+            json_stage = Path(stream.name)
+            cleanup.callback(json_stage.unlink, missing_ok=True)
+            json.dump(payload, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        with NamedTemporaryFile("w", dir=directory, prefix=f".{basename}.", suffix=".csv.tmp",
+                                encoding="utf-8-sig", newline="", delete=False) as stream:
+            csv_stage = Path(stream.name)
+            cleanup.callback(csv_stage.unlink, missing_ok=True)
+            writer = csv.DictWriter(stream, fieldnames=("report_run_id", *columns),
+                                    delimiter=";", lineterminator="\n")
+            writer.writeheader()
+            writer.writerows({"report_run_id": run_id, **{k: csv_cell(row.get(k)) for k in columns}}
+                             for row in rows)
+            stream.flush()
+            os.fsync(stream.fileno())
+        # If interrupted between replacements, the JSON is still the previous
+        # complete report; consumers can detect the newer CSV by comparing IDs.
+        csv_stage.replace(directory / f"{basename}.csv")
+        json_stage.replace(directory / f"{basename}.json")
 
 
 def main():
@@ -128,16 +174,8 @@ def main():
     except (URLError, OSError, ValueError, TypeError, KeyError) as exc:
         parser.exit(1, f"Microsoft Store price probe failed: {exc}\n")
     try:
-        OUTPUT.mkdir(parents=True, exist_ok=True)
-        (OUTPUT / "prices.json").write_text(
-            json.dumps({"checked_at": at.isoformat(), "quotes": result}, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
-        with (OUTPUT / "prices.csv").open("w", encoding="utf-8-sig", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=CSV_COLUMNS, extrasaction="ignore",
-                                    delimiter=";", lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(result)
+        write_report(OUTPUT, "prices", {"checked_at": at.isoformat(), "quotes": result},
+                     "quotes", CSV_COLUMNS)
     except OSError as exc:
         parser.exit(1, f"Could not write POC results: {exc}\n")
     print(f"{sum(row['status'] == 'quoted' for row in result)}/{len(result)} purchase prices verified by the probe")

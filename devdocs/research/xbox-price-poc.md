@@ -132,3 +132,18 @@ A game bundle may itself be of kind `Game`; that does not make it the base
 game or remove the separate catalogue identity check. On the first resume
 with this selector, saved title searches are kept, but product quotes are
 fetched again to validate their product kinds.
+
+
+### Offer identity and report consistency
+
+Only identical SKU and availability records are deduplicated. Separate
+availability IDs, differing records, or missing offer identifiers remain
+ambiguous, even at the same price; they do not produce a quoted price.
+The first resume after a selector change revalidates product quotes while
+keeping completed title searches.
+
+Both tools keep flat filenames. They stage JSON and CSV before replacing either,
+then replace the canonical JSON last. The top-level JSON `report_run_id` must
+match the same column in the CSV. If an interruption occurs between file
+replacements, use the intact JSON as the reference and rerun to regenerate the
+pair. Two separate files are not a single atomic transaction.
