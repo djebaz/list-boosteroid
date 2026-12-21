@@ -726,13 +726,17 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .prices-table .name,.prices-store-name{overflow-wrap:anywhere;white-space:normal}
 .prices-store-name,.price-missing{color:var(--muted)}
 .prices-number{text-align:right;font-variant-numeric:tabular-nums}
+.prices-number.prices-unavailable{text-align:center}
+.history-missing{display:block;width:40%;max-width:48px;height:1px;margin-inline:auto;border-radius:1px;background:currentColor}
 .prices-number .discount,.prices-number .price-now{white-space:nowrap}
-.prices-spark{display:block;width:100%;max-width:180px;height:24px}
+.prices-spark{display:block;width:100%;max-width:180px;height:24px;margin-inline:auto}
 .prices-spark .history-plot{height:100%}
 .history-plot{display:block;width:100%;overflow:visible}
-.history-plot .history-high{stop-color:var(--genre-border)}
-.history-plot .history-low{stop-color:var(--tag-border)}
-.history-plot .history-line{fill:none;stroke-width:2.6px;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 .45px #aeb7c2)}
+.history-plot{--history-color:var(--tag-border)}
+@supports(color:color-mix(in srgb,blue,purple)){
+ .history-plot :is(.history-line,.history-point){--history-color:color-mix(in srgb,var(--tag-border) var(--history-blue),var(--genre-border))}
+}
+.history-plot .history-line{fill:none;stroke-width:2.6px;vector-effect:non-scaling-stroke}
 .history-plot .history-point{stroke:#d0dbed;stroke-width:.85px;vector-effect:non-scaling-stroke}
 .prices-spark .history-line{stroke-width:1.75px}
 .price-history-card{position:relative;padding:13px 12px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
@@ -762,7 +766,7 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
  .tools #storeToggle .store-monogram{font-size:11px}
  .tools .views{flex:none;padding:2px;gap:1px;max-width:none}
  .tools .views button{width:44px;min-height:44px;padding:0}
- .prices-table .prices-store-col,.prices-table .prices-promo-col,.prices-table .prices-store,.prices-table .prices-promo,.prices-desktop{display:none}
+ .prices-table .prices-store-col,.prices-table .prices-promo-col,.prices-table .prices-store,.prices-table .prices-promo{display:none}
  .prices-table .prices-name-col{width:48%}
  .prices-table .prices-value-col{width:23%}
  .prices-table .prices-history-col{width:29%}
@@ -797,8 +801,15 @@ const payload=JSON.parse($('catalogue-data').textContent);
 const steamHistoryNode=$('steam-price-history');
 const steamPriceHistory=steamHistoryNode?.textContent?JSON.parse(steamHistoryNode.textContent):{};
 if(steamHistoryNode)steamHistoryNode.textContent='';
-const priceHistoryEnd=Number($('steam-price-scan')?.content)||Object.values(steamPriceHistory).reduce((latest,points)=>Array.isArray(points)?Math.max(latest,points.at(-1)?.[0]||0):latest,0);
-const priceHistoryStart=priceHistoryEnd-90*86400;
+const priceHistoryBounds=Object.values(steamPriceHistory).reduce((bounds,points)=>{
+ if(Array.isArray(points)&&points.length){
+  bounds.first=Math.min(bounds.first,points[0][0]);
+  bounds.last=Math.max(bounds.last,points.at(-1)[0]);
+ }
+ return bounds;
+},{first:Infinity,last:0});
+const priceHistoryEnd=Number($('steam-price-scan')?.content)||priceHistoryBounds.last;
+const priceHistoryStart=Math.min(priceHistoryEnd,Math.max(priceHistoryEnd-30*86400,priceHistoryBounds.first));
 function recoveredSteam(row){
  const appid=payload.recovered_steam?.[row.boosteroid_id];
  return row.steam_member&&typeof appid==='string'&&/^[1-9][0-9]*$/.test(appid)?appid:'';
@@ -1483,28 +1494,45 @@ function relatedEntries(g){return '<div class="related-entries">'+groupMembers(g
 const historyMoney=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'});
 const historyDate=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
 const chartDate=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
-const noPriceHistory='<span class="price-missing" role="img" aria-label="No price history in this period">—</span>';
+const noPriceHistory='<span class="price-missing history-missing" role="img" aria-label="No price history in this period"></span>';
 function quoteLabel(p){return p[4]?'Free to play':historyMoney.format(p[2]/100);}
 function chartFrame(points,start,end,w,h){
  const values=points.map(p=>p[2]),low=Math.min(...values),high=Math.max(...values);
  return {low,high,x:p=>2+(p[0]-start)/Math.max(1,end-start)*(w-4),
   y:v=>high===low?h/2:2+(high-v)/(high-low)*(h-4)};
 }
-function gradient(id,h){
- return '<defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="'+h+'"><stop class="history-high" offset="0%"/><stop class="history-low" offset="66.7%"/><stop class="history-low" offset="100%"/></linearGradient></defs>';
-}
-function plotLine(points,frame,id,w,h,detail=false){
- // Expand the viewBox-defined gradient over the complete plot height, not each path's bounds.
- const defs=gradient(id,h);
- const path=points.map((p,i)=>(i?'L':'M')+frame.x(p).toFixed(2)+' '+frame.y(p[2]).toFixed(2)).join(' ');
- const markers=(detail?points:points.slice(-1)).map((p,i,arr)=>'<circle cx="'+frame.x(p).toFixed(2)+'" cy="'+frame.y(p[2]).toFixed(2)+'" r="'+(i===arr.length-1?(detail?2.8:1.75):1.9)+'" fill="url(#'+id+')" class="history-point"/>').join('');
- return '<svg class="history-plot" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true">'+defs+'<path d="'+path+'" stroke="url(#'+id+')" class="history-line"/>'+markers+'</svg>';
+function plotLine(points,frame,w,h,detail=false){
+ // Solid strokes avoid SVG gradient paint differences with non-scaling strokes.
+ // Bands share the chart's price range, with solid blue over its lower third.
+ const steps=16;
+ const band=p=>Math.max(0,Math.min(steps,(frame.high-p)/Math.max(1,frame.high-frame.low)*1.5*steps));
+ const color=(i,property)=>' style="--history-blue:'+100*i/steps+'%;'+property+':var(--history-color)"';
+ const paths=Array.from({length:steps+1},()=>[]);
+ for(let i=1;i<points.length;i++){
+  const a=points[i-1],b=points[i];
+  const ax=frame.x(a),ay=frame.y(a[2]),bx=frame.x(b),by=frame.y(b[2]);
+  const start=Math.round(band(a[2])),end=Math.round(band(b[2]));
+  const direction=Math.sign(end-start);
+  let t=0;
+  for(let j=start;;j+=direction){
+   const last=j===end;
+   const value=frame.high-(j+direction/2)/steps*(frame.high-frame.low)*2/3;
+   const next=last?1:(value-a[2])/(b[2]-a[2]);
+   const coord=u=>(ax+(bx-ax)*u).toFixed(2)+' '+(ay+(by-ay)*u).toFixed(2);
+   paths[j].push('M'+coord(t)+' L'+coord(next));
+   if(last)break;
+   t=next;
+  }
+ }
+ const strokes=paths.map((path,i)=>path.length?'<path class="history-line"'+color(i,'stroke')+' d="'+path.join(' ')+'"/>':'').join('');
+ const markers=(detail?points:points.slice(-1)).map((p,i,arr)=>'<circle cx="'+frame.x(p).toFixed(2)+'" cy="'+frame.y(p[2]).toFixed(2)+'" r="'+(i===arr.length-1?(detail?2.8:1.75):1.9)+'"'+color(Math.round(band(p[2])),'fill')+' class="history-point"/>').join('');
+ return '<svg class="history-plot" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true">'+strokes+markers+'</svg>';
 }
 function rowHistory(g,eligible){
  const points=eligible?(historyForEntry(g.raw)||[]).filter(p=>p[0]>=priceHistoryStart&&p[0]<=priceHistoryEnd):[];
  if(points.length<2)return noPriceHistory;
- const label='Steam France price history, '+points.length+' observations in 90 days; latest '+quoteLabel(points.at(-1))+'. Open game details for dates and amounts.';
- return '<span class="prices-spark" role="img" aria-label="'+esc(label)+'">'+plotLine(points,chartFrame(points,priceHistoryStart,priceHistoryEnd,156,22),'spark-price-'+g.id,156,22)+'</span>';
+ const label='Steam France price history, '+points.length+' observations in this period; latest '+quoteLabel(points.at(-1))+'. Open game details for dates and amounts.';
+ return '<span class="prices-spark" role="img" aria-label="'+esc(label)+'">'+plotLine(points,chartFrame(points,priceHistoryStart,priceHistoryEnd,156,22),156,22)+'</span>';
 }
 function pricesOffer(g){
  const matches=o=>!state.stores.size||state.stores.has(o.kind==='external'?'other':o.kind);
@@ -1512,14 +1540,14 @@ function pricesOffer(g){
  return {chosen,eligible:!g.raw.steam_member||chosen.kind==='steam'};
 }
 function pricesTable(items){
- return '<div class="prices-table"><p class="table-note">Prices · Open a game for exact observations. History: Steam France (EUR).</p><table aria-label="Catalogue prices"><colgroup><col class="prices-name-col"><col class="prices-store-col"><col class="prices-value-col"><col class="prices-promo-col"><col class="prices-history-col"></colgroup><thead><tr><th scope="col">Game<span class="prices-mobile"> / store</span></th><th scope="col" class="prices-store">Storefront</th><th scope="col" class="prices-number">Price</th><th scope="col" class="prices-promo prices-number">Discount</th><th scope="col">History · <span class="prices-desktop">90 days</span><span class="prices-mobile">90d</span></th></tr></thead><tbody>'+items.map(g=>{
+ return '<div class="prices-table"><p class="table-note">Prices · Open a game for exact observations. History: Steam France (EUR).</p><table aria-label="Catalogue prices"><colgroup><col class="prices-name-col"><col class="prices-store-col"><col class="prices-value-col"><col class="prices-promo-col"><col class="prices-history-col"></colgroup><thead><tr><th scope="col">Game<span class="prices-mobile"> / store</span></th><th scope="col" class="prices-store">Storefront</th><th scope="col" class="prices-number">Price</th><th scope="col" class="prices-promo prices-number">Discount</th><th scope="col">History</th></tr></thead><tbody>'+items.map(g=>{
   const {chosen,eligible}=pricesOffer(g);
   const known=eligible&&(g.free===true||g.price!==null);
   const discount=known&&g.discount>0?'<span class="discount">−'+esc(g.discount)+'%</span>':'';
   const unavailable='<span class="price-missing" role="img" aria-label="Current price unavailable">—</span>';
   const amount=known?'<span class="price-now">'+esc(g.free===true?'FREE':money(g,g.price))+'</span>':unavailable;
   const store='<span class="prices-store-name">'+esc(chosen.label)+'</span>';
-  return '<tr><td>'+name(g)+'<div class="prices-mobile prices-store-mobile">'+store+'</div></td><td class="prices-store">'+store+'</td><td class="prices-number">'+amount+(discount?'<div class="prices-mobile prices-promo-mobile">'+discount+'</div>':'')+'</td><td class="prices-promo prices-number">'+(discount||'<span class="price-missing" aria-hidden="true">—</span>')+'</td><td>'+rowHistory(g,eligible)+'</td></tr>';
+  return '<tr><td>'+name(g)+'<div class="prices-mobile prices-store-mobile">'+store+'</div></td><td class="prices-store">'+store+'</td><td class="prices-number'+(known?'':' prices-unavailable')+'">'+amount+(discount?'<div class="prices-mobile prices-promo-mobile">'+discount+'</div>':'')+'</td><td class="prices-promo prices-number">'+(discount||'<span class="price-missing" aria-hidden="true">—</span>')+'</td><td>'+rowHistory(g,eligible)+'</td></tr>';
  }).join('')+'</tbody></table></div>';
 }
 function steamHistory(g){
@@ -1534,7 +1562,7 @@ function steamHistory(g){
  const formatDate=p=>chartDate.format(new Date(p*1000));
  const labels=frame.high===frame.low?[frame.high]:[frame.high,(frame.high+frame.low)/2,frame.low];
  const chart=points.length<2?'<p class="history-single muted">One observation · no trend yet.</p>':
-  '<div class="history-chart" role="img" aria-label="Observed Steam France price history; latest '+esc(quoteLabel(points.at(-1)))+'. Expand Price timeline for exact dates and amounts."><div class="history-values" aria-hidden="true">'+labels.map(v=>'<span>'+esc(historyMoney.format(v/100))+'</span>').join('')+'</div><div class="history-chart-main">'+plotLine(points,frame,'detail-price-'+g.id,w,h,true)+'<div class="history-dates" aria-hidden="true"><span>'+esc(formatDate(start))+'</span><span>'+esc(formatDate(end))+'</span></div></div></div>';
+  '<div class="history-chart" role="img" aria-label="Observed Steam France price history; latest '+esc(quoteLabel(points.at(-1)))+'. Expand Price timeline for exact dates and amounts."><div class="history-values" aria-hidden="true">'+labels.map(v=>'<span>'+esc(historyMoney.format(v/100))+'</span>').join('')+'</div><div class="history-chart-main">'+plotLine(points,frame,w,h,true)+'<div class="history-dates" aria-hidden="true"><span>'+esc(formatDate(start))+'</span><span>'+esc(formatDate(end))+'</span></div></div></div>';
  return '<section class="price-history-card" aria-label="Price history"><span class="history-source">Steam France · EUR</span>'+chart+'<details class="price-timeline"><summary>Price timeline</summary><ol>'+timeline+'</ol><p class="detail-note">Dates are recorded observations, not the exact time a price changed. Check Steam for the live offer.</p></details></section>';
 }
 function renderDetail(g){
