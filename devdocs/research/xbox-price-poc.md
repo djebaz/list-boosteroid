@@ -82,10 +82,11 @@ python tools/xbox_catalogue_review.py --discover --store-search
 
 `--store-search` queries Microsoft's public PC Store search in market `FR`,
 not the Game Pass list. It looks up targets with no price from a direct link
-or PC-index candidate. It queues same-title results and explicit Standard
-edition suggestions for review, then validates whether each has a public
-Windows Desktop purchase offer. It does not borrow a Deluxe, DLC or console
-price. A linked or indexed price can still be checked in the flat CSV along
+or PC-index candidate. It queues same-title results (including the platform
+suffixes `for Windows` and `Windows Edition`) and explicit Standard edition
+suggestions for review, then validates whether each has a public Windows
+Desktop purchase offer. Game Preview titles are not treated as identical
+to the base title. It does not borrow a Deluxe, DLC or console price. A linked or indexed price can still be checked in the flat CSV along
 with any supplemental Store suggestions. With `--store-search` alone, no
 Game Pass request runs; paid offers still work and the subscription field
 stays unknown.
@@ -101,5 +102,7 @@ Store title searches default to 25 new requests per invocation and are
 checkpointed individually. If it pauses at that limit, append `--resume`.
 You can also resume a recent earlier `--discover`-only run on the identical
 CSV with `--discover --store-search --resume` to reuse its existing results.
-The Store search index is not exhaustive; no result does not prove that the
+With a recent version-2 checkpoint, `--resume` also retries earlier empty
+Store searches so that Windows-labelled candidates can be found; successful
+search results and fetched offers are kept. The Store search index is not exhaustive; no result does not prove that the
 game cannot be bought.

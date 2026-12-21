@@ -97,6 +97,11 @@ def search_title(title):
     return re.sub(r"\s*[([](?:xbox|microsoft store|windows store)[)\]]\s*$", "", title, flags=re.I).strip()
 
 
+def windows_title_match(base, store_key):
+    """Recognize only explicit platform suffixes, not separate editions."""
+    return bool(base) and store_key in {base + " for windows", base + " windows edition"}
+
+
 def store_candidates(title):
     """Return possible PC catalogue IDs, never a verified mapping."""
     base = normalized(title)
@@ -118,10 +123,11 @@ def store_candidates(title):
             if item.get("Type") != "Game" or not STORE_ID.fullmatch(sid):
                 continue
             key = normalized(title_found)
-            # Basic search for the same title or its explicit Standard offer;
-            # other editions, sequels and add-ons are not stand-ins.
-            if key == base or key in {base + " standard edition", base + " édition standard",
-                                      base + " edition standard"}:
+            # Windows labels describe the platform. Preview, packs, sequels
+            # and other editions are not stand-ins for the base title.
+            if (key == base or windows_title_match(base, key)
+                    or key in {base + " standard edition", base + " édition standard",
+                               base + " edition standard"}):
                 hits[sid] = {"store_id": sid, "search_title": title_found}
     return sorted(hits.values(), key=lambda h: h["store_id"])
 
@@ -181,6 +187,9 @@ def review_rows(targets, state):
             checks = [identity_decision(source_title, title) for title in names]
             if any(kind == "same_game" for kind, _ in checks):
                 identity, notes = "same_game", ""
+            elif from_search and any(windows_title_match(normalized(source_title), normalized(title))
+                                     for title in names):
+                identity, notes = "same_game", "windows_platform_suffix"
             elif checks:
                 identity, reasons = next((t for t in checks if t[0] == "manual_review"), checks[0])
                 notes = "; ".join(reasons)
@@ -247,7 +256,7 @@ def main():
         source = args.catalogue.read_bytes()
         targets = load_targets(source)
         fingerprint = hashlib.sha256(source).hexdigest()
-        key = {"version": 2, "input_sha256": fingerprint, "discover": args.discover,
+        key = {"version": 3, "input_sha256": fingerprint, "discover": args.discover,
                "store_search": args.store_search}
         OUTPUT.mkdir(parents=True, exist_ok=True)
         path = OUTPUT / CHECKPOINT
@@ -257,7 +266,12 @@ def main():
                 raise ValueError("No checkpoint found; run without --resume first")
             state = json.loads(path.read_text(encoding="utf-8"))
             if state.get("version") == 1:
-                state = dict(state, version=2, store_search=args.store_search, searches={})
+                state = dict(state, version=3, store_search=args.store_search, searches={})
+            elif state.get("version") == 2:
+                # Earlier empty results may have discarded a Windows-labelled product.
+                state = dict(state, version=3, searches={
+                    title: hits for title, hits in state["searches"].items() if hits
+                })
             if any(state.get(k) != v for k, v in key.items()) or now - datetime.fromisoformat(
                     state["started_at"]) > timedelta(hours=2):
                 raise ValueError("Checkpoint is stale or from another CSV/mode; rerun without --resume")
