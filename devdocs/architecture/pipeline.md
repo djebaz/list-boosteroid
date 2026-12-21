@@ -34,8 +34,8 @@ persisting all production outputs; manual html_only mode rebuilds without enrich
 
 No runtime Python dependencies. No Node execution: the exporter JS runs in the authenticated
 browser tab and never saves credentials. No launcher wrappers or application package are needed. Generated HTML and ZIPs
-are distributed through private main production outputs, PR-branch test outputs and Actions artifacts; ZIPs are never
-committed. PR artifacts and all output-test files (including normally merged test snapshots) are excluded from production. Release automation remains out of scope.
+are distributed through private main production outputs, isolated private preview refs and Actions artifacts; ZIPs are never
+committed. PR artifacts, private previews and legacy test snapshots are excluded from production. Release automation remains out of scope.
 
 ## Game-first catalogue model (approved direction, issue #8)
 

@@ -20,6 +20,8 @@ REPOSITORY = "djebaz/list-boosteroid"
 WORKFLOW = ".github/workflows/build-catalogue.yml"
 MARKER = "<!-- catalogue-preview-status -->"
 ROOT = Path("pipeline")
+PREVIEW_PREFIX = "catalogue-preview/"
+PREVIEW_BLOCK = r"<!-- latest-preview -->\n(.*?)\n<!-- /latest-preview -->"
 
 
 def require(ok, message):
@@ -116,10 +118,10 @@ def current_pr(pr, run):
     return p
 
 
-def update_status(pr, run, message, *, expected_head=None):
+def update_status(pr, run, message, *, latest=None):
     """Maintain one bot-owned status comment without rewriting user-authored PR text."""
     p = api(f"repos/{REPOSITORY}/pulls/{pr['number']}")
-    if p["state"] != "open" or p["head"]["sha"] != (expected_head or run["head_sha"]):
+    if p["state"] != "open" or p["head"]["sha"] != run["head_sha"]:
         return
     endpoint = f"repos/{REPOSITORY}/issues/{pr['number']}/comments"
     pages = json.loads(subprocess.check_output(["gh", "api", "--paginate", "--slurp", endpoint + "?per_page=100"]))
@@ -130,9 +132,15 @@ def update_status(pr, run, message, *, expected_head=None):
         match = re.search(r"<!-- run:(\d+):(\d+) -->", c["body"])
         if match and tuple(map(int, match.groups())) > key:
             return
+    if latest is None and comments:
+        previous = re.search(PREVIEW_BLOCK, comments[0]["body"], re.DOTALL)
+        if previous:
+            latest = previous.group(1)
     body = (f"{MARKER}\n<!-- run:{key[0]}:{key[1]} -->\n"
             f"### Catalogue preview\n\n{message}\n\n"
             f"Source: `{run['head_sha']}` · [Actions run](https://github.com/{REPOSITORY}/actions/runs/{run['id']})")
+    if latest:
+        body += f"\n\n<!-- latest-preview -->\n{latest}\n<!-- /latest-preview -->"
     if comments:
         subprocess.run(["gh", "api", "--method", "PATCH",
                         f"repos/{REPOSITORY}/issues/comments/{comments[0]['id']}", "-f", f"body={body}"], check=True)
@@ -141,24 +149,31 @@ def update_status(pr, run, message, *, expected_head=None):
 
 
 def commit_preview(pr, run, meta):
-    """Create an output-only commit on the exact PR head without checking out PR code."""
+    """Archive verified outputs on a private output-only ref, never on a PR head."""
+    number = pr["number"]
+    require(type(number) is int and number > 0, "Invalid preview PR number")
     current_main()
     p = current_pr(pr, run)
-    branch, head = p["head"]["ref"], run["head_sha"]
-    require(branch != "main" and branch == run["head_branch"], "Unsafe preview destination")
-    allowed = {"data/output-test/" + filename for filename in OUTPUTS}
-    prior_path = "data/output-test/run-provenance.json"
-    existing = git(ROOT, "ls-tree", "-r", "-z", head, "data/output-test")
-    for record in existing.split(b"\0"):
-        if not record:
-            continue
-        info, raw_path = record.split(b"\t", 1)
-        require(info.startswith(b"100644 blob ") and os.fsdecode(raw_path) in allowed,
-                "Unexpected file in test-output directory")
-    if prior_path.encode() in existing:
-        prior = json.loads(git(ROOT, "show", head + ":" + prior_path))
-        if prior.get("pr") == pr["number"] and order(prior) > order(meta):
-            raise ValueError("A newer preview already exists on this PR")
+    branch = p["head"]["ref"]
+    require(branch != "main" and branch == run["head_branch"] and
+            not branch.startswith(PREVIEW_PREFIX), "Unsafe preview destination")
+    ref = f"refs/heads/{PREVIEW_PREFIX}{number}"
+    # A missing ref is expected on the first successful build. Other git errors
+    # propagate, and a normal fast-forward push protects concurrent writers.
+    prior_head = None
+    if git(ROOT, "ls-remote", "--refs", "origin", ref).strip():
+        git(ROOT, "fetch", "--no-tags", "origin", ref)
+        prior_head = git(ROOT, "rev-parse", "FETCH_HEAD").decode().strip()
+        names = git(ROOT, "ls-tree", "-r", "--name-only", "-z", prior_head).split(b"\0")
+        require(set(filter(None, names)) == {os.fsencode("data/output-test/" + n) for n in OUTPUTS},
+                "Unexpected files on private preview ref")
+        prior = json.loads(git(ROOT, "show", prior_head + ":data/output-test/run-provenance.json"))
+        require(prior.get("pr") == number and prior.get("production") is False,
+                "Unexpected preview ref owner")
+        require(order(prior) <= order(meta), "A newer preview already exists on this PR")
+        if order(prior) == order(meta):
+            require(prior == meta, "Preview run metadata changed")
+            return prior_head
     with tempfile.TemporaryDirectory() as area:
         env = dict(os.environ, GIT_INDEX_FILE=str(Path(area) / "index"),
                    GIT_AUTHOR_NAME="github-actions[bot]",
@@ -169,41 +184,31 @@ def commit_preview(pr, run, meta):
         def index_git(*args):
             return subprocess.check_output(["git", "-C", str(ROOT), *args], env=env)
 
-        index_git("read-tree", head)
+        index_git("read-tree", "--empty")
         for filename in OUTPUTS:
             source = Path("snapshot") / filename
             digest(source)  # Reject symlinks and unsafe paths before writing a blob.
             blob = index_git("hash-object", "-w", "--no-filters", "--", str(source.resolve())).decode().strip()
             index_git("update-index", "--add", "--cacheinfo", "100644," + blob + ",data/output-test/" + filename)
-        changed = index_git("diff", "--cached", "--no-renames", "--name-only", "-z", head)
-        paths = {os.fsdecode(path) for path in changed.split(b"\0") if path}
-        require(paths <= allowed, "Unexpected staged preview paths")
-        if not paths:
-            return head
         tree = index_git("write-tree").decode().strip()
-        # Suppress push/pull_request CI at event creation, not merely inside jobs.
-        # GitHub requests approval for PR updates made with GITHUB_TOKEN before
-        # the existing changed-path classifier can run. This marker is safe only
-        # here, after the exact generated-path allowlist has been checked.
-        commit = index_git("commit-tree", tree, "-p", head, "-m",
-                           f"Update catalogue test outputs (PR #{pr['number']}, run {run['id']})").decode().strip()
-    # Revalidate the live PR and push only a normal fast-forward to its own branch.
+        parent = ["-p", prior_head] if prior_head else []
+        commit = index_git("commit-tree", tree, *parent, "-m",
+                           f"Archive catalogue preview (PR #{number}, run {run['id']})").decode().strip()
     current_main()
     current_pr(pr, run)
-    subprocess.run(["git", "-C", str(ROOT), "push", "origin",
-                    f"{commit}:refs/heads/{branch}"], check=True)
+    subprocess.run(["git", "-C", str(ROOT), "push", "origin", f"{commit}:{ref}"], check=True)
     return commit
 
 
 def publish_preview_status(run, commit):
-    """Report a saved preview on its generated commit, not a copied test result."""
+    """Report the saved preview on the source commit without claiming Offline passed."""
     run_id = run["id"]
     require(type(run_id) is int and run_id > 0, "Invalid source run ID")
     require(re.fullmatch(r"[a-f0-9]{40}", commit) is not None, "Invalid preview commit")
     subprocess.run(["gh", "api", "--method", "POST", "--silent",
                     f"repos/{REPOSITORY}/statuses/{commit}",
                     "-f", "state=success", "-f", "context=catalogue/preview-saved",
-                    "-f", "description=Preview saved on this commit; see the source build",
+                    "-f", "description=Private preview saved; see the source build",
                     "-f", f"target_url=https://github.com/{REPOSITORY}/actions/runs/{run_id}"],
                    check=True)
 
@@ -213,7 +218,7 @@ def persist_preview(run):
         emit({"decision": "skip", "reason": "No current matching open PR"})
         return
     if run["conclusion"] != "success":
-        update_status(pr, run, f"Build {run['conclusion']}. This PR's last successful test snapshot is unchanged.")
+        update_status(pr, run, f"Build {run['conclusion']}. Any previous successful preview is retained below; it does not represent this commit.")
         emit({"decision": "unchanged", "pr": pr["number"], "reason": "Source build did not succeed"})
         return
     name = f"pr-output-{pr['number']}"
@@ -225,15 +230,16 @@ def persist_preview(run):
     commit = commit_preview(pr, run, meta)
     emit({"decision": "committed", "pr": pr["number"], "commit": commit})
     raw = {a["name"]: a for a in artifacts(run["id"])}
-    links = []
-    for filename in OUTPUTS[:-1]:
-        a = raw.get(filename)
-        if a:
-            links.append(f"- [{filename}](https://github.com/{REPOSITORY}/actions/runs/{run['id']}/artifacts/{a['id']})")
-    snapshot = f"[Test outputs on this PR branch](https://github.com/{REPOSITORY}/tree/{commit}/data/output-test)"
-    update_status(pr, run, "Validated private preview (raw artifacts retained for one day).\n\n" +
-                  snapshot + "\n\n" + "\n".join(links), expected_head=commit)
-    publish_preview_status(run, commit)
+    base_url = f"https://github.com/{REPOSITORY}"
+    snapshot = f"[Browse private snapshot]({base_url}/tree/{commit}/data/output-test)"
+    html = f"[Download archived HTML]({base_url}/raw/{commit}/data/output-test/boosteroid-catalogue.html)"
+    download = raw.get("boosteroid-catalogue.html")
+    links = [html, snapshot]
+    if download:
+        links.insert(0, f"[Download HTML artifact]({base_url}/actions/runs/{run['id']}/artifacts/{download['id']}) (expires after 7 days)")
+    latest = f"**Last successful preview** · `{run['head_sha']}`\n\n" + " · ".join(links)
+    update_status(pr, run, "Validated private preview. The PR branch was not changed.", latest=latest)
+    publish_preview_status(run, run["head_sha"])
 
 
 def main():
