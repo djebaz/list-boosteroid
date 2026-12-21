@@ -97,9 +97,33 @@ def search_title(title):
     return re.sub(r"\s*[([](?:xbox|microsoft store|windows store)[)\]]\s*$", "", title, flags=re.I).strip()
 
 
-def windows_title_match(base, store_key):
-    """Recognize only explicit platform suffixes, not separate editions."""
-    return bool(base) and store_key in {base + " for windows", base + " windows edition"}
+PLATFORM_LABELS = frozenset({
+    "pc", "pc edition", "win", "windows", "windows version", "windows edition",
+    "windows 10", "for windows", "for windows 10", "pour windows", "pour windows 10",
+})
+STANDALONE_PLATFORM = re.compile(
+    r"(?:(?:\s*[-–—:]\s*|\s+)(?:for windows(?: 10)?|pour windows(?: 10)?|"
+    r"windows edition|windows version|pc edition)|\s+[-–—]\s+pc)\s*$",
+    re.I,
+)
+
+
+def store_title_key(title):
+    """Strip known platform labels without losing edition or status text."""
+    stem, *rest = re.split(r"[(|]", title, maxsplit=1)
+    if rest:
+        labels = [normalized(part) for part in re.split(r"[()|]", rest[0])]
+        labels = [label for label in labels if label]
+        if not labels or not all(label in PLATFORM_LABELS for label in labels):
+            return normalized(title)
+    return normalized(STANDALONE_PLATFORM.sub("", stem.rstrip(" -–—:")))
+
+
+def store_candidate_key(base, key):
+    labels = ("standard edition", "édition standard", "edition standard")
+    return bool(key) and (key == base or any(
+        key in {f"{base} {label}", f"{label} {base}"} for label in labels
+    ))
 
 
 def store_candidates(title, raw_titles=None):
@@ -125,12 +149,7 @@ def store_candidates(title, raw_titles=None):
             sid = item.get("ProductId", "").upper()
             if item.get("Type") != "Game" or not STORE_ID.fullmatch(sid):
                 continue
-            key = normalized(title_found)
-            # Windows labels describe the platform. Preview, packs, sequels
-            # and other editions are not stand-ins for the base title.
-            if (key == base or windows_title_match(base, key)
-                    or key in {base + " standard edition", base + " édition standard",
-                               base + " edition standard"}):
+            if store_candidate_key(base, store_title_key(title_found)):
                 hits[sid] = {"store_id": sid, "search_title": title_found}
     return sorted(hits.values(), key=lambda h: h["store_id"])
 
@@ -194,8 +213,7 @@ def review_rows(targets, state):
             checks = [identity_decision(source_title, title) for title in names]
             if any(kind == "same_game" for kind, _ in checks):
                 identity, notes = "same_game", ""
-            elif from_search and any(windows_title_match(normalized(source_title), normalized(title))
-                                     for title in names):
+            elif from_search and any(store_title_key(title) == normalized(source_title) for title in names):
                 identity, notes = "same_game", "windows_platform_suffix"
             elif checks:
                 identity, reasons = next((t for t in checks if t[0] == "manual_review"), checks[0])
@@ -265,7 +283,7 @@ def main():
         source = args.catalogue.read_bytes()
         targets = load_targets(source)
         fingerprint = hashlib.sha256(source).hexdigest()
-        key = {"version": 4, "input_sha256": fingerprint, "discover": args.discover,
+        key = {"version": 5, "input_sha256": fingerprint, "discover": args.discover,
                "store_search": args.store_search}
         OUTPUT.mkdir(parents=True, exist_ok=True)
         path = OUTPUT / CHECKPOINT
@@ -275,10 +293,10 @@ def main():
                 raise ValueError("No checkpoint found; run without --resume first")
             state = json.loads(path.read_text(encoding="utf-8"))
             if state.get("version") == 1:
-                state = dict(state, version=4, store_search=args.store_search, searches={}, store_raw_titles={})
-            elif state.get("version") in (2, 3):
-                # Empty results did not preserve the Store's unfiltered titles.
-                state = dict(state, version=4, store_raw_titles={}, searches={
+                state = dict(state, version=5, store_search=args.store_search, searches={}, store_raw_titles={})
+            elif state.get("version") in (2, 3, 4):
+                # Earlier empty results may have rejected a platform label.
+                state = dict(state, version=5, store_raw_titles=state.get("store_raw_titles", {}), searches={
                     title: hits for title, hits in state["searches"].items() if hits
                 })
             if any(state.get(k) != v for k, v in key.items()) or now - datetime.fromisoformat(

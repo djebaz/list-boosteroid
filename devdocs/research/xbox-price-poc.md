@@ -82,11 +82,14 @@ python tools/xbox_catalogue_review.py --discover --store-search
 
 `--store-search` queries Microsoft's public PC Store search in market `FR`,
 not the Game Pass list. It looks up targets with no price from a direct link
-or PC-index candidate. It queues same-title results (including the platform
-suffixes `for Windows` and `Windows Edition`) and explicit Standard edition
-suggestions for review, then validates whether each has a public Windows
-Desktop purchase offer. Game Preview titles are not treated as identical
-to the base title. It does not borrow a Deluxe, DLC or console price. A linked or indexed price can still be checked in the flat CSV along
+or PC-index candidate. The request keeps the existing query title. The result
+filter compares the text before the first parenthesis or pipe only when the
+remaining pieces identify the platform (for example `(PC)`, `| Windows 10`,
+`(Win)`, or `(Windows Version)`). It also recognizes unbracketed labels such
+as `for Windows 10` and `- PC`. An explicit Standard label can appear before
+or after the game title. Game Preview, bundles and different editions are
+not treated as the base game, and Windows Desktop purchase eligibility is
+still validated separately. A linked or indexed price can still be checked in the flat CSV along
 with any supplemental Store suggestions. With `--store-search` alone, no
 Game Pass request runs; paid offers still work and the subscription field
 stays unknown.
@@ -107,7 +110,7 @@ titles next to the Boosteroid title, before product and title filtering.
 It shows `(no results)` if Microsoft returned no titles; a blank means
 there is no recorded raw response (including cached positive searches from
 older runs). The JSON report stores these titles as a list.
-On resume from a recent version-2 or version-3 checkpoint, earlier empty
-searches are retried to collect these titles. Previously matched searches and
+On resume from a recent version-2, version-3 or version-4 checkpoint, earlier empty
+searches are retried with the new platform filter. Previously matched searches and
 fetched offers are kept. The Store search index is not exhaustive; no result does not prove that the
 game cannot be bought.
