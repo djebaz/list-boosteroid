@@ -195,6 +195,18 @@ def commit_preview(pr, run, meta):
     return commit
 
 
+def publish_preview_status(run, commit):
+    """Report a saved preview on its generated commit, not a copied test result."""
+    run_id = run["id"]
+    require(type(run_id) is int and run_id > 0, "Invalid source run ID")
+    require(re.fullmatch(r"[a-f0-9]{40}", commit) is not None, "Invalid preview commit")
+    subprocess.run(["gh", "api", "--method", "POST", "--silent",
+                    f"repos/{REPOSITORY}/statuses/{commit}",
+                    "-f", "state=success", "-f", "context=catalogue/preview-saved",
+                    "-f", "description=Preview saved on this commit; see the source build",
+                    "-f", f"target_url=https://github.com/{REPOSITORY}/actions/runs/{run_id}"],
+                   check=True)
+
 def persist_preview(run):
     pr = preview_pr(run)
     if not pr:
@@ -221,6 +233,7 @@ def persist_preview(run):
     snapshot = f"[Test outputs on this PR branch](https://github.com/{REPOSITORY}/tree/{commit}/data/output-test)"
     update_status(pr, run, "Validated private preview (raw artifacts retained for one day).\n\n" +
                   snapshot + "\n\n" + "\n".join(links), expected_head=commit)
+    publish_preview_status(run, commit)
 
 
 def main():

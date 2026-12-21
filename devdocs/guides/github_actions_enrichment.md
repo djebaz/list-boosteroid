@@ -66,7 +66,7 @@ cache enters production. Successful previews retain individual raw CSV/HTML/JSON
 downloads and a separate output bundle for one day. The trusted publisher's
 private preview job commits the complete fixed-name set to data/output-test/
 on the originating PR branch, and maintains a bot-owned PR status comment with
-the exact source, committed snapshot and raw links. Failed or stale runs leave
+the exact source, committed snapshot and raw links. On successful persistence it posts a dedicated `catalogue/preview-saved` status on the generated commit, linking to the source build. This confirms files were saved; it does not transfer or replace Offline checks. Failed or stale runs leave
 that PR's last successful output intact. Different PRs never overwrite one
 another. The test-output directory can be included in an ordinary squash merge;
 on main it is inert, not a production input or public publication source.
