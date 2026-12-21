@@ -802,15 +802,12 @@ const steamHistoryNode=$('steam-price-history');
 const steamPriceHistory=steamHistoryNode?.textContent?JSON.parse(steamHistoryNode.textContent):{};
 if(steamHistoryNode)steamHistoryNode.textContent='';
 const priceDay=timestamp=>Math.floor(timestamp/86400)*86400;
-const priceHistoryBounds=Object.values(steamPriceHistory).reduce((bounds,points)=>{
- if(Array.isArray(points)&&points.length){
-  bounds.first=Math.min(bounds.first,priceDay(points[0][0]));
-  bounds.last=Math.max(bounds.last,priceDay(points.at(-1)[0]));
- }
- return bounds;
-},{first:Infinity,last:0});
-const priceHistoryEnd=priceHistoryBounds.last;
-const priceHistoryStart=Math.min(priceHistoryEnd,Math.max(priceHistoryEnd-30*86400,priceHistoryBounds.first));
+const priceHistoryDays=[...Object.values(steamPriceHistory).reduce((days,points)=>{
+ if(Array.isArray(points))for(const point of points)days.add(priceDay(point[0]));
+ return days;
+},new Set())].sort((a,b)=>a-b);
+const priceHistoryEnd=priceHistoryDays.at(-1)??0;
+const priceHistoryStart=Math.max(priceHistoryEnd-30*86400,priceHistoryDays[0]??0);
 function recoveredSteam(row){
  const appid=payload.recovered_steam?.[row.boosteroid_id];
  return row.steam_member&&typeof appid==='string'&&/^[1-9][0-9]*$/.test(appid)?appid:'';
@@ -1511,9 +1508,16 @@ function chartFrame(points,start,end,w,h){
   y:v=>high===low?h/2:2+(high-v)/(high-low)*(h-4)};
 }
 function plotLine(points,frame,w,h,displayEnd,detail=false){
- const latest=points.at(-1);
- // Extend the last known value visually, without adding a recorded observation or marker.
- const line=displayEnd>latest[0]?[...points,[displayEnd,...latest.slice(1)]]:points;
+ // Fill the shared catalogue dates for drawing only. The markers and timeline use recorded quotes.
+ const line=[];
+ let observed=0;
+ for(const day of priceHistoryDays){
+  if(day<points[0][0])continue;
+  if(day>displayEnd)break;
+  while(observed+1<points.length&&points[observed+1][0]<=day)observed++;
+  const quote=points[observed];
+  line.push(day===quote[0]?quote:[day,...quote.slice(1)]);
+ }
  // Solid strokes avoid SVG gradient paint differences with non-scaling strokes.
  // Bands share the chart's price range, with solid blue over its lower third.
  const steps=16;
@@ -1523,19 +1527,15 @@ function plotLine(points,frame,w,h,displayEnd,detail=false){
  for(let i=1;i<line.length;i++){
   const a=line[i-1],b=line[i];
   const ax=frame.x(a),ay=frame.y(a[2]),bx=frame.x(b),by=frame.y(b[2]);
-  // Keep the last known price until the next observed calendar day.
-  const start=Math.round(band(a[2]));
-  if(ax!==bx)paths[start].push('M'+ax.toFixed(2)+' '+ay.toFixed(2)+' H'+bx.toFixed(2));
-  if(ay===by)continue;
-  const end=Math.round(band(b[2]));
+  const start=Math.round(band(a[2])),end=Math.round(band(b[2]));
   const direction=Math.sign(end-start);
   let t=0;
   for(let j=start;;j+=direction){
    const last=j===end;
    const value=frame.high-(j+direction/2)/steps*(frame.high-frame.low)*2/3;
    const next=last?1:(value-a[2])/(b[2]-a[2]);
-   const y=u=>(ay+(by-ay)*u).toFixed(2);
-   paths[j].push('M'+bx.toFixed(2)+' '+y(t)+' V'+y(next));
+   const coord=u=>(ax+(bx-ax)*u).toFixed(2)+' '+(ay+(by-ay)*u).toFixed(2);
+   paths[j].push('M'+coord(t)+' L'+coord(next));
    if(last)break;
    t=next;
   }
@@ -1582,7 +1582,7 @@ function steamHistory(g){
  const labels=frame.high===frame.low?[frame.high]:[frame.high,(frame.high+frame.low)/2,frame.low];
  const chart=daily.length<2?'<p class="history-single muted">Only one day of price observations.</p>':
   '<div class="history-chart" role="img" aria-label="Observed Steam France price history; latest '+esc(quoteLabel(points.at(-1)))+'. Expand Price timeline for exact dates and amounts."><div class="history-values" aria-hidden="true">'+labels.map(v=>'<span>'+esc(historyMoney.format(v/100))+'</span>').join('')+'</div><div class="history-chart-main">'+plotLine(daily,frame,w,h,end,true)+'<div class="history-dates" aria-hidden="true"><span>'+esc(formatDate(start))+'</span><span>'+esc(formatDate(end))+'</span></div></div></div>';
- return '<section class="price-history-card" aria-label="Price history"><span class="history-source">Steam France · EUR</span>'+chart+'<details class="price-timeline"><summary>Price timeline</summary><ol>'+timeline+'</ol><p class="detail-note">The chart holds the last known price until the next recorded change. A step marks the day the new price was recorded, not necessarily when Steam changed it. Check Steam for the live offer.</p></details></section>';
+ return '<section class="price-history-card" aria-label="Price history"><span class="history-source">Steam France · EUR</span>'+chart+'<details class="price-timeline"><summary>Price timeline</summary><ol>'+timeline+'</ol><p class="detail-note">The chart connects catalogue dates, using the last known price when no new value was recorded. The timeline lists recorded observations only. Check Steam for the live offer.</p></details></section>';
 }
 function renderDetail(g){
  $('detailTitle').textContent=g.name;
