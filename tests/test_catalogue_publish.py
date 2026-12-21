@@ -29,6 +29,21 @@ class CataloguePublishTests(unittest.TestCase):
     def test_accepts_production_document(self):
         validate(document(catalogue("A <tag> and a link to https://store.example.com/app/123.")))
 
+    def test_validates_xbox_public_history_and_rejects_mismatched_offer(self):
+        payload = catalogue()
+        row = payload["rows"][0]
+        row[VIEWER_FIELDS.index("boosteroid_id")] = "125"
+        row[VIEWER_FIELDS.index("title")] = "Example (Xbox)"
+        row[VIEWER_FIELDS.index("store_url")] = "https://www.xbox.com/fr-FR/games/store/-/9N1234567890"
+        history = {"125": {
+            "store_id": "9N1234567890", "game_pass": True, "verified_at": 1764806400,
+            "history": [[1764806400, 1999, 999, 50, False]],
+        }}
+        validate(assemble(compact_json(payload), "{}", compact_json(history)))
+        history["125"]["store_id"] = "9P1234567890"
+        with self.assertRaisesRegex(ValueError, "storefront ID"):
+            validate(assemble(compact_json(payload), "{}", compact_json(history)))
+
     def test_refuses_preview_wrong_fields_empty_rows_and_tampered_shell(self):
         preview = document(catalogue(preview=True))
         unknown = catalogue()
