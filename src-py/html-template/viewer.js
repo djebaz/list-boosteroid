@@ -14,10 +14,11 @@ const payload=JSON.parse($('catalogue-data').textContent);
 const steamHistoryNode=$('steam-price-history');
 const steamPriceHistory=steamHistoryNode?.textContent?JSON.parse(steamHistoryNode.textContent):{};
 if(steamHistoryNode)steamHistoryNode.textContent='';
+const priceDay=timestamp=>Math.floor(timestamp/86400)*86400;
 const priceHistoryBounds=Object.values(steamPriceHistory).reduce((bounds,points)=>{
  if(Array.isArray(points)&&points.length){
-  bounds.first=Math.min(bounds.first,points[0][0]);
-  bounds.last=Math.max(bounds.last,points.at(-1)[0]);
+  bounds.first=Math.min(bounds.first,priceDay(points[0][0]));
+  bounds.last=Math.max(bounds.last,priceDay(points.at(-1)[0]));
  }
  return bounds;
 },{first:Infinity,last:0});
@@ -709,6 +710,14 @@ const historyDate=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'short',
 const chartDate=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
 const noPriceHistory='<span class="price-missing history-missing" role="img" aria-label="No price history in this period"></span>';
 function quoteLabel(p){return p[4]?'Free to play':historyMoney.format(p[2]/100);}
+function dailyQuotes(points){
+ const daily=new Map();
+ for(const point of points){
+  const day=priceDay(point[0]);
+  daily.set(day,[day,...point.slice(1)]);
+ }
+ return [...daily.values()];
+}
 function chartFrame(points,start,end,w,h){
  const values=points.map(p=>p[2]),low=Math.min(...values),high=Math.max(...values);
  return {low,high,x:p=>2+(p[0]-start)/Math.max(1,end-start)*(w-4),
@@ -727,15 +736,19 @@ function plotLine(points,frame,w,h,displayEnd,detail=false){
  for(let i=1;i<line.length;i++){
   const a=line[i-1],b=line[i];
   const ax=frame.x(a),ay=frame.y(a[2]),bx=frame.x(b),by=frame.y(b[2]);
-  const start=Math.round(band(a[2])),end=Math.round(band(b[2]));
+  // Keep the last known price until the next observed calendar day.
+  const start=Math.round(band(a[2]));
+  if(ax!==bx)paths[start].push('M'+ax.toFixed(2)+' '+ay.toFixed(2)+' H'+bx.toFixed(2));
+  if(ay===by)continue;
+  const end=Math.round(band(b[2]));
   const direction=Math.sign(end-start);
   let t=0;
   for(let j=start;;j+=direction){
    const last=j===end;
    const value=frame.high-(j+direction/2)/steps*(frame.high-frame.low)*2/3;
    const next=last?1:(value-a[2])/(b[2]-a[2]);
-   const coord=u=>(ax+(bx-ax)*u).toFixed(2)+' '+(ay+(by-ay)*u).toFixed(2);
-   paths[j].push('M'+coord(t)+' L'+coord(next));
+   const y=u=>(ay+(by-ay)*u).toFixed(2);
+   paths[j].push('M'+bx.toFixed(2)+' '+y(t)+' V'+y(next));
    if(last)break;
    t=next;
   }
@@ -745,11 +758,11 @@ function plotLine(points,frame,w,h,displayEnd,detail=false){
  return '<svg class="history-plot" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true">'+strokes+markers+'</svg>';
 }
 function rowHistory(g,eligible){
- const points=eligible?(historyForEntry(g.raw)||[]).filter(p=>p[0]>=priceHistoryStart&&p[0]<=priceHistoryEnd):[];
+ const points=eligible?dailyQuotes(historyForEntry(g.raw)||[]).filter(p=>p[0]>=priceHistoryStart&&p[0]<=priceHistoryEnd):[];
  if(points.length<2)return noPriceHistory;
  const latest=points.at(-1);
  const carried=priceHistoryEnd>latest[0]?' The last known price is carried to the latest price observation across the catalogue.':'';
- const label='Steam France price history, '+points.length+' observations in this period; latest '+quoteLabel(latest)+'.'+carried+' Open game details for dates and amounts.';
+ const label='Steam France price history, '+points.length+' days with recorded prices in this period; latest '+quoteLabel(latest)+'.'+carried+' Open game details for dates and amounts.';
  return '<span class="prices-spark" role="img" aria-label="'+esc(label)+'">'+plotLine(points,chartFrame(points,priceHistoryStart,priceHistoryEnd,156,22),156,22,priceHistoryEnd)+'</span>';
 }
 function pricesOffer(g){
@@ -775,13 +788,14 @@ function steamHistory(g){
   const qualifier=p[4]?'Free to play':p[1]>0&&p[2]===0?'€0 offer; terms may vary':p[3]?`${p[3]}% off · base ${historyMoney.format(p[1]/100)}`:'';
   return `<li><time datetime="${new Date(p[0]*1000).toISOString()}">${esc(historyDate.format(new Date(p[0]*1000)))}</time> · ${esc(quoteLabel(p))}${qualifier?' · '+esc(qualifier):''}</li>`;
  }).join('');
- const start=points[0][0],lastObserved=points.at(-1)[0],end=Math.max(lastObserved,priceHistoryEnd),w=400,h=82;
- const frame=chartFrame(points,start,end,w,h);
+ const daily=dailyQuotes(points);
+ const start=daily[0][0],lastObserved=daily.at(-1)[0],end=Math.max(lastObserved,priceHistoryEnd),w=400,h=82;
+ const frame=chartFrame(daily,start,end,w,h);
  const formatDate=p=>chartDate.format(new Date(p*1000));
  const labels=frame.high===frame.low?[frame.high]:[frame.high,(frame.high+frame.low)/2,frame.low];
- const chart=points.length<2?'<p class="history-single muted">One observation · no trend yet.</p>':
-  '<div class="history-chart" role="img" aria-label="Observed Steam France price history; latest '+esc(quoteLabel(points.at(-1)))+'. Expand Price timeline for exact dates and amounts."><div class="history-values" aria-hidden="true">'+labels.map(v=>'<span>'+esc(historyMoney.format(v/100))+'</span>').join('')+'</div><div class="history-chart-main">'+plotLine(points,frame,w,h,end,true)+'<div class="history-dates" aria-hidden="true"><span>'+esc(formatDate(start))+'</span><span>'+esc(formatDate(end))+'</span></div></div></div>';
- return '<section class="price-history-card" aria-label="Price history"><span class="history-source">Steam France · EUR</span>'+chart+'<details class="price-timeline"><summary>Price timeline</summary><ol>'+timeline+'</ol><p class="detail-note">Dates are recorded observations, not the exact time a price changed. '+(points.length>1&&end>lastObserved?'The chart carries the last known price to the latest price observation across the catalogue. ':'')+'Check Steam for the live offer.</p></details></section>';
+ const chart=daily.length<2?'<p class="history-single muted">Only one day of price observations.</p>':
+  '<div class="history-chart" role="img" aria-label="Observed Steam France price history; latest '+esc(quoteLabel(points.at(-1)))+'. Expand Price timeline for exact dates and amounts."><div class="history-values" aria-hidden="true">'+labels.map(v=>'<span>'+esc(historyMoney.format(v/100))+'</span>').join('')+'</div><div class="history-chart-main">'+plotLine(daily,frame,w,h,end,true)+'<div class="history-dates" aria-hidden="true"><span>'+esc(formatDate(start))+'</span><span>'+esc(formatDate(end))+'</span></div></div></div>';
+ return '<section class="price-history-card" aria-label="Price history"><span class="history-source">Steam France · EUR</span>'+chart+'<details class="price-timeline"><summary>Price timeline</summary><ol>'+timeline+'</ol><p class="detail-note">The chart holds the last known price until the next recorded change. A step marks the day the new price was recorded, not necessarily when Steam changed it. Check Steam for the live offer.</p></details></section>';
 }
 function renderDetail(g){
  $('detailTitle').textContent=g.name;
