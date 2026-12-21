@@ -1,27 +1,27 @@
 {
-  "mode": "refresh_prices",
+  "mode": "incremental",
   "pr": 0,
   "production": true,
-  "pipeline_commit": "097714675243ad7f0d7654362df8f7f5ad45fda3",
-  "data_commit": "097714675243ad7f0d7654362df8f7f5ad45fda3",
-  "workflow_run_id": "50869973965",
-  "workflow_run_number": 73,
+  "pipeline_commit": "f06da01836085ca7532b6462450a20e5a86b6dcd",
+  "data_commit": "f06da01836085ca7532b6462450a20e5a86b6dcd",
+  "workflow_run_id": "50872085080",
+  "workflow_run_number": 76,
   "workflow_run_attempt": 1,
   "trigger_event": "push",
   "trigger_ref": "refs/heads/main",
-  "trigger_sha": "097714675243ad7f0d7654362df8f7f5ad45fda3",
+  "trigger_sha": "f06da01836085ca7532b6462450a20e5a86b6dcd",
   "input_filename": "input/boosteroid-catalogue.csv",
   "input_sha256": "ce5074b92a2494e139e14077dbe856cc14f255bf4291c592a080be6583196314",
   "rows": 2315,
   "unique_ids": 2315,
-  "source_fingerprint": "5d65b3981f107f0da0d5d57a756096a5808988ce45e2d7b0039e705157f5e613",
-  "production_state": "eed46e76639dd4d77dec2ff5ba16d19df87f928658eb54fb00308786d51881c1",
+  "source_fingerprint": "85b7d6d6325ba9279dd4d1223c3a95e3bcd27c7726bbd0b36cfc1a12c143039d",
+  "production_state": "8ddc3af99d4243f363e72c1561a7cff77a292e2e928e51fe066c687fdbbe74e3",
   "baseline_csv": {
-    "boosteroid-curated.csv": "cbaf1204b06c66a1bab4169c5018d4ce98086867f56495731486486775082d51",
-    "boosteroid-only_steam_curated.csv": "4fb1b737bf7b00953ad3718ac5f4c5ee69cdd6aa2894ffb5531484fcf5bdc6e7"
+    "boosteroid-curated.csv": "0c83158c4cd32a5b72cdafd6df6eccc5f209d4a34e6d1e507a7ad217173d25e5",
+    "boosteroid-only_steam_curated.csv": "25ff6a921bae48a1c2b36beeb1ecaa06e4a44d76e807e544bc250a95741bbf0f"
   },
-  "baseline_price": "1422eb421f4a5f887b27133aa8dcd09781aca7f12d87ac1f1731ab55436cece9",
-  "built_at": "2026-12-21T18:31:33.099272+00:00",
+  "baseline_price": "64e95f07c9d481a77893d32ae810d7ca048d80495960248dd4116208081553d0",
+  "built_at": "2026-12-21T18:42:43.848517+00:00",
   "files": {
     "boosteroid-curated.csv": "0c83158c4cd32a5b72cdafd6df6eccc5f209d4a34e6d1e507a7ad217173d25e5",
     "boosteroid-only_steam_curated.csv": "25ff6a921bae48a1c2b36beeb1ecaa06e4a44d76e807e544bc250a95741bbf0f",
@@ -31,5 +31,5 @@
   "html_sha256": "4dc020467151a952c8574181a5b72ff177262b3ff7d4d5aeece9c2583f05c819",
   "steam_price_state_sha256": "64e95f07c9d481a77893d32ae810d7ca048d80495960248dd4116208081553d0",
   "steam_recovery_sha256": "136227d552b938ed7686297528950cb1863083db44032414a42c2a65f426653c",
-  "steam_prices_refreshed": true
+  "steam_prices_refreshed": false
 }
