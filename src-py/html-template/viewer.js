@@ -303,10 +303,11 @@ function changeViewMode(mode,anchorId){
 function resultsViewportTop(){
  return Math.max(0,$('views').closest('.toolbar').getBoundingClientRect().bottom)+8;
 }
+function viewResult(title){return title.closest('.game,tr')||title;}
 function visibleViewAnchor(){
  const top=resultsViewportTop(),bottom=window.innerHeight;
  for(const title of $('results').querySelectorAll('button.name[data-game]')){
-  const bounds=title.getBoundingClientRect();
+  const bounds=viewResult(title).getBoundingClientRect();
   if(bounds.bottom>top&&bounds.top<bottom)return Number(title.dataset.game);
  }
 }
@@ -316,10 +317,10 @@ function restoreViewAnchor(){
  if(id===null)return;
  const title=$('results').querySelector('button.name[data-game="'+id+'"]');
  if(!title)return;
- const bounds=title.getBoundingClientRect(),top=resultsViewportTop();
- if(bounds.top<top||bounds.bottom>window.innerHeight){
-  window.scrollBy({top:bounds.top-top,behavior:'instant'});
- }
+ // Anchor the complete result, not a title below its cover or within a table row.
+ const pinnedToolbarHeight=$('views').closest('.toolbar').getBoundingClientRect().height;
+ const delta=viewResult(title).getBoundingClientRect().top-pinnedToolbarHeight-8;
+ if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
 }
 function savePreferences(){try{localStorage.setItem(preferenceKey,JSON.stringify({mode:state.mode,sort:state.sort,dir:state.dir,size:state.size,manualSize}));}catch{}}
 loadPreferences();

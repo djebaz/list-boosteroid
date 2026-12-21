@@ -96,7 +96,7 @@ Production page-size defaults: Cards 50, Compact cards 100, Table 200, Compact t
 
 ### Switching views without losing the current game
 
-Switching between any of the five views preserves the visible game by grouped identity, even when automatic page sizes differ. The viewer opens the page containing that game and only scrolls if necessary to reveal it below the sticky toolbar. The selected view button retains keyboard focus. If a simultaneous filter change removes the anchor, the previous result position is clamped to the available results. Explicit page size, search, storefront selection, filters and sort remain unchanged.
+Switching between any of the five views preserves the visible game by grouped identity, even when automatic page sizes differ. The viewer opens the page containing that game and aligns the top of the card (including its cover) or table row below the sticky toolbar, as far as the page can scroll. The selected view button retains keyboard focus. If a simultaneous filter change removes the anchor, the previous result position is clamped to the available results. Explicit page size, search, storefront selection, filters and sort remain unchanged.
 
 ### Compact control hit areas
 
