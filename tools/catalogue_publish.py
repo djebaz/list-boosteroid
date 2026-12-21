@@ -136,8 +136,15 @@ def update_status(pr, run, message, *, latest=None):
         previous = re.search(PREVIEW_BLOCK, comments[0]["body"], re.DOTALL)
         if previous:
             latest = previous.group(1)
+    # Only promote our known private HTML download links, including a retained preview.
+    html = re.search(
+        rf"\]\((https://github\.com/{re.escape(REPOSITORY)}/"
+        r"(?:actions/runs/\d+/artifacts/\d+|raw/[0-9a-f]{40}/data/output-test/boosteroid-catalogue\.html))\)",
+        latest or "",
+    )
+    headline = f"## [View HTML catalogue]({html.group(1)})\n\n" if html else ""
     body = (f"{MARKER}\n<!-- run:{key[0]}:{key[1]} -->\n"
-            f"### Catalogue preview\n\n{message}\n\n"
+            f"### Catalogue preview\n\n{headline}{message}\n\n"
             f"Source: `{run['head_sha']}` · [Actions run](https://github.com/{REPOSITORY}/actions/runs/{run['id']})")
     if latest:
         body += f"\n\n<!-- latest-preview -->\n{latest}\n<!-- /latest-preview -->"
