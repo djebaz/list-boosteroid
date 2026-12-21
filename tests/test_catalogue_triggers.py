@@ -1,13 +1,38 @@
 """Offline contract tests for the issue #37 trigger classifier."""
 import unittest
 
-from tools.catalogue_triggers import classify, test_output_only
+from tools.catalogue_ci import catalogue_mode
+from tools.catalogue_triggers import AUTHORITATIVE_RAW, classify, preview_maintenance_only, test_output_only
 
 
 class CatalogueTriggerTests(unittest.TestCase):
     def test_raw_main_upload(self):
         d = classify(["data/input/boosteroid-catalogue.csv"])
         self.assertTrue(d.build and d.offline)
+
+    def test_mode_tracks_the_authoritative_main_upload_and_keeps_stable_ids(self):
+        for event, production, paths, manual, mode in (
+            ("push", True, [AUTHORITATIVE_RAW, "README.md"], "", "refresh_prices"),
+            ("push", True, ["src-py/catalogue_model.py"], "", "incremental"),
+            ("push", True, ["data/output/boosteroid-catalogue.html"], "", "incremental"),
+            ("pull_request", False, [AUTHORITATIVE_RAW], "", "incremental"),
+            ("schedule", True, [], "", "refresh_prices"),
+            ("workflow_dispatch", True, [], "Rebuild · refresh prices", "refresh_prices"),
+            ("workflow_dispatch", True, [], "refresh_prices", "refresh_prices"),
+            ("workflow_dispatch", False, [], "HTML only", "html_only"),
+        ):
+            with self.subTest(event=event, paths=paths, manual=manual):
+                self.assertEqual(catalogue_mode(event, production=production,
+                                               paths=paths, manual_mode=manual), mode)
+        with self.assertRaisesRegex(ValueError, "only available on main"):
+            catalogue_mode("workflow_dispatch", production=False, manual_mode="refresh_prices")
+
+    def test_preview_maintenance_is_only_doc_or_generated_delta(self):
+        self.assertTrue(preview_maintenance_only(["README.md", "devdocs/build.md"]))
+        self.assertTrue(preview_maintenance_only(["data/output-test/run-provenance.json"]))
+        self.assertFalse(preview_maintenance_only(["README.md", "src-py/html-template/viewer.js"]))
+        self.assertFalse(preview_maintenance_only([AUTHORITATIVE_RAW]))
+        self.assertFalse(preview_maintenance_only([]))
 
     def test_protected_paths_rejected_even_manually(self):
         for path in ("data/input/boosteroid-catalogue.csv",

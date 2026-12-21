@@ -240,7 +240,7 @@ class PreviewRoutingTests(unittest.TestCase):
             self.assertEqual(git("rev-parse", commit + "^"), head)
             self.assertNotIn("[skip ci]", git("show", "-s", "--format=%B", head))
             self.assertEqual(git("show", "-s", "--format=%B", commit),
-                             "Update catalogue test outputs (PR #38, run 123)\n\n[skip ci]")
+                             "Update catalogue test outputs (PR #38, run 123)")
             self.assertEqual(set(git("diff", "--name-only", head, commit).splitlines()),
                              {"data/output-test/" + name for name in state.OUTPUTS})
             self.assertEqual(git("ls-remote", "origin", "refs/heads/feature").split()[0], commit)

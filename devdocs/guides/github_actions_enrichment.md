@@ -13,7 +13,8 @@ build job is not a separate user-facing workflow.
 
 | Trigger | Build | Offline suite | Public publication |
 | --- | --- | --- | --- |
-| Relevant main raw/source/workflow push | Incremental | Yes | After validated persistence |
+| Authoritative raw CSV changed on main | Rebuild · refresh prices | Yes | After validated persistence |
+| Relevant main source/workflow push without raw CSV change | Rebuild · keep prices | Yes | After validated persistence |
 | Tests-only main change | None | Yes | No |
 | Orion-only change | None | Yes for relevant source | No; independent packaging |
 | Docs/generated-only change | No heavy job | No | No |
@@ -25,9 +26,7 @@ build job is not a separate user-facing workflow.
 | Manual offline dispatch | None | Yes, including draft branches | No |
 
 A complete Git diff classifies changes, including both names of renames. Test outputs under data/output-test/ are mergeable; all production data paths remain protected. A
-protected-path violation rejects a PR preview or Orion package and fails its
-guard, even on manual catalogue dispatch. The trusted base guard inspects PR
-diffs without running PR code and posts a status on the exact PR head. Repository
+protected-path violation rejects a PR preview or Orion package, even on manual catalogue dispatch. The trusted base guard runs for ready PR events; it inspects PR diffs without running PR code and posts a status on the exact PR head. Drafts run neither the trusted guard nor the Offline classification and test jobs. Repository
 protection must independently enforce that status before rollout; the GitHub
 ruleset endpoint was unavailable for this private repository on the current
 plan, and branch-protection read access was denied. This is a rollout blocker,
@@ -37,13 +36,15 @@ not verified enforcement.
 
 Use Build Boosteroid catalogue > Run workflow and choose the desired branch:
 
-- incremental (default): collect missing metadata and tags, curate, render, validate.
-- refresh_prices: also refresh French EUR prices and regenerate outputs.
-- html_only: render and validate using compatible existing curated CSVs and
+- **Rebuild · keep prices** (`incremental`, default): collect missing metadata and tags, curate, render, validate.
+- **Rebuild · refresh prices** (`refresh_prices`, main only): also refresh French EUR prices and regenerate outputs.
+- **HTML only** (`html_only`): render and validate using compatible existing curated CSVs and
   price history, with no Steam requests. A PR requires its own previous successful
   curated pair; a non-PR feature branch can use the current production pair.
   A main HTML-only build can publish while a raw-input update awaits enrichment,
   provided its pinned curated state and rendering source remain current.
+
+Manual and scheduled runs show the selected mode in their names. Main pushes start with an automatic rebuild title; the production job and summary show the effective mode once the full diff has been classified. Provenance uses stable internal mode IDs.
 
 The budget remains 3, 5 (default), 10, 15 or 30 minutes. Price batches are 200
 (default) or 100. Scheduled runs use Paris local time including DST. Ordinary
@@ -69,16 +70,7 @@ the exact source, committed snapshot and raw links. Failed or stale runs leave
 that PR's last successful output intact. Different PRs never overwrite one
 another. The test-output directory can be included in an ordinary squash merge;
 on main it is inert, not a production input or public publication source.
-The trusted preview writer adds `[skip ci]` only to its generated-only commit,
-after validating the exact output-path allowlist. This suppresses GitHub
-`push` and `pull_request` workflow runs at event creation, including the
-approval-required runs otherwise created for bot PR updates using
-`GITHUB_TOKEN`. A PR path filter alone would consider the cumulative PR diff,
-not just the generated commit. Existing changed-path classifiers remain a
-second line of defense. The trusted `pull_request_target` protected-path guard
-is unchanged and is not disabled by the commit-message directive; do not
-assume that GitHub delivers every bot-generated event. Human source updates,
-manual dispatches and production publishing retain their existing behavior.
+The trusted preview writer validates the exact output-path allowlist and creates a generated-only commit without a CI skip marker, so a later Ready for review event can launch the full Offline suite on that head. On synchronize, the classifiers inspect the pushed delta as well as the cumulative PR diff: doc-only and generated-preview-only updates do not rebuild or run the full suite. The trusted guard uses the full PR diff when the PR is ready. Explicit manual dispatch is still available.
 The source run identifies the source commit before the generated-only commit;
 required checks on the final mergeable HEAD must be verified separately.
 GitHub can leave required checks pending when workflows are skipped; do not

@@ -186,8 +186,7 @@ def commit_preview(pr, run, meta):
         # the existing changed-path classifier can run. This marker is safe only
         # here, after the exact generated-path allowlist has been checked.
         commit = index_git("commit-tree", tree, "-p", head, "-m",
-                           f"Update catalogue test outputs (PR #{pr['number']}, run {run['id']})",
-                           "-m", "[skip ci]").decode().strip()
+                           f"Update catalogue test outputs (PR #{pr['number']}, run {run['id']})").decode().strip()
     # Revalidate the live PR and push only a normal fast-forward to its own branch.
     current_main()
     current_pr(pr, run)

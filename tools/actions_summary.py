@@ -150,6 +150,8 @@ def steam_prices():
     if not summary:
         return ["## French Steam price refresh — not confirmed", "", "No scan summary was written. No price-scan counts are available; see the run log."]
     counts = summary.get("counts", {})
+    lower = counts.get("final_price_decreased", 0)
+    higher = counts.get("final_price_increased", 0)
     ok = summary.get("status") == "complete"
     if ok and os.environ.get("BUILD_PRODUCTION", os.environ.get("SUMMARY_PUBLISH_DATA")) == "false":
         detail = "Preview only: production price history was not changed and no public deployment was requested."
@@ -160,10 +162,12 @@ def steam_prices():
     else:
         detail = "Refresh did not complete; no successful price-history advancement confirmed. See the run log."
     return [f"## French Steam price refresh — {'complete' if ok else 'failed'}", "", detail, "", *table(
+        ("Final prices changed", f"{number(lower + higher)} App IDs · {number(lower)} lower · {number(higher)} higher" if ok else "Scan incomplete; counts are not final"),
+        ("Promotions / base price", f"{number(counts.get('promotions_started'))} starts · {number(counts.get('promotions_ended'))} ends · {number(counts.get('base_price_changed', 0))} base-price changes (may overlap)"),
+        ("Unchanged / retained", f"{number(counts.get('unchanged', 0))} verified unchanged · {number(counts.get('retained_last_observation', 0))} carried forward without a new quote"),
         ("Inventory", f"{md(summary.get('appids'))} linked App IDs · {md(summary.get('unlinked_steam_rows'))} Steam rows without links"),
         ("Requests", f"{md(summary.get('requests'))} total · {md(counts.get('free_checks', 0))} individual free-status checks · {md(summary.get('elapsed_seconds'))} s"),
         ("Verified", f"{md(counts.get('priced', 0))} priced · {md(counts.get('permanently_free', 0))} free to play · {md(counts.get('zero_price_promotions', 0))} explicit zero-price offers"),
-        ("Current price movement", f"{md(counts.get('final_price_decreased', 0))} lower · {md(counts.get('final_price_increased', 0))} higher · {md(counts.get('base_price_changed', 0))} base-price changes"),
         ("Change report", f"{md(summary.get('change_rows'))} rows · {artifact('price_report', 'Private CSV and scan summary')}"),
         ("Unresolved", f"{md(counts.get('no_price', 0))} no price · {md(counts.get('unsuccessful', 0))} unsuccessful · {md(counts.get('needs_free_verification', 0) + counts.get('unverified_free_status', 0))} free status unverified"
                        + f" · {md(counts.get('retained_last_observation', 0))} kept their last verified value"),
@@ -520,7 +524,7 @@ def build():
                     "persist": "Production persistence", "cache": "PR cache packaging", "cache_upload": "PR cache upload",
                     "upload": "Validated bundle upload", "raw_html": "HTML upload", "raw_csv": "CSV upload",
                     "raw_steam": "Steam CSV upload", "raw_json": "JSON upload", "price_report": "Private price report upload"})
-    labels = {"incremental": "Incremental", "refresh_prices": "Steam price refresh", "html_only": "HTML only"}
+    labels = {"incremental": "Rebuild · keep prices", "refresh_prices": "Rebuild · refresh prices", "html_only": "HTML only"}
     scope = "Production" if production else f"Private PR #{pr}" if pr.isdecimal() and int(pr) else "Private branch"
     eligible = production and persisted and outcome("upload") == "success" and status == "succeeded"
     previous_hashes = cache.get("previous_output_hashes")
@@ -536,6 +540,16 @@ def build():
         lines += [failure(stage), ""]
     if pr.isdecimal() and int(pr):
         lines += [f"[Pull request #{pr}]({ROOT}/pull/{pr}) · [Full run log]({RUN})", ""]
+    if mode != "refresh_prices":
+        lines += ["", "**Steam price scan:** not requested; existing prices kept."]
+    else:
+        if prepared:
+            lines += steam_prices()
+        else:
+            lines += ["**Steam price scan:** not started; build preparation did not complete."]
+        if not prepared or info("data/steam-price-watch/summary.json").get("status") != "complete" or (production and not persisted):
+            lines += ["", "**Refresh intent remains outstanding.** Retry the price-refresh mode."]
+    lines += [""]
     elapsed = None
     try:
         import time
@@ -610,10 +624,6 @@ def build():
         ("Next step", "Independent public publisher" if status == "succeeded" and persisted and outcome("upload") == "success" else "Trusted PR-branch output writer" if pr.isdecimal() and int(pr) and status == "succeeded" else "No eligible publication"),
     )]
     lines += price_schedule(production, persisted, mode, cache)
-    if mode == "refresh_prices":
-        lines += [""] + steam_prices()
-        if info("data/steam-price-watch/summary.json").get("status") != "complete" or (production and not persisted):
-            lines += ["", "**Refresh intent remains outstanding.** Retry the price-refresh mode."]
     return lines
 
 
