@@ -1,5 +1,5 @@
 name: Build Boosteroid catalogue
-run-name: Catalogue · ${{ github.event_name == 'schedule' && 'Rebuild · refresh prices' || inputs.mode || (github.event_name == 'push' && 'Automatic rebuild' || 'Rebuild · keep prices') }} (${{ github.head_ref || github.ref_name }})
+run-name: Catalogue · ${{ github.event_name == 'schedule' && 'Update catalogue + prices' || inputs.mode || (github.event_name == 'push' && 'Automatic update' || 'Update catalogue') }} (${{ github.head_ref || github.ref_name }})
 on:
   push:
     branches: [main]
@@ -14,8 +14,8 @@ on:
       mode:
         type: choice
         description: Catalogue build mode
-        options: ["Rebuild · keep prices", "Rebuild · refresh prices", "HTML only"]
-        default: "Rebuild · keep prices"
+        options: ["Update catalogue", "Update catalogue + prices", "HTML only"]
+        default: "Update catalogue"
       max_minutes:
         type: choice
         description: Maximum duration in minutes

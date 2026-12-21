@@ -524,7 +524,7 @@ def build():
                     "persist": "Production persistence", "cache": "PR cache packaging", "cache_upload": "PR cache upload",
                     "upload": "Validated bundle upload", "raw_html": "HTML upload", "raw_csv": "CSV upload",
                     "raw_steam": "Steam CSV upload", "raw_json": "JSON upload", "price_report": "Private price report upload"})
-    labels = {"incremental": "Rebuild · keep prices", "refresh_prices": "Rebuild · refresh prices", "html_only": "HTML only"}
+    labels = {"incremental": "Update catalogue", "refresh_prices": "Update catalogue + prices", "html_only": "HTML only"}
     scope = "Production" if production else f"Private PR #{pr}" if pr.isdecimal() and int(pr) else "Private branch"
     eligible = production and persisted and outcome("upload") == "success" and status == "succeeded"
     previous_hashes = cache.get("previous_output_hashes")

@@ -52,8 +52,8 @@ def emit(values):
 
 
 MODE_LABELS = {
-    "incremental": "Rebuild · keep prices",
-    "refresh_prices": "Rebuild · refresh prices",
+    "incremental": "Update catalogue",
+    "refresh_prices": "Update catalogue + prices",
     "html_only": "HTML only",
 }
 

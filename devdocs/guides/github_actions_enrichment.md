@@ -13,8 +13,8 @@ build job is not a separate user-facing workflow.
 
 | Trigger | Build | Offline suite | Public publication |
 | --- | --- | --- | --- |
-| Authoritative raw CSV changed on main | Rebuild · refresh prices | Yes | After validated persistence |
-| Relevant main source/workflow push without raw CSV change | Rebuild · keep prices | Yes | After validated persistence |
+| Authoritative raw CSV changed on main | Update catalogue + prices | Yes | After validated persistence |
+| Relevant main source/workflow push without raw CSV change | Update catalogue | Yes | After validated persistence |
 | Tests-only main change | None | Yes | No |
 | Orion-only change | None | Yes for relevant source | No; independent packaging |
 | Docs/generated-only change | No heavy job | No | No |
@@ -36,8 +36,8 @@ not verified enforcement.
 
 Use Build Boosteroid catalogue > Run workflow and choose the desired branch:
 
-- **Rebuild · keep prices** (`incremental`, default): collect missing metadata and tags, curate, render, validate.
-- **Rebuild · refresh prices** (`refresh_prices`, main only): also refresh French EUR prices and regenerate outputs.
+- **Update catalogue** (`incremental`, default): collect missing metadata and tags, curate, render, validate.
+- **Update catalogue + prices** (`refresh_prices`, main only): also refresh French EUR prices and regenerate outputs.
 - **HTML only** (`html_only`): render and validate using compatible existing curated CSVs and
   price history, with no Steam requests. A PR requires its own previous successful
   curated pair; a non-PR feature branch can use the current production pair.

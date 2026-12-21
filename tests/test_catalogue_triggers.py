@@ -17,7 +17,8 @@ class CatalogueTriggerTests(unittest.TestCase):
             ("push", True, ["data/output/boosteroid-catalogue.html"], "", "incremental"),
             ("pull_request", False, [AUTHORITATIVE_RAW], "", "incremental"),
             ("schedule", True, [], "", "refresh_prices"),
-            ("workflow_dispatch", True, [], "Rebuild · refresh prices", "refresh_prices"),
+            ("workflow_dispatch", True, [], "Update catalogue + prices", "refresh_prices"),
+            ("workflow_dispatch", False, [], "Update catalogue", "incremental"),
             ("workflow_dispatch", True, [], "refresh_prices", "refresh_prices"),
             ("workflow_dispatch", False, [], "HTML only", "html_only"),
         ):
