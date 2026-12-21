@@ -897,7 +897,8 @@ function plotLine(points,frame,start,displayEnd,detail,kind,days,backfillStart=n
   return '<g class="history-dot'+(latest?' history-dot-latest':'')+'"><path class="history-dot-outline"'+path+
    '/><path class="history-point"'+color(shade,'stroke')+path+'/></g>';
  }).join('');
- return '<g class="history-series history-'+kind+'">'+strokes+markers+'</g>';
+ const seriesOpen='<g class="history-series history-'+kind+'">';
+ return [seriesOpen+strokes+'</g>',seriesOpen+markers+'</g>'];
 }
 function xboxBackfillStart(series,start){
  const steam=series.find(o=>o.kind==='steam');
@@ -908,8 +909,14 @@ function xboxBackfillStart(series,start){
 }
 function plotHistory(series,frame,w,h,start,displayEnd,detail,days){
  const xboxStart=xboxBackfillStart(series,start);
- return '<svg class="history-plot" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true">'+
-  series.map(({points,kind,history})=>plotLine(points,frame,start,displayEnd,detail,kind,days,kind==='xbox'?xboxStart:null,history.length===1)).join('')+'</svg>';
+ // Blend only the traces. Markers stay outside the isolated group.
+ const traces=[], markers=[];
+ for(const {points,kind,history} of series){
+  const [trace,marker]=plotLine(points,frame,start,displayEnd,detail,kind,days,kind==='xbox'?xboxStart:null,history.length===1);
+  traces.push(trace);
+  markers.push(marker);
+ }
+ return '<svg class="history-plot" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><g class="history-traces">'+traces.join('')+'</g>'+markers.join('')+'</svg>';
 }
 function rowHistory(members){
  const days=visiblePriceDays(),end=days.at(-1)??0;

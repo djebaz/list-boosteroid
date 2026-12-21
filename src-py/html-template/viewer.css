@@ -747,6 +747,9 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
 .history-plot .history-dot-outline{stroke:#d0dbed;stroke-width:calc(var(--history-dot-size) + .85px)}
 .prices-spark .history-line{stroke-width:2.4px}
 .prices-spark .history-xbox .history-line{stroke-width:1.2px}
+.history-plot .history-traces{isolation:isolate}
+.history-plot .history-traces .history-line{stroke-opacity:1}
+.history-plot .history-traces .history-xbox{mix-blend-mode:screen}
 .price-history-card{position:relative;padding:13px 12px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
 .history-source{display:block;min-height:26px;margin-right:124px;color:var(--muted);font-size:12px}
 .price-timeline summary{position:absolute;top:3px;right:9px;min-height:36px;padding:8px 0;cursor:pointer;font-size:12px;font-weight:650}
