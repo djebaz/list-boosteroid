@@ -21,7 +21,8 @@ const priceHistoryBounds=Object.values(steamPriceHistory).reduce((bounds,points)
  }
  return bounds;
 },{first:Infinity,last:0});
-const priceHistoryEnd=Number($('steam-price-scan')?.content)||priceHistoryBounds.last;
+const priceScanAt=Number($('steam-price-scan')?.content)||0;
+const priceHistoryEnd=priceScanAt||priceHistoryBounds.last;
 const priceHistoryStart=Math.min(priceHistoryEnd,Math.max(priceHistoryEnd-30*86400,priceHistoryBounds.first));
 function recoveredSteam(row){
  const appid=payload.recovered_steam?.[row.boosteroid_id];
@@ -714,15 +715,18 @@ function chartFrame(points,start,end,w,h){
  return {low,high,x:p=>2+(p[0]-start)/Math.max(1,end-start)*(w-4),
   y:v=>high===low?h/2:2+(high-v)/(high-low)*(h-4)};
 }
-function plotLine(points,frame,w,h,detail=false){
+function plotLine(points,frame,w,h,displayEnd,detail=false){
+ const latest=points.at(-1);
+ // Extend the last known value visually, without adding a recorded observation or marker.
+ const line=displayEnd>latest[0]?[...points,[displayEnd,...latest.slice(1)]]:points;
  // Solid strokes avoid SVG gradient paint differences with non-scaling strokes.
  // Bands share the chart's price range, with solid blue over its lower third.
  const steps=16;
  const band=p=>Math.max(0,Math.min(steps,(frame.high-p)/Math.max(1,frame.high-frame.low)*1.5*steps));
  const color=(i,property)=>' style="--history-blue:'+100*i/steps+'%;'+property+':var(--history-color)"';
  const paths=Array.from({length:steps+1},()=>[]);
- for(let i=1;i<points.length;i++){
-  const a=points[i-1],b=points[i];
+ for(let i=1;i<line.length;i++){
+  const a=line[i-1],b=line[i];
   const ax=frame.x(a),ay=frame.y(a[2]),bx=frame.x(b),by=frame.y(b[2]);
   const start=Math.round(band(a[2])),end=Math.round(band(b[2]));
   const direction=Math.sign(end-start);
@@ -744,8 +748,10 @@ function plotLine(points,frame,w,h,detail=false){
 function rowHistory(g,eligible){
  const points=eligible?(historyForEntry(g.raw)||[]).filter(p=>p[0]>=priceHistoryStart&&p[0]<=priceHistoryEnd):[];
  if(points.length<2)return noPriceHistory;
- const label='Steam France price history, '+points.length+' observations in this period; latest '+quoteLabel(points.at(-1))+'. Open game details for dates and amounts.';
- return '<span class="prices-spark" role="img" aria-label="'+esc(label)+'">'+plotLine(points,chartFrame(points,priceHistoryStart,priceHistoryEnd,156,22),156,22)+'</span>';
+ const latest=points.at(-1);
+ const carried=priceScanAt>latest[0]?' The last known price is carried to the latest catalogue scan.':'';
+ const label='Steam France price history, '+points.length+' observations in this period; latest '+quoteLabel(latest)+'.'+carried+' Open game details for dates and amounts.';
+ return '<span class="prices-spark" role="img" aria-label="'+esc(label)+'">'+plotLine(points,chartFrame(points,priceHistoryStart,priceHistoryEnd,156,22),156,22,priceScanAt)+'</span>';
 }
 function pricesOffer(g){
  const matches=o=>!state.stores.size||state.stores.has(o.kind==='external'?'other':o.kind);
@@ -770,13 +776,13 @@ function steamHistory(g){
   const qualifier=p[4]?'Free to play':p[1]>0&&p[2]===0?'€0 offer; terms may vary':p[3]?`${p[3]}% off · base ${historyMoney.format(p[1]/100)}`:'';
   return `<li><time datetime="${new Date(p[0]*1000).toISOString()}">${esc(historyDate.format(new Date(p[0]*1000)))}</time> · ${esc(quoteLabel(p))}${qualifier?' · '+esc(qualifier):''}</li>`;
  }).join('');
- const start=points[0][0],end=points.at(-1)[0],w=400,h=82;
+ const start=points[0][0],lastObserved=points.at(-1)[0],end=Math.max(lastObserved,priceScanAt),w=400,h=82;
  const frame=chartFrame(points,start,end,w,h);
  const formatDate=p=>chartDate.format(new Date(p*1000));
  const labels=frame.high===frame.low?[frame.high]:[frame.high,(frame.high+frame.low)/2,frame.low];
  const chart=points.length<2?'<p class="history-single muted">One observation · no trend yet.</p>':
-  '<div class="history-chart" role="img" aria-label="Observed Steam France price history; latest '+esc(quoteLabel(points.at(-1)))+'. Expand Price timeline for exact dates and amounts."><div class="history-values" aria-hidden="true">'+labels.map(v=>'<span>'+esc(historyMoney.format(v/100))+'</span>').join('')+'</div><div class="history-chart-main">'+plotLine(points,frame,w,h,true)+'<div class="history-dates" aria-hidden="true"><span>'+esc(formatDate(start))+'</span><span>'+esc(formatDate(end))+'</span></div></div></div>';
- return '<section class="price-history-card" aria-label="Price history"><span class="history-source">Steam France · EUR</span>'+chart+'<details class="price-timeline"><summary>Price timeline</summary><ol>'+timeline+'</ol><p class="detail-note">Dates are recorded observations, not the exact time a price changed. Check Steam for the live offer.</p></details></section>';
+  '<div class="history-chart" role="img" aria-label="Observed Steam France price history; latest '+esc(quoteLabel(points.at(-1)))+'. Expand Price timeline for exact dates and amounts."><div class="history-values" aria-hidden="true">'+labels.map(v=>'<span>'+esc(historyMoney.format(v/100))+'</span>').join('')+'</div><div class="history-chart-main">'+plotLine(points,frame,w,h,end,true)+'<div class="history-dates" aria-hidden="true"><span>'+esc(formatDate(start))+'</span><span>'+esc(formatDate(end))+'</span></div></div></div>';
+ return '<section class="price-history-card" aria-label="Price history"><span class="history-source">Steam France · EUR</span>'+chart+'<details class="price-timeline"><summary>Price timeline</summary><ol>'+timeline+'</ol><p class="detail-note">Dates are recorded observations, not the exact time a price changed. '+(points.length>1&&end>lastObserved?'The chart carries the last known price to the latest catalogue scan. ':'')+'Check Steam for the live offer.</p></details></section>';
 }
 function renderDetail(g){
  $('detailTitle').textContent=g.name;
