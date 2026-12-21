@@ -778,3 +778,29 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
  .store-count-long{display:none}
  .store-count-short{display:inline}
 }
+
+/* Extend the hit area, not the visible pill. Leave real gaps between targets
+   so a tap beside one control cannot activate its neighbour. */
+.grid.compact .game .body .card-warnings.compact-metadata-row:not(:empty){
+ padding-inline:1px;
+}
+.grid.compact .game .card-warnings.compact-metadata-row .pill,
+.tablebox .table-warnings .pill{
+ position:relative;overflow:visible;
+}
+.grid.compact .game .card-warnings.compact-metadata-row .pill::after,
+.tablebox .table-warnings .pill::after{
+ content:"";position:absolute;inset:-2px;
+}
+
+/* Twenty-pixel storefront icons remain unchanged. Two pixels on either side
+   bring each hit area to 24px, while the scrolling cell still shows three. */
+@container(min-width:900px){.tablebox .col-stores{width:78px}}
+.tablebox .col-stores .store-links{width:72px;max-width:100%;gap:4px;padding:1px 2px}
+.tablebox .col-stores .store-link{position:relative}
+.tablebox .col-stores .store-link::after{
+ content:"";position:absolute;inset:-2px -3px;
+}
+@container(max-width:899px){
+ .tablebox tbody .col-stores .store-links{width:auto;padding:1px 2px}
+}

@@ -34,11 +34,11 @@ which uses existing compatible curated CSVs and applicable price state without
 contacting Steam. It verifies deterministic HTML/JSON, grouped viewer behavior
 and publication safety. Relevant automatic changes use the same incremental
 collection/curation/render pipeline. Production outputs are tracked on main;
-PR caches stay in isolated one-day artifacts. The trusted **Save private catalogue preview**
-workflow archives the latest validated output on the private `catalogue-preview/<PR>`
-ref and updates one **Catalogue preview** comment. Its HTML artifact expires after
-seven days; the private archived copy stays available while its ref is retained.
-Preview outputs never enter the PR branch or serve as production inputs.
+PR caches stay in isolated one-day artifacts. On same-repository PRs, the existing
+Preview build job updates one **Catalogue preview** comment after uploading the
+validated HTML. Its artifact expires after seven days. No separate job writes
+archives or commit statuses, and the preview never updates a branch or enters
+production.
 
 GitHub Actions commits do not recursively start push workflows. Failed generation
 or exhausted budgets preserve the previous valid output set.
@@ -94,6 +94,14 @@ All five views (Cards, Compact cards, Table, Compact table and Prices) collapse 
 Both table views put storefront icons in a dedicated Stores column immediately after Price. Compact table keeps one visual line per row: long titles and price-source text truncate with full text available in tooltips, and unusually wide icon sets scroll horizontally within the Stores cell instead of wrapping. The Stores column stays visible at narrow widths. Both card modes instead show storefront icons on the cover, use single-line titles and aligned metadata slots; their price attribution is retained in tooltips and accessible labels.
 
 Production page-size defaults: Cards 50, Compact cards 100, Table 200, Compact table 400 distinct games per page. Automatically saved older sizes are upgraded to the selected view's current default; explicitly selected valid sizes remain persistent across views and reloads. The small fixture-preview defaults are unchanged.
+
+### Switching views without losing the current game
+
+Switching between any of the five views preserves the visible game by grouped identity, even when automatic page sizes differ. The viewer opens the page containing that game and aligns the top of the card (including its cover) or table row below the sticky toolbar, as far as the page can scroll. The selected view button retains keyboard focus. If a simultaneous filter change removes the anchor, the previous result position is clamped to the available results. Explicit page size, search, storefront selection, filters and sort remain unchanged.
+
+### Compact control hit areas
+
+The compact warning and table storefront controls extend their clickable area without enlarging visible pills, labels or icons. The table storefront layout leaves enough space between neighboring hit areas for unambiguous taps, while retaining the existing scrollable overflow. Keyboard focus and the existing action of each control are unchanged.
 
 ### Header storefront filtering
 
