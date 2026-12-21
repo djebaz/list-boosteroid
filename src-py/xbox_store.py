@@ -291,8 +291,11 @@ def quote(product, now, source_title="", *, linked=False, components=None):
             item.get("BigId") == product.get("ProductId") or components.get(item.get("BigId"))
             for item in bundled
         )
-        bundle_safe = (verified_bundle(product, bundled, components, now) if contents_known
-                       else simple_bundle or named_edition)
+        # Extend the already verified Standard/single-primary paths without
+        # requiring their separately marketed edition or platform child to
+        # share the parent's exact title. Use child evidence for other bundles.
+        bundle_safe = (simple_bundle or named_edition
+                       or contents_known and verified_bundle(product, bundled, components, now))
         bundle_unsafe = bool(props.get("IsBundle") or bundled) and (primaries > 1 or not bundle_safe)
         # Some Microsoft products use multiple marketed SKUs under one game
         # product. If an explicit SKU title conflicts, do not quote it.
