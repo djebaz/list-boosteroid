@@ -737,6 +737,8 @@ dialog#detail{width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
  .history-plot .history-xbox :is(.history-line,.history-point){--history-color:color-mix(in srgb,#a6f1ae var(--history-blue),#238449)}
 }
 .history-plot .history-line{fill:none;stroke-width:2.6px;vector-effect:non-scaling-stroke}
+/* Use a consistent Xbox stroke, including where both histories overlap. */
+.history-plot .history-xbox .history-line{stroke-opacity:.7}
 .history-plot .history-point{stroke:#d0dbed;stroke-width:.85px;vector-effect:non-scaling-stroke}
 .prices-spark .history-line{stroke-width:1.75px}
 .price-history-card{position:relative;padding:13px 12px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
