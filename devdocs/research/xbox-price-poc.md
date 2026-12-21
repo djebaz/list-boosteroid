@@ -101,6 +101,12 @@ is no ID or that index was not retrieved. Original links, including their
 source locale, are preserved; requests and generated verification links
 always target France.
 
+The review tool runs both Store title searches and product batches with up to
+four simultaneous requests and no fixed sleep between them. Use `--workers 1`
+for sequential use or choose a limit from 1 to 8. On a network error, it stops
+starting new requests, saves successful in-flight responses, and leaves
+failed or unstarted work for `--resume`.
+
 Store title searches default to 25 new requests per invocation and are
 checkpointed individually. If it pauses at that limit, append `--resume`.
 You can also resume a recent earlier `--discover`-only run on the identical

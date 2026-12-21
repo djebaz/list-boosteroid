@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import csv
 from datetime import UTC, datetime, timedelta
 import hashlib
@@ -12,7 +13,6 @@ import json
 from pathlib import Path
 import re
 import sys
-import time
 from urllib.error import URLError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import urlopen
@@ -264,6 +264,36 @@ def write_review(rows):
     swap.replace(OUTPUT / "review.csv")
 
 
+def parallel_requests(items, request, save, workers):
+    """Stop adding work on a network failure; checkpoint completed in-flight work."""
+    items = iter(items)
+    failure = None
+    pending = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while True:
+            while failure is None and len(pending) < workers:
+                try:
+                    item = next(items)
+                except StopIteration:
+                    break
+                pending[pool.submit(request, item)] = item
+            if not pending:
+                return failure
+            done, _ = wait(pending, return_when=FIRST_COMPLETED)
+            successes = []
+            for future in done:
+                item = pending.pop(future)
+                try:
+                    result = future.result()
+                except (URLError, TimeoutError, ConnectionError) as exc:
+                    if failure is None:
+                        failure = exc
+                else:
+                    successes.append((item, result))
+            for item, result in successes:
+                save(item, result)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalogue", type=Path, default=DEFAULT_INPUT)
@@ -272,7 +302,10 @@ def main():
     parser.add_argument("--max-searches", type=int, default=25, help="Max new Store title searches in this run (1–200)")
     parser.add_argument("--resume", action="store_true", help="Reuse a checkpoint for the same CSV and mode (up to 2 hours)")
     parser.add_argument("--max-batches", type=int, default=50, help="Maximum product requests this invocation (1–50)")
+    parser.add_argument("--workers", type=int, default=4, help="Concurrent Microsoft requests (1–8)")
     args = parser.parse_args()
+    if not 1 <= args.workers <= 8:
+        parser.error("--workers must be between 1 and 8")
     if not 1 <= args.max_batches <= 50:
         parser.error("--max-batches must be between 1 and 50")
 
@@ -313,19 +346,25 @@ def main():
         def load_prices(ids, label):
             nonlocal stopped, requests
             pending = [i for i in dict.fromkeys(ids) if i not in state["quotes"]]
-            for start in range(0, len(pending), LIMIT):
-                if requests >= args.max_batches:
-                    stopped = "batch_budget"
-                    return
-                batch = pending[start:start + LIMIT]
-                if requests or searches:
-                    time.sleep(1)
-                data = {p["ProductId"]: p for p in fetch(batch)["Products"]}
+            all_batches = [pending[start:start + LIMIT] for start in range(0, len(pending), LIMIT)]
+            batches = all_batches[:args.max_batches - requests]
+            completed = 0
+
+            def save_batch(batch, response):
+                nonlocal completed, requests
+                data = {p["ProductId"]: p for p in response["Products"]}
                 observed = datetime.now(UTC)
                 state["quotes"].update({i: summarize(i, data.get(i), observed) for i in batch})
                 requests += 1
+                completed += len(batch)
                 write_json(path, state)
-                print(f"{label}: {min(start + LIMIT, len(pending))}/{len(pending)} pending IDs", flush=True)
+                print(f"{label}: {completed}/{len(pending)} pending IDs", flush=True)
+
+            failure = parallel_requests(batches, fetch, save_batch, args.workers)
+            if failure is not None:
+                stopped = f"{type(failure).__name__}: {failure}"
+            elif len(batches) < len(all_batches):
+                stopped = "batch_budget"
 
         try:
             for phase in phases:
@@ -342,6 +381,7 @@ def main():
             if args.store_search and not stopped:
                 indexed = pc_match_index(state)
                 priced = {i for i, q in state["quotes"].items() if q["status"] == "quoted"}
+                pending_titles = {}
                 for row in targets:
                     title = row["boosteroid_title"]
                     title_key = normalized(title)
@@ -349,20 +389,30 @@ def main():
                         continue
                     if priced.intersection(row["ids"] or indexed.get(title_key, ())):
                         continue
-                    if searches >= args.max_searches:
-                        stopped = "search_budget"
-                        break
-                    if searches or requests:
-                        time.sleep(1)
+                    pending_titles.setdefault(title_key, title)
+
+                def search_store(item):
                     raw_titles = []
-                    state["searches"][title_key] = store_candidates(title, raw_titles)
-                    state["store_raw_titles"][title_key] = raw_titles
+                    return store_candidates(item[1], raw_titles), raw_titles
+
+                def save_search(item, result):
+                    nonlocal searches
+                    title_key, title = item
+                    state["searches"][title_key], state["store_raw_titles"][title_key] = result
                     searches += 1
                     write_json(path, state)
                     print(f"store search {searches}: {title}", flush=True)
-                load_prices((hit["store_id"] for hits in state["searches"].values() for hit in hits),
-                            "Store candidates")
-        except (URLError, TimeoutError) as exc:
+
+                failure = parallel_requests(list(pending_titles.items())[:args.max_searches],
+                                            search_store, save_search, args.workers)
+                if failure is not None:
+                    stopped = f"{type(failure).__name__}: {failure}"
+                else:
+                    load_prices((hit["store_id"] for hits in state["searches"].values() for hit in hits),
+                                "Store candidates")
+                    if not stopped and len(pending_titles) > args.max_searches:
+                        stopped = "search_budget"
+        except (URLError, TimeoutError, ConnectionError) as exc:
             stopped = f"{type(exc).__name__}: {exc}"
         out = review_rows(targets, state)
         write_json(OUTPUT / "review.json", {
