@@ -522,3 +522,24 @@ if(process.argv[2]){
  console.log('Real catalogue: '+full.data.length+' entries, '+expected+' unique games; Steam subset and storefront counts verified. '+JSON.stringify(Object.fromEntries(counts)));
 }
 console.log('Grouped viewer regression checks passed.');
+
+const pilotRows=payload.rows.map(row=>[...row]);
+pilotRows[0][fields.indexOf('content_warnings')]='Violence';
+pilotRows[0][fields.indexOf('age_rating')]='PEGI 12';
+pilotRows[0][fields.indexOf('short_description')]='Preserved Steam description';
+const pilotSources=sharedFields.map(k=>['short_description','content_warnings','age_rating'].includes(k)?0:-1);
+const pilot=load({version:3,fields,entries:pilotRows,shared_fields:sharedFields,
+ games:[[[0,1,2],0,pilotSources],[[3],3,[]],[[4],4,[]]],preview:true,xbox_metadata:{
+ '9':{fields:{warnings:['Violence','Extreme violence','Gambling'],age_rating:'PEGI 18',
+  short_description:'Suppressed Xbox description',long_description:'Searchable Xbox story',
+  developer:'Xbox studio',publisher:'Xbox publisher',genres:['Racing']}}
+}});
+const pilotXbox=pilot.data.find(g=>g.id===9);
+assert.equal(pilotXbox.age,'PEGI 12');
+assert.equal(pilotXbox.warningScore,pilot.warningImportance['Extreme violence']+pilot.warningImportance.Gambling+72);
+assert.match(pilot.warningScoreDetail(pilotXbox),/Before pilot:/);
+const pilotSearch=pilotXbox.search.join(' ');
+for(const text of ['preserved steam description','searchable xbox story','xbox studio','xbox publisher','racing'])
+ assert.ok(pilotSearch.includes(text),text);
+assert.ok(!pilotSearch.includes('suppressed xbox description'));
+assert.ok(!pilot.data.find(g=>g.id===8).search.join(' ').includes('searchable xbox story'));

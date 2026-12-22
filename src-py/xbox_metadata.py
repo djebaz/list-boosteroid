@@ -3,7 +3,9 @@ from collections import Counter
 import re
 from urllib.parse import urlsplit
 
+from catalogue_model import SHARED_FIELDS, missing, resolve_games
 from enrich_boosteroid_csv import DescriptionText, description_text
+from steam_identity import load_registry, recovered_offer
 from xbox_price_history import belongs, is_xbox_entry
 from xbox_store import compatible_title, game_product, product_titles, title_key
 
@@ -12,7 +14,7 @@ GENRES = {"action": "Action", "adventure": "Adventure", "racing": "Racing",
           "sports": "Sports", "strategy": "Strategy"}
 PEGI_LABELS = {
     "PEGI:MilVio": "Violence", "PEGI:ModVio": "Violence", "PEGI:Vio": "Violence",
-    "PEGI:StrVio": "Violence", "PEGI:ExtVio": "Extreme violence", "PEGI:ImpVio": "Violence",
+    "PEGI:StrVio": "Extreme violence", "PEGI:ExtVio": "Extreme violence", "PEGI:ImpVio": "Violence",
     "PEGI:Fea": "Fear / horror", "PEGI:Hor": "Fear / horror",
     "PEGI:MilSwe": "Language", "PEGI:BadLan": "Language", "PEGI:StrLang": "Language",
     "PEGI:SimGam": "Gambling", "PEGI:Gam": "Gambling", "PEGI:Sex": "Sexual content",
@@ -22,6 +24,8 @@ PEGI_LABELS = {
 TEXT_FIELDS = {"short_description": "ShortDescription", "long_description": "ProductDescription",
                "developer": "DeveloperName", "publisher": "PublisherName"}
 DISPLAY_FIELDS = (*TEXT_FIELDS, "cover_image", "genres", "warnings", "age_rating")
+COVERAGE_FIELDS = {**{k: k for k in TEXT_FIELDS}, "cover_image": "cover_image",
+                   "genres": "steam_genres", "warnings": "content_warnings", "age_rating": "age_rating"}
 COVER_PREFERENCE = {"TitledHeroArt": 0, "SuperHeroArt": 1}
 
 
@@ -94,16 +98,18 @@ def normalize(product):
     dates = sorted({m["OriginalReleaseDate"] for m in markets
                     if isinstance(m.get("OriginalReleaseDate"), str)})
     return {"store_id": product["ProductId"], "titles": product_titles(product), "fields": fields,
-            "audit": {"unmapped_genres": sorted({c for c in categories if c.casefold() not in GENRES}),
+             "audit": {"unmapped_genres": sorted({c for c in categories if c.casefold() not in GENRES}),
+                       "pegi_descriptor_codes": sorted(descriptors),
                       "unmapped_warnings": sorted(descriptors - PEGI_LABELS.keys()),
                       "store_release_dates_unverified": dates, "explicit_pc_attributes": sorted(attributes)}}
 
 
-def select_rows(records, limit):
+def select_rows(records, limit, *, matched=False):
     steam_groups = {row["game_group_id"] for row in records if row["steam_member"] and row["game_group_id"]}
     candidates = sorted((row for row in records if not row["steam_member"] and is_xbox_entry(row)
-                         and row["game_group_id"] not in steam_groups
-                         and any(not row[k] for k in ("cover_image", "short_description", "long_description"))),
+                          and (row["game_group_id"] in steam_groups) == matched
+                          and (matched or any(missing(row.get(k) or "")
+                                              for k in COVERAGE_FIELDS.values()))),
                         key=lambda row: int(row["boosteroid_id"]))
     count = min(limit, len(candidates))
     if count <= 1:
@@ -117,11 +123,20 @@ def verified_bindings(rows, price_state):
             and entry["history"] and entry["title_key"] == title_key(row["title"]) and belongs(entry, row)}
 
 
-def project(rows, bindings, cache):
+def project(rows, bindings, cache, *, steam_rows=()):
     applied, report = {}, []
     counts = Counter()
     baseline, gains = Counter(), Counter()
-    for row in rows:
+    sources_by_index = {}
+    if steam_rows:
+        registry = load_registry()
+        records = [dict(row, recovered_appid=recovered_offer(row, registry) or "") for row in (*rows, *steam_rows)]
+        games, _ = resolve_games(records)
+        for members, _, sources in games:
+            for index in members:
+                sources_by_index[index] = {field: records[source][field]
+                                           for field, source in zip(SHARED_FIELDS, sources) if source >= 0}
+    for index, row in enumerate(rows):
         bid = row["boosteroid_id"]
         sid = bindings.get(bid)
         entry = cache.get(sid) if sid else None
@@ -133,9 +148,9 @@ def project(rows, bindings, cache):
                 applied[bid] = {"store_id": sid, "fields": fields}
                 reason = "matched"
         counts[reason] += 1
-        present = {("genres" if k == "steam_genres" else "warnings" if k == "content_warnings" else k)
-                   for k in (*TEXT_FIELDS, "cover_image", "steam_genres", "content_warnings", "age_rating")
-                   if row.get(k) and row[k] != "Unknown"}
+        present = {field for field, key in COVERAGE_FIELDS.items()
+                   if not missing(row.get(key) or sources_by_index.get(index, {}).get(key, ""))
+                   or key in sources_by_index.get(index, {})}
         gained = sorted(applied.get(bid, {}).get("fields", {}).keys() - present)
         baseline.update(present)
         gains.update(gained)
