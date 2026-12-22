@@ -562,3 +562,18 @@ for(const steamAge of ['', 'PEGI 18']){
  }
  assert.equal(combined.data.find(g=>g.id===4).warningScore,null);
 }
+
+const reorderedGenres=load({ ...payload, rows:[
+ fixtureRow(71,'Example (Steam)','same',true,'https://store.steampowered.com/app/10/','9.99','Role-Playing|Action','full'),
+ fixtureRow(72,'Example (Xbox)','same',false,'','4.99','Action|Role-Playing','unknown')
+]});
+const genrePair=[...reorderedGenres.data];
+assert.deepEqual(Array.from(genrePair[0].genres),['Role-Playing','Action']);
+assert.deepEqual(Array.from(genrePair[1].genres),['Action','Role-Playing']);
+const displayedGenres=markup=>[...markup.matchAll(/data-filter="genres" data-value="([^"]+)"/g)].map(m=>m[1]);
+for(const [i,mode] of ['cards','compact','table','dense'].entries()){
+ reorderedGenres.state.mode=mode;
+ const render=g=>i<2?reorderedGenres.card(g):reorderedGenres.table([g],i===3);
+ for(const g of genrePair)assert.deepEqual(displayedGenres(render(g)),i<2?['Action','Role-Playing']:['Action']);
+}
+for(const g of genrePair)assert.deepEqual(displayedGenres(reorderedGenres.detailMarkup(g)),['Action','Role-Playing']);

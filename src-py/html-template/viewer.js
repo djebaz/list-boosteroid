@@ -708,7 +708,11 @@ function warn(g,detail=false){
  const labels=g.warnings.map(v=>pill('warnings',v)).join('');
  return detail?'<div class="pills">'+labels+'</div>'+notes:labels;
 }
-function listPills(g,k,limit=Infinity,detail=false){const a=detail?g[k]:g[k].filter(v=>!missing(v));if(!a.length)return detail?'<span class="muted">—</span>':'';return a.slice(0,limit).map(v=>pill(k,v)).join('')+(a.length>limit?`<button class="pill" data-game="${g.id}" data-tip="Open complete list">+${a.length-limit}</button>`:'')}
+const displayGenreCollator=new Intl.Collator('en',{numeric:true});
+function displayFacetValues(g,k){
+ return k==='genres'?[...g.genres].sort((a,b)=>displayGenreCollator.compare(a,b)||(a<b?-1:a>b?1:0)):g[k];
+}
+function listPills(g,k,limit=Infinity,detail=false){const values=displayFacetValues(g,k),a=detail?values:values.filter(v=>!missing(v));if(!a.length)return detail?'<span class="muted">—</span>':'';return a.slice(0,limit).map(v=>pill(k,v)).join('')+(a.length>limit?`<button class="pill" data-game="${g.id}" data-tip="Open complete list">+${a.length-limit}</button>`:'')}
 // Compact acquisition status, not a live Boosteroid playability indicator.
 const availabilityIcons={
  'Offer available':['yes','<path d="m5 12 4 4L19 6"/>'],
@@ -746,7 +750,7 @@ function cardMetadata(g,limit=2){
  const key=v=>String(v).trim().toLowerCase();
  const genres=new Map(),tags=new Map();
  for(const k of ['genres','steamGenres']){
-  for(const v of g[k]){
+  for(const v of displayFacetValues(g,k)){
    if(missing(v))continue;
    const id=key(v),previous=genres.get(id);
    if(!previous||(!isActive(previous[0],previous[1])&&isActive(k,v)))genres.set(id,[k,v]);
@@ -774,11 +778,12 @@ function card(g){
  return `<article class="game">${cardCover(g)}<div class="body"><div class="heading">${name(g)}</div><div class="regular-price-slot"><div class="card-price">${displayPrice(g,false,true)}</div>${availabilityBadge(g)}</div><div class="meta">${g.year?`<span>${esc(g.year)}</span>`:''}${rating(g)}${g.recommendations===null?'':`<span data-tip="Steam recommendations" title="Steam recommendations">${g.recommendations} rec.</span>`}${resultPill('age',g.age)}</div><div class="pills card-genres regular-metadata-row" aria-label="Genres">${metadata.genres}</div><div class="pills card-tags regular-metadata-row" aria-label="Tags">${metadata.tags}</div><div class="pills card-warnings regular-metadata-row" aria-label="Content warnings">${cardWarnings(g,9,true)}</div><p class="description-preview">${esc(value(g,'short_description')||'')}</p>${flags(g)}</div></article>`;
 }
 function tableMetadata(g,dense){
-  const entries=[...g.genres.map(v=>['genres',v]),...g.steamGenres.map(v=>['steamGenres',v]),...g.tags.map(v=>['tags',v])];
+  const boosteroid=displayFacetValues(g,'genres');
+  const entries=[...boosteroid.map(v=>['genres',v]),...g.steamGenres.map(v=>['steamGenres',v]),...g.tags.map(v=>['tags',v])];
   if(!entries.length)return '';
   // Keep the preview representative of both genre and tag dimensions.
   const selected=[];
-  if(g.genres.length)selected.push(['genres',g.genres[0]]);
+  if(boosteroid.length)selected.push(['genres',boosteroid[0]]);
   else if(g.steamGenres.length)selected.push(['steamGenres',g.steamGenres[0]]);
   if(!dense&&g.tags.length)selected.push(['tags',g.tags[0]]);
   if(!selected.length)selected.push(entries[0]);
