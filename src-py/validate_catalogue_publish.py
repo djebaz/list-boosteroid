@@ -12,6 +12,8 @@ from urllib.request import Request, urlopen
 
 from generate_catalogue_html import VIEWER_FIELDS, assemble, compact_json
 from steam_price_history import history_appid, validate_public_history
+from xbox_price_history import validate_public_history as validate_xbox_history
+from xbox_metadata import validate_catalogue_metadata
 from catalogue_model import SHARED_FIELDS, validate_games
 from steam_identity import APP_ID, steam_appids
 
@@ -20,6 +22,7 @@ SITE = "https://djebaz.github.io/boosteroid-catalogue/"
 MAX_BYTES = 32 * 1024 * 1024
 PAYLOAD = re.compile(r'<script id="catalogue-data" type="application/json">(.*?)</script>', re.S)
 PRICE_HISTORY = re.compile(r'<script id="steam-price-history" type="application/json">(.*?)</script>', re.S)
+XBOX_HISTORY = re.compile(r'<script id="xbox-price-history" type="application/json">(.*?)</script>', re.S)
 PRIVATE_MARKERS = {
     "email address": r"(?<![\w.+-])[\w.+-]{1,64}@[\w.-]{1,253}\.[a-z]{2,24}",
     "local user path": r"(?:[a-z]:)?[\\/]+users[\\/]+[\w.-]+|/home/[\w.-]+|file://",
@@ -53,7 +56,7 @@ def validate(raw):
     expected = ({"version", "preview", "fields", "rows"} if version == 2 else
                 {"version", "preview", "fields", "entries", "shared_fields", "games"})
     rows = payload.get("rows" if version == 2 else "entries")
-    optional = {"recovered_steam", "launch_platforms"} if version == 3 else set()
+    optional = {"recovered_steam", "launch_platforms", "xbox_metadata"} if version == 3 else set()
     if (version not in (2, 3) or not expected <= set(payload) <= expected | optional
             or payload["preview"] is not False
             or payload["fields"] != list(VIEWER_FIELDS)
@@ -87,8 +90,9 @@ def validate(raw):
                 key not in by_id or not isinstance(names, str) or not names
                 for key, names in platforms.items()):
             raise ValueError("Invalid launch-platform metadata.")
-        for names in platforms.values():
+        for entry_id, names in platforms.items():
             scan(names)
+            by_id[entry_id]["launch_platforms"] = names
         if not isinstance(recovered, dict) or any(
                 key not in by_id or not isinstance(appid, str) or not APP_ID.fullmatch(appid)
                 or not by_id[key]["steam_member"]
@@ -116,7 +120,18 @@ def validate(raw):
                     or record["discount_percent"] != str(discount)
                     or record["is_free"] != str(permanent_free).lower()):
                 raise ValueError("Latest Steam history price differs from the catalogue offer.")
-    if assemble(compact_json(payload), compact_json(history)) != raw:
+    xbox_matches = XBOX_HISTORY.findall(text)
+    if len(xbox_matches) != 1:
+        raise ValueError("Expected one embedded Xbox price history block.")
+    xbox_history = json.loads(xbox_matches[0])
+    validate_xbox_history(xbox_history, records)
+    if "xbox_metadata" in payload:
+        validate_catalogue_metadata(payload["xbox_metadata"], xbox_history)
+        for row in payload["xbox_metadata"].values():
+            for value in row["fields"].values():
+                for part in value if isinstance(value, list) else [value]:
+                    scan(part)
+    if assemble(compact_json(payload), compact_json(history), compact_json(xbox_history)) != raw:
         raise ValueError("HTML does not match the current trusted viewer template.")
     scan(PAYLOAD.sub("", text))
 

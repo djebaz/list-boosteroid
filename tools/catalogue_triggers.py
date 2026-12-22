@@ -6,7 +6,7 @@ from pathlib import PurePosixPath
 
 AUTHORITATIVE_RAW = "data/input/boosteroid-catalogue.csv"
 RAW = (AUTHORITATIVE_RAW, "data/boosteroid-catalogue-*.csv")
-GENERATED = ("data/cache/**", "data/steam-price-watch/**", "data/output/**")
+GENERATED = ("data/cache/**", "data/steam-price-watch/**", "data/xbox-price-watch/**", "data/output/**")
 TEST_OUTPUT = ("data/output-test/**",)
 CATALOGUE = RAW + (
     "src-py/**", ".github/workflows/build-catalogue.yml",

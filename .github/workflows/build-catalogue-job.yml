@@ -17,6 +17,9 @@ on:
       mode:
         type: string
         required: true
+      xbox_preview:
+        type: boolean
+        default: false
       max_minutes:
         type: number
         default: 5
@@ -37,6 +40,7 @@ jobs:
       BUILD_MODE: ${{ inputs.mode }}
       MAX_MINUTES: ${{ inputs.max_minutes }}
       STEAM_PRICE_BATCH_SIZE: ${{ inputs.batch_size }}
+      BUILD_XBOX_PREVIEW: ${{ inputs.xbox_preview }}
     steps:
       - name: Record budget start
         id: budget
@@ -73,6 +77,7 @@ jobs:
           fi
           timeout --kill-after=5s "$remaining"s bash -eo pipefail -s <<'BASH'
           price_state=data/steam-price-watch/state.json
+          xbox_price_state=data/xbox-price-watch/state.json
           if [ "$BUILD_MODE" != html_only ]; then
             python tools/recover_steam_appids.py --incremental
             python src-py/fetch_steam_appdetails.py --plan
@@ -102,10 +107,41 @@ jobs:
           fi
           price_args=()
           if [ -f "$price_state" ]; then price_args=(--steam-price-state "$price_state"); fi
+          if { [ "$BUILD_PRODUCTION" = true ] && [ "$BUILD_MODE" = refresh_prices ]; } ||
+             { [ "$BUILD_PRODUCTION" = false ] && [ "$BUILD_PR" -gt 0 ] && [ "$BUILD_XBOX_PREVIEW" = true ] &&
+               [ "$BUILD_MODE" != html_only ]; }; then
+            xbox_budget=$(( MAX_MINUTES * 60 - ($(date +%s) - BUDGET_START) - 120 ))
+            if [ "$xbox_budget" -gt 65 ]; then xbox_budget=65; fi
+            if [ "$xbox_budget" -le 0 ]; then
+              echo "::warning::Xbox refresh skipped to preserve the validation budget; previous prices kept."
+            elif ! timeout --kill-after=3s "${xbox_budget}s" python src-py/refresh_xbox_prices.py \
+                --input data/input/boosteroid-catalogue.csv --state "$xbox_price_state" \
+                --output-dir data/xbox-price-watch; then
+              echo "::warning::Xbox refresh interrupted; the last saved verified observations are kept."
+            fi
+          fi
+          if [ -f "$xbox_price_state" ]; then
+            price_args+=(--xbox-price-state "$xbox_price_state")
+          fi
+          xbox_metadata_cache=data/cache/xbox-metadata/state.json
+          if [ "$BUILD_MODE" != html_only ] && [ -f "$xbox_price_state" ]; then
+            metadata_budget=$(( MAX_MINUTES * 60 - ($(date +%s) - BUDGET_START) - 120 ))
+            if [ "$metadata_budget" -gt 65 ]; then metadata_budget=65; fi
+            if [ "$metadata_budget" -le 0 ]; then
+              echo "::warning::Xbox metadata refresh skipped to preserve the validation budget."
+            elif ! timeout --kill-after=3s "${metadata_budget}s" python src-py/refresh_xbox_metadata.py \
+                --price-state "$xbox_price_state" --cache "$xbox_metadata_cache"; then
+              echo "::warning::Xbox metadata refresh interrupted; the last saved cache is kept."
+            fi
+          fi
+          if [ -f "$xbox_price_state" ] && [ -f "$xbox_metadata_cache" ]; then
+            price_args+=(--xbox-metadata-cache "$xbox_metadata_cache")
+          fi
           python -m unittest discover -s tests -p test_catalogue_html.py -v
           python src-py/generate_catalogue_html.py --metrics "$RUNNER_TEMP/catalogue-html-metrics.json" "${price_args[@]}"
           python src-py/generate_catalogue_html.py --check "${price_args[@]}"
           node tests/check_grouped_viewer.js data/output/boosteroid-catalogue.json
+          node tests/check_xbox_price_viewer.js
           python src-py/validate_catalogue_publish.py data/output/boosteroid-catalogue.html
           python tools/catalogue_state.py finish
           BASH
@@ -191,6 +227,15 @@ jobs:
             data/steam-price-watch/summary.json
             data/steam-price-watch/changes.csv
           retention-days: ${{ inputs.production && 30 || 1 }}
+          if-no-files-found: ignore
+      - name: Upload private Xbox price scan report
+        id: xbox_price_report
+        if: always() && ((inputs.production && inputs.mode == 'refresh_prices') || inputs.xbox_preview) && steps.prepare.outcome == 'success' && !cancelled()
+        uses: actions/upload-artifact@v7
+        with:
+          name: xbox-price-report-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: data/xbox-price-watch/summary.json
+          retention-days: 30
           if-no-files-found: ignore
       - name: Update the private PR preview comment
         id: comment

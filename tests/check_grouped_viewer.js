@@ -522,3 +522,58 @@ if(process.argv[2]){
  console.log('Real catalogue: '+full.data.length+' entries, '+expected+' unique games; Steam subset and storefront counts verified. '+JSON.stringify(Object.fromEntries(counts)));
 }
 console.log('Grouped viewer regression checks passed.');
+
+const pilotRows=payload.rows.map(row=>[...row]);
+pilotRows[0][fields.indexOf('content_warnings')]='Violence';
+pilotRows[0][fields.indexOf('age_rating')]='PEGI 12';
+pilotRows[0][fields.indexOf('short_description')]='Preserved Steam description';
+const pilotSources=sharedFields.map(k=>['short_description','content_warnings','age_rating'].includes(k)?0:-1);
+const pilot=load({version:3,fields,entries:pilotRows,shared_fields:sharedFields,
+ games:[[[0,1,2],0,pilotSources],[[3],3,[]],[[4],4,[]]],preview:true,xbox_metadata:{
+ '9':{fields:{warnings:['Violence','Extreme violence','Gambling'],age_rating:'PEGI 18',
+  short_description:'Suppressed Xbox description',long_description:'Searchable Xbox story',
+  developer:'Xbox studio',publisher:'Xbox publisher',genres:['Racing']}}
+}});
+const pilotXbox=pilot.data.find(g=>g.id===9);
+assert.equal(pilotXbox.age,'PEGI 12');
+assert.equal(pilotXbox.warningScore,pilot.warningImportance['Extreme violence']+pilot.warningImportance.Gambling+72);
+assert.match(pilot.warningScoreDetail(pilotXbox),/Before pilot:/);
+const pilotSearch=pilotXbox.search.join(' ');
+for(const text of ['preserved steam description','searchable xbox story','xbox studio','xbox publisher','racing'])
+ assert.ok(pilotSearch.includes(text),text);
+assert.ok(!pilotSearch.includes('suppressed xbox description'));
+assert.ok(!pilot.data.find(g=>g.id===8).search.join(' ').includes('searchable xbox story'));
+const pilotSteam=pilot.data.find(g=>g.id===1);
+assert.equal(pilotSteam.warningScore,pilotXbox.warningScore);
+assert.equal(pilot.data.find(g=>g.id===8).warnings.includes('Gambling'),false);
+
+for(const steamAge of ['', 'PEGI 18']){
+ const rows=pilotRows.map(row=>[...row]);
+ rows[0][fields.indexOf('age_rating')]=steamAge;
+ const combined=load({version:3,fields,entries:rows,shared_fields:sharedFields,
+  games:[[[0,1,2],0,pilotSources],[[3],3,[]],[[4],4,[]]],preview:true,xbox_metadata:{
+   '9':{fields:{warnings:['Violence','Gambling'],age_rating:'PEGI 18'}}
+ }});
+ const expected=108+combined.warningImportance.Violence+combined.warningImportance.Gambling;
+ for(const id of [1,9]){
+  const game=combined.data.find(g=>g.id===id);
+  assert.equal(game.age,'PEGI 18');
+  assert.equal(game.warningScore,expected);
+ }
+ assert.equal(combined.data.find(g=>g.id===4).warningScore,null);
+}
+
+const reorderedGenres=load({ ...payload, rows:[
+ fixtureRow(71,'Example (Steam)','same',true,'https://store.steampowered.com/app/10/','9.99','Role-Playing|Action','full'),
+ fixtureRow(72,'Example (Xbox)','same',false,'','4.99','Action|Role-Playing','unknown')
+]});
+const genrePair=[...reorderedGenres.data];
+assert.deepEqual(Array.from(genrePair[0].genres),['Role-Playing','Action']);
+assert.deepEqual(Array.from(genrePair[1].genres),['Action','Role-Playing']);
+const displayedGenres=markup=>[...markup.matchAll(/data-filter="genres" data-value="([^"]+)"/g)].map(m=>m[1]);
+for(const [i,mode] of ['cards','compact','table','dense'].entries()){
+ reorderedGenres.state.mode=mode;
+ const render=g=>i<2?reorderedGenres.card(g):reorderedGenres.table([g],i===3);
+ for(const g of genrePair)assert.deepEqual(displayedGenres(render(g)),i<2?['Action','Role-Playing']:['Action']);
+}
+for(const g of genrePair)assert.deepEqual(displayedGenres(reorderedGenres.detailMarkup(g)),['Action','Role-Playing']);

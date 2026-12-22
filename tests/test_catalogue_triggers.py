@@ -1,11 +1,24 @@
 """Offline contract tests for the issue #37 trigger classifier."""
 import unittest
 
-from tools.catalogue_ci import catalogue_mode
+from tools.catalogue_ci import catalogue_mode, xbox_preview_scan
 from tools.catalogue_triggers import AUTHORITATIVE_RAW, classify, preview_maintenance_only, test_output_only
 
 
 class CatalogueTriggerTests(unittest.TestCase):
+    def test_xbox_preview_refresh_is_private_and_specific_to_source_changes(self):
+        target = ["src-py/refresh_xbox_prices.py"]
+        self.assertTrue(xbox_preview_scan(has_pr=True, enabled=True, mode="incremental", paths=target))
+        for has_pr, enabled, mode, paths in (
+            (False, True, "incremental", target),
+            (True, False, "incremental", target),
+            (True, True, "html_only", target),
+            (True, True, "incremental", ["src-py/html-template/viewer.js"]),
+        ):
+            self.assertFalse(xbox_preview_scan(has_pr=has_pr, enabled=enabled, mode=mode, paths=paths))
+        self.assertTrue(classify(["data/xbox-price-watch/state.json"], pull_request=True).rejected)
+        self.assertFalse(classify(["data/xbox-price-watch/state.json"]).build)
+
     def test_raw_main_upload(self):
         d = classify([AUTHORITATIVE_RAW])
         self.assertTrue(d.build)
