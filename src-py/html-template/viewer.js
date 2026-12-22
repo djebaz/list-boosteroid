@@ -11,6 +11,11 @@ function decodeCatalogue(payload){
   });
 }
 const payload=JSON.parse($('catalogue-data').textContent);
+const xboxMetadata=payload.xbox_metadata??null;
+function xboxFields(i){
+ const id=raw[i].boosteroid_id;
+ return xboxMetadata&&Object.hasOwn(xboxMetadata,id)?xboxMetadata[id].fields:null;
+}
 const steamHistoryNode=$('steam-price-history');
 const steamPriceHistory=steamHistoryNode?.textContent?JSON.parse(steamHistoryNode.textContent):{};
 if(steamHistoryNode)steamHistoryNode.textContent='';
@@ -79,7 +84,31 @@ for(const [members,representative,sources] of gameRecords){
  }
 }
 if(raw.some((_,i)=>!entryGame[i]))throw Error('Missing game member');
-function effective(i,field){const source=metadata[i][field];return raw[source===undefined?i:source][field];}
+const warningAgeWeight=6;
+function existingValue(i,field){
+ const source=metadata[i][field];
+ return raw[source===undefined?i:source][field];
+}
+function effective(i,field){
+ const current=existingValue(i,field);
+ if(current&&current!=='Unknown'&&(!xboxFields(i)?.age_rating||field!=='age_rating'||warningAgePoints(current)!==null))return current;
+ if(!['cover_image','short_description','long_description','developer','publisher','age_rating'].includes(field))return current;
+ return xboxFields(i)?.[field]||current;
+}
+function effectiveGenres(i){
+ const genres=split(effective(i,'steam_genres'));
+ return genres.length?genres:xboxFields(i)?.genres||[];
+}
+// Keep the legacy calculation and consolidate overlapping new evidence only.
+function mergeXboxWarningLabels(existing,incoming){
+ const labels=new Set(existing),xbox=new Set(incoming);
+ if(labels.has('Extreme violence')||xbox.has('Extreme violence'))xbox.delete('Violence');
+ if(xbox.has('Extreme violence')&&!labels.has('Extreme violence'))labels.delete('Violence');
+ return [...new Set([...labels,...xbox])];
+}
+function effectiveWarningLabels(i){
+ return mergeXboxWarningLabels(warningData(existingValue(i,'content_warnings')).categories,xboxFields(i)?.warnings);
+}
 const warningCache=new Map();
 function warningData(value){
  if(!warningCache.has(value)){const parts=split(value);warningCache.set(value,{parts,categories:warningCategories(parts)});}
@@ -207,7 +236,29 @@ function warningCategories(parts){
  return [...labels];
 }
 
-const data=raw.map((r,i)=>({raw:r,index:i,metadata:metadata[i],id:Number(r.boosteroid_id),name:r.title,store:r.steam_member?'Steam':'Non-Steam',year:effective(i,'release_date').match(/\b(?:19|20)\d{2}\b/)?.[0]||'',rating:num(effective(i,'metacritic_score')),price:bool(r.is_free)===true?0:num(r.price_current),original:num(r.price_original),discount:num(r.discount_percent),recommendations:num(effective(i,'recommendations_count')),dlc:num(effective(i,'dlc_count')),type:effective(i,'content_type')||'Unknown',collection:r.boosteroid_collection||'Unknown',genres:split(r.boosteroid_genres),steamGenres:split(effective(i,'steam_genres')),tags:split(effective(i,'steam_tags')),categories:split(effective(i,'steam_categories')),warningText:warningData(effective(i,'content_warnings')).parts,warnings:warningData(effective(i,'content_warnings')).categories,age:effective(i,'age_rating')||'Unknown',availability:r.availability==='true'?'Offer available':r.availability||'Unknown',free:bool(r.is_free),soon:bool(effective(i,'coming_soon')),controller:effective(i,'controller_support')||'unknown',single:bool(effective(i,'single_player')),multi:bool(effective(i,'multiplayer')),coop:bool(effective(i,'coop')),pvp:bool(effective(i,'pvp')),local:bool(effective(i,'local_multiplayer')),online:bool(effective(i,'online_multiplayer')),split:bool(effective(i,'split_screen'))}));
+// Use only the catalogue's approved groups and verified Microsoft overlays.
+const sharedXboxWarnings=new Map();
+if(xboxMetadata)for(const [members] of gameRecords){
+ const steam=members.filter(i=>raw[i].steam_member);
+ const xbox=members.filter(i=>!raw[i].steam_member&&(xboxFields(i)?.warnings?.length||xboxFields(i)?.age_rating));
+ if(!steam.length||!xbox.length)continue;
+ const participants=[...steam,...xbox];
+ const existingAge=participants.map(i=>existingValue(i,'age_rating')).find(age=>warningAgePoints(age)!==null);
+ const xboxAge=xbox.map(i=>xboxFields(i).age_rating).find(age=>warningAgePoints(age)!==null);
+ const before=participants.flatMap(i=>warningData(existingValue(i,'content_warnings')).categories);
+ const incoming=xbox.flatMap(i=>xboxFields(i).warnings??[]);
+ const warnings=mergeXboxWarningLabels(before,incoming);
+ const addsWarnings=warnings.some(label=>!before.includes(label));
+ if(!addsWarnings&&(existingAge||!xboxAge))continue;
+ for(const i of participants){
+  const microsoft=[];
+  if(!existingAge&&xboxAge)microsoft.push('age rating');
+  if(addsWarnings)microsoft.push('warnings');
+  sharedXboxWarnings.set(i,{age:existingAge||xboxAge||'Unknown',warnings,microsoft});
+ }
+}
+
+const data=raw.map((r,i)=>({raw:r,index:i,metadata:metadata[i],id:Number(r.boosteroid_id),name:r.title,store:r.steam_member?'Steam':'Non-Steam',year:effective(i,'release_date').match(/\b(?:19|20)\d{2}\b/)?.[0]||'',rating:num(effective(i,'metacritic_score')),price:bool(r.is_free)===true?0:num(r.price_current),original:num(r.price_original),discount:num(r.discount_percent),recommendations:num(effective(i,'recommendations_count')),dlc:num(effective(i,'dlc_count')),type:effective(i,'content_type')||'Unknown',collection:r.boosteroid_collection||'Unknown',genres:split(r.boosteroid_genres),steamGenres:effectiveGenres(i),tags:split(effective(i,'steam_tags')),categories:split(effective(i,'steam_categories')),warningText:warningData(effective(i,'content_warnings')).parts,warnings:sharedXboxWarnings.get(i)?.warnings??effectiveWarningLabels(i),age:sharedXboxWarnings.get(i)?.age??(effective(i,'age_rating')||'Unknown'),availability:r.availability==='true'?'Offer available':r.availability||'Unknown',free:bool(r.is_free),soon:bool(effective(i,'coming_soon')),controller:effective(i,'controller_support')||'unknown',single:bool(effective(i,'single_player')),multi:bool(effective(i,'multiplayer')),coop:bool(effective(i,'coop')),pvp:bool(effective(i,'pvp')),local:bool(effective(i,'local_multiplayer')),online:bool(effective(i,'online_multiplayer')),split:bool(effective(i,'split_screen'))}));
 const dataById=new Map(data.map(g=>[g.id,g]));
 const games=gameRecords.map(([members,representative])=>({members:members.map(i=>data[i]),representative:data[representative]}));
 for(const game of games)for(const g of game.members)g.game=game;
@@ -236,7 +287,17 @@ function provenance(g,field){
 }
 function sharedNote(g){
  const fields=Object.keys(g.metadata);
- return fields.length?'Shared Steam metadata: '+fields.map(k=>k.replaceAll('_',' ')).join(', ')+'. Sources: '+[...new Set(fields.map(k=>provenance(g,k)))].join('; '):'';
+ const steam=fields.length?'Shared Steam metadata: '+fields.map(k=>k.replaceAll('_',' ')).join(', ')+'. Sources: '+[...new Set(fields.map(k=>provenance(g,k)))].join('; '):'';
+ const xbox=xboxFields(g.index);
+ const sharedXbox=xbox?Object.entries(xbox).filter(([field,v])=>{
+  if(field==='genres')return g.steamGenres===v;
+  if(sharedXboxWarnings.has(g.index)&&['warnings','age_rating'].includes(field))return false;
+  if(field==='warnings')return v.some(label=>!warningData(existingValue(g.index,'content_warnings')).categories.includes(label));
+  const original=existingValue(g.index,field);
+  return (!original||original==='Unknown'||field==='age_rating'&&warningAgePoints(original)===null)&&value(g,field)===v;
+ }).map(([field])=>field.replaceAll('_',' ')):[];
+ sharedXbox.push(...(sharedXboxWarnings.get(g.index)?.microsoft??[]));
+ return [steam,sharedXbox.length?'Microsoft Store metadata: '+sharedXbox.join(', ')+'.':''].filter(Boolean).join(' ');
 }
 const paths={gamepad:'<path d="M6 8h12a4 4 0 0 1 3.8 3l1 4.4a3 3 0 0 1-4.8 3l-3-2.4H9l-3 2.4a3 3 0 0 1-4.8-3l1-4.4A4 4 0 0 1 6 8Z"/><path d="M7 11v5m-2.5-2.5h5M16 12h.01M19 15h.01"/>',user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/>',coop:'<path d="m2 12 5-5 4 3 3-3 8 7-4 5-4-1-3 2-8-7Z"/><path d="m8 12 3 3 3-3 4 4"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',filter:'<path d="M3 5h18l-7 8v6l-4 2v-8Z"/>',cards:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 11h18M7 15h10M7 18h6"/>',compact:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M10 4v16"/>',dense:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 7h18M3 11h18M3 15h18M3 19h18M9 3v18M15 3v18"/>'};
 Object.assign(paths,{pvp:'<path d="m3 3 15 15M21 3 6 18M3 3v5l5-5M21 3v5l-5-5M3 21l6-6m6 0 6 6"/>',local:'<path d="M3 5h18v13H3zM7 21h10M9 18v3m6-3v3"/><path d="M12 5v13"/>',online:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a16 16 0 0 1 0 18M12 3a16 16 0 0 0 0 18"/>',split:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/>',external:'<path d="M13 5h6v6m0-6-9 9M19 13v6H5V5h6"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/>'});
@@ -269,7 +330,7 @@ function descriptionRuns(value,render=false){
  return output+literal(body.slice(offset));
 }
 const fields={controller:['Controller support','gamepad'],single:['Single-player','user'],multi:['Multiplayer','users'],coop:['Co-op','coop'],pvp:['PvP','pvp'],local:['Local multiplayer','local'],online:['Online multiplayer','online'],split:['Split screen','split']};
-const groups={type:'Content type',collection:'Collection',genres:'Boosteroid genres',steamGenres:'Steam genres',tags:'Steam tags',age:'Age rating',warnings:'Content warnings',availability:'Offer availability',free:'Free game',soon:'Coming soon',controller:'Controller support',single:'Single-player',multi:'Multiplayer',coop:'Co-op',pvp:'PvP',local:'Local multiplayer',online:'Online multiplayer',split:'Split screen'};
+const groups={type:'Content type',collection:'Collection',genres:'Boosteroid genres',steamGenres:xboxMetadata?'Genres':'Steam genres',tags:'Steam tags',age:'Age rating',warnings:'Content warnings',availability:'Offer availability',free:'Free game',soon:'Coming soon',controller:'Controller support',single:'Single-player',multi:'Multiplayer',coop:'Co-op',pvp:'PvP',local:'Local multiplayer',online:'Online multiplayer',split:'Split screen'};
 // Translate acquisition codes for display without changing their filter values.
 function availabilityLabel(value){
  const v=String(value??'');
@@ -347,20 +408,19 @@ const facetOpen=new Set(['genres','tags','controller','free']),facetQuery={},fac
 // Entries retain their own title/collection/genres and can use independent fallback fields.
 const searchSegments=new Map();
 function searchable(g,field){
- const source=g.metadata[field]??g.index,key=source+':'+field;
+ const source=g.metadata[field]??g.index;
+ const text=effective(g.index,field);
+ const key=(text===raw[source][field]?'source:'+source:'fallback:'+g.index)+':'+field;
  if(!searchSegments.has(key)){
-  const text=raw[source][field];
   searchSegments.set(key,(field==='long_description'?descriptionRuns(text):text).replaceAll('|',' ').toLowerCase());
  }
  return searchSegments.get(key);
 }
 for(const g of data)g.search=[
- [g.name,g.type,g.collection,g.year,...g.genres,...g.warnings].join(' ').toLowerCase(),
+ [g.name,g.type,g.collection,g.year,...g.genres,...(xboxMetadata?g.steamGenres:[]),...g.warnings].join(' ').toLowerCase(),
  ...['developer','publisher','short_description','long_description','steam_genres','steam_tags','steam_categories','content_warnings'].map(field=>searchable(g,field))
 ];
 const groupKeys=Object.keys(groups);
-// An editorial sorting weight, not a change to the original age classification.
-const warningAgeWeight=6;
 function warningAgePoints(age){
  const match=String(age??'').trim().match(/^(?:PEGI\s+|Required age\s+)(\d+)\+?$/i);
  const value=match?Number(match[1]):null;
@@ -389,9 +449,12 @@ function warningScore(warnings,age){
  return categoryPoints===null&&agePoints===null?null:(categoryPoints??0)+(agePoints??0);
 }
 function warningScoreDetail(g){
- if(g.warningScore===null)return 'Unknown';
+ const legacy=isPreview&&xboxMetadata?warningScore(warningData(existingValue(g.index,'content_warnings')).categories,
+                                        existingValue(g.index,'age_rating')):null;
+ const comparison=isPreview&&xboxMetadata?' · Before pilot: '+(legacy??'Unknown'):'';
+ if(g.warningScore===null)return 'Unknown'+comparison;
  const categories=g.warningPoints,age=warningAgePoints(g.age);
- return g.warningScore+' (warnings: '+(categories??'unknown')+'; age: '+(age??'unknown')+')';
+ return g.warningScore+' (warnings: '+(categories??'unknown')+'; age: '+(age??'unknown')+')'+comparison;
 }
 const warningPoints=new Map();
 for(const g of data){
@@ -406,9 +469,21 @@ const vals=(g,k)=>g.facetValues[k]||[];
 function facetMatches(g,k,s){const values=vals(g,k);return k==='warnings'?[...s].every(v=>values.includes(v)):values.some(v=>s.has(v));}
 const isActive=(k,v)=>!!state.filters[k]?.has(String(v));
 const facetOptions=Object.fromEntries(groupKeys.map(k=>[k,[...new Set([...(k==='controller'?['full','partial','unknown']:k in fields||k==='free'||k==='soon'?['true','false','null']:[]),...data.flatMap(g=>vals(g,k))])]]));
+function catalogueQuote(g,eligible=storefrontEligible){
+ const legacyKind=g.raw.steam_member?'steam':g.offers[0]?.kind??'external';
+ if(eligible('xbox')&&(legacyKind==='xbox'||!eligible(legacyKind)||g.price===null)){
+  const xbox=xboxRecordForEntry(g.raw),point=xbox?.history.at(-1);
+  if(point)return {price:point[2]/100,original:point[1]/100,discount:point[3],free:false,currency:'EUR',label:storeLabels.xbox,url:xboxStoreUrl(xbox)};
+ }
+ if(!eligible(legacyKind))return null;
+ return {price:g.price,original:g.original,discount:g.discount,free:g.free,currency:g.raw.currency,label:entryStoreLabel(g)};
+}
 function rangeValue(g,k,priceEligible=storefrontEligible){
- if(k==='price'&&state.mode==='prices'){const offer=bestPrice([g],priceEligible);return offer?offer.amount/100:null;}
- if(k==='price'&&g.free!==true&&g.raw.currency!=='EUR')return null;
+ if(k==='price'){
+  if(state.mode==='prices'){const offer=bestPrice([g],priceEligible);return offer?offer.amount/100:null;}
+  const quote=catalogueQuote(g,priceEligible);
+  return quote?.free===true?0:quote?.currency==='EUR'?quote.price:null;
+ }
  const v=g[k];
  return v===null||v===''||!Number.isFinite(Number(v))?null:Number(v);
 }
@@ -449,7 +524,7 @@ function filtered(){
   }
   return group;
  }).sort((a,b)=>{
-  const sortValue=group=>priceSort?group.priceSort:state.sort==='id'?group.newest:state.sort==='priceUpdated'?recentPriceUpdate(group.representative.raw):group.representative[state.sort];
+  const sortValue=group=>priceSort?group.priceSort:state.sort==='id'?group.newest:state.sort==='priceUpdated'?recentPriceUpdate(group.representative.raw):state.sort==='price'?rangeValue(group.representative,'price'):group.representative[state.sort];
   const g=a.representative,h=b.representative,x=sortValue(a),y=sortValue(b),tie=g.name.localeCompare(h.name)||g.id-h.id;
   if(x===null||x==='')return y===null||y===''?tie:1;if(y===null||y==='')return -1;
   return state.dir*(typeof x==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true}))||tie;
@@ -499,14 +574,21 @@ function storeSymbol(kind){
 }
 // Launch-platform metadata is independent of purchase offers; legacy data retains its fallback.
 function storeOffers(g){
- const offers=split(g.raw.store_url).map(safeUrl).filter(Boolean).map(url=>{
+ let offers=split(g.raw.store_url).map(safeUrl).filter(Boolean).map(url=>{
   const [label,kind]=storeIdentity(url);return {entry:g,label,kind,url};
  });
  const recovered=recoveredSteam(g.raw);
  if(recovered)offers.push({entry:g,label:'Steam (recovered link)',kind:'steam',url:'https://store.steampowered.com/app/'+recovered+'/'});
  const xbox=xboxRecordForEntry(g.raw);
- if(xbox&&typeof xbox.store_id==='string'&&/^[A-Z0-9]{12}$/.test(xbox.store_id)&&!offers.some(o=>o.kind==='xbox')){
-  offers.push({entry:g,label:'Xbox / Microsoft Store',kind:'xbox',url:xboxStoreUrl(xbox)});
+ const verifiedUrl=xboxStoreUrl(xbox);
+ if(verifiedUrl){
+  const first=offers.findIndex(o=>o.kind==='xbox');
+  const offer={entry:g,label:storeLabels.xbox,kind:'xbox',url:verifiedUrl};
+  if(first<0)offers.push(offer);
+  else if(xbox.history.length){
+   // A saved source link can point to another edition. Display the priced offer.
+   offers=offers.flatMap((o,i)=>o.kind!=='xbox'?[o]:i===first?[offer]:[]);
+  }
  }
  const suffix=g.name.match(/[([]([^()[\]]+)[)\]]\s*$/)?.[1]?.toLowerCase().trim();
  const known={'xbox':['Xbox / Microsoft Store','xbox'],'microsoft store':['Xbox / Microsoft Store','xbox'],'windows store':['Xbox / Microsoft Store','xbox'],'epic':['Epic Games Store','epic'],'epic games':['Epic Games Store','epic'],'epic games store':['Epic Games Store','epic'],'steam':['Steam','steam'],'gog':['GOG','gog'],'ubisoft':['Ubisoft','ubi'],'ubisoft connect':['Ubisoft','ubi'],'uplay':['Ubisoft','ubi'],'ea':['EA','ea'],'ea app':['EA','ea'],'origin':['EA','ea'],'battle.net':['Battle.net','bnet'],'battlenet':['Battle.net','bnet'],'rockstar':['Rockstar Games','rstar'],'rockstar games':['Rockstar Games','rstar'],'playstation':['PlayStation Store','ps'],'fanatical':['Fanatical','external'],'wargaming.net':['Wargaming.net','wargaming'],'wargaming':['Wargaming.net','wargaming']};
@@ -535,7 +617,7 @@ function storeCounts(){
   const present=new Set();
   for(const g of game.members){
    if(!active.every(([k,s])=>facetMatches(g,k,s)))continue;
-   if(state.mode==='prices'&&state.ranges.price){
+   if(state.ranges.price){
     for(const k of g.storeKeys)if(baseMatch(g,terms,true,kind=>(kind==='external'?'other':kind)===k))present.add(k);
    }else if(baseMatch(g,terms,true))for(const k of g.storeKeys)present.add(k);
   }
@@ -588,21 +670,29 @@ function groupStoreLinks(g){
   const old=offers.get(key);
   if(!old||(!old.url&&offer.url))offers.set(key,offer);
  }
+ const quote=catalogueQuote(g);
+ if(quote?.url)offers.set('xbox',{entry:g,kind:'xbox',label:quote.label,url:quote.url});
  const sorted=[...offers.values()].sort((a,b)=>Number(b.kind==='steam')-Number(a.kind==='steam')||a.label.localeCompare(b.label));
  return sorted.length?'<span class="store-links" aria-label="Available storefront entries">'+sorted.map(offerIcon).join('')+'</span>':'';
 }
 function entryStoreLabel(g){return [...new Set(g.offers.map(offer=>offer.label))].join(' / ');}
 function displayPrice(g,dense=false,hideSource=false){
- if(g.price===null&&g.free!==true)return '';
- if(!siblings(g).length||g.offers.every(offer=>offer.label==='Store unknown'))return price(g);
- const label=esc(entryStoreLabel(g)),tip='Price and offer metadata for '+label+' only';
- if(hideSource)return price(g).replace('<div class="price-row">','<div class="price-row" role="group" aria-label="'+tip+'" data-tip="'+tip+'" title="'+tip+'">');
+ const quote=catalogueQuote(g);
+ if(!quote||(quote.price===null&&quote.free!==true))return '';
+ const markup=price(g,false,quote);
+ if(!siblings(g).length||quote.label==='Store unknown')return markup;
+ const label=esc(quote.label),tip='Price and offer metadata for '+label+' only';
+ if(hideSource)return markup.replace('<div class="price-row">','<div class="price-row" role="group" aria-label="'+tip+'" data-tip="'+tip+'" title="'+tip+'">');
  const source='<small class="offer-source" title="'+tip+'">'+label+'</small>';
- return dense?'<div class="compact-offer-price" role="group" aria-label="'+tip+'" data-tip="'+tip+'" title="'+tip+'">'+price(g)+source+'</div>':price(g)+source;
+ return dense?'<div class="compact-offer-price" role="group" aria-label="'+tip+'" data-tip="'+tip+'" title="'+tip+'">'+markup+source+'</div>':markup+source;
 }
 function previewControl(g){return safeUrl(value(g,'cover_image'))?`<button class="preview-control" data-preview="${g.id}" aria-label="Preview cover for ${esc(g.name)}" aria-expanded="false">${icon('image')}</button>` :''}
-function money(g,n){if(n===null)return '—';try{return g.raw.currency?new Intl.NumberFormat('en-IE',{style:'currency',currency:g.raw.currency}).format(n):String(n)}catch{return `${n} ${g.raw.currency}`}}
-function price(g,detail=false){const sale=g.discount!==null&&g.discount>0&&g.original!==null;return `<div class="price-row">${g.free===true?filterButton('free','true','FREE','pill free','Free game · Click to filter'):g.price===null?'<span class="muted">Price unavailable</span>':`<span class="price-now" aria-label="Current price">${esc(money(g,g.price))}</span>`}${(sale||detail&&g.original!==null)?`<${sale?'s':'span'} class="price-original">${esc(money(g,g.original))}</${sale?'s':'span'}>`:''}${g.discount!==null&&g.discount>0?`<span class="discount">−${esc(g.discount)}%</span>`:''}</div>`}
+function money(g,n,currency=g.raw.currency){if(n===null)return '—';try{return currency?new Intl.NumberFormat('en-IE',{style:'currency',currency}).format(n):String(n)}catch{return `${n} ${currency}`}}
+function price(g,detail=false,quote=catalogueQuote(g)){
+ const {price:amount=null,original=null,discount=null,free=false,currency=''}=quote??{};
+ const sale=discount!==null&&discount>0&&original!==null;
+ return `<div class="price-row">${free===true?filterButton('free','true','FREE','pill free','Free game · Click to filter'):amount===null?'<span class="muted">Price unavailable</span>':`<span class="price-now" aria-label="Current price">${esc(money(g,amount,currency))}</span>`}${(sale||detail&&original!==null)?`<${sale?'s':'span'} class="price-original">${esc(money(g,original,currency))}</${sale?'s':'span'}>`:''}${discount!==null&&discount>0?`<span class="discount">−${esc(discount)}%</span>`:''}</div>`;
+}
 // Descriptor IDs remain in warningText for classification, not visible prose.
 function visibleWarningText(parts){
  let descriptorTail=false;
@@ -620,7 +710,11 @@ function warn(g,detail=false){
  const labels=g.warnings.map(v=>pill('warnings',v)).join('');
  return detail?'<div class="pills">'+labels+'</div>'+notes:labels;
 }
-function listPills(g,k,limit=Infinity,detail=false){const a=detail?g[k]:g[k].filter(v=>!missing(v));if(!a.length)return detail?'<span class="muted">—</span>':'';return a.slice(0,limit).map(v=>pill(k,v)).join('')+(a.length>limit?`<button class="pill" data-game="${g.id}" data-tip="Open complete list">+${a.length-limit}</button>`:'')}
+const displayGenreCollator=new Intl.Collator('en',{numeric:true});
+function displayFacetValues(g,k){
+ return k==='genres'?[...g.genres].sort((a,b)=>displayGenreCollator.compare(a,b)||(a<b?-1:a>b?1:0)):g[k];
+}
+function listPills(g,k,limit=Infinity,detail=false){const values=displayFacetValues(g,k),a=detail?values:values.filter(v=>!missing(v));if(!a.length)return detail?'<span class="muted">—</span>':'';return a.slice(0,limit).map(v=>pill(k,v)).join('')+(a.length>limit?`<button class="pill" data-game="${g.id}" data-tip="Open complete list">+${a.length-limit}</button>`:'')}
 // Compact acquisition status, not a live Boosteroid playability indicator.
 const availabilityIcons={
  'Offer available':['yes','<path d="m5 12 4 4L19 6"/>'],
@@ -658,7 +752,7 @@ function cardMetadata(g,limit=2){
  const key=v=>String(v).trim().toLowerCase();
  const genres=new Map(),tags=new Map();
  for(const k of ['genres','steamGenres']){
-  for(const v of g[k]){
+  for(const v of displayFacetValues(g,k)){
    if(missing(v))continue;
    const id=key(v),previous=genres.get(id);
    if(!previous||(!isActive(previous[0],previous[1])&&isActive(k,v)))genres.set(id,[k,v]);
@@ -686,11 +780,12 @@ function card(g){
  return `<article class="game">${cardCover(g)}<div class="body"><div class="heading">${name(g)}</div><div class="regular-price-slot"><div class="card-price">${displayPrice(g,false,true)}</div>${availabilityBadge(g)}</div><div class="meta">${g.year?`<span>${esc(g.year)}</span>`:''}${rating(g)}${g.recommendations===null?'':`<span data-tip="Steam recommendations" title="Steam recommendations">${g.recommendations} rec.</span>`}${resultPill('age',g.age)}</div><div class="pills card-genres regular-metadata-row" aria-label="Genres">${metadata.genres}</div><div class="pills card-tags regular-metadata-row" aria-label="Tags">${metadata.tags}</div><div class="pills card-warnings regular-metadata-row" aria-label="Content warnings">${cardWarnings(g,9,true)}</div><p class="description-preview">${esc(value(g,'short_description')||'')}</p>${flags(g)}</div></article>`;
 }
 function tableMetadata(g,dense){
-  const entries=[...g.genres.map(v=>['genres',v]),...g.steamGenres.map(v=>['steamGenres',v]),...g.tags.map(v=>['tags',v])];
+  const boosteroid=displayFacetValues(g,'genres');
+  const entries=[...boosteroid.map(v=>['genres',v]),...g.steamGenres.map(v=>['steamGenres',v]),...g.tags.map(v=>['tags',v])];
   if(!entries.length)return '';
   // Keep the preview representative of both genre and tag dimensions.
   const selected=[];
-  if(g.genres.length)selected.push(['genres',g.genres[0]]);
+  if(boosteroid.length)selected.push(['genres',boosteroid[0]]);
   else if(g.steamGenres.length)selected.push(['steamGenres',g.steamGenres[0]]);
   if(!dense&&g.tags.length)selected.push(['tags',g.tags[0]]);
   if(!selected.length)selected.push(entries[0]);
@@ -777,9 +872,9 @@ function setSort(k){if(k==='id'){state.sort=k;state.dir=-1}else if(state.sort===
 function relatedEntries(g,members=groupMembers(g)){
  return '<div class="related-entries">'+members.map(other=>{
   const priceView=state.mode==='prices';
-  const winning=priceView?bestPrice([other]):null;
+  const winning=priceView?bestPrice([other]):null,snapshot=catalogueQuote(other,()=>true);
   const amount=priceView?(winning?(winning.free?'FREE':historyMoney.format(winning.amount/100)):'Price unavailable'):
-   other.free===true?'FREE':other.price===null?'Price unavailable':money(other,other.price);
+   snapshot?.free===true?'FREE':snapshot?.price==null?'Price unavailable':money(other,snapshot.price,snapshot.currency);
   const links=priceView?other.offers.filter(o=>storefrontEligible(o.kind)).map(o=>offerIcon(winning?.kind===o.kind?winning:o)).join(''):storeLink(other);
   const label=priceView?other.offers.filter(o=>storefrontEligible(o.kind)).map(o=>o.label).join(' / '):entryStoreLabel(other);
   return `<div class="related-entry"><button class="name" data-game="${other.id}" ${other.id===g.id?'aria-current="true"':''}>${esc(label)} · #${other.id}</button><span class="muted">${esc(other.name)}</span><span>${esc(amount)}</span>${links}</div>`;
@@ -1029,7 +1124,7 @@ function renderDetail(g){
  const priceHistory=storePriceHistory(members);
  const related=state.mode==='prices'?members:groupMembers(g);
  const summary=fact('Release',release(g))+fact('Steam-sourced Metacritic',g.rating===null?'—':g.rating+'/100')+fact('Age rating',g.age)+fact('Warning score',warningScoreDetail(g))+fact('Steam recommendations',g.recommendations)+fact('DLC count',g.dlc)+fact('Coming soon',g.soon===null?'Unknown':g.soon?'Yes':'No')+fact('Developer',value(g,'developer'))+fact('Publisher',value(g,'publisher'))+fact('Free game',g.free===null?'Unknown':g.free?'Yes':'No')+fact('Currency',r.currency);
-  $('detailBody').innerHTML=`<div class="detail-hero${priceHistory?' has-price-history':''}"><div class="detail-primary">${coverHtml}<div class="detail-intro-block">${parentCover?'<p class="muted offer-source">Base game cover</p>':''}<div class="heading detail-price">${state.mode==='prices'?pricesDetail(members):price(g,true)+storeLink(g)}</div>${siblings(g).length?'<p class="muted offer-source">Details for '+esc(entryStoreLabel(g))+'</p>':''}${status(g,true)}${short}</div></div>${priceHistory}<div class="detail-summary"><div class="facts">${summary}</div>${section('Capabilities',flags(g,true))}</div></div><div class="detail-secondary">${section('Boosteroid genres',pillList('genres'))}${section('Steam genres',pillList('steamGenres'))}${section('Steam tags',pillList('tags'))}${section('Steam categories',`<div class="pills">${g.categories.length?g.categories.map(v=>`<span class="pill">${esc(v)}</span>`).join(''):'—'}</div>`)}${section('Content warnings',warn(g,true))}</div>${related.length>1?section('Other storefront entries',relatedEntries(g,related)):''}${section('Description',`<p class="detail-description">${value(g,'long_description')?descriptionRuns(value(g,'long_description'),true):esc(value(g,'short_description')||'—')}</p>`)}${sharedNote(g)?`<p class="detail-note">${esc(sharedNote(g))}</p>`:''}<p class="detail-note">Curated snapshot; shared metadata is sourced from the same game group. Missing values without a source remain unknown. Warning categories are derived from supplied wording, not official ratings. Offer availability is not a live service or checkout guarantee.</p>`;
+  $('detailBody').innerHTML=`<div class="detail-hero${priceHistory?' has-price-history':''}"><div class="detail-primary">${coverHtml}<div class="detail-intro-block">${parentCover?'<p class="muted offer-source">Base game cover</p>':''}<div class="heading detail-price">${state.mode==='prices'?pricesDetail(members):price(g,true)+storeLink(g)}</div>${siblings(g).length?'<p class="muted offer-source">Details for '+esc(entryStoreLabel(g))+'</p>':''}${status(g,true)}${short}</div></div>${priceHistory}<div class="detail-summary"><div class="facts">${summary}</div>${section('Capabilities',flags(g,true))}</div></div><div class="detail-secondary">${section('Boosteroid genres',pillList('genres'))}${section(groups.steamGenres,pillList('steamGenres'))}${section('Steam tags',pillList('tags'))}${section('Steam categories',`<div class="pills">${g.categories.length?g.categories.map(v=>`<span class="pill">${esc(v)}</span>`).join(''):'—'}</div>`)}${section('Content warnings',warn(g,true))}</div>${related.length>1?section('Other storefront entries',relatedEntries(g,related)):''}${section('Description',`<p class="detail-description">${value(g,'long_description')?descriptionRuns(value(g,'long_description'),true):esc(value(g,'short_description')||'—')}</p>`)}${sharedNote(g)?`<p class="detail-note">${esc(sharedNote(g))}</p>`:''}<p class="detail-note">Curated snapshot; shared metadata is sourced from the same game group. Missing values without a source remain unknown. Warning categories are derived from supplied wording, not official ratings. Offer availability is not a live service or checkout guarantee.</p>`;
 }
 function showDetail(id){const g=dataById.get(Number(id));if(!g)return;if(!$('detail').open){lastFocus=document.activeElement;currentDetail=g;renderDetail(g);$('detail').showModal();$('detail').scrollTop=0;}else if(currentDetail?.id!==g.id){currentDetail=g;renderDetail(g);$('detail').scrollTop=0;$('detailTitle').setAttribute('tabindex','-1');$('detailTitle').focus({preventScroll:true});} }
 function openDrawer(open){if(open)setStoreDropdown(false);const mobile=matchMedia('(max-width:900px)').matches;if(mobile){$('layout').classList.toggle('drawer-open',open);$('shade').hidden=!open;$('filterToggle').setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':'';if(open)$('closeDrawer').focus();else $('filterToggle').focus()}else{state.desktopOpen=open;$('layout').classList.toggle('closed',!open);$('filterToggle').setAttribute('aria-expanded',String(open))}if(open)refreshFacets()}
@@ -1047,7 +1142,7 @@ document.addEventListener('click',e=>{if(!$('storeOptions').hidden&&!e.composedP
 document.addEventListener('focusin',e=>{if(!$('storeOptions').hidden&&!$('storeDropdown').contains(e.target))setStoreDropdown(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('storeOptions').hidden){e.preventDefault();setStoreDropdown(false,true)}});
 $('sort').addEventListener('change',e=>setSort(e.target.value));$('direction').addEventListener('click',()=>{if(state.sort==='id')return;state.dir*=-1;state.page=1;schedule()});$('pageSize').addEventListener('change',e=>{manualSize=true;state.size=Number(e.target.value);state.page=1;schedule()});$('clear').addEventListener('click',reset);$('filterToggle').addEventListener('click',()=>openDrawer(matchMedia('(max-width:900px)').matches?!$('layout').classList.contains('drawer-open'):!state.desktopOpen));$('shade').addEventListener('click',()=>openDrawer(false));$('closeDrawer').addEventListener('click',()=>openDrawer(false));$('applyDrawer').addEventListener('click',()=>openDrawer(false));
-$('help').addEventListener('click',()=>{$('guideBody').innerHTML=Object.entries(fields).map(([k,[label,ico]])=>`<p style="margin-bottom:10px">${icon(ico)} &nbsp; ${label}</p>`).join('')+'<div class="warning-guide" aria-label="Warning badge meanings">'+warningOrder.map(label=>'<span class="pill '+warningClass(label)+'">'+warningSymbol(label)+' · '+esc(label)+' · '+warningImportance[label]+'/30</span>').join('')+'</div><p class="muted">Warning hue identifies the semantic family; all warning categories have unique priorities from 0 to 30. Intensity increases in visible steps every three points, with smaller increments between steps. Steam-specific badges retain distinct icons and stronger chroma. PEGI and explicit required-age pills use the same intensity bands, based on the stated age normalized from 0–20 to 0–30, not the combined warning score. Importance 30 to 0 is the viewer’s display priority (0 and 1 mean details and filters only), not an official rating or an objective severity assessment. Regular cards show up to nine abbreviated or symbolic warnings; compact cards show four; both tables show up to ten. Compact cards omit capability icons, which remain available in the other views, details and filters. Warning score combines distinct detected warning priorities, including those outside the preview, plus six times the source PEGI or explicit required age. Steam descriptor IDs 1–5 have distinct icons and set a minimum for overlapping text warning points, without charging for the same theme twice. Unknown IDs remain uninterpreted. Missing components add no points and remain unknown; scores with neither component sort last. This is a sorting heuristic, not a safety or official age rating. Open details for all descriptors. Missing values are omitted from cards and tables; blank does not mean unrestricted or unsupported. One game is shown per matched group. Store symbols open the actual store, or entry details when no link exists. Prices and other offer fields describe the selected matching entry; open details to compare stores. The header Stores selector combines selected storefronts with OR; no selection shows all. Selected content warnings use AND (all must match); other facets use OR within the same dimension. Game metadata fills missing values from grouped Steam entries regardless of selected stores. Store and offer filters must match one entry; counts represent distinct games.</p><p class="muted">New first orders games by descending Boosteroid ID, an approximation of catalogue addition order, not a confirmed addition date. Re-enabled older entries may retain their original ID.</p><p class="muted">Language and discrimination remain in filters and details but are omitted from listing badges. Offer icon: check = offer available; cross = no offer/delisted/unlisted; clock = coming soon; package or lock = special acquisition conditions. Green = supported or full controller support. Blue P = partial controller support. Grey = not supported. Amber with ? = unknown in details. Click any visible state to toggle its filter. Tags and badges also toggle filters; active filters can be removed at the top. On touch devices, use this guide for icon meanings. Use Tab and Enter to operate controls with a keyboard.</p>';$('guide').showModal()});
+$('help').addEventListener('click',()=>{$('guideBody').innerHTML=Object.entries(fields).map(([k,[label,ico]])=>`<p style="margin-bottom:10px">${icon(ico)} &nbsp; ${label}</p>`).join('')+'<div class="warning-guide" aria-label="Warning badge meanings">'+warningOrder.map(label=>'<span class="pill '+warningClass(label)+'">'+warningSymbol(label)+' · '+esc(label)+' · '+warningImportance[label]+'/30</span>').join('')+'</div><p class="muted">Warning hue identifies the semantic family; all warning categories have unique priorities from 0 to 30. Intensity increases in visible steps every three points, with smaller increments between steps. Steam-specific badges retain distinct icons and stronger chroma. PEGI and explicit required-age pills use the same intensity bands, based on the stated age normalized from 0–20 to 0–30, not the combined warning score. Importance 30 to 0 is the viewer’s display priority (0 and 1 mean details and filters only), not an official rating or an objective severity assessment. Regular cards show up to nine abbreviated or symbolic warnings; compact cards show four; both tables show up to ten. Compact cards omit capability icons, which remain available in the other views, details and filters. ' +(xboxMetadata?'The existing warning score counts distinct detected warnings, including those outside the preview, plus six times one valid age rating. Overlapping Microsoft and existing evidence is counted once; distinct findings such as blood or gore stay separate. Verified Steam and Xbox entries for the same catalogue game can share new evidence. Existing valid age takes precedence over Microsoft PEGI.':'Warning score combines distinct detected warning priorities, including those outside the preview, plus six times the source PEGI or explicit required age. Steam descriptor IDs 1–5 have distinct icons and set a minimum for overlapping text warning points, without charging for the same theme twice.')+ ' Unknown IDs remain uninterpreted. Missing components add no points and remain unknown; scores with neither component sort last. This is a sorting heuristic, not a safety or official age rating. Open details for all descriptors. Missing values are omitted from cards and tables; blank does not mean unrestricted or unsupported. One game is shown per matched group. Store symbols open the actual store, or entry details when no link exists. Prices and other offer fields describe the selected matching entry; open details to compare stores. The header Stores selector combines selected storefronts with OR; no selection shows all. Selected content warnings use AND (all must match); other facets use OR within the same dimension. Game metadata fills missing values from grouped Steam entries regardless of selected stores. Store and offer filters must match one entry; counts represent distinct games.</p><p class="muted">New first orders games by descending Boosteroid ID, an approximation of catalogue addition order, not a confirmed addition date. Re-enabled older entries may retain their original ID.</p><p class="muted">Language and discrimination remain in filters and details but are omitted from listing badges. Offer icon: check = offer available; cross = no offer/delisted/unlisted; clock = coming soon; package or lock = special acquisition conditions. Green = supported or full controller support. Blue P = partial controller support. Grey = not supported. Amber with ? = unknown in details. Click any visible state to toggle its filter. Tags and badges also toggle filters; active filters can be removed at the top. On touch devices, use this guide for icon meanings. Use Tab and Enter to operate controls with a keyboard.</p>';$('guide').showModal()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.facetToggle){const k=d.facetToggle;facetOpen.has(k)?facetOpen.delete(k):facetOpen.add(k);refreshFacets();return}if(d.facetMore){const k=d.facetMore;facetMore.has(k)?facetMore.delete(k):facetMore.add(k);refreshFacets();return}if(d.removeStore){setStoreSelected(d.removeStore,false);schedule();return}if(d.removeRange){delete state.ranges[d.removeRange];syncRanges(d.removeRange);state.page=1;schedule();return}if(d.preview){togglePreview(b);return}if(d.filter){toggleFilter(d.filter,d.value);return}if(d.game){showDetail(d.game);return}if(d.mode){if(changeViewMode(d.mode,visibleViewAnchor()))schedule();return}if(d.sort){setSort(d.sort);return}if(d.page){state.page=Number(d.page);schedule();$('paginationTop').scrollIntoView({block:'start'});return}if('reset'in d){reset();return}if(d.close)$(d.close).close()});
 for(const dialog of [$('detail'),$('guide')]){dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});} $('detail').addEventListener('close',()=>{const id=currentDetail?.id;currentDetail=null;if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else{const next=[...$('results').querySelectorAll('button[data-game]')].find(el=>Number(el.dataset.game)===id)||$('search');next.focus({preventScroll:true});}});
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)e.target.hidden=true},true);

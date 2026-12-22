@@ -15,6 +15,7 @@ from catalogue_model import SHARED_FIELDS, resolve_games
 from steam_price_history import load_state, public_history
 from xbox_price_history import load_state as load_xbox_state, public_history as public_xbox_history
 from steam_identity import load_registry, recovered_offer
+from xbox_metadata import project, validate_catalogue_metadata
 
 ROOT = Path(__file__).resolve().parent
 ASSET_ROOT = ROOT / "html-template"
@@ -182,9 +183,16 @@ def assemble(payload: str, history: str = "{}", xbox_history: str = "{}") -> byt
 
 
 def build(records: list, preview: bool = False, *, include_payload=False, steam_price_state=None,
-          xbox_price_state=None) -> tuple:
+          xbox_price_state=None, xbox_metadata=None) -> tuple:
     """Return HTML bytes and reproducible payload-size measurements."""
+    xbox_history = {} if xbox_price_state is None else public_xbox_history(records, xbox_price_state)
+    if xbox_metadata and not preview:
+        if xbox_price_state is None:
+            raise ValueError("Microsoft metadata without verified offers is private-preview only.")
+        validate_catalogue_metadata(xbox_metadata, xbox_history)
     encoded, coverage = encode_catalogue(records, preview, with_metrics=True)
+    if xbox_metadata:
+        encoded["xbox_metadata"] = xbox_metadata
     payload = compact_json(encoded)
     v2_bytes = len(compact_json({"version": 2, "preview": preview,
                                 "fields": encoded["fields"], "rows": encoded["entries"]}).encode("utf-8"))
@@ -194,7 +202,6 @@ def build(records: list, preview: bool = False, *, include_payload=False, steam_
     history_records = [dict(row, recovered_appid=recovered.get(row["boosteroid_id"], "")) for row in records]
     history = {} if preview or steam_price_state is None else public_history(history_records, steam_price_state)
     history_json = compact_json(history)
-    xbox_history = {} if xbox_price_state is None else public_xbox_history(records, xbox_price_state)
     xbox_json = compact_json(xbox_history)
     html = assemble(payload, history_json, xbox_json)
     metrics = {
@@ -211,6 +218,7 @@ def build(records: list, preview: bool = False, *, include_payload=False, steam_
         "html_bytes": len(html),
         "steam_price_history_apps": len(history),
         "steam_price_history_bytes": len(history_json.encode("utf-8")),
+        "xbox_metadata_entries": len(xbox_metadata or {}),
         "xbox_price_history_entries": len(xbox_history),
         "xbox_price_history_bytes": len(xbox_json.encode("utf-8")),
         "sha256": hashlib.sha256(html).hexdigest(),
@@ -245,20 +253,45 @@ def main() -> int:
     parser.add_argument("--metrics", type=Path, help="Write separate JSON build metrics (not embedded in HTML)")
     parser.add_argument("--steam-price-state", type=Path, help="Embed verified Steam price observations in the HTML only")
     parser.add_argument("--xbox-price-state", type=Path, help="Embed verified Microsoft Store PC offers and history in the HTML")
+    parser.add_argument("--xbox-metadata-cache", type=Path, help="Read normalized Xbox metadata without making requests")
     args = parser.parse_args()
+    if args.xbox_metadata_cache and not args.xbox_price_state:
+        parser.error("--xbox-metadata-cache requires --xbox-price-state")
     preview = args.preview
     output = args.output or (PREVIEW_OUTPUT if preview else OUTPUT)
     json_output = args.json_output or output.with_suffix(".json")
     destinations = [output, json_output] + ([args.metrics] if args.metrics else [])
-    paths = destinations + [path for path in (args.steam_price_state, args.xbox_price_state) if path is not None]
+    paths = destinations + [path for path in (args.steam_price_state, args.xbox_price_state, args.xbox_metadata_cache) if path is not None]
     if len({path.resolve() for path in paths}) != len(paths):
         parser.error("HTML, JSON, metrics and price states must use different paths")
     started = time.perf_counter()
     records = load_fixture() if preview else load_catalogue(args.input_dir)
     price_state = None if preview or args.steam_price_state is None else load_state(args.steam_price_state)
     xbox_state = load_xbox_state(args.xbox_price_state) if args.xbox_price_state is not None else None
+    overlay = None
+    if args.xbox_metadata_cache:
+        from refresh_xbox_metadata import read_optional_cache, xbox_bindings
+        from validate_catalogue_publish import scan
+        cache = read_optional_cache(args.xbox_metadata_cache)
+        bindings = xbox_bindings(records, xbox_state)
+        overlay, _ = project([row for row in records if row["boosteroid_id"] in bindings], bindings, cache)
+        # A provider field rejected by the public safety checks must not block Steam.
+        for bid, row in list(overlay.items()):
+            fields = {}
+            for field, value in row["fields"].items():
+                try:
+                    for part in value if isinstance(value, list) else [value]:
+                        scan(part)
+                except ValueError:
+                    continue
+                fields[field] = value
+            if fields:
+                row["fields"] = fields
+            else:
+                del overlay[bid]
     result, metrics, json_bytes = build(records, preview, include_payload=True,
-                                        steam_price_state=price_state, xbox_price_state=xbox_state)
+                                        steam_price_state=price_state, xbox_price_state=xbox_state,
+                                        xbox_metadata=overlay)
     metrics["json_sha256"] = hashlib.sha256(json_bytes).hexdigest()
     metrics["generation_seconds"] = round(time.perf_counter() - started, 4)
     if args.check:

@@ -67,6 +67,7 @@ OUTPUTS = ("boosteroid-curated.csv", "boosteroid-only_steam_curated.csv",
 PAIR = OUTPUTS[:2]
 PRICE = Path("steam-price-watch/state.json")
 XBOX_PRICE = Path("xbox-price-watch/state.json")
+XBOX_METADATA = Path("cache/xbox-metadata/state.json")
 RECOVERY = Path("output/steam-appid-recovery.json")
 RAW_PATH = Path("input/boosteroid-catalogue.csv")
 HEADERS = "id,title,is_free,price_status,collection,developer,publisher,genres,genre_ids,unavailable,store_urls,maintenance,controller_support,platforms,price_type,url".split(",")
@@ -149,6 +150,33 @@ def xbox_price_check(path):
     sys.path.insert(0, "src-py")
     from xbox_price_history import load_state
     load_state(path)
+
+
+def validated_xbox_metadata_digest(path):
+    """Treat an absent or malformed optional provider cache as unavailable."""
+    if not path.exists() and not path.is_symlink():
+        return None
+    try:
+        # Validate ancestor paths before reading cache contents.
+        if any(p.is_symlink() for p in (path, *path.parents)):
+            raise ValueError("Unsafe Xbox metadata cache path")
+        sys.path.insert(0, "src-py")
+        from refresh_xbox_metadata import load_cache
+        load_cache(path)
+        return digest(path)
+    except (OSError, ValueError, RecursionError):
+        print("::warning::Ignoring an invalid Xbox metadata cache; continuing without it.")
+        return None
+
+
+def restore_xbox_metadata(source, destination, *, expected=None, check_provenance=False):
+    checksum = validated_xbox_metadata_digest(source)
+    if checksum is None:
+        return
+    if check_provenance and checksum != expected:
+        print("::warning::Ignoring an Xbox metadata cache with mismatched PR provenance.")
+        return
+    copy(source, destination)
 
 
 def source_fingerprint(root, *, html_only=False):
@@ -251,6 +279,8 @@ def prepare():
                         raise ValueError("PR Xbox price state fingerprint mismatch")
                     xbox_price_check(artifact / XBOX_PRICE)
                     copy(artifact / XBOX_PRICE, ROOT / XBOX_PRICE)
+                restore_xbox_metadata(artifact / XBOX_METADATA, ROOT / XBOX_METADATA,
+                                      expected=restored_meta.get("xbox_metadata_sha256"), check_provenance=True)
                 if (artifact / RECOVERY).exists():
                     if digest(artifact / RECOVERY) != restored_meta.get("steam_recovery_sha256"):
                         raise ValueError("PR Steam recovery state fingerprint mismatch")
@@ -270,6 +300,8 @@ def prepare():
     elif mode == "html_only":
         # A previous HTML-only result does not mutate the PR cache.
         pass
+    if not (ROOT / XBOX_METADATA).exists():
+        restore_xbox_metadata(source / XBOX_METADATA, ROOT / XBOX_METADATA)
     previous = None
     if pr:
         try:
@@ -283,6 +315,11 @@ def prepare():
                     raise ValueError("PR price state changed since the previous successful output")
                 if mode == "html_only" and previous.get("xbox_price_state_sha256") != digest(ROOT / XBOX_PRICE):
                     raise ValueError("PR Xbox price state changed since the previous successful output")
+                if mode == "html_only":
+                    checksum = validated_xbox_metadata_digest(ROOT / XBOX_METADATA)
+                    if checksum is not None and previous.get("xbox_metadata_sha256") != checksum:
+                        print("::warning::Ignoring an Xbox metadata cache that does not match the pinned PR output.")
+                        (ROOT / XBOX_METADATA).unlink()
                 if mode == "html_only" and previous.get("steam_recovery_sha256") != digest(ROOT / RECOVERY):
                     raise ValueError("PR Steam recovery state changed since the previous successful output")
                 for name in PAIR:
@@ -340,6 +377,7 @@ def prepare():
         "production_state": production_state(SNAPSHOT),
         "baseline_csv": baseline, "baseline_price": digest(ROOT / PRICE),
         "baseline_xbox_price": digest(ROOT / XBOX_PRICE),
+        "baseline_xbox_metadata": validated_xbox_metadata_digest(ROOT / XBOX_METADATA),
         "built_at": datetime.now(timezone.utc).isoformat(),
     }
     if production and manifest["source_fingerprint"] != source_fingerprint(SNAPSHOT, html_only=mode == "html_only"):
@@ -355,6 +393,7 @@ def finish():
     meta["html_sha256"] = meta["files"]["boosteroid-catalogue.html"]
     meta["steam_price_state_sha256"] = digest(ROOT / PRICE)
     meta["xbox_price_state_sha256"] = digest(ROOT / XBOX_PRICE)
+    meta["xbox_metadata_sha256"] = validated_xbox_metadata_digest(ROOT / XBOX_METADATA)
     meta["steam_recovery_sha256"] = digest(ROOT / RECOVERY)
     meta["steam_prices_refreshed"] = meta["mode"] == "refresh_prices"
     if meta["steam_prices_refreshed"]:
@@ -385,6 +424,9 @@ def pack_cache():
         state_meta["steam_recovery_sha256"] = digest(ROOT / RECOVERY)
     if (ROOT / XBOX_PRICE).exists():
         state_meta["xbox_price_state_sha256"] = digest(ROOT / XBOX_PRICE)
+    if checksum := validated_xbox_metadata_digest(ROOT / XBOX_METADATA):
+        copy(ROOT / XBOX_METADATA, target / XBOX_METADATA)
+        state_meta["xbox_metadata_sha256"] = checksum
     json_write(target / "state-provenance.json", state_meta)
 
 def verify_staged_bytes(root, expected):
@@ -432,6 +474,11 @@ def persist():
                 (destination / "cache" / rel).unlink()
         allowed.update(str(Path("data/cache") / rel) for rel in selected | existing)
     if not partial:
+        if meta["mode"] != "html_only" and meta.get("xbox_metadata_sha256"):
+            if validated_xbox_metadata_digest(ROOT / XBOX_METADATA) != meta["xbox_metadata_sha256"]:
+                raise ValueError("Production Xbox metadata cache changed after rendering")
+            copy(ROOT / XBOX_METADATA, destination / XBOX_METADATA)
+            allowed.add(str(Path("data") / XBOX_METADATA))
         if (ROOT / RECOVERY).exists():
             if digest(ROOT / RECOVERY) != meta["steam_recovery_sha256"]:
                 raise ValueError("Steam recovery fingerprint mismatch")
@@ -461,6 +508,8 @@ def persist():
     if not partial:
         expected = {"data/output/" + name: digest(ROOT / "output" / name)
                     for name in OUTPUTS}
+        if meta["mode"] != "html_only" and meta.get("xbox_metadata_sha256"):
+            expected[str(Path("data") / XBOX_METADATA)] = meta["xbox_metadata_sha256"]
         if (ROOT / RECOVERY).exists():
             expected[str(Path("data") / RECOVERY)] = meta["steam_recovery_sha256"]
         if meta["mode"] == "refresh_prices" and (ROOT / XBOX_PRICE).is_file():

@@ -36,7 +36,7 @@ function fixture(withXbox=true){
  items.set('detailTitle',{});items.set('detailBody',{});
  const ctx=vm.createContext({document:{getElementById:id=>items.get(id)},localStorage:{getItem:()=>null},URL,Intl,console});
  const prefix=source.split("$('catalogueNotice').textContent=")[0];
- vm.runInContext(prefix+`\nthis.x={state,data,filtered,pricesTable,show:g=>{renderDetail(g);return $('detailBody').innerHTML}};`,ctx);
+ vm.runInContext(prefix+`\nthis.x={state,data,filtered,pricesTable,table,card,show:g=>{renderDetail(g);return $('detailBody').innerHTML}};`,ctx);
  ctx.x.state.mode='prices';
  ctx.x.state.sort='price';
  ctx.x.state.dir=1;
@@ -80,6 +80,22 @@ v.state.stores.clear();v.state.stores.add('xbox');
 markup=row(html(),2);
 assert.match(markup,/€7\.49/);
 assert.doesNotMatch(markup,/history-steam|Steam/);
+for(const mode of ['cards','compact','table','dense']){
+ v.state.mode=mode;
+ const games=v.filtered();
+ assert.deepEqual(Array.from(games,g=>g.id),[2,6,4,5]);
+ const render=g=>mode==='table'||mode==='dense'?v.table([g],mode==='dense'):v.card(g);
+ assert.match(render(games[0]),/€7\.49/);
+ assert.match(render(games[0]),/−75%/);
+ assert.doesNotMatch(render(games[3]),/€0|FREE/);
+ const detail=v.show(games[0]).match(/class="heading detail-price">([\s\S]*?)<\/div><p/)[1];
+ assert.match(detail,/€7\.49/);
+ assert.match(detail,/−75%/);
+ assert.doesNotMatch(detail,/€9\.99|−50%/);
+ v.state.ranges.price={min:null,max:8};
+ assert.deepEqual(Array.from(v.filtered(),g=>g.id),[2]);
+ delete v.state.ranges.price;
+}
 const old=fixture(false);
 assert.match(old.pricesTable(old.filtered()),/Steam France/);
 assert.doesNotMatch(old.pricesTable(old.filtered()),/history-xbox|prices-pass/);

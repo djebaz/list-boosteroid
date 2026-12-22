@@ -13,6 +13,7 @@ from urllib.request import Request, urlopen
 from generate_catalogue_html import VIEWER_FIELDS, assemble, compact_json
 from steam_price_history import history_appid, validate_public_history
 from xbox_price_history import validate_public_history as validate_xbox_history
+from xbox_metadata import validate_catalogue_metadata
 from catalogue_model import SHARED_FIELDS, validate_games
 from steam_identity import APP_ID, steam_appids
 
@@ -55,7 +56,7 @@ def validate(raw):
     expected = ({"version", "preview", "fields", "rows"} if version == 2 else
                 {"version", "preview", "fields", "entries", "shared_fields", "games"})
     rows = payload.get("rows" if version == 2 else "entries")
-    optional = {"recovered_steam", "launch_platforms"} if version == 3 else set()
+    optional = {"recovered_steam", "launch_platforms", "xbox_metadata"} if version == 3 else set()
     if (version not in (2, 3) or not expected <= set(payload) <= expected | optional
             or payload["preview"] is not False
             or payload["fields"] != list(VIEWER_FIELDS)
@@ -124,6 +125,12 @@ def validate(raw):
         raise ValueError("Expected one embedded Xbox price history block.")
     xbox_history = json.loads(xbox_matches[0])
     validate_xbox_history(xbox_history, records)
+    if "xbox_metadata" in payload:
+        validate_catalogue_metadata(payload["xbox_metadata"], xbox_history)
+        for row in payload["xbox_metadata"].values():
+            for value in row["fields"].values():
+                for part in value if isinstance(value, list) else [value]:
+                    scan(part)
     if assemble(compact_json(payload), compact_json(history), compact_json(xbox_history)) != raw:
         raise ValueError("HTML does not match the current trusted viewer template.")
     scan(PAYLOAD.sub("", text))
