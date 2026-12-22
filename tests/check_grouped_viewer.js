@@ -543,3 +543,22 @@ for(const text of ['preserved steam description','searchable xbox story','xbox s
  assert.ok(pilotSearch.includes(text),text);
 assert.ok(!pilotSearch.includes('suppressed xbox description'));
 assert.ok(!pilot.data.find(g=>g.id===8).search.join(' ').includes('searchable xbox story'));
+const pilotSteam=pilot.data.find(g=>g.id===1);
+assert.equal(pilotSteam.warningScore,pilotXbox.warningScore);
+assert.equal(pilot.data.find(g=>g.id===8).warnings.includes('Gambling'),false);
+
+for(const steamAge of ['', 'PEGI 18']){
+ const rows=pilotRows.map(row=>[...row]);
+ rows[0][fields.indexOf('age_rating')]=steamAge;
+ const combined=load({version:3,fields,entries:rows,shared_fields:sharedFields,
+  games:[[[0,1,2],0,pilotSources],[[3],3,[]],[[4],4,[]]],preview:true,xbox_metadata:{
+   '9':{fields:{warnings:['Violence','Gambling'],age_rating:'PEGI 18'}}
+ }});
+ const expected=108+combined.warningImportance.Violence+combined.warningImportance.Gambling;
+ for(const id of [1,9]){
+  const game=combined.data.find(g=>g.id===id);
+  assert.equal(game.age,'PEGI 18');
+  assert.equal(game.warningScore,expected);
+ }
+ assert.equal(combined.data.find(g=>g.id===4).warningScore,null);
+}
