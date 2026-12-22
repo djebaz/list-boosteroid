@@ -18,6 +18,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Pages runs from a parent workspace with the source checkout under pipeline/.
+SOURCE_DIR = str(Path(__file__).resolve().parents[1] / "src-py")
+
 DETAILS = Path("steam-appdetails")
 TAGS = Path("steam-tags")
 MARKERS = {
@@ -142,12 +145,12 @@ def restore_artifact(name, destination):
     return meta
 
 def price_check(path):
-    sys.path.insert(0, "src-py")
+    sys.path.insert(0, SOURCE_DIR)
     from steam_price_history import load_state
     load_state(path)
 
 def xbox_price_check(path):
-    sys.path.insert(0, "src-py")
+    sys.path.insert(0, SOURCE_DIR)
     from xbox_price_history import load_state
     load_state(path)
 
@@ -160,7 +163,7 @@ def validated_xbox_metadata_digest(path):
         # Validate ancestor paths before reading cache contents.
         if any(p.is_symlink() for p in (path, *path.parents)):
             raise ValueError("Unsafe Xbox metadata cache path")
-        sys.path.insert(0, "src-py")
+        sys.path.insert(0, SOURCE_DIR)
         from refresh_xbox_metadata import load_cache
         load_cache(path)
         return digest(path)
