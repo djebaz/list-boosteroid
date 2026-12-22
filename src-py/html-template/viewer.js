@@ -476,9 +476,21 @@ const vals=(g,k)=>g.facetValues[k]||[];
 function facetMatches(g,k,s){const values=vals(g,k);return k==='warnings'?[...s].every(v=>values.includes(v)):values.some(v=>s.has(v));}
 const isActive=(k,v)=>!!state.filters[k]?.has(String(v));
 const facetOptions=Object.fromEntries(groupKeys.map(k=>[k,[...new Set([...(k==='controller'?['full','partial','unknown']:k in fields||k==='free'||k==='soon'?['true','false','null']:[]),...data.flatMap(g=>vals(g,k))])]]));
+function catalogueQuote(g,eligible=storefrontEligible){
+ const legacyKind=g.raw.steam_member?'steam':g.offers[0]?.kind??'external';
+ if(eligible('xbox')&&(legacyKind==='xbox'||!eligible(legacyKind)||g.price===null)){
+  const point=xboxRecordForEntry(g.raw)?.history.at(-1);
+  if(point)return {price:point[2]/100,original:point[1]/100,discount:point[3],free:false,currency:'EUR',label:storeLabels.xbox};
+ }
+ if(!eligible(legacyKind))return null;
+ return {price:g.price,original:g.original,discount:g.discount,free:g.free,currency:g.raw.currency,label:entryStoreLabel(g)};
+}
 function rangeValue(g,k,priceEligible=storefrontEligible){
- if(k==='price'&&state.mode==='prices'){const offer=bestPrice([g],priceEligible);return offer?offer.amount/100:null;}
- if(k==='price'&&g.free!==true&&g.raw.currency!=='EUR')return null;
+ if(k==='price'){
+  if(state.mode==='prices'){const offer=bestPrice([g],priceEligible);return offer?offer.amount/100:null;}
+  const quote=catalogueQuote(g,priceEligible);
+  return quote?.free===true?0:quote?.currency==='EUR'?quote.price:null;
+ }
  const v=g[k];
  return v===null||v===''||!Number.isFinite(Number(v))?null:Number(v);
 }
@@ -519,7 +531,7 @@ function filtered(){
   }
   return group;
  }).sort((a,b)=>{
-  const sortValue=group=>priceSort?group.priceSort:state.sort==='id'?group.newest:state.sort==='priceUpdated'?recentPriceUpdate(group.representative.raw):group.representative[state.sort];
+  const sortValue=group=>priceSort?group.priceSort:state.sort==='id'?group.newest:state.sort==='priceUpdated'?recentPriceUpdate(group.representative.raw):state.sort==='price'?rangeValue(group.representative,'price'):group.representative[state.sort];
   const g=a.representative,h=b.representative,x=sortValue(a),y=sortValue(b),tie=g.name.localeCompare(h.name)||g.id-h.id;
   if(x===null||x==='')return y===null||y===''?tie:1;if(y===null||y==='')return -1;
   return state.dir*(typeof x==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true}))||tie;
@@ -605,7 +617,7 @@ function storeCounts(){
   const present=new Set();
   for(const g of game.members){
    if(!active.every(([k,s])=>facetMatches(g,k,s)))continue;
-   if(state.mode==='prices'&&state.ranges.price){
+   if(state.ranges.price){
     for(const k of g.storeKeys)if(baseMatch(g,terms,true,kind=>(kind==='external'?'other':kind)===k))present.add(k);
    }else if(baseMatch(g,terms,true))for(const k of g.storeKeys)present.add(k);
   }
@@ -663,16 +675,22 @@ function groupStoreLinks(g){
 }
 function entryStoreLabel(g){return [...new Set(g.offers.map(offer=>offer.label))].join(' / ');}
 function displayPrice(g,dense=false,hideSource=false){
- if(g.price===null&&g.free!==true)return '';
- if(!siblings(g).length||g.offers.every(offer=>offer.label==='Store unknown'))return price(g);
- const label=esc(entryStoreLabel(g)),tip='Price and offer metadata for '+label+' only';
- if(hideSource)return price(g).replace('<div class="price-row">','<div class="price-row" role="group" aria-label="'+tip+'" data-tip="'+tip+'" title="'+tip+'">');
+ const quote=catalogueQuote(g);
+ if(!quote||(quote.price===null&&quote.free!==true))return '';
+ const markup=price(g,false,quote);
+ if(!siblings(g).length||quote.label==='Store unknown')return markup;
+ const label=esc(quote.label),tip='Price and offer metadata for '+label+' only';
+ if(hideSource)return markup.replace('<div class="price-row">','<div class="price-row" role="group" aria-label="'+tip+'" data-tip="'+tip+'" title="'+tip+'">');
  const source='<small class="offer-source" title="'+tip+'">'+label+'</small>';
- return dense?'<div class="compact-offer-price" role="group" aria-label="'+tip+'" data-tip="'+tip+'" title="'+tip+'">'+price(g)+source+'</div>':price(g)+source;
+ return dense?'<div class="compact-offer-price" role="group" aria-label="'+tip+'" data-tip="'+tip+'" title="'+tip+'">'+markup+source+'</div>':markup+source;
 }
 function previewControl(g){return safeUrl(value(g,'cover_image'))?`<button class="preview-control" data-preview="${g.id}" aria-label="Preview cover for ${esc(g.name)}" aria-expanded="false">${icon('image')}</button>` :''}
-function money(g,n){if(n===null)return '—';try{return g.raw.currency?new Intl.NumberFormat('en-IE',{style:'currency',currency:g.raw.currency}).format(n):String(n)}catch{return `${n} ${g.raw.currency}`}}
-function price(g,detail=false){const sale=g.discount!==null&&g.discount>0&&g.original!==null;return `<div class="price-row">${g.free===true?filterButton('free','true','FREE','pill free','Free game · Click to filter'):g.price===null?'<span class="muted">Price unavailable</span>':`<span class="price-now" aria-label="Current price">${esc(money(g,g.price))}</span>`}${(sale||detail&&g.original!==null)?`<${sale?'s':'span'} class="price-original">${esc(money(g,g.original))}</${sale?'s':'span'}>`:''}${g.discount!==null&&g.discount>0?`<span class="discount">−${esc(g.discount)}%</span>`:''}</div>`}
+function money(g,n,currency=g.raw.currency){if(n===null)return '—';try{return currency?new Intl.NumberFormat('en-IE',{style:'currency',currency}).format(n):String(n)}catch{return `${n} ${currency}`}}
+function price(g,detail=false,quote=catalogueQuote(g)){
+ const {price:amount=null,original=null,discount=null,free=false,currency=''}=quote??{};
+ const sale=discount!==null&&discount>0&&original!==null;
+ return `<div class="price-row">${free===true?filterButton('free','true','FREE','pill free','Free game · Click to filter'):amount===null?'<span class="muted">Price unavailable</span>':`<span class="price-now" aria-label="Current price">${esc(money(g,amount,currency))}</span>`}${(sale||detail&&original!==null)?`<${sale?'s':'span'} class="price-original">${esc(money(g,original,currency))}</${sale?'s':'span'}>`:''}${discount!==null&&discount>0?`<span class="discount">−${esc(discount)}%</span>`:''}</div>`;
+}
 // Descriptor IDs remain in warningText for classification, not visible prose.
 function visibleWarningText(parts){
  let descriptorTail=false;
@@ -847,9 +865,9 @@ function setSort(k){if(k==='id'){state.sort=k;state.dir=-1}else if(state.sort===
 function relatedEntries(g,members=groupMembers(g)){
  return '<div class="related-entries">'+members.map(other=>{
   const priceView=state.mode==='prices';
-  const winning=priceView?bestPrice([other]):null;
+  const winning=priceView?bestPrice([other]):null,snapshot=catalogueQuote(other,()=>true);
   const amount=priceView?(winning?(winning.free?'FREE':historyMoney.format(winning.amount/100)):'Price unavailable'):
-   other.free===true?'FREE':other.price===null?'Price unavailable':money(other,other.price);
+   snapshot?.free===true?'FREE':snapshot?.price==null?'Price unavailable':money(other,snapshot.price,snapshot.currency);
   const links=priceView?other.offers.filter(o=>storefrontEligible(o.kind)).map(o=>offerIcon(winning?.kind===o.kind?winning:o)).join(''):storeLink(other);
   const label=priceView?other.offers.filter(o=>storefrontEligible(o.kind)).map(o=>o.label).join(' / '):entryStoreLabel(other);
   return `<div class="related-entry"><button class="name" data-game="${other.id}" ${other.id===g.id?'aria-current="true"':''}>${esc(label)} · #${other.id}</button><span class="muted">${esc(other.name)}</span><span>${esc(amount)}</span>${links}</div>`;
