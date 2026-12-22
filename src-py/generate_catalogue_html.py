@@ -182,9 +182,13 @@ def assemble(payload: str, history: str = "{}", xbox_history: str = "{}") -> byt
 
 
 def build(records: list, preview: bool = False, *, include_payload=False, steam_price_state=None,
-          xbox_price_state=None) -> tuple:
+          xbox_price_state=None, xbox_metadata=None) -> tuple:
     """Return HTML bytes and reproducible payload-size measurements."""
+    if xbox_metadata is not None and not preview:
+        raise ValueError("Microsoft metadata is private-preview only.")
     encoded, coverage = encode_catalogue(records, preview, with_metrics=True)
+    if xbox_metadata is not None:
+        encoded["xbox_metadata"] = xbox_metadata
     payload = compact_json(encoded)
     v2_bytes = len(compact_json({"version": 2, "preview": preview,
                                 "fields": encoded["fields"], "rows": encoded["entries"]}).encode("utf-8"))
