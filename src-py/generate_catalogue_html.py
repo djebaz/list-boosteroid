@@ -270,9 +270,9 @@ def main() -> int:
     xbox_state = load_xbox_state(args.xbox_price_state) if args.xbox_price_state is not None else None
     overlay = None
     if args.xbox_metadata_cache:
-        from refresh_xbox_metadata import load_cache, xbox_bindings
+        from refresh_xbox_metadata import read_optional_cache, xbox_bindings
         from validate_catalogue_publish import scan
-        cache = load_cache(args.xbox_metadata_cache)
+        cache = read_optional_cache(args.xbox_metadata_cache)
         bindings = xbox_bindings(records, xbox_state)
         overlay, _ = project([row for row in records if row["boosteroid_id"] in bindings], bindings, cache)
         # A provider field rejected by the public safety checks must not block Steam.

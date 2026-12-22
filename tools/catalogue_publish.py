@@ -7,10 +7,10 @@ import subprocess
 
 if __package__:
     from .catalogue_ci import api, emit
-    from .catalogue_state import OUTPUTS, RAW_PATH, PRICE, XBOX_PRICE, XBOX_METADATA, PAIR, copy, digest, read_json, source_fingerprint, git, order
+    from .catalogue_state import OUTPUTS, RAW_PATH, PRICE, XBOX_PRICE, XBOX_METADATA, PAIR, copy, digest, read_json, source_fingerprint, git, order, validated_xbox_metadata_digest
 else:
     from catalogue_ci import api, emit
-    from catalogue_state import OUTPUTS, RAW_PATH, PRICE, XBOX_PRICE, XBOX_METADATA, PAIR, copy, digest, read_json, source_fingerprint, git, order
+    from catalogue_state import OUTPUTS, RAW_PATH, PRICE, XBOX_PRICE, XBOX_METADATA, PAIR, copy, digest, read_json, source_fingerprint, git, order, validated_xbox_metadata_digest
 
 REPOSITORY = "djebaz/list-boosteroid"
 WORKFLOW = ".github/workflows/build-catalogue.yml"
@@ -82,7 +82,7 @@ def verify_production(run):
         return
     require(digest(ROOT / "data" / PRICE) == meta["steam_price_state_sha256"], "Production price state advanced")
     require(digest(ROOT / "data" / XBOX_PRICE) == meta.get("xbox_price_state_sha256"), "Production Xbox price state advanced")
-    require(digest(ROOT / "data" / XBOX_METADATA) == meta.get("xbox_metadata_sha256"),
+    require(validated_xbox_metadata_digest(ROOT / "data" / XBOX_METADATA) == meta.get("xbox_metadata_sha256"),
             "Production Xbox metadata cache advanced")
     if html_only:
         require(meta.get("baseline_xbox_metadata") == meta.get("xbox_metadata_sha256"),

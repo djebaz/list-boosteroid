@@ -6,8 +6,8 @@ from pathlib import Path
 import time
 
 from xbox_metadata import normalize, validate_fields, verified_bindings
-from xbox_price_history import is_xbox_entry, load_state, write_json
-from xbox_store import BATCH_SIZE, PRODUCT_URL, STORE_ID, bounded_requests, request_json
+from xbox_price_history import is_xbox_entry, load_state
+from xbox_store import BATCH_SIZE, PRODUCT_URL, STORE_ID, bounded_requests, request_json, title_key
 
 CACHE_RELATIVE = Path("xbox-metadata/state.json")
 CACHE_PATH = Path("data/cache") / CACHE_RELATIVE
@@ -20,7 +20,10 @@ EMPTY_TTL = 86400
 def load_cache(path):
     if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_CACHE_BYTES:
         raise ValueError("Expected a bounded, regular Xbox metadata cache")
-    data = json.loads(path.read_text(encoding="utf-8"))
+    return validate_cache(json.loads(path.read_bytes()))
+
+
+def validate_cache(data):
     if (not isinstance(data, dict) or set(data) != {*CONTEXT, "entries"}
             or any(data[k] != expected for k, expected in CONTEXT.items())
             or not isinstance(data["entries"], dict)):
@@ -37,6 +40,33 @@ def load_cache(path):
         if row["fields"]:
             validate_fields(row["fields"])
     return data["entries"]
+
+
+def read_optional_cache(path):
+    if not path.exists() and not path.is_symlink():
+        return {}
+    try:
+        return load_cache(path)
+    except (OSError, ValueError, RecursionError):
+        print("::warning::Ignoring an invalid Xbox metadata cache; continuing without it.")
+        return {}
+
+
+def save_cache(path, entries):
+    from generate_catalogue_html import write_if_changed
+
+    data = {**CONTEXT, "entries": entries}
+    validate_cache(data)
+    content = (json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+    if len(content) > MAX_CACHE_BYTES or path.is_symlink():
+        raise ValueError("Xbox metadata cache is oversized or not a regular destination")
+    write_if_changed(path, content)
+
+
+def merge_cached_fields(previous, titles, fields):
+    if not previous or not {title_key(t) for t in previous["titles"]}.intersection(title_key(t) for t in titles):
+        return fields
+    return {**previous["fields"], **fields}
 
 
 def english_products(ids):
@@ -76,7 +106,8 @@ def refresh(ids, cache, *, now, workers=4, max_batches=25, fetch=english_product
                     titles = sorted({t for t in entry["titles"] if isinstance(t, str) and 0 < len(t) <= 500})
                     if not titles:
                         raise ValueError("Missing normalized Xbox titles")
-                    cache[sid] = {"store_id": sid, "titles": titles, "fields": entry["fields"], "checked_at": now}
+                    fields = merge_cached_fields(cache.get(sid), titles, entry["fields"])
+                    cache[sid] = {"store_id": sid, "titles": titles, "fields": fields, "checked_at": now}
                     counts["updated"] += 1
                     continue
             except (TypeError, ValueError, KeyError, AttributeError):
@@ -107,10 +138,13 @@ def main():
     if not ids:
         print("Xbox metadata refresh skipped: no verified PC product identities.")
         return
-    cache = load_cache(args.cache) if args.cache.exists() else {}
+    cache = read_optional_cache(args.cache)
     cache = {sid: value for sid, value in cache.items() if sid in ids}
     print(json.dumps(refresh(ids, cache, now=int(time.time())), sort_keys=True))
-    write_json(args.cache, {**CONTEXT, "entries": cache})
+    try:
+        save_cache(args.cache, cache)
+    except (OSError, ValueError, RecursionError):
+        print("::warning::Xbox metadata cache replacement rejected; keeping the previous cache.")
 
 
 if __name__ == "__main__":
