@@ -11,7 +11,7 @@ function decodeCatalogue(payload){
   });
 }
 const payload=JSON.parse($('catalogue-data').textContent);
-const xboxMetadata=payload.preview&&payload.xbox_metadata?payload.xbox_metadata:null;
+const xboxMetadata=payload.xbox_metadata??null;
 function xboxFields(i){
  const id=raw[i].boosteroid_id;
  return xboxMetadata&&Object.hasOwn(xboxMetadata,id)?xboxMetadata[id].fields:null;
@@ -440,9 +440,9 @@ function warningScore(warnings,age){
  return categoryPoints===null&&agePoints===null?null:(categoryPoints??0)+(agePoints??0);
 }
 function warningScoreDetail(g){
- const legacy=xboxMetadata?warningScore(warningData(existingValue(g.index,'content_warnings')).categories,
+ const legacy=isPreview&&xboxMetadata?warningScore(warningData(existingValue(g.index,'content_warnings')).categories,
                                         existingValue(g.index,'age_rating')):null;
- const comparison=xboxMetadata?' · Before pilot: '+(legacy??'Unknown'):'';
+ const comparison=isPreview&&xboxMetadata?' · Before pilot: '+(legacy??'Unknown'):'';
  if(g.warningScore===null)return 'Unknown'+comparison;
  const categories=g.warningPoints,age=warningAgePoints(g.age);
  return g.warningScore+' (warnings: '+(categories??'unknown')+'; age: '+(age??'unknown')+')'+comparison;

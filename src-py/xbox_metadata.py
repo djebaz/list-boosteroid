@@ -1,4 +1,4 @@
-"""Conservative Microsoft Store metadata for an unpublished catalogue pilot."""
+"""Normalize metadata for verified Microsoft Store PC products."""
 from collections import Counter
 import re
 from urllib.parse import urlsplit
@@ -145,8 +145,11 @@ def project(rows, bindings, cache, *, steam_rows=()):
             reason = "identity_unconfirmed"
             if any(compatible_title(row["title"], title, allow_preview=True) for title in entry["titles"]):
                 fields = {k: v for k, v in entry["fields"].items() if k in DISPLAY_FIELDS and v}
-                applied[bid] = {"store_id": sid, "fields": fields}
-                reason = "matched"
+                if fields:
+                    applied[bid] = {"store_id": sid, "fields": fields}
+                    reason = "matched"
+                else:
+                    reason = "no_display_metadata"
         counts[reason] += 1
         present = {field for field, key in COVERAGE_FIELDS.items()
                    if not missing(row.get(key) or sources_by_index.get(index, {}).get(key, ""))
@@ -160,3 +163,35 @@ def project(rows, bindings, cache, *, steam_rows=()):
                      "coverage": {k: {"before": baseline[k], "gained": gains[k],
                                       "still_missing": len(rows) - baseline[k] - gains[k]}
                                   for k in DISPLAY_FIELDS}}
+
+
+def validate_fields(fields):
+    """Allow only the normalized fields shared by the cache and catalogue."""
+    if not isinstance(fields, dict) or not fields or set(fields) - set(DISPLAY_FIELDS):
+        raise ValueError("Invalid Xbox metadata fields")
+    for key, value in fields.items():
+        if key == "genres" or key == "warnings":
+            allowed = (GENRES if key == "genres" else PEGI_LABELS).values()
+            if (not isinstance(value, list) or not value
+                    or any(not isinstance(item, str) or item not in allowed for item in value)
+                    or len(value) != len(set(value))):
+                raise ValueError("Invalid normalized Xbox labels")
+        elif not isinstance(value, str) or not value.strip() or len(value) > 40000:
+            raise ValueError("Invalid Xbox metadata text")
+        elif key == "cover_image" and value != select_cover(
+                [{"ImagePurpose": "TitledHeroArt", "Width": 1920, "Height": 1080, "Uri": value}]):
+            raise ValueError("Invalid Xbox cover URL")
+        elif key == "age_rating" and not re.fullmatch(r"PEGI (3|7|12|16|18)", value):
+            raise ValueError("Invalid Xbox age rating")
+
+
+def validate_catalogue_metadata(overlay, xbox_history):
+    """A public overlay must refer to the same verified paid PC offer as history."""
+    if not isinstance(overlay, dict):
+        raise ValueError("Invalid Xbox metadata overlay")
+    for bid, row in overlay.items():
+        if (not isinstance(row, dict) or set(row) != {"store_id", "fields"}
+                or not xbox_history.get(bid, {}).get("history")
+                or xbox_history[bid]["store_id"] != row["store_id"]):
+            raise ValueError("Xbox metadata is not bound to a verified catalogue offer")
+        validate_fields(row["fields"])

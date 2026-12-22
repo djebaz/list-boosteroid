@@ -10,19 +10,8 @@ sys.path.insert(0, str(ROOT / "src-py"))
 from generate_catalogue_html import build, load_catalogue
 from xbox_metadata import normalize, project, select_rows, verified_bindings
 from xbox_price_history import load_state, write_json
-from xbox_store import BATCH_SIZE, PRODUCT_URL, bounded_requests, request_json
-
-
-def english_products(ids):
-    payload = request_json(PRODUCT_URL, {"bigIds": ",".join(ids), "market": "FR",
-                           "languages": "en-US", "fieldsTemplate": "Details"}, 15 * 1024 * 1024)
-    output = {}
-    for product in payload["Products"]:
-        sid = product.get("ProductId")
-        if sid not in ids or sid in output:
-            raise ValueError("Unexpected or duplicate Microsoft Store product")
-        output[sid] = product
-    return output
+from xbox_store import BATCH_SIZE, bounded_requests
+from refresh_xbox_metadata import english_products
 
 
 def main():
