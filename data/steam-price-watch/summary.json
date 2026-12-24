@@ -6,22 +6,18 @@
   "requests": 29,
   "counts": {
     "promotions_started": 0,
-    "promotions_ended": 1,
+    "promotions_ended": 0,
     "free_checks": 20,
     "no_price": 163,
     "priced": 1464,
-    "unchanged": 1471,
-    "retained_last_observation": 68,
+    "unchanged": 1473,
     "permanently_free": 9,
-    "unsuccessful": 5,
-    "final_price_increased": 2,
-    "sale_ended": 1,
-    "base_price_changed": 1,
-    "price_increased": 1
+    "retained_last_observation": 77,
+    "unsuccessful": 5
   },
   "appids": 1641,
   "unlinked_steam_rows": 3,
-  "change_rows": 2,
-  "elapsed_seconds": 12.13,
-  "completed_at": "2026-12-24T20:10:37.087544+00:00"
+  "change_rows": 0,
+  "elapsed_seconds": 8.21,
+  "completed_at": "2026-12-24T22:41:23.912381+00:00"
 }

@@ -1,3 +1,1 @@
 steam_appid;title;observed_utc_epoch;baseline;change;old_initial_minor;old_final_minor;old_discount_percent;old_permanently_free;new_initial_minor;new_final_minor;new_discount_percent;new_permanently_free;base_price_changed
-1384160;GUILTY GEAR STRIVE (Steam);1798143020;price_history;sale_ended;3999;1999;50;False;3999;3999;0;False;False
-1498570;THE KING OF FIGHTERS XV (Steam);1798143021;price_history;price_increased;3999;999;75;False;5999;1499;75;False;True
